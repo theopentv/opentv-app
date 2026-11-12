@@ -384,7 +384,8 @@
     "reorderItems": "Riordina elementi",
     "delete": "Elimina",
     "deleteListTitle": "Elimina lista",
-    "deleteConfirmBody": "Eliminare \"{{name}}\"? Non si può annullare."
+    "deleteConfirmBody": "Eliminare \"{{name}}\"? Non si può annullare.",
+    "sharePicture": "Condividi come immagine"
   },
   "following": {
     "followersTitle": "Follower",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Film",
     "emptyMixed": "Aggiungi prima una serie o un film, poi condividili da qui.",
     "search": "Cerca nella tua libreria",
-    "titleField": "Titolo della card"
+    "titleField": "Titolo della card",
+    "showNumbers": "Numeri"
   },
   "commsuni": {
     "byline": "Commenti da CommsUni.tv",

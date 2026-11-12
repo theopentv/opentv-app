@@ -384,7 +384,8 @@
     "reorderItems": "Reorder items",
     "delete": "Delete",
     "deleteListTitle": "Delete list",
-    "deleteConfirmBody": "Delete \"{{name}}\"? This can't be undone."
+    "deleteConfirmBody": "Delete \"{{name}}\"? This can't be undone.",
+    "sharePicture": "Share as picture"
   },
   "following": {
     "followersTitle": "Followers",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Films",
     "emptyMixed": "Add a show or a film first, then share them here.",
     "search": "Search your library",
-    "titleField": "Card title"
+    "titleField": "Card title",
+    "showNumbers": "Numbers"
   },
   "commsuni": {
     "byline": "Comments by CommsUni.tv",

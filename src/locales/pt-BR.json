@@ -384,7 +384,8 @@
     "reorderItems": "Reordenar itens",
     "delete": "Excluir",
     "deleteListTitle": "Excluir lista",
-    "deleteConfirmBody": "Excluir \"{{name}}\"? Isso não pode ser desfeito."
+    "deleteConfirmBody": "Excluir \"{{name}}\"? Isso não pode ser desfeito.",
+    "sharePicture": "Compartilhar como imagem"
   },
   "following": {
     "followersTitle": "Seguidores",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Filmes",
     "emptyMixed": "Adicione uma série ou um filme primeiro e compartilhe aqui.",
     "search": "Buscar na sua biblioteca",
-    "titleField": "Título do card"
+    "titleField": "Título do card",
+    "showNumbers": "Números"
   },
   "commsuni": {
     "byline": "Comentários do CommsUni.tv",

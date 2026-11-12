@@ -412,7 +412,8 @@
     "reorderItems": "إعادة ترتيب العناصر",
     "delete": "حذف",
     "deleteListTitle": "حذف القائمة",
-    "deleteConfirmBody": "حذف \"{{name}}\"؟ لا يمكن التراجع عن هذا."
+    "deleteConfirmBody": "حذف \"{{name}}\"؟ لا يمكن التراجع عن هذا.",
+    "sharePicture": "شارك كصورة"
   },
   "following": {
     "followersTitle": "المتابِعون",
@@ -3253,7 +3254,8 @@
     "tabMovies": "أفلام",
     "emptyMixed": "أضف مسلسلاً أو فيلماً أولاً، ثم شاركها من هنا.",
     "search": "ابحث في مكتبتك",
-    "titleField": "عنوان البطاقة"
+    "titleField": "عنوان البطاقة",
+    "showNumbers": "الأرقام"
   },
   "commsuni": {
     "byline": "تعليقات من CommsUni.tv",

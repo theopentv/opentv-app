@@ -384,7 +384,8 @@
     "reorderItems": "Réorganiser les éléments",
     "delete": "Supprimer",
     "deleteListTitle": "Supprimer la liste",
-    "deleteConfirmBody": "Supprimer « {{name}} » ? Cette action est irréversible."
+    "deleteConfirmBody": "Supprimer « {{name}} » ? Cette action est irréversible.",
+    "sharePicture": "Partager en image"
   },
   "following": {
     "followersTitle": "Abonnés",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Films",
     "emptyMixed": "Ajoutez d’abord une série ou un film, puis partagez-les ici.",
     "search": "Rechercher dans ta bibliothèque",
-    "titleField": "Titre de la carte"
+    "titleField": "Titre de la carte",
+    "showNumbers": "Numéros"
   },
   "commsuni": {
     "byline": "Commentaires par CommsUni.tv",

@@ -398,7 +398,8 @@
     "reorderItems": "Zmień kolejność",
     "delete": "Usuń",
     "deleteListTitle": "Usuń listę",
-    "deleteConfirmBody": "Usunąć „{{name}}”? Tego nie da się cofnąć."
+    "deleteConfirmBody": "Usunąć „{{name}}”? Tego nie da się cofnąć.",
+    "sharePicture": "Udostępnij jako obraz"
   },
   "following": {
     "followersTitle": "Obserwujący",
@@ -3033,7 +3034,8 @@
     "tabMovies": "Filmy",
     "emptyMixed": "Najpierw dodaj serial lub film, a potem udostępnij je tutaj.",
     "search": "Szukaj w swojej bibliotece",
-    "titleField": "Tytuł karty"
+    "titleField": "Tytuł karty",
+    "showNumbers": "Numery"
   },
   "commsuni": {
     "byline": "Komentarze z CommsUni.tv",

@@ -40,7 +40,7 @@ import { Text } from '@/components/text';
 import { posterSpeech } from '@/components/poster';
 import { NavHeader, Screen, useScreenWidth } from '@/components/ui';
 import { getHandle } from '@/community-session';
-import { getFavoriteMovies, getFavoriteShows, getLibraryMovies, getLibraryShows, getRecentMovies, getRecentShows } from '@/db';
+import { getCustomLists, getFavoriteMovies, getFavoriteShows, getLibraryMovies, getLibraryShows, getRecentMovies, getRecentShows } from '@/db';
 import { tapLight, tapSelection } from '@/haptics';
 import { currentLocale, t } from '@/i18n';
 import { profileImageUri } from '@/library';
@@ -364,9 +364,19 @@ function bestGrid(count: number, titles: boolean, cardH: number, profile = false
   return widest.w > 0 ? widest : best;
 }
 
+/** Where a named card points (2.4.1). The page is the 2.5.0 website's; until
+ *  then `docs/_redirects` sends it to the download page. */
+const profileAddress = (handle: string) => `theopentv.com/@${handle}`;
+
+/** The rank badge: a third of the cell, never smaller than a readable dot. */
+const rankSize = (cellW: number) => {
+  const d = Math.max(ss(13), Math.round(cellW * 0.3));
+  return { width: d, height: d, borderRadius: d / 2, bottom: Math.round(d * 0.25) };
+};
+
 export default function ShareFavoritesScreen() {
   const preview = usePreview();
-  const { type, source } = useLocalSearchParams<{ type?: string; source?: string }>();
+  const { type, source, list: listName } = useLocalSearchParams<{ type?: string; source?: string; list?: string }>();
   const isShows = type === 'shows';
   /*
    * TWO SHELVES, ONE CARD.
@@ -381,6 +391,9 @@ export default function ShareFavoritesScreen() {
      Shows / Films switch only filters the picker; picks from both land in the
      same `picked` list. */
   const isMixed = source === 'library';
+  /* ONE OF YOUR LISTS, in its own order (2.4.1, the list's ⋯ menu): the order
+     the owner dragged is the ranking, so it seeds the picks as it stands. */
+  const isList = source === 'list' && !!listName;
   const [tab, setTab] = useState<'shows' | 'movies'>('shows');
   /* Read once: neither can change while this screen is open. */
   const [handle] = useState(getHandle);
@@ -392,6 +405,15 @@ export default function ShareFavoritesScreen() {
   const cardH = shape === 'story' ? STORY_H : POST_H;
 
   const items = useMemo(() => {
+    if (isList) {
+      const list = getCustomLists().find((l) => l.name === listName);
+      return (list?.items ?? []).map((i) => ({
+        key: i.kind === 'show' && i.tvdbId ? `s:${i.tvdbId}` : `m:${i.name}`,
+        poster: i.poster,
+        title: i.name,
+        on: null as string | null,
+      }));
+    }
     if (isMixed) {
       // Alternated, so the opening picks are already a mix. Keys are prefixed:
       // a show id and a film name must never collide.
@@ -412,7 +434,7 @@ export default function ShareFavoritesScreen() {
     return isShows
       ? getFavoriteShows().map((s) => ({ key: String(s.tvdbId), poster: s.posterUrl, title: s.name, on: null }))
       : getFavoriteMovies().map((m) => ({ key: m.name, poster: m.poster, title: m.title, on: null }));
-  }, [isShows, isRecent, isMixed]);
+  }, [isShows, isRecent, isMixed, isList, listName]);
 
   /** Titles under the posters. OFF by default: the posters are the picture,
    *  and at 16 or 24 a caption under each is a wall of six-point text.
@@ -438,6 +460,9 @@ export default function ShareFavoritesScreen() {
    * do nothing.
    */
   const [showProfile, setShowProfile] = useState(false);
+  /** 1, 2, 3… on the posters, in the order picked (2.4.1). On for a list,
+   *  whose order is the point; off elsewhere, where it is a choice. */
+  const [numbers, setNumbers] = useState(isList);
 
   /* Only the counts they can actually fill -- offering 9 to somebody with five
      favourites is offering a picture with four holes in it -- AND only the
@@ -602,7 +627,9 @@ export default function ShareFavoritesScreen() {
     return { long: t('shareFavorites.watchedRange', { range }), short: range };
   }, [isRecent, shown]);
 
-  const defaultHeading = isMixed
+  const defaultHeading = isList
+    ? listName!
+    : isMixed
     ? t('shareFavorites.headingMixed')
     : isRecent
     ? isShows
@@ -661,9 +688,9 @@ export default function ShareFavoritesScreen() {
   if (!count) {
     return (
       <Screen>
-        <NavHeader title={isMixed ? t('shareFavorites.titleMixed') : isRecent ? t('shareFavorites.recentTitle') : t('shareFavorites.title')} />
+        <NavHeader title={isMixed || isList ? t('shareFavorites.titleMixed') : isRecent ? t('shareFavorites.recentTitle') : t('shareFavorites.title')} />
         <Text style={s.empty}>
-          {isMixed ? t('shareFavorites.emptyMixed') : isShows ? t('shareFavorites.emptyShows') : t('shareFavorites.emptyMovies')}
+          {isMixed || isList ? t('shareFavorites.emptyMixed') : isShows ? t('shareFavorites.emptyShows') : t('shareFavorites.emptyMovies')}
         </Text>
       </Screen>
     );
@@ -671,7 +698,7 @@ export default function ShareFavoritesScreen() {
 
   return (
     <Screen>
-      <NavHeader title={isMixed ? t('shareFavorites.titleMixed') : isRecent ? t('shareFavorites.recentTitle') : t('shareFavorites.title')} />
+      <NavHeader title={isMixed || isList ? t('shareFavorites.titleMixed') : isRecent ? t('shareFavorites.recentTitle') : t('shareFavorites.title')} />
       <ScrollView
         contentContainerStyle={{ alignItems: 'center', gap: 14, paddingBottom: 28, paddingTop: 6 }}>
         {/* The count, and nothing else to decide. Hidden entirely when there is
@@ -712,6 +739,16 @@ export default function ShareFavoritesScreen() {
             <Text style={[s.titlesText, titles && { color: colors.text }]}>
               {t('shareFavorites.showTitles')}
             </Text>
+          </Pressable>
+
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: numbers }}
+            style={s.titlesRow}
+            onPress={() => {
+              tapLight();
+              setNumbers((v) => !v);
+            }}>
+            <Ionicons name={numbers ? 'checkbox' : 'square-outline'} size={18} color={numbers ? colors.brand : colors.faint} />
+            <Text style={[s.titlesText, numbers && { color: colors.text }]}>{t('shareFavorites.showNumbers')}</Text>
           </Pressable>
 
           {!!handle && (
@@ -853,7 +890,7 @@ export default function ShareFavoritesScreen() {
               <View style={s.gridBand}>
               <View
                 style={[s.grid, { width: layout.w * layout.cols + GAP * (layout.cols - 1) + 1 }]}>
-                {shown.map((it) => (
+                {shown.map((it, rank) => (
                   <View key={it.key} style={{ width: layout.w }}>
                     <View style={[s.cell, { width: layout.w, height: Math.round((layout.w * 3) / 2) }]}>
                       {it.poster ? (
@@ -868,6 +905,13 @@ export default function ShareFavoritesScreen() {
                           <Text style={s.fallbackText} numberOfLines={3}>
                             {it.title}
                           </Text>
+                        </View>
+                      )}
+                      {/* THE RANK, bottom centre over the artwork, sized with the
+                          cell so a 24-grid and a 4-grid both read it. */}
+                      {numbers && (
+                        <View style={[s.rank, rankSize(layout.w)]}>
+                          <Text style={[s.rankText, { fontSize: Math.round(rankSize(layout.w).width * 0.5) }]}>{rank + 1}</Text>
                         </View>
                       )}
                     </View>
@@ -905,7 +949,9 @@ export default function ShareFavoritesScreen() {
               {/* WHOSE CARD, then the app, small: the name is what a reader
                   of the post cares about, the mark only says where it came
                   from (11 Nov). */}
-              {!!handle && showProfile && !profile && <Text style={s.handle}>@{handle}</Text>}
+              {/* THE ADDRESS, when they chose to be named (2.4.1): where the
+                  reader finds the rest of this person's shelves. */}
+              {!!handle && showProfile && !profile && <Text style={s.handle}>{profileAddress(handle)}</Text>}
               <View style={[s.brand, s.brandLeft, !!handle && showProfile && !profile && s.brandUnderHandle]}>
                 {/* The mark, then the name, at the card's left edge, and no
                     address (Mahmood, 11 Nov): the card is a picture of what
@@ -916,7 +962,10 @@ export default function ShareFavoritesScreen() {
                   style={s.mark}
                   contentFit="contain"
                 />
-                <Text style={s.brandText}>OPENTV</Text>
+                {/* A profile card names them up top; the address takes the
+                    brand's place here rather than adding a line the measured
+                    floor has no room for. */}
+                <Text style={s.brandText}>{!!handle && showProfile && profile ? profileAddress(handle) : 'OPENTV'}</Text>
               </View>
               {/*
                 WHOSE CARD THIS IS.
@@ -1197,6 +1246,16 @@ const s = StyleSheet.create({
   mark: { width: ss(13), height: ss(13) },
   brandText: { color: 'rgba(255,255,255,0.85)', fontSize: ss(9.5), fontWeight: '900', letterSpacing: ls(0.8) },
   handle: { color: '#FFFFFF', fontSize: ss(12), fontWeight: '800', marginTop: ss(14) },
+  rank: {
+    position: 'absolute',
+    alignSelf: 'center',
+    backgroundColor: 'rgba(0,0,0,0.72)',
+    borderWidth: 1.5,
+    borderColor: '#FFD400',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  rankText: { color: '#FFFFFF', fontWeight: '800', fontVariant: ['tabular-nums'] },
 
   toggles: {
     flexDirection: 'row',

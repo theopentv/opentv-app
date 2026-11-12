@@ -384,7 +384,8 @@
     "reorderItems": "Öğeleri yeniden sırala",
     "delete": "Sil",
     "deleteListTitle": "Listeyi sil",
-    "deleteConfirmBody": "\"{{name}}\" silinsin mi? Bu geri alınamaz."
+    "deleteConfirmBody": "\"{{name}}\" silinsin mi? Bu geri alınamaz.",
+    "sharePicture": "Görsel olarak paylaş"
   },
   "following": {
     "followersTitle": "Takipçiler",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Filmler",
     "emptyMixed": "Önce bir dizi ya da film ekle, sonra burada paylaş.",
     "search": "Kütüphanende ara",
-    "titleField": "Kart başlığı"
+    "titleField": "Kart başlığı",
+    "showNumbers": "Numaralar"
   },
   "commsuni": {
     "byline": "Yorumlar CommsUni.tv'den",

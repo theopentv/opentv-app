@@ -384,7 +384,8 @@
     "reorderItems": "Einträge neu anordnen",
     "delete": "Löschen",
     "deleteListTitle": "Liste löschen",
-    "deleteConfirmBody": "„{{name}}“ löschen? Das kann nicht rückgängig gemacht werden."
+    "deleteConfirmBody": "„{{name}}“ löschen? Das kann nicht rückgängig gemacht werden.",
+    "sharePicture": "Als Bild teilen"
   },
   "following": {
     "followersTitle": "Follower",
@@ -2813,7 +2814,8 @@
     "tabMovies": "Filme",
     "emptyMixed": "Füge zuerst eine Serie oder einen Film hinzu und teile sie dann hier.",
     "search": "In deiner Bibliothek suchen",
-    "titleField": "Titel der Karte"
+    "titleField": "Titel der Karte",
+    "showNumbers": "Nummern"
   },
   "commsuni": {
     "byline": "Kommentare von CommsUni.tv",

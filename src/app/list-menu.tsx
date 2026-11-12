@@ -98,6 +98,14 @@ export default function ListMenuSheet() {
             {hasCover ? t('plus.lists.removeCover') : t('plus.lists.setCover')}
           </Text>
         </Pressable>
+        {/* THE LIST AS ONE PICTURE, in its own order (2.4.1): the order the
+            owner dragged is the ranking, so the numbers on the card mean it. */}
+        <Pressable accessibilityRole="button"
+          style={styles.row}
+          onPress={() => go(name ? `/share-favorites?source=list&list=${encodeURIComponent(name)}` : undefined)}>
+          <Ionicons name="share-outline" size={20} color={colors.text} />
+          <Text style={styles.label}>{t('listMenu.sharePicture')}</Text>
+        </Pressable>
         <Pressable accessibilityRole="button" style={styles.row} onPress={togglePin}>
           <Ionicons name={pinned ? 'pin' : 'pin-outline'} size={20} color={colors.text} />
           <Text style={styles.label}>{pinned ? t('plus.lists.unpin') : t('plus.lists.pin')}</Text>
