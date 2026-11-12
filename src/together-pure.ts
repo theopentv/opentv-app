@@ -153,12 +153,15 @@ export type TogetherCard = { listId: string; tvdbId: number; title: string | nul
  */
 export function togetherCards(
   entries: readonly { listId: string; tvdbId: number; title?: string | null; poster?: string | null; members?: number }[],
-  details: Readonly<Record<string, { members: readonly unknown[]; items: readonly { title: string | null; poster: string | null }[] } | undefined>>,
+  details: Readonly<
+    Record<string, { members: readonly unknown[]; items: readonly { target_key?: string; title: string | null; poster: string | null }[] } | undefined>
+  >,
   max = 3,
 ): TogetherCard[] {
   return entries.slice(0, max).map((e) => {
     const d = details[e.listId];
-    const item = d?.items[0];
+    // The card's own show: a together may hold several (2.4.1).
+    const item = d?.items.find((i) => Number(i.target_key) === e.tvdbId) ?? (d?.items.length === 1 ? d.items[0] : undefined);
     return {
       listId: e.listId,
       tvdbId: e.tvdbId,

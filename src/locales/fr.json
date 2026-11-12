@@ -2480,7 +2480,8 @@
     "titleCount": {
       "one": "{{count}} titre",
       "other": "{{count}} titres"
-    }
+    },
+    "handOverBody": "Tu la quittes et {{name}} la reprend. Elle reste pour les autres, avec leur progression."
   },
   "editLinks": {
     "note": "Jusqu'à {{count}} liens. Choisissez un service, collez votre page.",
@@ -3617,7 +3618,11 @@
     "askBody": "Lancez-en une et invitez un ami, ou rejoignez avec le code qu’un ami vous a envoyé.",
     "haveCode": "Rejoindre un ami",
     "askStart": "Lancer et inviter des amis",
-    "askStartPlus": "Lancer et inviter des amis · Plus"
+    "askStartPlus": "Lancer et inviter des amis · Plus",
+    "addShow": "Ajouter une série",
+    "addShowTitle": "Ajouter une série à regarder ensemble",
+    "addShowEmpty": "Aucune série dans ta bibliothèque pour l'instant.",
+    "ownerPlus": "Chaque personne ici apporte une série gratuite. Pour en ajouter plus, {{name}} a besoin d'OpenTV Plus."
   },
   "sharedLists": {
     "inviteTitle": "Invitez quelqu'un d'abord",

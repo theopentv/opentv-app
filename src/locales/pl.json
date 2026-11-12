@@ -2682,7 +2682,8 @@
       "few": "{{count}} tytuły",
       "many": "{{count}} tytułów",
       "other": "{{count}} tytułu"
-    }
+    },
+    "handOverBody": "Opuścisz ją, a przejmie ją {{name}}. Zostaje dla pozostałych, razem z ich postępami."
   },
   "editLinks": {
     "note": "Maksymalnie {{count}} linków. Wybierz serwis, wklej swoją stronę.",
@@ -3891,7 +3892,11 @@
     "askBody": "Zacznij i zaproś znajomego albo dołącz kodem od znajomego.",
     "haveCode": "Dołącz do znajomego",
     "askStart": "Zacznij i zaproś znajomych",
-    "askStartPlus": "Zacznij i zaproś znajomych · Plus"
+    "askStartPlus": "Zacznij i zaproś znajomych · Plus",
+    "addShow": "Dodaj serial",
+    "addShowTitle": "Dodaj serial do wspólnego oglądania",
+    "addShowEmpty": "W twojej bibliotece nie ma jeszcze seriali.",
+    "ownerPlus": "Każda osoba tutaj wnosi jeden darmowy serial. Żeby dodać więcej, {{name}} potrzebuje OpenTV Plus."
   },
   "sharedLists": {
     "inviteTitle": "Najpierw kogoś zaproś",

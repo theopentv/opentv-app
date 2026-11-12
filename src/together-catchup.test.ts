@@ -114,3 +114,32 @@ describe('mark it for both of us, on the phone that is behind', () => {
     expect(db.getFirstSync<{ episodesSeen: number }>('SELECT episodesSeen FROM shows WHERE tvdbId = ?', [SHOW])?.episodesSeen).toBe(12);
   });
 });
+
+describe('a together of several shows (2.4.1)', () => {
+  const OTHER = 81189;
+  const group = (s: number, e: number): SharedListDetail =>
+    ({
+      ...detail(0, 0, true),
+      id: 'sl_2',
+      // Newest first, as the Worker sends them.
+      items: [
+        { id: 'it_b', target_source: 'tvdb', target_key: String(OTHER), title: 'Breaking Bad', positions: [{ member_id: 'p_partner', season: s, episode: e, updated_at: '2026-11-12T20:00:00.000Z' }] },
+        { id: 'it_a', target_source: 'tvdb', target_key: String(SHOW), title: 'Better Call Saul', positions: [] },
+      ],
+    }) as unknown as SharedListDetail;
+
+  beforeAll(() => {
+    setMeta(`showMeta:${OTHER}`, JSON.stringify({ name: 'Breaking Bad', seasons: { 1: { count: 7 } }, episodes: {}, structureSource: 'tvdb', fetchedAt: Date.now() }));
+    addShow(OTHER, 'Breaking Bad', null);
+  });
+
+  it('catches up on every show in it, not only the first', () => {
+    noteTogetherDetail(group(1, 3));
+    expect(db.getAllSync('SELECT episode FROM watches WHERE showId = ? ORDER BY episode', [OTHER])).toEqual([{ episode: 1 }, { episode: 2 }, { episode: 3 }]);
+  });
+
+  it('files one entry per show, oldest first, each with its own item', () => {
+    const entries = JSON.parse(db.getFirstSync<{ value: string }>("SELECT value FROM meta WHERE key = 'communityTogetherShows'")!.value) as { listId: string; tvdbId: number; itemId: string }[];
+    expect(entries.filter((e) => e.listId === 'sl_2').map((e) => [e.tvdbId, e.itemId])).toEqual([[SHOW, 'it_a'], [OTHER, 'it_b']]);
+  });
+});

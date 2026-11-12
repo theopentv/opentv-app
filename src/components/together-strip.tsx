@@ -11,7 +11,7 @@ import { router } from 'expo-router';
 import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/text';
 
-import type { SharedListDetail } from '@/community-shared-lists';
+import type { SharedItem, SharedListDetail } from '@/community-shared-lists';
 import { useTogethersFor } from '@/community-together';
 import { MemberDot, memberName } from '@/components/shared-members';
 import { t } from '@/i18n';
@@ -19,9 +19,14 @@ import { showMeta } from '@/metadata';
 import { colors, radius, space, ls } from '@/theme';
 import { comparePositions, positionLabel, togetherSummary, type Position } from '@/together-pure';
 
-/** Each member with their cursor, furthest first, from one together's detail. */
-export function togetherMembers(d: SharedListDetail) {
-  const positions = d.items[0]?.positions ?? [];
+/** The show in a together that a show page is about: a together may hold several (2.4.1). */
+export function togetherItemFor(d: SharedListDetail, tvdbId: number): SharedItem | undefined {
+  return d.items.find((i) => Number(i.target_key) === tvdbId) ?? (d.items.length === 1 ? d.items[0] : undefined);
+}
+
+/** Each member with their cursor in one show, furthest first. */
+export function togetherMembers(d: SharedListDetail, item: SharedItem | undefined = d.items[0]) {
+  const positions = item?.positions ?? [];
   return d.members
     .map((m) => {
       const p = positions.find((x) => x.member_id === m.id);
@@ -34,12 +39,12 @@ export function togetherMembers(d: SharedListDetail) {
 export const positionText = (p: Position | null): string => positionLabel(p) ?? t('together.notStarted');
 
 /** The one sentence under the faces. */
-export function togetherSummaryText(d: SharedListDetail): string {
-  const seasons = showMeta(Number(d.items[0]?.target_key))?.seasons ?? {};
+export function togetherSummaryText(d: SharedListDetail, item: SharedItem | undefined = d.items[0]): string {
+  const seasons = showMeta(Number(item?.target_key))?.seasons ?? {};
   const counts: Record<number, number | undefined> = {};
   for (const [n, s] of Object.entries(seasons)) counts[Number(n)] = s?.count;
   const s = togetherSummary(
-    togetherMembers(d).map(({ member, position }) => ({ name: memberName(member), isMe: member.is_me, position })),
+    togetherMembers(d, item).map(({ member, position }) => ({ name: memberName(member), isMe: member.is_me, position })),
     counts,
   );
   switch (s.kind) {
@@ -62,8 +67,9 @@ export function TogetherStrip({ tvdbId }: { tvdbId: number }) {
   return (
     <View style={styles.wrap}>
       {lists.map((d) => {
-        const rows = togetherMembers(d);
-        const summary = togetherSummaryText(d);
+        const item = togetherItemFor(d, tvdbId);
+        const rows = togetherMembers(d, item);
+        const summary = togetherSummaryText(d, item);
         return (
           <Pressable
             key={d.id}

@@ -2480,7 +2480,8 @@
     "titleCount": {
       "one": "{{count}} title",
       "other": "{{count}} titles"
-    }
+    },
+    "handOverBody": "You'll leave and {{name}} becomes its owner. It stays for everyone else, with their progress."
   },
   "editLinks": {
     "note": "Up to {{count}} links. Pick a service, paste your page.",
@@ -3617,7 +3618,11 @@
     "askBody": "Start one and invite a friend, or join with the code a friend sent you.",
     "haveCode": "Join a friend's",
     "askStart": "Start and invite friends",
-    "askStartPlus": "Start and invite friends · Plus"
+    "askStartPlus": "Start and invite friends · Plus",
+    "addShow": "Add a show",
+    "addShowTitle": "Add a show to watch together",
+    "addShowEmpty": "No shows in your library yet.",
+    "ownerPlus": "Each person here brings one free show. For more, {{name}} needs OpenTV Plus."
   },
   "sharedLists": {
     "inviteTitle": "Invite someone first",

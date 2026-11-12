@@ -2480,7 +2480,8 @@
     "titleCount": {
       "one": "{{count}} yapım",
       "other": "{{count}} yapım"
-    }
+    },
+    "handOverBody": "Ayrılacaksın ve {{name}} onu devralacak. Diğerleri için ilerlemeleriyle birlikte kalır."
   },
   "editLinks": {
     "note": "En fazla {{count}} bağlantı. Bir servis seç, sayfanı yapıştır.",
@@ -3617,7 +3618,11 @@
     "askBody": "Bir tane başlat ve bir arkadaşını davet et ya da arkadaşının gönderdiği kodla katıl.",
     "haveCode": "Bir arkadaşa katıl",
     "askStart": "Başlat ve arkadaşlarını davet et",
-    "askStartPlus": "Başlat ve arkadaşlarını davet et · Plus"
+    "askStartPlus": "Başlat ve arkadaşlarını davet et · Plus",
+    "addShow": "Dizi ekle",
+    "addShowTitle": "Birlikte izlemek için dizi ekle",
+    "addShowEmpty": "Kitaplığında henüz dizi yok.",
+    "ownerPlus": "Buradaki her kişi bir diziyi ücretsiz getirir. Daha fazlası için {{name}} OpenTV Plus'a ihtiyaç duyar."
   },
   "sharedLists": {
     "inviteTitle": "Önce birini davet et",

@@ -127,6 +127,21 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   inside the page. Decide with Mahmood: drop the card (illustration on the page itself) or
   run it edge to edge. Check Shows → Watch List empty too (he asked).
 
+- **BUILT (12 Nov): a Watching together holds several shows** (u/Possibility-Wooden on
+  r/iPhoneduoapp: "we have a number of shows we watch together"; Mahmood). One invite and
+  one "Mark it for both of us" for all of them, instead of one together per show.
+  - "Add a show" inside a together (shows from your library only). Each show is a row with
+    everybody's episode and the ahead/behind line; long-press to remove (never the last).
+  - Free: as many shows as people in it, up to 5 (the old "one free each", under one
+    invite). Past that the OWNER's Plus; a member is told whose. Nothing locks on a lapse.
+  - The owner leaving a list or together others are in hands it to the longest-standing
+    member instead of deleting it for everyone ("Leave", saying who keeps it).
+  - Server (backend `2.4.1`, NOT DEPLOYED): POST/DELETE items on a together, hand-over on
+    DELETE, migration 0074 `created_by` (the free cap counts the starter, so a hand-over
+    neither refunds them nor spends the heir's). Phone: `community-together.ts` keeps one
+    entry per show, catch-up and publishing per show. 9 locales.
+  - Old phones keep working: they file a several-show together under its first show.
+  - TO TEST on two simulators against a local Worker before deploying.
 - **Ranked share pictures** (Mahmood, 12 Nov; seen in Movie Paradise's "Best Egyptian
   Miniseries" image: a 5×5 poster grid, a number badge under each, the link at the foot).
   - A **"Numbers" switch** on the "Share shows and films" picture: 1, 2, 3… on each poster,

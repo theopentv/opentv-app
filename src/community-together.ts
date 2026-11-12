@@ -41,7 +41,7 @@ import { isPlus, PLUS_AVAILABLE } from '@/plus';
 import { catchUpEpisodes, comparePositions, ownedTogetherFor, positionStamp, resolveTogetherShow, togetherCards, type ShowResolution, type TogetherCard } from '@/together-pure';
 
 const ACTIVE_KEY = 'communityTogetherActive';
-/** `[{ listId, tvdbId, itemId? }]` — which togethers this account is in. */
+/** `[{ listId, tvdbId, itemId? }]` — which togethers this account is in, one entry per SHOW (2.4.1). */
 const SHOWS_KEY = 'communityTogetherShows';
 /** `{ owner, sent: { [itemId]: "2:4" | "none" } }` — what the server was last told. */
 const SENT_KEY = 'communityTogetherSent';
@@ -170,7 +170,9 @@ export function profileTogetherSnapshot(): string {
   const cards = profileTogethers();
   if (cards.length === 0) return '';
   const details = readDetails();
-  return JSON.stringify(cards.map((c) => [c, details[c.listId]?.items[0]?.positions ?? furthestWatched(c.tvdbId)]));
+  return JSON.stringify(
+    cards.map((c) => [c, details[c.listId]?.items.find((i) => Number(i.target_key) === c.tvdbId)?.positions ?? furthestWatched(c.tvdbId)]),
+  );
 }
 
 /**
@@ -194,15 +196,27 @@ export function noteTogetherIndex(rows: readonly SharedListRow[]): void {
   if (togethers.length > 0) setMeta(ACTIVE_KEY, '1');
   const old = readShows();
   writeShows(
-    togethers.map((r) => ({
-      listId: r.id,
-      tvdbId: Number(r.show?.target_key),
-      itemId: old.find((e) => e.listId === r.id)?.itemId,
-      title: r.show?.title ?? null,
-      poster: r.show?.poster ?? null,
-      members: r.members,
-      owned: r.is_owner,
-    })),
+    togethers.flatMap((r) => {
+      /*
+       * SEVERAL SHOWS (2.4.1). The index names only the first; the entries a
+       * detail filled in name every one. Kept while their count still matches
+       * the index; otherwise back to the first show, with no item id, so the
+       * next publish fetches the detail and files the rest.
+       */
+      const known = old.filter((e) => e.listId === r.id && e.itemId != null);
+      const meta = { members: r.members, owned: r.is_owner };
+      if (r.items > 1 && known.length === r.items) return known.map((e) => ({ ...e, ...meta }));
+      return [
+        {
+          listId: r.id,
+          tvdbId: Number(r.show?.target_key),
+          itemId: r.items > 1 ? undefined : old.find((e) => e.listId === r.id)?.itemId,
+          title: r.show?.title ?? null,
+          poster: r.show?.poster ?? null,
+          ...meta,
+        },
+      ];
+    }),
   );
   // A together that left the index (deleted by its owner, or left elsewhere) leaves the cache.
   const details = readDetails();
@@ -216,8 +230,7 @@ export function noteTogetherIndex(rows: readonly SharedListRow[]): void {
 /** A detail just fetched by a screen. Members only: a visitor has no position to send. */
 export function noteTogetherDetail(d: SharedListDetail): void {
   if (d.kind !== 'together' || d.is_member === false) return;
-  const item = d.items[0];
-  if (!item) return;
+  if (d.items.length === 0) return;
   setMeta(ACTIVE_KEY, '1');
   const details = readDetails();
   details[d.id] = d;
@@ -227,7 +240,18 @@ export function noteTogetherDetail(d: SharedListDetail): void {
   const shows = all.filter((e) => e.listId !== d.id);
   // In its old place: the Profile block lists them in the index's order.
   const at = prev ? all.indexOf(prev) : shows.length;
-  shows.splice(at, 0, { ...prev, listId: d.id, tvdbId: Number(item.target_key), itemId: item.id });
+  // One entry per show, oldest first (the server sends newest first), each
+  // with its own item id: every show has its own cursor to send (2.4.1).
+  const entries = [...d.items].reverse().map((item) => ({
+    ...prev,
+    listId: d.id,
+    tvdbId: Number(item.target_key),
+    itemId: item.id,
+    title: item.title,
+    poster: item.poster,
+    members: d.members.length,
+  }));
+  shows.splice(at, 0, ...entries);
   writeShows(shows);
   catchUp(d);
   emit();
@@ -252,39 +276,46 @@ export function noteTogetherDetail(d: SharedListDetail): void {
  * (`catchUpEpisodes`): it never un-marks anything.
  */
 function catchUp(d: SharedListDetail): void {
-  try {
-    if (d.mark_together?.all !== true) return;
-    const item = d.items[0];
-    const r = item ? resolve(Number(item.target_key)) : null;
-    if (!item || r?.kind !== 'local') return;
-    const me = d.members.find((m) => m.is_me);
-    const lead = (item.positions ?? [])
-      .filter((p) => p.member_id !== me?.id)
-      .sort((a, b) => comparePositions(a, b))[0];
-    if (!lead) return;
-    const stamp = `${lead.member_id}:${lead.season}:${lead.episode}`;
-    const caught = readCaught();
-    if (caught[d.id] === stamp) return;
-    const counts: Record<number, number | undefined> = {};
-    for (const [n, sv] of Object.entries(showMeta(r.id)?.seasons ?? {})) counts[Number(n)] = sv?.count;
-    const todo = catchUpEpisodes(furthestWatched(r.id), lead, counts);
-    // A season length not known yet: no stamp, so the next open tries again.
-    if (todo == null) return;
-    if (todo.length > 0) {
-      // The server's `datetime('now')` or an ISO string; the column wants UTC
-      // as "YYYY-MM-DD HH:MM:SS". Anything else: now, rather than a bad date.
-      const at = /^\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d/.test(lead.updated_at)
-        ? lead.updated_at.slice(0, 19).replace('T', ' ')
-        : undefined;
-      markWatchedMany(r.id, todo, at);
-      // The show page is already open when its own fetch lands here.
-      notifyRemoteChange();
-      track('together_catch_up');
+  if (d.mark_together?.all !== true) return;
+  const me = d.members.find((m) => m.is_me);
+  const caught = readCaught();
+  let marked = false;
+  // Every show in it (2.4.1); the newest-first order does not matter here.
+  for (const item of d.items) {
+    try {
+      const r = resolve(Number(item.target_key));
+      if (r.kind !== 'local') continue;
+      const lead = (item.positions ?? [])
+        .filter((p) => p.member_id !== me?.id)
+        .sort((a, b) => comparePositions(a, b))[0];
+      if (!lead) continue;
+      const stamp = `${lead.member_id}:${lead.season}:${lead.episode}`;
+      // Per show now; a one-show together from 2.4.0 kept its stamp under the list id.
+      const key = `${d.id}:${item.id}`;
+      if ((caught[key] ?? (d.items.length === 1 ? caught[d.id] : undefined)) === stamp) continue;
+      const counts: Record<number, number | undefined> = {};
+      for (const [n, sv] of Object.entries(showMeta(r.id)?.seasons ?? {})) counts[Number(n)] = sv?.count;
+      const todo = catchUpEpisodes(furthestWatched(r.id), lead, counts);
+      // A season length not known yet: no stamp, so the next open tries again.
+      if (todo == null) continue;
+      if (todo.length > 0) {
+        // The server's `datetime('now')` or an ISO string; the column wants UTC
+        // as "YYYY-MM-DD HH:MM:SS". Anything else: now, rather than a bad date.
+        const at = /^\d{4}-\d\d-\d\d[ T]\d\d:\d\d:\d\d/.test(lead.updated_at)
+          ? lead.updated_at.slice(0, 19).replace('T', ' ')
+          : undefined;
+        markWatchedMany(r.id, todo, at);
+        marked = true;
+        track('together_catch_up');
+      }
+      caught[key] = stamp;
+    } catch {
+      // Best effort: the next open tries again.
     }
-    writeCaught({ ...caught, [d.id]: stamp });
-  } catch {
-    // Best effort: the next open tries again.
   }
+  writeCaught(caught);
+  // The show page is already open when its own fetch lands here.
+  if (marked) notifyRemoteChange();
 }
 
 /** Left, deleted, or answered 404: off this phone's books. */
@@ -342,6 +373,13 @@ export async function startTogether(show: {
     return r.kind === 'local' && r.id === show.tvdbId;
   });
   if (mine) return { id: mine.id };
+  // A together of several shows that already holds this one (2.4.1).
+  const inGroup = readShows().find((e) => {
+    if (e.tvdbId === show.tvdbId) return true;
+    const r = resolve(e.tvdbId);
+    return r.kind === 'local' && r.id === show.tvdbId;
+  });
+  if (inGroup) return { id: inGroup.listId };
   const token = await getToken();
   if (!token) throw new ApiError('unauthenticated', 401, 'Not signed in.');
   try {
@@ -441,8 +479,9 @@ export async function publishPositions(): Promise<void> {
           // The index carries no item id; the first open of the detail does.
           const d = await fetchSharedList(entry.listId);
           noteTogetherDetail(d);
-          itemId = d.items[0]?.id;
-          if (!itemId) continue;
+          // The detail filed every show with its id; the rerun below sends them.
+          if (d.items.length > 0) again = true;
+          continue;
         }
         const r = resolve(entry.tvdbId);
         if (r.kind === 'unreadable') continue;

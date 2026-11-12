@@ -163,7 +163,8 @@ export default function TogetherScreen() {
         renderItem={({ item }) => (
           <ListCollage
             list={{
-              name: item.show?.title ?? item.name,
+              // A together of several shows is named after its first, "+2" for the rest (2.4.1).
+              name: `${item.show?.title ?? item.name}${item.items > 1 ? ` +${item.items - 1}` : ''}`,
               items: (item.posters ?? []).map((poster) => ({ name: '', poster })),
               shared: true,
               together: true,
