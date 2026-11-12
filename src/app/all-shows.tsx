@@ -264,6 +264,16 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     paddingVertical: 13,
     paddingHorizontal: 24,
+    // A RING IN THE PAGE'S OWN COLOUR, and a shadow (u/AnonP_Alt, 12 Nov): the
+    // pill floats over posters, and a dark pill on a dark poster vanished.
+    // Whatever the artwork, the ring separates it from it.
+    borderWidth: 2,
+    borderColor: colors.bg,
+    shadowColor: '#000',
+    shadowOpacity: 0.35,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 6,
   },
   filtersText: { color: colors.onYellow, fontSize: 13, fontWeight: '800', letterSpacing: ls(1), textTransform: 'uppercase' },
   filtersBadge: {
