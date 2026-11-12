@@ -2815,6 +2815,28 @@ export function getRecentShows(): { tvdbId: number; name: string; posterUrl: str
   );
 }
 
+/**
+ * What "Suggested from your library" seeds from (2.4.1): every show with a
+ * watch, with the three facts `pickSeeds` ranks on. Plus the TMDB ids the
+ * library already holds, so nothing in it is suggested back.
+ */
+export function suggestionSeedFacts(): {
+  facts: { tvdbId: number; name: string; last: string; favorited: boolean; finished: boolean }[];
+  libraryTmdb: Set<number>;
+} {
+  const rows = db.getAllSync<{ tvdbId: number; name: string; last: string; favorited: number; finished: number }>(
+    `SELECT s.tvdbId, s.name, MAX(w.watchedAt) AS last, s.favorited, s.finished
+       FROM shows s JOIN watches w ON w.showId = s.tvdbId
+      WHERE s.archived = 0
+      GROUP BY s.tvdbId`,
+  );
+  const tmdb = db.getAllSync<{ tmdbId: number }>('SELECT tmdbId FROM shows WHERE tmdbId IS NOT NULL');
+  return {
+    facts: rows.map((r) => ({ ...r, favorited: r.favorited === 1, finished: r.finished === 1 })),
+    libraryTmdb: new Set(tmdb.map((r) => r.tmdbId)),
+  };
+}
+
 export function getRecentMovies(): { name: string; poster: string | null; title: string; watchedOn: string }[] {
   return db
     .getAllSync<{ name: string; poster: string | null; altTitles: string | null; watchedOn: string }>(

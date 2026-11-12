@@ -4122,5 +4122,12 @@
       "other": "{{count}} episódios desmarcados"
     },
     "undo": "Desfazer"
+  },
+  "suggestions": {
+    "title": "Sugestões da sua biblioteca",
+    "because": "Porque você assistiu {{name}}",
+    "sub": "Escolhidas no seu celular a partir das séries que você assistiu.",
+    "setting": "Sugestões da minha biblioteca",
+    "settingSub": "Escolhidas no seu celular a partir das séries que você assistiu. Nada é enviado para lugar nenhum."
   }
 }

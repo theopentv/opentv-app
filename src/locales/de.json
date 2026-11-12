@@ -4122,5 +4122,12 @@
       "other": "Markierung für {{count}} Folgen aufgehoben"
     },
     "undo": "Rückgängig"
+  },
+  "suggestions": {
+    "title": "Vorschläge aus deiner Bibliothek",
+    "because": "Weil du {{name}} geschaut hast",
+    "sub": "Auf deinem Handy aus deinen Serien ausgesucht.",
+    "setting": "Vorschläge aus meiner Bibliothek",
+    "settingSub": "Auf deinem Handy aus den Serien ausgesucht, die du geschaut hast. Nichts wird irgendwohin gesendet."
   }
 }

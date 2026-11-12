@@ -1,3 +1,4 @@
+import { LIBRARY_SUGGESTIONS_KEY, librarySuggestionsOn } from '@/components/library-suggestions';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useReducer, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
@@ -267,6 +268,12 @@ export default function SettingsScreen() {
   const duoFullWidth = useDuoFullWidth();
   // WAS NEVER SAVED OR READ (since 1.1.2): a switch that flipped back the
   // moment you left the screen. It is a meta flag now, read by the show page.
+  // "Suggested from your library" on Explore (2.4.1): on unless turned off.
+  const [suggestOn, setSuggestOnState] = useState(librarySuggestionsOn);
+  const setSuggestOn = (on: boolean) => {
+    setMeta(LIBRARY_SUGGESTIONS_KEY, on ? '1' : '0');
+    setSuggestOnState(on);
+  };
   const [hideWatched, setHideWatchedState] = useState(() => getMeta('hideWatched') === '1');
   const setHideWatched = (on: boolean) => {
     setMeta('hideWatched', on ? '1' : '');
@@ -749,6 +756,13 @@ export default function SettingsScreen() {
             <MenuRow trackId="settings.data.hideWatched"
               title={t('settings.data.hideWatched')}
               right={<Switch value={hideWatched} onValueChange={setHideWatched} trackColor={{ true: colors.green }} />}
+            />
+            {/* The row says it never leaves the phone, because that is the
+                question the feature was built to answer (12 Nov). */}
+            <MenuRow trackId="settings.data.librarySuggestions"
+              title={t('suggestions.setting')}
+              sub={t('suggestions.settingSub')}
+              right={<Switch value={suggestOn} onValueChange={setSuggestOn} trackColor={{ true: colors.green }} />}
             />
             {/* ON BY DEFAULT, UNLIKE ANALYTICS, and the row says what it sends
                 so that default is disclosed where it can be changed rather than

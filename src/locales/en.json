@@ -4122,5 +4122,12 @@
       "other": "Unmarked {{count}} episodes"
     },
     "undo": "Undo"
+  },
+  "suggestions": {
+    "title": "Suggested from your library",
+    "because": "Because you watched {{name}}",
+    "sub": "Picked on your phone from the shows you've watched.",
+    "setting": "Suggestions from my library",
+    "settingSub": "Picked on your phone from the shows you've watched. Nothing is sent anywhere."
   }
 }

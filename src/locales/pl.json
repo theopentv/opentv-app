@@ -4434,5 +4434,12 @@
       "other": "Odznaczono {{count}} odcinka"
     },
     "undo": "Cofnij"
+  },
+  "suggestions": {
+    "title": "Propozycje z twojej biblioteki",
+    "because": "Bo oglądałeś {{name}}",
+    "sub": "Wybrane na twoim telefonie z seriali, które oglądałeś.",
+    "setting": "Propozycje z mojej biblioteki",
+    "settingSub": "Wybierane na twoim telefonie z seriali, które oglądałeś. Nic nie jest nigdzie wysyłane."
   }
 }

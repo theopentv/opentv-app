@@ -4122,5 +4122,12 @@
       "other": "{{count}} bölümün işareti kaldırıldı"
     },
     "undo": "Geri al"
+  },
+  "suggestions": {
+    "title": "Kitaplığından öneriler",
+    "because": "{{name}} izlediğin için",
+    "sub": "İzlediğin dizilerden telefonunda seçildi.",
+    "setting": "Kitaplığımdan öneriler",
+    "settingSub": "İzlediğin dizilerden telefonunda seçilir. Hiçbir yere bir şey gönderilmez."
   }
 }

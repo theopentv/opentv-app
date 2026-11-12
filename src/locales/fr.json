@@ -4122,5 +4122,12 @@
       "other": "{{count}} épisodes démarqués"
     },
     "undo": "Annuler"
+  },
+  "suggestions": {
+    "title": "Suggestions tirées de ta bibliothèque",
+    "because": "Parce que tu as regardé {{name}}",
+    "sub": "Choisies sur ton téléphone à partir des séries que tu as vues.",
+    "setting": "Suggestions de ma bibliothèque",
+    "settingSub": "Choisies sur ton téléphone à partir des séries que tu as vues. Rien n'est envoyé nulle part."
   }
 }

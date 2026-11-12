@@ -4122,5 +4122,12 @@
       "other": "Segno tolto da {{count}} episodi"
     },
     "undo": "Annulla"
+  },
+  "suggestions": {
+    "title": "Suggerimenti dalla tua libreria",
+    "because": "Perché hai visto {{name}}",
+    "sub": "Scelti sul tuo telefono dalle serie che hai visto.",
+    "setting": "Suggerimenti dalla mia libreria",
+    "settingSub": "Scelti sul tuo telefono dalle serie che hai visto. Non viene inviato nulla."
   }
 }
