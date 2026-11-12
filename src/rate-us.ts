@@ -20,9 +20,9 @@
  * card. Anywhere else is an interruption. Never on a failure, never mid-task, and
  * never before the library has anything in it.
  *
- * ASKED ONCE PER VERSION, AT MOST, and it is a question with a No in it. A
- * prompt that cannot be declined is a prompt that earns one-star reviews from
- * the exact people it interrupted.
+ * ASKED ONCE EVERY 120 DAYS, AT MOST (once per version until 12 Nov), and it
+ * is a question with a No in it. A prompt that cannot be declined is a prompt
+ * that earns one-star reviews from the exact people it interrupted.
  */
 import Constants from 'expo-constants';
 import { Alert, Linking, Platform } from 'react-native';
@@ -31,7 +31,7 @@ import { Alert, Linking, Platform } from 'react-native';
 import { getMeta, libraryOwner, setMeta, watchCount } from '@/db';
 import { currentLocale, t } from '@/i18n';
 import { formatCount } from '@/locale-resolve';
-import { FRESH_EPISODES, rateMomentAfterMark } from '@/rate-moment';
+import { askedRecently, FRESH_EPISODES, rateMomentAfterMark } from '@/rate-moment';
 import { SIDELOADED } from '@/sideload';
 
 type StoreReview = { isAvailableAsync(): Promise<boolean>; hasAction(): Promise<boolean>; requestReview(): Promise<void> };
@@ -44,6 +44,8 @@ try {
 }
 
 const KEY = 'ratePromptedVersion';
+/** When the last ask happened (ISO); see `askedRecently` for the 120 days. */
+const AT_KEY = 'ratePromptedAt';
 
 /** Straight into the composer, not the listing. */
 export const REVIEW_URL =
@@ -78,9 +80,16 @@ function ask(title: string, body: string): void {
   });
 }
 
+/** Asked in this version, or within the last 120 days. The version check stays
+ *  so a phone asked before the date stamp existed is not asked again on update. */
 export function ratePromptAlreadyShown(): boolean {
   const v = Constants.expoConfig?.version ?? '';
-  return !!v && getMeta(KEY) === v;
+  return (!!v && getMeta(KEY) === v) || askedRecently(getMeta(AT_KEY), Date.now());
+}
+
+function stampAsked(): void {
+  setMeta(KEY, Constants.expoConfig?.version ?? '');
+  setMeta(AT_KEY, new Date().toISOString());
 }
 
 /**
@@ -100,7 +109,7 @@ export function maybeAskForRating(episodesRecovered: number): void {
      * tap Later, or leave for the store and never come back — and stamping
      * afterwards would re-ask on the next launch in both cases.
      */
-    setMeta(KEY, Constants.expoConfig?.version ?? '');
+    stampAsked();
     /*
      * GROUPED, LIKE EVERY OTHER COUNT IN THE APP. Raw interpolation printed
      * "4182" where the profile and the import summary both say "4,182" — and
@@ -120,7 +129,7 @@ const MARKS_DONE_KEY = 'rateMarksMomentUsed';
  * "mark the earlier ones too?" alert has closed, so never on top of a dialog.
  * Counts the tap (the catch-up episodes that alert adds are setup, not use),
  * then asks if `rateMomentAfterMark` says this is the moment — the 10th
- * episode marked here, or a fresh library reaching 25. Once per version,
+ * episode marked here, or a fresh library reaching 25. Once per 120 days,
  * sharing the import's stamp.
  */
 export function maybeAskForRatingAfterMark(): void {
@@ -132,7 +141,7 @@ export function maybeAskForRatingAfterMark(): void {
     const moment = rateMomentAfterMark({ owner: libraryOwner(), total: n, marks, marksDone: getMeta(MARKS_DONE_KEY) === '1' });
     if (!moment) return;
     if (moment === 'marks') setMeta(MARKS_DONE_KEY, '1');
-    setMeta(KEY, Constants.expoConfig?.version ?? '');
+    stampAsked();
     ask(t('rate.freshTitle'), t('rate.freshBody', { count: formatCount(n, currentLocale()) }));
   } catch {
     // As above: never let a rating prompt break a mark.
@@ -143,13 +152,13 @@ export function maybeAskForRatingAfterMark(): void {
  * THE THIRD MOMENT: a Wrapped card has just been shared, so the reader is
  * proud of their month. Native sheet only. An Alert straight after the share
  * sheet would be one dialog too many, so a build without the module asks
- * nothing here. Once per version, sharing the other two asks' stamp.
+ * nothing here. Once per 120 days, sharing the other two asks' stamp.
  */
 export function maybeAskForRatingAfterShare(): void {
   try {
     if (SIDELOADED || ratePromptAlreadyShown() || watchCount() < FRESH_EPISODES) return;
     void nativeAsk().then((shown) => {
-      if (shown) setMeta(KEY, Constants.expoConfig?.version ?? '');
+      if (shown) stampAsked();
     });
   } catch {
     // never let a rating prompt break a share
@@ -168,7 +177,7 @@ const AFTER_WIN_MS = 1500;
  * person to ask for stars; a loss on day 7 waits for the next day they get it,
  * day 8 or later. Called once the game is over, never while it is played, and
  * a moment after the result appears. Native sheet only, like the share: an
- * Alert would cover the win. Once per version, sharing the others' stamp.
+ * Alert would cover the win. Once per 120 days, sharing the others' stamp.
  */
 export function maybeAskForRatingAfterStreak(streak: number, won: boolean): void {
   try {
@@ -176,7 +185,7 @@ export function maybeAskForRatingAfterStreak(streak: number, won: boolean): void
     setTimeout(() => {
       void nativeAsk()
         .then((shown) => {
-          if (shown) setMeta(KEY, Constants.expoConfig?.version ?? '');
+          if (shown) stampAsked();
         })
         .catch(() => {});
     }, AFTER_WIN_MS);

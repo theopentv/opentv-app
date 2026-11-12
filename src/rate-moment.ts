@@ -32,3 +32,18 @@ export function rateMomentAfterMark(p: {
   if (p.owner === 'fresh' && p.total >= FRESH_EPISODES) return 'fresh';
   return null;
 }
+
+/**
+ * AT MOST ONCE EVERY FOUR MONTHS (12 Nov). The ask used to be "once per
+ * version", and versions ship weekly: 2.3.0, 2.3.1, 2.3.2 and 2.4.0 landed
+ * within nine days, so every update re-armed it and a daily puzzle player was
+ * asked after nearly every one. Apple caps its own sheet at three a year in a
+ * store build, but not in a dev build, and Play's fallback Alert has no cap at
+ * all. 120 days is Apple's rhythm, kept on every platform.
+ */
+export const RATE_COOLDOWN_DAYS = 120;
+
+export function askedRecently(lastAskedAt: string | null, now: number): boolean {
+  const at = lastAskedAt ? Date.parse(lastAskedAt) : NaN;
+  return Number.isFinite(at) && now - at < RATE_COOLDOWN_DAYS * 86_400_000;
+}
