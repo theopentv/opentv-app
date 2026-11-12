@@ -72,7 +72,9 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   gitleaks: no secrets (only the public Firebase and Nuvio publishable keys).
 - Size: 4–6 days.
 
-## Next update after 2.4.0 — queued, not started (build on Mahmood's go)
+## 2.4.1 — BUILT 12 Nov on branch `2.4.1` (both repos); server DEPLOYED 12 Nov (Worker 37232f8d, migration 0074; D1 bookmark before it: `000036a3-00000012-00005121-24f35ad4ae0e24b431aa2878da5ef3fe`)
+
+All items below are built and committed unless marked. Website (privacy line + `/@*` redirect) edited, NOT deployed. Rating prompt: once per 120 days (522ac3e9).
 
 - **A private profile hides its comments too** (Mahmood, 12 Nov). Today `is_private`
   hides only the profile (library, stats, lists: `maySeeDetail` in
@@ -141,7 +143,8 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
     neither refunds them nor spends the heir's). Phone: `community-together.ts` keeps one
     entry per show, catch-up and publishing per show. 9 locales.
   - Old phones keep working: they file a several-show together under its first show.
-  - TO TEST on two simulators against a local Worker before deploying.
+  - Tested: 29-case end-to-end run against a local Worker (all pass; one bug found and fixed:
+    a show already in it at the cap answered `plus_required`). NOT yet seen on a device.
 - **Ranked share pictures** (Mahmood, 12 Nov; seen in Movie Paradise's "Best Egyptian
   Miniseries" image: a 5×5 poster grid, a number badge under each, the link at the foot).
   - A **"Numbers" switch** on the "Share shows and films" picture: 1, 2, 3… on each poster,
