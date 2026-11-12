@@ -87,6 +87,27 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   - the friends feed already respects follows, so it needs no change;
   - the toggle's subtitle in Settings must say comments are included (all locales);
   - privacy page (`docs/privacy.html`) wording.
+- **Suggestions from your library, worked out on the phone** (Mahmood, 12 Nov; try it and
+  judge on a device before keeping it). A member asked whether "recommended for you"
+  uses tracking data; today nothing is personal. Never server-side (no collaborative
+  filtering: it would need everyone's history on the server).
+  - Seeds: 5–10 library shows (recently watched, rated 4–5, finished), rotated daily,
+    stable within a day. Candidates: each seed's TMDB `meta.similar` (already cached,
+    no new requests), ranked by how many seeds name them, minus anything in the library.
+    Show the top ~10. Shows only at first (`similar` exists only for shows).
+  - Where: one horizontal rail in Explore → Feed, under the Guess-the-show card, above
+    the trending cards. Works offline. Title "Because you watched X" when one seed
+    dominates, otherwise "Suggested from your library". Hidden when there are too few
+    seeds/candidates (never an empty rail).
+  - Computed once and cached, not on every render (the CommentsList lesson).
+  - Settings switch "Suggestions from my library", ON by default, subtitle "Picked on your
+    phone from the shows you've watched. Nothing is sent anywhere." All locales.
+  - No "Not interested" per title in v1; add only if asked.
+- **Discover's "match scores" wording is wrong.** `explore.discoverCaption` says "with
+  match scores", but the yellow % on each card is TMDB's public rating
+  (`discover-more.tsx`), the same for everyone. It reads as personal and may be why the
+  member asked. Reword to e.g. "Browse this week's trending shows and movies, with their
+  TMDB rating." in all locales. Maybe give the near-empty Discover tab some content too.
 
 ## 2.5.0 — the website (planned 6 Nov 2026, not started; build on Mahmood's go)
 
