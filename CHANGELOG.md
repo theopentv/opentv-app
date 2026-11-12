@@ -152,8 +152,9 @@ All items below are built and committed unless marked. Website (privacy line + `
   - **"Share as picture" on any list.** It takes the list's title and its own order as is
     (the order the owner dragged IS the ranking); nothing to pick again.
   - The foot of every share picture carries the OT logo and **theopentv.com/@username**
-    (only when "show my username" is on). Until the public page below exists, that link
-    goes to the download page.
+    (only when "show my username" is on). That page ALREADY EXISTS: the Worker serves it
+    (`backend/src/routes/web.ts`, route `theopentv.com/@*`), private profiles show only
+    their name.
 
 ## 2.5.0 — the website (planned 6 Nov 2026, not started; build on Mahmood's go)
 
@@ -165,7 +166,9 @@ for web, one more Sync device, no watch tables on the server.
   Plan 2 (the screens) is written after the spikes report.
 - Execution: subagent per task + reviewer (recommended), branch `2.5.0-web` in both repos.
 - Open source like the app and the backend: the website is the same public code.
-- **Public profile page `theopentv.com/@username`** (Mahmood, 12 Nov). Not part of the
+- **Public profile page `theopentv.com/@username`** — ALREADY LIVE (found 12 Nov: the Worker
+  serves it from `routes/web.ts`; favourites, lists, Simple view, private = name only).
+  What is left of this item is checking it against the points below. (Mahmood, 12 Nov). Not part of the
   Plus app: free and open to anyone, no account and no app needed, so a person who sees
   a share picture on Reddit/Instagram can open the link. Read only, the same as opening
   that profile in the app (shelves, favourites, lists, stats), drawn from what the member

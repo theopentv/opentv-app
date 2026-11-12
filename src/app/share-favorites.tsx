@@ -364,8 +364,9 @@ function bestGrid(count: number, titles: boolean, cardH: number, profile = false
   return widest.w > 0 ? widest : best;
 }
 
-/** Where a named card points (2.4.1). The page is the 2.5.0 website's; until
- *  then `docs/_redirects` sends it to the download page. */
+/** Where a named card points (2.4.1): the public profile page the Worker
+ *  already serves on `theopentv.com/@*` (backend `routes/web.ts`), which shows
+ *  a private profile's name and nothing else. */
 const profileAddress = (handle: string) => `theopentv.com/@${handle}`;
 
 /** The rank badge: a third of the cell, never smaller than a readable dot. */
