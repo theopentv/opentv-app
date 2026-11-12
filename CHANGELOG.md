@@ -108,6 +108,25 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   (`discover-more.tsx`), the same for everyone. It reads as personal and may be why the
   member asked. Reword to e.g. "Browse this week's trending shows and movies, with their
   TMDB rating." in all locales. Maybe give the near-empty Discover tab some content too.
+- **BUG: a big blank band under the header on iOS before 26, still in 2.4.0** (u/AnonP_Alt,
+  iPhone X, 12 Nov, screenshots: Lists, Shows → all shows grid, "and on other screens").
+  2.4.0 only painted the bar (`NavHeader` headerStyle for iOS < 26); the gap is a second
+  thing. Lead: `Screen` (`ui.tsx`) pads `headerHeight` on every iOS because iOS 26 draws
+  glass OVER the content, but on 16–18 the bar is opaque and the page already starts below
+  it (the same reason Android got 0 on 31 Oct). So iOS < 26 likely gets the header height
+  twice; the Lists screenshot shows content clipped at the band's bottom edge, which fits.
+  Fix: treat iOS < 26 like Android there. VERIFY FIRST: no iOS < 26 simulator runtime is
+  installed (only 26.5, 27.0, 27.1); download iOS 18 in Xcode → Settings → Components.
+- **The floating FILTERS button disappears on dark posters** (u/AnonP_Alt, 12 Nov: "it must
+  be clear and separate from the background whatever the picture"). A dark pill over the
+  poster grid (`shows.tsx`, `all-shows.tsx`, `everything.tsx`). Give it an outline/shadow
+  that holds on any poster, in both themes.
+- **Empty Watch List: the margin around the grey card** (u/AnonP_Alt, 12 Nov, Movies → Watch
+  List: "the margin around the middle area is still the same"). The 9 Nov fix put the empty
+  state on the page background, but `EmptyState`'s 12 pt margin still frames a grey card
+  inside the page. Decide with Mahmood: drop the card (illustration on the page itself) or
+  run it edge to edge. Check Shows → Watch List empty too (he asked).
+
 - **Ranked share pictures** (Mahmood, 12 Nov; seen in Movie Paradise's "Best Egyptian
   Miniseries" image: a 5×5 poster grid, a number badge under each, the link at the foot).
   - A **"Numbers" switch** on the "Share shows and films" picture: 1, 2, 3… on each poster,
