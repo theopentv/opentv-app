@@ -108,6 +108,15 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   (`discover-more.tsx`), the same for everyone. It reads as personal and may be why the
   member asked. Reword to e.g. "Browse this week's trending shows and movies, with their
   TMDB rating." in all locales. Maybe give the near-empty Discover tab some content too.
+- **Ranked share pictures** (Mahmood, 12 Nov; seen in Movie Paradise's "Best Egyptian
+  Miniseries" image: a 5×5 poster grid, a number badge under each, the link at the foot).
+  - A **"Numbers" switch** on the "Share shows and films" picture: 1, 2, 3… on each poster,
+    in the order picked.
+  - **"Share as picture" on any list.** It takes the list's title and its own order as is
+    (the order the owner dragged IS the ranking); nothing to pick again.
+  - The foot of every share picture carries the OT logo and **theopentv.com/@username**
+    (only when "show my username" is on). Until the public page below exists, that link
+    goes to the download page.
 
 ## 2.5.0 — the website (planned 6 Nov 2026, not started; build on Mahmood's go)
 
@@ -119,6 +128,13 @@ for web, one more Sync device, no watch tables on the server.
   Plan 2 (the screens) is written after the spikes report.
 - Execution: subagent per task + reviewer (recommended), branch `2.5.0-web` in both repos.
 - Open source like the app and the backend: the website is the same public code.
+- **Public profile page `theopentv.com/@username`** (Mahmood, 12 Nov). Not part of the
+  Plus app: free and open to anyone, no account and no app needed, so a person who sees
+  a share picture on Reddit/Instagram can open the link. Read only, the same as opening
+  that profile in the app (shelves, favourites, lists, stats), drawn from what the member
+  already publishes, through the same profile template so the two cannot drift. A private
+  profile has no page. A "Get OpenTV" button. Ticking, adding and editing stay in the
+  Plus website (your own library, through Sync). Viewing is free, editing is Plus.
 
 ## 2.4.0 — the next update (planned 6 Nov 2026, not started; the website moves to after it)
 
