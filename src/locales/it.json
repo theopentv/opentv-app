@@ -2976,6 +2976,13 @@
       "puzzle": "Quiz del giorno: un promemoria quando è pronto e un ultimo avviso alle 22:00, anche senza aprire l'app",
       "classic": "Preferisci la barra delle schede piatta di prima di iOS 26? Impostazioni → Barra delle schede classica",
       "fixes": "Corretto: l'importazione da TV Time ritrova di nuovo le tue serie. Hai importato dal 23 ottobre? Importa di nuovo. Inoltre: l'app si apre sulla scheda scelta, le stagioni lunghe si aprono più in fretta e i poster mancanti compaiono"
+    },
+    "v241": {
+      "together": "Guardare insieme ora accoglie più serie: “Aggiungi una serie” le mette tutte sotto un solo invito",
+      "suggestions": "“Suggerimenti dalla tua libreria” in Esplora: scelti sul tuo telefono dalle serie che hai visto",
+      "share": "“Condividi come immagine” per qualsiasi lista, nel suo ordine, con i “Numeri” sui poster",
+      "private": "Un profilo privato ora nasconde anche i tuoi commenti, tranne ai follower che hai accettato",
+      "fixes": "Correzioni: le serie di Letterboxd arrivano come serie, Scopri si apre subito, niente più fascia vuota sotto la barra in alto sugli iPhone meno recenti"
     }
   },
   "pickShows": {

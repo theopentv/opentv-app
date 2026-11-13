@@ -2976,6 +2976,13 @@
       "puzzle": "Reto diario: un aviso cuando está listo y un último aviso a las 22:00, aunque no abras la app",
       "classic": "¿Prefieres la barra de pestañas plana de antes de iOS 26? Ajustes → Barra de pestañas clásica",
       "fixes": "Corregido: la importación de TV Time vuelve a encontrar tus series. ¿Importaste desde el 23 de octubre? Vuelve a importar. Además: la app abre en la pestaña que elegiste, las temporadas largas abren más rápido y aparecen los pósteres que faltaban"
+    },
+    "v241": {
+      "together": "Ver juntos ahora admite varias series: “Añadir una serie” las reúne todas bajo una sola invitación",
+      "suggestions": "“Sugerencias de tu biblioteca” en Explorar: elegidas en tu teléfono a partir de las series que has visto",
+      "share": "“Compartir como imagen” en cualquier lista, en su orden, con “Números” en los pósteres",
+      "private": "Un perfil privado ahora también oculta tus comentarios, salvo a los seguidores que aceptaste",
+      "fixes": "Correcciones: las series de Letterboxd entran como series, Descubrir se abre directamente y ya no hay franja vacía bajo la barra superior en iPhone antiguos"
     }
   },
   "pickShows": {

@@ -3196,6 +3196,13 @@
       "puzzle": "Codzienna zagadka: przypomnienie, gdy jest gotowa, i ostatnie o 22:00, nawet bez otwierania aplikacji",
       "classic": "Wolisz płaski pasek kart sprzed iOS 26? Ustawienia → Klasyczny pasek kart",
       "fixes": "Naprawione: import z TV Time znowu znajduje Twoje seriale. Importowano po 23 października? Zaimportuj ponownie. Poza tym: aplikacja otwiera się na wybranej karcie, długie sezony otwierają się szybciej, a brakujące plakaty się pojawiają"
+    },
+    "v241": {
+      "together": "Wspólne oglądanie obejmuje teraz kilka seriali: „Dodaj serial” zbiera je pod jednym zaproszeniem",
+      "suggestions": "„Propozycje z twojej biblioteki” w Odkrywaniu: wybierane na telefonie z seriali, które oglądałeś",
+      "share": "„Udostępnij jako obraz” dla każdej listy, w jej kolejności, z „Numerami” na plakatach",
+      "private": "Profil prywatny ukrywa teraz także twoje komentarze, z wyjątkiem zaakceptowanych obserwujących",
+      "fixes": "Poprawki: seriale z Letterboxd trafiają do seriali, Odkrywaj otwiera się od razu, koniec pustego pasa pod górnym paskiem na starszych iPhone’ach"
     }
   },
   "pickShows": {

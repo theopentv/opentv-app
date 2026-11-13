@@ -2976,6 +2976,13 @@
       "puzzle": "Tagesrätsel: eine Erinnerung, wenn es bereit ist, und eine letzte um 22:00, auch ohne die App zu öffnen",
       "classic": "Lieber die flache Tableiste von vor iOS 26? Einstellungen → Klassische Tab-Leiste",
       "fixes": "Behoben: Der TV Time Import findet deine Serien wieder. Seit dem 23. Oktober importiert? Bitte erneut importieren. Außerdem: Die App öffnet den gewählten Tab, lange Staffeln öffnen schneller und fehlende Poster erscheinen"
+    },
+    "v241": {
+      "together": "Gemeinsam schauen geht jetzt mit mehreren Serien: „Serie hinzufügen“ bringt sie alle unter eine Einladung",
+      "suggestions": "„Vorschläge aus deiner Bibliothek“ unter Entdecken: auf deinem Handy aus den Serien ausgesucht, die du geschaut hast",
+      "share": "„Als Bild teilen“ für jede Liste, in ihrer Reihenfolge, mit „Nummern“ auf den Postern",
+      "private": "Ein privates Profil verbirgt jetzt auch deine Kommentare, außer vor Followern, die du angenommen hast",
+      "fixes": "Fehlerbehebungen: Letterboxd-Serien kommen als Serien an, „Empfehlungen“ öffnet sich direkt, keine leere Fläche mehr unter der oberen Leiste auf älteren iPhones"
     }
   },
   "pickShows": {

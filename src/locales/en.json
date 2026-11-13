@@ -2976,6 +2976,13 @@
       "puzzle": "Daily puzzle: a reminder when it's ready and a last call at 22:00, even if you don't open the app",
       "classic": "Prefer the flat tab bar from before iOS 26? Settings → Classic tab bar",
       "fixes": "Fixed: a TV Time import finds your shows again. Imported one since 23 October? Import it again. Also: the app opens on the tab you chose, long seasons open faster, and missing posters fill in"
+    },
+    "v241": {
+      "together": "Watching together holds several shows now: “Add a show” puts them all under one invite",
+      "suggestions": "“Suggested from your library” on Explore: picked on your phone from the shows you've watched",
+      "share": "“Share as picture” on any list, in its own order, with “Numbers” on the posters",
+      "private": "A private profile now hides your comments too, except from the followers you accepted",
+      "fixes": "Fixes: Letterboxd series come in as shows, Discover opens straight away, no empty band under the top bar on older iPhones"
     }
   },
   "pickShows": {

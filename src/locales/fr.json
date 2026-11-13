@@ -2976,6 +2976,13 @@
       "puzzle": "Énigme du jour : un rappel quand elle est prête et un dernier rappel à 22:00, même sans ouvrir l'app",
       "classic": "Vous préférez la barre d'onglets plate d'avant iOS 26 ? Réglages → Barre d’onglets classique",
       "fixes": "Corrigé : l'import TV Time retrouve à nouveau vos séries. Importé depuis le 23 octobre ? Importez à nouveau. Et aussi : l'app s'ouvre sur l'onglet choisi, les longues saisons s'ouvrent plus vite et les affiches manquantes apparaissent"
+    },
+    "v241": {
+      "together": "Regarder ensemble accepte maintenant plusieurs séries : « Ajouter une série » les réunit sous une seule invitation",
+      "suggestions": "« Suggestions tirées de ta bibliothèque » dans Explorer : choisies sur ton téléphone à partir des séries que tu as vues",
+      "share": "« Partager en image » pour n'importe quelle liste, dans son ordre, avec des « Numéros » sur les affiches",
+      "private": "Un profil privé cache maintenant aussi tes commentaires, sauf aux abonnés que tu as acceptés",
+      "fixes": "Corrections : les séries Letterboxd arrivent comme séries, Découvrir s'ouvre directement, plus de bande vide sous la barre du haut sur les anciens iPhone"
     }
   },
   "pickShows": {
