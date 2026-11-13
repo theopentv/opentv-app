@@ -13,6 +13,39 @@ failure written next to it, not in a commit message.
 ---
 
 
+## 2.4.1
+
+Server deployed 12 Nov (Worker 37232f8d, migration 0074). iOS 2.4.1 (119) archived and uploaded 13 Nov; Android AAB built locally 13 Nov.
+Already run: 29-case end-to-end against a local Worker (several shows, free count, owner's Plus, hand-over, created_by), live check that a private author's thread shows 0 to a stranger, 2,202 unit tests. Nothing below has been seen on a device yet.
+
+Watching together, several shows (two accounts)
+- [ ] "Add a show" inside a together lists your shows only, not ones already in it
+- [ ] With two people: a second show is free; a third asks the owner for Plus (owner sees the paywall, a member sees whose Plus)
+- [ ] Each show is a row with both people's episode and the ahead/behind line; long-press removes one, never the last
+- [ ] "Mark it for both of us" catches up on every show in it, not only the first
+- [ ] The owner taps Leave while the other is in it: it stays for the other, who now owns it (sheet names them)
+
+Library and sharing
+- [ ] Explore → Feed: "Suggested from your library" under the puzzle, posters open the show; off in Settings hides it
+- [ ] A list's ⋯ → "Share as picture": the list's order and name; "Numbers" puts 1, 2, 3 on the posters
+- [ ] "Show my profile" on a share picture prints theopentv.com/@handle and that address opens your profile page
+
+Privacy
+- [ ] A private account's comment is gone from the episode thread for a stranger, visible to an accepted follower
+
+Imports (Henrike)
+- [ ] Letterboxd file with series: they land in Shows, not Films; "Black Mirror: Nosedive" marks that episode; "Glass Onion" matches
+- [ ] Fix match "Suchen" right after a big import shows results
+
+Screens
+- [ ] Explore → Discover shows the trending lists directly (German pill "Empfehlungen")
+- [ ] iOS 16–18 device: no empty band under the top bar on Lists / Shows / Settings
+- [ ] Filters pill readable over dark posters (Shows, Movies, Everything), light and dark theme
+- [ ] Empty Watch List (Shows and Movies): no grey card, nothing on the edges
+- [ ] Snake on Android: the popcorn on the last row/column stays inside the board
+- [ ] What's New shows the five 2.4.1 rows once after updating
+
+
 ## 2.4.0
 
 Server 2.4.0 deployed 11 Nov (Worker 78ac4f21, migration 0073). Not built for the stores yet.
