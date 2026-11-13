@@ -186,6 +186,22 @@ export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly
   return [...exact].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
 }
 
+/** "Black Mirror: Nosedive" → { show: 'Black Mirror', episode: 'Nosedive' }; null without a colon (2.4.1). */
+export function splitEpisodeTitle(name: string): { show: string; episode: string } | null {
+  const i = name.indexOf(': ');
+  if (i <= 0) return null;
+  const show = name.slice(0, i).trim();
+  const episode = name.slice(i + 2).trim();
+  return show && episode ? { show, episode } : null;
+}
+
+/** The regular-season episode titled exactly so (case and punctuation aside), or null. */
+export function findEpisodeByTitle<T extends { seasonNumber: number; number: number; name: string | null }>(eps: readonly T[], title: string): T | null {
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const want = norm(title);
+  return eps.find((e) => e.seasonNumber > 0 && e.name != null && norm(e.name) === want) ?? null;
+}
+
 /** A TMDB series with exactly this name that started in exactly this year — or null (2.4.1). */
 export function pickTmdbSeriesResult<T extends { name?: string; original_name?: string; first_air_date?: string }>(
   results: readonly T[],

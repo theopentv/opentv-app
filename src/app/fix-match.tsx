@@ -1,3 +1,4 @@
+import { netClose } from '@/net-circuit';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -59,6 +60,11 @@ export default function FixMatchScreen() {
 
   const search = async (q: string) => {
     if (!q.trim()) return;
+    // A SEARCH SOMEBODY ASKED FOR GETS A REAL TRY (2.4.1). An import that lost
+    // TMDB for a moment leaves the network breaker open, and for its cooldown
+    // every request failed at once: "Suchen" straight after an import showed
+    // nothing at all (Henrike, 13 Nov). The breaker is for background batches.
+    netClose();
     const mine = ++seq.current;
     setBusy(true);
     const term = encodeURIComponent(q.trim());

@@ -33,9 +33,9 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbSeriesResult, type ImportDiagnosis } from '@/pure';
+import { findEpisodeByTitle, importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbSeriesResult, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
-import db, { ensureShowTracked, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
+import db, { ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 import { notesFromSidecar } from '@/notes-pure';
@@ -1787,6 +1787,14 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
    * miss stays a film to fix by hand rather than becoming the wrong show.
    */
   const seriesNotFilms = new Map<string, { tvdbId: number; name: string; poster: string | null }>();
+  /*
+   * ONE EPISODE FILED AS A FILM: Letterboxd's "Black Mirror: Nosedive". The
+   * part before the colon is the series, the rest that episode's title; when
+   * TheTVDB has an episode of exactly that name, it is marked watched on the
+   * day the file says (2.4.1).
+   */
+  const episodeNotFilms = new Map<string, { tvdbId: number; name: string; poster: string | null; season: number; episode: number }>();
+  const episodeMarks: [string, { tvdbId: number; season: number; episode: number }][] = [];
   await lookupWithRetry(
     movies,
     async (m) => {
@@ -1869,14 +1877,46 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           // stays an unmatched film, fixable by hand
         }
       }
+      const parts = splitEpisodeTitle(m.name);
+      if (!movieInfo.get(m.name) && !seriesNotFilms.has(m.name) && parts) {
+        try {
+          const tv = await tmdb<{ results: { id: number; name?: string; original_name?: string; first_air_date?: string; poster_path?: string | null }[] }>(
+            `/search/tv?query=${encodeURIComponent(parts.show)}`,
+          );
+          const want = parts.show.toLowerCase();
+          const hit = tv.results.find((r) => (r.name ?? '').toLowerCase() === want || (r.original_name ?? '').toLowerCase() === want);
+          const ids = hit ? await tmdb<{ tvdb_id?: number | null }>(`/tv/${hit.id}/external_ids`) : null;
+          if (hit && ids?.tvdb_id && ids.tvdb_id > 0) {
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            const { tvdbEpisodes } = require('@/tvdb') as typeof import('@/tvdb');
+            const eps = (await tvdbEpisodes(ids.tvdb_id)) ?? [];
+            const ep = findEpisodeByTitle(eps, parts.episode);
+            if (ep) {
+              episodeNotFilms.set(m.name, {
+                tvdbId: ids.tvdb_id,
+                name: hit.name || parts.show,
+                poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : null,
+                season: ep.seasonNumber,
+                episode: ep.number,
+              });
+            }
+          }
+        } catch {
+          // stays an unmatched film, fixable by hand
+        }
+      }
       return null;
     },
-    (m) => !movieInfo.get(m.name) && !seriesNotFilms.has(m.name),
+    (m) => !movieInfo.get(m.name) && !seriesNotFilms.has(m.name) && !episodeNotFilms.has(m.name),
     10,
     (done) => onProgress({ phase: 'Finding movie artwork…', done, total: movies.length }),
   );
   const unmatchedMovies = new Set<string>();
   for (const m of movies) {
+    if (episodeNotFilms.has(m.name)) {
+      notImported.push({ kind: 'movie', name: m.name, reason: 'An episode on Letterboxd — marked watched in its show', fixable: false });
+      continue;
+    }
     const series = seriesNotFilms.get(m.name);
     if (series) {
       // Not a problem to fix: it is in the shows now. Said, so nobody hunts
@@ -2206,6 +2246,12 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         ensureShowTracked(series.tvdbId, series.name, series.poster);
         continue;
       }
+      const ep = episodeNotFilms.get(m.name);
+      if (ep) {
+        ensureShowTracked(ep.tvdbId, ep.name, ep.poster);
+        if (m.watchedAt) episodeMarks.push([m.watchedAt.slice(0, 19).replace('T', ' '), ep]);
+        continue;
+      }
       const bucket = m.watchedAt ? 'moviesWatched' : 'watchlist';
       const info = movieInfo.get(m.name);
       if (merge) {
@@ -2395,6 +2441,9 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     // freshly imported shows need metadata — let the offline pre-cache resume
     db.runSync("DELETE FROM meta WHERE key = 'metaCacheComplete'");
   });
+  // Marked after the transaction above: `markWatched` opens one of its own,
+  // and SQLite does not nest them.
+  for (const [day, ep] of episodeMarks) markWatched(ep.tvdbId, ep.season, ep.episode, day);
 
   for (const [name, n] of unknownRatingShows) {
     notImported.push({ kind: 'ratings', name, reason: `${n} episode vote${n === 1 ? '' : 's'} for a show that isn't in the export's library` });

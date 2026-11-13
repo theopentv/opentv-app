@@ -32,6 +32,8 @@ import {
   pollKeys,
   pickTmdbMovieResult,
   pickTmdbSeriesResult,
+  splitEpisodeTitle,
+  findEpisodeByTitle,
   validWatchListSort,
   type WatchListEntry,
   secondaryAccent,
@@ -4307,5 +4309,22 @@ describe('Letterboxd titles (2.4.1, Henrike 13 Nov)', () => {
     expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2023')?.first_air_date).toBe('2023-01-14');
     expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2022')).toBeNull();
     expect(pickTmdbSeriesResult(shows, 'Crash Course in', '2023')).toBeNull();
+  });
+});
+
+describe('a Letterboxd episode row (2.4.1)', () => {
+  it('splits the series from the episode at the first colon', () => {
+    expect(splitEpisodeTitle('Black Mirror: USS Callister')).toEqual({ show: 'Black Mirror', episode: 'USS Callister' });
+    expect(splitEpisodeTitle('Glass Onion')).toBeNull();
+  });
+  it('finds the regular-season episode by title, never a special', () => {
+    const eps = [
+      { seasonNumber: 0, number: 1, name: 'Nosedive' },
+      { seasonNumber: 3, number: 1, name: 'Nosedive' },
+      { seasonNumber: 4, number: 1, name: 'USS Callister' },
+    ];
+    expect(findEpisodeByTitle(eps, 'nosedive')).toMatchObject({ seasonNumber: 3, number: 1 });
+    expect(findEpisodeByTitle(eps, 'USS Callister!')).toMatchObject({ seasonNumber: 4 });
+    expect(findEpisodeByTitle(eps, 'Hang the DJ')).toBeNull();
   });
 });
