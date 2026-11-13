@@ -36,7 +36,6 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // itself on the Profile when it is open (Mahmood, 28 Oct).
   '2.4.1': [
     { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v241.together', to: '/together' },
-    { icon: '✨', tint: '#9B7BFF', key: 'whatsNew.v241.suggestions' },
     { icon: '🔢', tint: '#3E8BFF', key: 'whatsNew.v241.share', to: '/lists' },
     { icon: '🔒', tint: '#E5484D', key: 'whatsNew.v241.private' },
     { icon: '🛠️', tint: '#78BE3D', key: 'whatsNew.v241.fixes' },

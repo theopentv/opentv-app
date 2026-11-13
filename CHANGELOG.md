@@ -89,6 +89,7 @@ All items below are built and committed unless marked. Website (privacy line + `
   - the friends feed already respects follows, so it needs no change;
   - the toggle's subtitle in Settings must say comments are included (all locales);
   - privacy page (`docs/privacy.html`) wording.
+- **PULLED FROM 2.4.1 (13 Nov, Mahmood on TestFlight 119):** the rail looked out of place in the Feed (not TV Time) and TMDB `similar` gave poor picks (Avatar: Seven Havens → KO One, a Thai drama, a Chinese anime). Next time: a "FOR YOU" section in Discover in the app's section style, from TMDB `recommendations`, not `similar`. The pure module (`library-suggestions.ts`) and `suggestionSeedFacts` stay for that. Also 13 Nov: the Feed appears all at once (no progressive cards; puzzle card read on first render).
 - **Suggestions from your library, worked out on the phone** (Mahmood, 12 Nov; try it and
   judge on a device before keeping it). A member asked whether "recommended for you"
   uses tracking data; today nothing is personal. Never server-side (no collaborative

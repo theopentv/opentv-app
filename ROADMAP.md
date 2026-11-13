@@ -40,11 +40,6 @@ A private profile hid the profile but not what you wrote: your comments still
 stood under every episode with your name. Now only the followers you accepted
 see them.
 
-### Suggestions from your library
-A row on Explore picked from the shows you have watched, worked out on your
-phone from data it already has. Nothing is sent anywhere, and Settings turns it
-off.
-
 ### Ranked pictures
 Numbers on the posters of a shared picture, and any list shared as a picture in
 its own order: a top ten you can post.
@@ -62,6 +57,11 @@ its own order: a top ten you can post.
 ---
 
 ## After that
+
+### Recommendations for you
+In Discover, picked from the shows you have watched and worked out on your
+phone, so nothing is sent anywhere. Held back from 2.4.1: the first version
+suggested too many shows that had little to do with yours.
 
 ### OpenTV on the web, for Plus
 Your library in the browser: the same app, signed in with Google, Apple or

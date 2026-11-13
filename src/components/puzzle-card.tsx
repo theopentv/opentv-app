@@ -35,21 +35,28 @@ import { colors, radius, space } from '@/theme';
 
 type Seen = { on: boolean; number: number; game: Game | null; stats: Stats | null; art: PuzzleArt | null };
 
+function readSeen(): Seen {
+  const day = today();
+  const game = loadGame(day);
+  return {
+    on: puzzleOn(),
+    number: puzzleNumber(day, firstPlayedDay()),
+    game,
+    // Only after today's game: before it, the numbers are yesterday's news.
+    stats: game != null && isOver(game) ? currentStats() : null,
+    art: todaysArt(day),
+  };
+}
+
 export function PuzzleCard() {
-  const [seen, setSeen] = useState<Seen | null>(null);
+  // READ ON THE FIRST RENDER as well as on focus (2.4.1): starting from null
+  // drew nothing, then the card, so it dropped in above the feed a beat after
+  // the shows had appeared and pushed them down.
+  const [seen, setSeen] = useState<Seen>(readSeen);
 
   useFocusEffect(
     useCallback(() => {
-      const day = today();
-      const game = loadGame(day);
-      setSeen({
-        on: puzzleOn(),
-        number: puzzleNumber(day, firstPlayedDay()),
-        game,
-        // Only after today's game: before it, the numbers are yesterday's news.
-        stats: game != null && isOver(game) ? currentStats() : null,
-        art: todaysArt(day),
-      });
+      setSeen(readSeen());
     }, []),
   );
 

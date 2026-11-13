@@ -9,7 +9,6 @@ import { Text } from '@/components/text';
 import { tabA11y } from '@/a11y';
 import { FeedList } from '@/components/feed-list';
 import { PuzzleCard } from '@/components/puzzle-card';
-import { LibrarySuggestions } from '@/components/library-suggestions';
 import { DiscoverBody } from '@/app/discover-more';
 import { ContentColumn, EmptyState, Screen, guardPress, pageDrag } from '@/components/ui';
 import db, { addMovieToWatchlist, addShow, deleteMovie, deleteShow, getMeta, getMovie, inLibrary, setMeta, showWatchCount, trackedShowIds } from '@/db';
@@ -329,8 +328,10 @@ export default function ExploreScreen() {
       return;
     }
     let alive = true;
-    // Cards appear as they land instead of after the last of them.
-    buildFeed((ready) => alive && setFeed(ready))
+    // ALL AT ONCE, after the last of them (Mahmood, 13 Nov): cards appearing
+    // one by one, with the puzzle card among them, made the page jump while it
+    // was being read. A spinner until the whole feed is here.
+    buildFeed()
       .then((items) => alive && setFeed(items))
       .catch(() => alive && setFeedError(true));
     return () => {
@@ -373,16 +374,14 @@ export default function ExploreScreen() {
         // disableScrollViewPanResponder: a rail still gliding must not freeze the
         // next one. See the note in `profile-template.tsx`.
         <ScrollView disableScrollViewPanResponder {...pageDrag} contentContainerStyle={{ paddingBottom: 24 + tabBarSpace }}>
-          {/* Today's "Guess the show" — local, so it is here before the feed
-              has loaded and whether or not it ever does. */}
-          <ContentColumn>
-            <PuzzleCard />
-          </ContentColumn>
-          {/* From your own library, worked out on the phone (2.4.1). Draws
-              nothing when there is too little to go on, or it is switched off. */}
-          <ContentColumn>
-            <LibrarySuggestions />
-          </ContentColumn>
+          {/* Today's "Guess the show" — with the feed, not ahead of it, so the
+              page appears once (13 Nov). Offline it still shows, with the
+              message below it. */}
+          {(feed !== null || feedError) && (
+            <ContentColumn>
+              <PuzzleCard />
+            </ContentColumn>
+          )}
           {feed === null && !feedError && (
             <View style={{ paddingTop: 80, alignItems: 'center' }}>
               <ActivityIndicator color={colors.yellow} />
