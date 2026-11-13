@@ -43,6 +43,21 @@ const cachedTrends = () => {
 
 export default function DiscoverMoreScreen() {
   const { type } = useLocalSearchParams<{ type?: string }>();
+  return (
+    <Screen>
+      <NavHeader title={t('discover.title')} />
+      <DiscoverBody type={type} />
+    </Screen>
+  );
+}
+
+/**
+ * The trending lists themselves, without a screen around them (2.4.1): the
+ * Discover pill on Explore draws this directly. It used to draw a card with an
+ * "Open Discover" button that opened this screen, so the lists were three taps
+ * away (four for films) — Henrike, 13 Nov.
+ */
+export function DiscoverBody({ type }: { type?: string }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>(type === 'movies' ? 'Movies' : 'Shows');
   // Today's lists straight from `meta` when there are any — see `cachedTrends`.
   const [cached] = useState(cachedTrends);
@@ -119,8 +134,7 @@ export default function DiscoverMoreScreen() {
   const list = tab === 'Shows' ? shows : movies;
 
   return (
-    <Screen>
-      <NavHeader title={t('discover.title')} />
+    <>
       <TopTabs
         tabs={TABS}
         labels={{ Shows: t('discover.tabs.shows'), Movies: t('discover.tabs.movies') }}
@@ -184,7 +198,7 @@ export default function DiscoverMoreScreen() {
           </ContentColumn>
         </ScrollView>
       )}
-    </Screen>
+    </>
   );
 }
 

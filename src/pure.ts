@@ -172,7 +172,34 @@ export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly
   let exact = results.filter((x) => norm(x.title || '') === want || norm(x.original_title || '') === want);
   const y = Number((year ?? '').slice(0, 4));
   if (y > 1800) exact = exact.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1);
+  /*
+   * THE TITLE WITHOUT ITS SUBTITLE (2.4.1). Letterboxd writes "Glass Onion";
+   * TMDB's title is "Glass Onion: A Knives Out Mystery". Only with the year,
+   * and only the SAME year: the name alone is how a different film gets the
+   * poster.
+   */
+  if (exact.length === 0 && y > 1800) {
+    exact = results.filter(
+      (x) => Number((x.release_date || '').slice(0, 4)) === y && norm(x.title || '').startsWith(`${want} `) && /[:\-–(]/.test((x.title || '').slice(name.trim().length, name.trim().length + 3)),
+    );
+  }
   return [...exact].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
+}
+
+/** A TMDB series with exactly this name that started in exactly this year — or null (2.4.1). */
+export function pickTmdbSeriesResult<T extends { name?: string; original_name?: string; first_air_date?: string }>(
+  results: readonly T[],
+  name: string,
+  year: string,
+): T | null {
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const want = norm(name);
+  const y = year.slice(0, 4);
+  return (
+    results.find(
+      (x) => (x.first_air_date || '').slice(0, 4) === y && (norm(x.name || '') === want || norm(x.original_name || '') === want),
+    ) ?? null
+  );
 }
 
 /** Human-readable list of the CSVs found inside a ZIP — for the "imported 0"

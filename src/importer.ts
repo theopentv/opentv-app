@@ -33,9 +33,9 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { importVerdict, isTitleOfFilm, pickTmdbMovieResult, type ImportDiagnosis } from '@/pure';
+import { importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbSeriesResult, type ImportDiagnosis } from '@/pure';
 
-import db, { dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
+import db, { ensureShowTracked, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 import { notesFromSidecar } from '@/notes-pure';
@@ -1777,6 +1777,16 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
 
   type Resolved = { poster: string | null; year: string | null; tmdbId: number | null };
   const movieInfo = new Map<string, Resolved>();
+  /*
+   * A SERIES FILED AS A FILM (2.4.1). Letterboxd now lists series too — a
+   * Korean drama, a miniseries — and its export has one kind of row, so they
+   * arrived here as films no film database knows ("Crash Course in Romance",
+   * Henrike's friend, 13 Nov: 32 of 747). When the film search finds nothing
+   * and TMDB has a SERIES of exactly that name that started that year, it goes
+   * to the shows instead, by its TheTVDB id. Exact name and year only: a near
+   * miss stays a film to fix by hand rather than becoming the wrong show.
+   */
+  const seriesNotFilms = new Map<string, { tvdbId: number; name: string; poster: string | null }>();
   await lookupWithRetry(
     movies,
     async (m) => {
@@ -1812,6 +1822,9 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       // TMDB id then opened as the film. No year known: the old rule.
       const knownYear =
         ex?.year ??
+        // The file's own year (Letterboxd, IMDb…): it was read and then never
+        // used, so "Glass Onion" (2022) could not tell itself apart (2.4.1).
+        m.year ??
         db.getFirstSync<{ year: string | null }>('SELECT year FROM movies WHERE name = ? OR originalName = ?', [m.name, m.name])?.year ??
         null;
       const pick = pickTmdbMovieResult(res.results, m.name, knownYear);
@@ -1836,14 +1849,41 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           // TheTVDB unreachable / no key — falls through to name-only
         }
       }
+      if (!movieInfo.get(m.name) && m.year && /^\d{4}/.test(m.year)) {
+        try {
+          const tv = await tmdb<{ results: { id: number; name?: string; original_name?: string; first_air_date?: string; poster_path?: string | null }[] }>(
+            `/search/tv?query=${encodeURIComponent(m.name)}&first_air_date_year=${m.year.slice(0, 4)}`,
+          );
+          const hit = pickTmdbSeriesResult(tv.results, m.name, m.year);
+          if (hit) {
+            const ids = await tmdb<{ tvdb_id?: number | null }>(`/tv/${hit.id}/external_ids`);
+            if (ids.tvdb_id && ids.tvdb_id > 0) {
+              seriesNotFilms.set(m.name, {
+                tvdbId: ids.tvdb_id,
+                name: hit.name || m.name,
+                poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : null,
+              });
+            }
+          }
+        } catch {
+          // stays an unmatched film, fixable by hand
+        }
+      }
       return null;
     },
-    (m) => !movieInfo.get(m.name),
+    (m) => !movieInfo.get(m.name) && !seriesNotFilms.has(m.name),
     10,
     (done) => onProgress({ phase: 'Finding movie artwork…', done, total: movies.length }),
   );
   const unmatchedMovies = new Set<string>();
   for (const m of movies) {
+    const series = seriesNotFilms.get(m.name);
+    if (series) {
+      // Not a problem to fix: it is in the shows now. Said, so nobody hunts
+      // for a film that became a series.
+      notImported.push({ kind: 'movie', name: m.name, reason: 'A series on Letterboxd — added to your shows; mark the episodes you have seen', fixable: false });
+      continue;
+    }
     if (!movieInfo.get(m.name)) {
       unmatchedMovies.add(m.name);
       notImported.push({ kind: 'movie', name: m.name, reason: 'No confident match on TMDB or TheTVDB — artwork or year may be missing', fixable: true, matchIssue: true });
@@ -2161,6 +2201,11 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       db.runSync('INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)', [key, JSON.stringify({ ...prev, ...ids })]);
     }
     for (const m of movies) {
+      const series = seriesNotFilms.get(m.name);
+      if (series) {
+        ensureShowTracked(series.tvdbId, series.name, series.poster);
+        continue;
+      }
       const bucket = m.watchedAt ? 'moviesWatched' : 'watchlist';
       const info = movieInfo.get(m.name);
       if (merge) {

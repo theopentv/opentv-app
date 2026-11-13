@@ -10,6 +10,7 @@ import { tabA11y } from '@/a11y';
 import { FeedList } from '@/components/feed-list';
 import { PuzzleCard } from '@/components/puzzle-card';
 import { LibrarySuggestions } from '@/components/library-suggestions';
+import { DiscoverBody } from '@/app/discover-more';
 import { ContentColumn, EmptyState, Screen, guardPress, pageDrag } from '@/components/ui';
 import db, { addMovieToWatchlist, addShow, deleteMovie, deleteShow, getMeta, getMovie, inLibrary, setMeta, showWatchCount, trackedShowIds } from '@/db';
 import { dayCacheState, parseDayCache } from '@/feed-cache';
@@ -400,14 +401,8 @@ export default function ExploreScreen() {
         </ScrollView>
       )}
 
-      {pill === 'Discover' && (
-        <EmptyState
-          title={t('explore.pills.discover')}
-          caption={t('explore.discoverCaption')}
-          cta={t('explore.openDiscover')}
-          onPress={() => router.push('/discover-more')}
-        />
-      )}
+      {/* The lists right here, not a card with a button to them (2.4.1). */}
+      {pill === 'Discover' && <DiscoverBody />}
 
       {pill === 'Groups' && (
         <ScrollView disableScrollViewPanResponder {...pageDrag} contentContainerStyle={{ paddingBottom: tabBarSpace }}>

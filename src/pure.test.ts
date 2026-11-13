@@ -31,6 +31,7 @@ import {
   sortWatchList,
   pollKeys,
   pickTmdbMovieResult,
+  pickTmdbSeriesResult,
   validWatchListSort,
   type WatchListEntry,
   secondaryAccent,
@@ -4284,5 +4285,27 @@ describe('rankSearchByPopularity', () => {
     const tmdb = [row('Show A', '2015', 90), row('Show C', '2019', 50)];
     // The pre-2.4.0 interleave: a TheTVDB row still leads, not sunk below TMDB.
     expect(rankSearchByPopularity(tvdb, tmdb).map((r) => r.title)).toEqual(['مسلسل أ', 'Show A', 'مسلسل ب', 'Show C']);
+  });
+});
+
+describe('Letterboxd titles (2.4.1, Henrike 13 Nov)', () => {
+  const film = (title: string, release_date: string, vote_count = 10) => ({ id: 1, title, original_title: title, release_date, vote_count });
+  it('matches a film Letterboxd names without its subtitle, by the year', () => {
+    const results = [film('Glass Onion: A Knives Out Mystery', '2022-11-23', 9000), film('Glass Onion Story', '2022-01-01', 2)];
+    expect(pickTmdbMovieResult(results, 'Glass Onion', '2022')?.title).toBe('Glass Onion: A Knives Out Mystery');
+  });
+  it('never on the name alone, or another year', () => {
+    const results = [film('Glass Onion: A Knives Out Mystery', '2022-11-23')];
+    expect(pickTmdbMovieResult(results, 'Glass Onion', null)).toBeNull();
+    expect(pickTmdbMovieResult(results, 'Glass Onion', '2019')).toBeNull();
+  });
+  it('finds the series a Letterboxd row really is: exact name, exact start year', () => {
+    const shows = [
+      { name: 'Crash Course in Romance', original_name: '일타 스캔들', first_air_date: '2023-01-14' },
+      { name: 'Crash Course', first_air_date: '2023-02-01' },
+    ];
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2023')?.first_air_date).toBe('2023-01-14');
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2022')).toBeNull();
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in', '2023')).toBeNull();
   });
 });
