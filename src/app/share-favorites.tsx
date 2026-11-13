@@ -181,10 +181,10 @@ const RESERVE_TOP_PROFILE =
    is height the grid does not get, which is why it is written as the sum of
    what is actually down there rather than picked. The tagline went and the mark
    shrank (Mahmood, 11 Nov): the posters are the picture, so they take the room. */
-const RESERVE_BOTTOM = ss(14) + ss(16) + ss(3) + ss(14) + ss(12);
-/* The same floor minus the handle's line: on a profile card the name is at the
-   top, and printing it twice is how a byline turns into a watermark. */
-const RESERVE_BOTTOM_PROFILE = RESERVE_BOTTOM - ss(16);
+const RESERVE_BOTTOM = ss(14) + ss(14) + ss(12);
+/* The address shares the mark's row now (13 Nov), so a profile card's floor
+   is the same: no line of its own on either. */
+const RESERVE_BOTTOM_PROFILE = RESERVE_BOTTOM;
 
 /**
  * ALWAYS TWO LINES, and the SIZE is what changes with the grid.
@@ -947,26 +947,19 @@ export default function ShareFavoritesScreen() {
               </View>
               </View>
 
-              {/* WHOSE CARD, then the app, small: the name is what a reader
-                  of the post cares about, the mark only says where it came
-                  from (11 Nov). */}
-              {/* THE ADDRESS, when they chose to be named (2.4.1): where the
-                  reader finds the rest of this person's shelves. */}
-              {!!handle && showProfile && !profile && <Text style={s.handle}>{profileAddress(handle)}</Text>}
-              <View style={[s.brand, s.brandLeft, !!handle && showProfile && !profile && s.brandUnderHandle]}>
-                {/* The mark, then the name, at the card's left edge, and no
-                    address (Mahmood, 11 Nov): the card is a picture of what
-                    somebody watches, not an advert, and "OpenTV" finds the app
-                    on its own. Left-to-right in every language: it is a logo. */}
-                <Image
-                  source={require('@/assets/images/mark.png')}
-                  style={s.mark}
-                  contentFit="contain"
-                />
-                {/* A profile card names them up top; the address takes the
-                    brand's place here rather than adding a line the measured
-                    floor has no room for. */}
-                <Text style={s.brandText}>{!!handle && showProfile && profile ? profileAddress(handle) : 'OPENTV'}</Text>
+              {/* ONE ROW: the app at the left edge, the person's address at the
+                  right, small (Mahmood, 13 Nov). On its own line in the middle,
+                  in white at title size, the address competed with the heading;
+                  beside the mark it reads as a signature. Left-to-right in every
+                  language: a logo and a web address both are. */}
+              <View style={[s.brand, s.brandLeft]}>
+                <Image source={require('@/assets/images/mark.png')} style={s.mark} contentFit="contain" />
+                <Text style={s.brandText}>OPENTV</Text>
+                {!!handle && showProfile && (
+                  <Text style={s.address} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                    {profileAddress(handle)}
+                  </Text>
+                )}
               </View>
               {/*
                 WHOSE CARD THIS IS.
@@ -1231,8 +1224,8 @@ const s = StyleSheet.create({
   // height there IS nothing left over -- and that is exactly when the two were
   // touching.
   brand: { flexDirection: 'row', alignItems: 'center', gap: ss(5), marginTop: ss(14), marginBottom: ss(12) },
-  brandUnderHandle: { marginTop: ss(3) },
-  brandLeft: { alignSelf: 'stretch', direction: 'ltr', justifyContent: 'flex-start', paddingStart: ss(20) },
+  brandLeft: { alignSelf: 'stretch', direction: 'ltr', justifyContent: 'flex-start', paddingStart: ss(20), paddingEnd: ss(20) },
+  address: { flex: 1, textAlign: 'right', color: 'rgba(255,255,255,0.6)', fontSize: ss(8.5), fontWeight: '700', marginStart: ss(10) },
   titleInput: {
     alignSelf: 'stretch',
     marginHorizontal: space.lg,
@@ -1246,7 +1239,6 @@ const s = StyleSheet.create({
   },
   mark: { width: ss(13), height: ss(13) },
   brandText: { color: 'rgba(255,255,255,0.85)', fontSize: ss(9.5), fontWeight: '900', letterSpacing: ls(0.8) },
-  handle: { color: '#FFFFFF', fontSize: ss(12), fontWeight: '800', marginTop: ss(14) },
   rank: {
     position: 'absolute',
     alignSelf: 'center',
