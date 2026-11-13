@@ -104,6 +104,14 @@ const writeCaught = (caught: Record<string, string>) => setMeta(CAUGHT_KEY, JSON
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((fn) => fn());
 
+/** Called whenever the cached togethers change (a catch-up, a publish). Returns the unsubscribe. */
+export function onTogetherChange(fn: () => void): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
 // ── what this phone holds ───────────────────────────────────────────────────
 
 function resolve(key: number): ShowResolution {

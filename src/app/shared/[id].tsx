@@ -35,7 +35,7 @@ import { TitlePicker } from '@/components/title-picker';
 import { MenuRow, NavHeader, PillButton, Screen, moreMenuItem, useScreenWidth } from '@/components/ui';
 import { track } from '@/analytics';
 import { communityErrorText } from '@/community-error-text';
-import { forgetTogether, noteTogetherDetail, setTogetherMarkTogether, togetherShowState } from '@/community-together';
+import { cachedTogether, forgetTogether, noteTogetherDetail, onTogetherChange, setTogetherMarkTogether, togetherShowState } from '@/community-together';
 import { ApiError } from '@/api';
 import { PLUS_AVAILABLE } from '@/plus';
 import { MemberDot, MembersStrip, memberName } from '@/components/shared-members';
@@ -145,6 +145,21 @@ export default function SharedListScreen() {
     useCallback(() => {
       void load();
     }, [load]),
+  );
+
+  /*
+   * FOLLOW THE CACHE (13 Nov). A catch-up marks my episodes and my new
+   * position goes up a moment later; the cached detail moves with it, but
+   * this screen held the copy it fetched, so it said "You: Not started" until
+   * it was opened again.
+   */
+  useEffect(
+    () =>
+      onTogetherChange(() => {
+        const c = cachedTogether(String(id));
+        if (c) setList((l) => (l?.kind === 'together' ? c : l));
+      }),
+    [id],
   );
 
   const toggleMarkTogether = async (on: boolean) => {
@@ -490,8 +505,14 @@ export default function SharedListScreen() {
           native ⋯ menu now rather than a sheet: each one is about the LIST
           rather than about a title in it. */}
       <NavHeader
+        // PICKING TAKES THE HEADER (13 Nov): its title and a ✓ to close, in the
+        // bar itself. An overlay drawing its own title row put it under the
+        // native back and ⋯ buttons.
+        title={picking ? (together ? t('together.addShowTitle') : t('shared.addTitle')) : undefined}
         items={
-          !member
+          picking
+            ? [{ type: 'button', label: t('a11y.close'), icon: { type: 'sfSymbol', name: 'xmark' }, onPress: () => setPicking(false) }]
+            : !member
             ? undefined
             : editing
               ? [
@@ -511,6 +532,18 @@ export default function SharedListScreen() {
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
+      {/* The picker IN PLACE OF the page, not over it: it starts where the
+          page does, under whatever header this phone draws. */}
+      {picking ? (
+        <View style={{ flex: 1 }}>
+          {adding && <ActivityIndicator color={colors.dim} style={{ paddingBottom: 8 }} />}
+          <TitlePicker
+            items={together ? showChoices : choices}
+            empty={together ? t('together.addShowEmpty') : t('shared.addEmpty')}
+            onPick={(c) => void addChoice(c.key, c.name, c.poster ?? null)}
+          />
+        </View>
+      ) : (
       <FlatList
         key={together ? 'together' : cols}
         data={together ? shows : list.items}
@@ -647,6 +680,7 @@ export default function SharedListScreen() {
           );
         }}
       />
+      )}
 
       <ActionSheet
         visible={menu != null}
@@ -664,22 +698,6 @@ export default function SharedListScreen() {
         modal, and anything pushed on top of one renders underneath it. That is
         the same trap the widget preview hit, twice.
       */}
-      {picking && (
-        <View style={styles.pickerVeil}>
-          <View style={styles.pickerHead}>
-            <Text style={styles.pickerTitle}>{together ? t('together.addShowTitle') : t('shared.addTitle')}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.close')} hitSlop={12} onPress={() => setPicking(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
-            </Pressable>
-          </View>
-          {adding && <ActivityIndicator color={colors.dim} style={{ paddingBottom: 8 }} />}
-          <TitlePicker
-            items={together ? showChoices : choices}
-            empty={together ? t('together.addShowEmpty') : t('shared.addEmpty')}
-            onPick={(c) => void addChoice(c.key, c.name, c.poster ?? null)}
-          />
-        </View>
-      )}
     </Screen>
   );
 }
@@ -729,23 +747,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pickerVeil: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: colors.bg,
-    paddingTop: 54,
-  },
-  pickerHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.lg,
-    paddingBottom: 10,
-  },
-  pickerTitle: { color: colors.text, fontSize: 18, fontWeight: '800' },
   centre: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg },
   error: { color: colors.danger, fontSize: 13.5, textAlign: 'center' },
   blurb: { color: colors.dim, fontSize: 14, lineHeight: 20, textAlign: 'center' },

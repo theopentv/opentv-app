@@ -16,14 +16,14 @@ failure written next to it, not in a commit message.
 ## 2.4.1
 
 Server deployed 12 Nov (Worker 37232f8d, migration 0074). iOS 2.4.1 (119) archived and uploaded 13 Nov; Android AAB built locally 13 Nov.
-Already run: 29-case end-to-end against a local Worker (several shows, free count, owner's Plus, hand-over, created_by), live check that a private author's thread shows 0 to a stranger, 2,202 unit tests. Nothing below has been seen on a device yet.
+Already run: 29-case end-to-end against a local Worker (several shows, free count, owner's Plus, hand-over, created_by), live check that a private author's thread shows 0 to a stranger, 2,202 unit tests. Two-device features run on two Release simulators against a local Worker, 13 Nov (fixed on the way: the picker under the header, the strip not following a catch-up).
 
 Watching together, several shows (two accounts)
-- [ ] "Add a show" inside a together lists your shows only, not ones already in it
-- [ ] With two people: a second show is free; a third asks the owner for Plus (owner sees the paywall, a member sees whose Plus)
-- [ ] Each show is a row with both people's episode and the ahead/behind line; long-press removes one, never the last
-- [ ] "Mark it for both of us" catches up on every show in it, not only the first
-- [ ] The owner taps Leave while the other is in it: it stays for the other, who now owns it (sheet names them)
+- [x] "Add a show" inside a together lists your shows only, not ones already in it (two Release simulators vs local Worker, 13 Nov)
+- [x] With two people: a second show is free; a third asks the owner for Plus (owner alone: paywall; member: "For more, Owner needs OpenTV Plus") (13 Nov)
+- [x] Each show is a row with both people's episode and the ahead/behind line; long-press removes one, never the last (13 Nov)
+- [x] "Mark it for both of us" catches up on every show in it, not only the first (Friend's phone marked MobLand 1-3 and VisionQuest 1; screen now follows the cache) (13 Nov)
+- [x] The owner taps Leave while the other is in it: it stays for the other, who now owns it (sheet names them); the old owner starting another meets the paywall (13 Nov)
 
 Library and sharing
 - [ ] Explore → Feed: "Suggested from your library" under the puzzle, posters open the show; off in Settings hides it
@@ -43,7 +43,7 @@ Screens
 - [ ] Filters pill readable over dark posters (Shows, Movies, Everything), light and dark theme
 - [ ] Empty Watch List (Shows and Movies): no grey card, nothing on the edges
 - [ ] Snake on Android: the popcorn on the last row/column stays inside the board
-- [ ] What's New shows the five 2.4.1 rows once after updating
+- [x] What's New shows the five 2.4.1 rows once after updating (Mahmood, iPhone, TestFlight 119, 13 Nov)
 
 
 ## 2.4.0
