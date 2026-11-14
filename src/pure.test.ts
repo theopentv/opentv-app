@@ -34,6 +34,9 @@ import {
   pickTmdbSeriesResult,
   splitEpisodeTitle,
   findEpisodeByTitle,
+  pickTmdbMovieResultLoose,
+  sameTitleLoose,
+  searchableTitle,
   validWatchListSort,
   type WatchListEntry,
   secondaryAccent,
@@ -4317,7 +4320,7 @@ describe('a Letterboxd episode row (2.4.1)', () => {
     expect(splitEpisodeTitle('Black Mirror: USS Callister')).toEqual({ show: 'Black Mirror', episode: 'USS Callister' });
     expect(splitEpisodeTitle('Glass Onion')).toBeNull();
   });
-  it('finds the regular-season episode by title, never a special', () => {
+  it('finds the regular-season episode by title before a special of the same name', () => {
     const eps = [
       { seasonNumber: 0, number: 1, name: 'Nosedive' },
       { seasonNumber: 3, number: 1, name: 'Nosedive' },
@@ -4326,5 +4329,20 @@ describe('a Letterboxd episode row (2.4.1)', () => {
     expect(findEpisodeByTitle(eps, 'nosedive')).toMatchObject({ seasonNumber: 3, number: 1 });
     expect(findEpisodeByTitle(eps, 'USS Callister!')).toMatchObject({ seasonNumber: 4 });
     expect(findEpisodeByTitle(eps, 'Hang the DJ')).toBeNull();
+    expect(findEpisodeByTitle([{ seasonNumber: 0, number: 2, name: 'A Journey to the Highlands' }], 'A Journey to the Highlands')).toMatchObject({ seasonNumber: 0 });
+  });
+
+  it('matches festival-year films loosely, straightens quotes, compares alternative titles forgivingly', () => {
+    const f = (title: string, release_date: string, vote_count = 10) => ({ id: 1, title, original_title: title, release_date, vote_count });
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2003-06-13')], 'Prozac Nation', '2001')?.title).toBe('Prozac Nation');
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2008-01-01')], 'Prozac Nation', '2001')).toBeNull();
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2003-06-13')], 'Prozac Nation', null)).toBeNull();
+    expect(searchableTitle('Amy’s Demon')).toBe("Amy's Demon");
+    expect(sameTitleLoose('Nausicaa of the Valley of the Wind', 'Nausicaä of the Valley of the Wind')).toBe(true);
+    expect(sameTitleLoose('Drunken Master III', 'Drunken Master II')).toBe(false);
+    expect(sameTitleLoose('Drunken Master  II', 'Drunken Master II')).toBe(true);
+    expect(pickTmdbMovieResultLoose([f('Drunken Master III', '1994-07-02')], 'Drunken Master II', '1994')).toBeNull();
+    expect(sameTitleLoose('Violet & Daisy', 'Violet and Daisy')).toBe(true);
+    expect(sameTitleLoose('Life', 'Wild')).toBe(false);
   });
 });

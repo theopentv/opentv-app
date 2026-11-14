@@ -195,11 +195,47 @@ export function splitEpisodeTitle(name: string): { show: string; episode: string
   return show && episode ? { show, episode } : null;
 }
 
-/** The regular-season episode titled exactly so (case and punctuation aside), or null. */
+/** The episode titled exactly so (case and punctuation aside): a regular one first, else a special; or null. */
 export function findEpisodeByTitle<T extends { seasonNumber: number; number: number; name: string | null }>(eps: readonly T[], title: string): T | null {
   const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const want = norm(title);
-  return eps.find((e) => e.seasonNumber > 0 && e.name != null && norm(e.name) === want) ?? null;
+  const hit = (e: T) => e.name != null && norm(e.name) === want;
+  // A regular episode first; a special only when nothing regular has the name
+  // ("Downton Abbey: A Journey to the Highlands" is a Christmas special).
+  return eps.find((e) => e.seasonNumber > 0 && hit(e)) ?? eps.find((e) => e.seasonNumber === 0 && hit(e)) ?? null;
+}
+
+/** A title as TMDB's search wants it: curly quotes straightened ("Amy’s Demon" finds nothing). */
+export function searchableTitle(name: string): string {
+  return name.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').trim();
+}
+
+/**
+ * The same title, forgivingly: case, accents, punctuation and "&"/"and"
+ * aside. NOT doubled letters: that made "Drunken Master II" equal "III".
+ */
+export function sameTitleLoose(a: string, b: string): boolean {
+  const n = (s: string) =>
+    s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^\p{L}\p{N}]+/gu, '');
+  const x = n(a);
+  return x.length > 0 && x === n(b);
+}
+
+/**
+ * The exact title up to three years away, when nothing within one matched
+ * (2.4.1): Letterboxd dates a film by its festival year, TMDB by its release
+ * ("Prozac Nation" 2001 / 2003). Most-voted first. Never on the title alone.
+ */
+export function pickTmdbMovieResultLoose<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+  const y = Number((year ?? '').slice(0, 4));
+  if (!(y > 1800)) return null;
+  const want = searchableTitle(name);
+  const ok = results.filter(
+    (x) =>
+      (sameTitleLoose(x.title || '', want) || sameTitleLoose(x.original_title || '', want)) &&
+      Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 3,
+  );
+  return [...ok].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
 }
 
 /** A TMDB series with exactly this name that started in exactly this year — or null (2.4.1). */
@@ -209,7 +245,7 @@ export function pickTmdbSeriesResult<T extends { name?: string; original_name?: 
   year: string,
 ): T | null {
   const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const want = norm(name);
+  const want = norm(searchableTitle(name));
   const y = year.slice(0, 4);
   return (
     results.find(

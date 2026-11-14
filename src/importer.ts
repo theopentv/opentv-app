@@ -33,7 +33,7 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { findEpisodeByTitle, importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbSeriesResult, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
+import { findEpisodeByTitle, importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbMovieResultLoose, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
@@ -1820,9 +1820,10 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           // falls through to the title search below
         }
       }
-      const res = await tmdb<{
-        results: { title?: string; original_title?: string; poster_path?: string; release_date?: string; id: number; vote_count?: number }[];
-      }>(`/search/movie?query=${encodeURIComponent(m.name)}`);
+      type MovieHit = { title?: string; original_title?: string; poster_path?: string; release_date?: string; id: number; vote_count?: number };
+      // A curly apostrophe finds nothing on TMDB ("Amy’s Demon"); a straight one does.
+      const query = encodeURIComponent(searchableTitle(m.name));
+      const res = await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}`);
       // Confident matches only (see `pickTmdbMovieResult`). THE YEAR THE
       // LIBRARY ALREADY KNOWS narrows them: a restore merges into rows the
       // phone already has — "Hope" (2026), picked in onboarding with its
@@ -1835,7 +1836,37 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         m.year ??
         db.getFirstSync<{ year: string | null }>('SELECT year FROM movies WHERE name = ? OR originalName = ?', [m.name, m.name])?.year ??
         null;
-      const pick = pickTmdbMovieResult(res.results, m.name, knownYear);
+      let pick = pickTmdbMovieResult(res.results, m.name, knownYear);
+      /*
+       * THREE MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
+       * friend's Letterboxd file: 1,491 titles, 23 unmatched before these).
+       * - A short common title ("Life", "Wild", "Good") is not on the first page
+       *   of a plain search; asked again with the year, it is the first hit.
+       * - Letterboxd dates a film by its festival year ("Prozac Nation" 2001,
+       *   released 2003): the same title, a little further off (`pickTmdbMovieResultLoose`).
+       * - The file's title is not TMDB's ("Nausicaä of the Valley of the Wind" is
+       *   "Warriors of the Wind" there): checked against the alternative titles
+       *   of the candidates from that year.
+       */
+      const y = Number((knownYear ?? '').slice(0, 4));
+      if (!pick && y > 1800) {
+        try {
+          const dated = await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}&primary_release_year=${y}`);
+          pick = pickTmdbMovieResult(dated.results, m.name, knownYear) ?? pickTmdbMovieResultLoose([...res.results, ...dated.results], m.name, knownYear);
+          if (!pick) {
+            const near = [...dated.results, ...res.results].filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1).slice(0, 3);
+            for (const c of near) {
+              const alt = await tmdb<{ titles?: { title?: string }[] }>(`/movie/${c.id}/alternative_titles`);
+              if ((alt.titles ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
+                pick = c;
+                break;
+              }
+            }
+          }
+        } catch {
+          // left unmatched, fixable by hand
+        }
+      }
       if (pick) {
         movieInfo.set(m.name, {
           poster: pick.poster_path ? `https://image.tmdb.org/t/p/w342${pick.poster_path}` : null,
@@ -1860,9 +1891,20 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       if (!movieInfo.get(m.name) && m.year && /^\d{4}/.test(m.year)) {
         try {
           const tv = await tmdb<{ results: { id: number; name?: string; original_name?: string; first_air_date?: string; poster_path?: string | null }[] }>(
-            `/search/tv?query=${encodeURIComponent(m.name)}&first_air_date_year=${m.year.slice(0, 4)}`,
+            `/search/tv?query=${encodeURIComponent(searchableTitle(m.name))}&first_air_date_year=${m.year.slice(0, 4)}`,
           );
-          const hit = pickTmdbSeriesResult(tv.results, m.name, m.year);
+          let hit = pickTmdbSeriesResult(tv.results, m.name, m.year);
+          // A drama known by more than one English name ("Strong Woman Do
+          // Bong-Soon" is "Strong Girl Bong-soon" on TMDB): its alternative titles.
+          if (!hit) {
+            for (const c of tv.results.filter((x) => (x.first_air_date || '').slice(0, 4) === m.year!.slice(0, 4)).slice(0, 3)) {
+              const alt = await tmdb<{ results?: { title?: string }[] }>(`/tv/${c.id}/alternative_titles`);
+              if ((alt.results ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
+                hit = c;
+                break;
+              }
+            }
+          }
           if (hit) {
             const ids = await tmdb<{ tvdb_id?: number | null }>(`/tv/${hit.id}/external_ids`);
             if (ids.tvdb_id && ids.tvdb_id > 0) {
