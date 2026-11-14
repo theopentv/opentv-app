@@ -2983,6 +2983,9 @@
       "share": "« Partager en image » pour n'importe quelle liste, dans son ordre, avec des « Numéros » sur les affiches",
       "private": "Un profil privé cache maintenant aussi tes commentaires, sauf aux abonnés que tu as acceptés",
       "fixes": "Corrections : les séries Letterboxd arrivent comme séries, Découvrir s'ouvre directement, plus de bande vide sous la barre du haut sur les anciens iPhone"
+    },
+    "v242": {
+      "imports": "Les imports trouvent plus de tes films : titres courts comme « Life », années de festival et films connus sous un autre nom, comme Nausicaä"
     }
   },
   "pickShows": {

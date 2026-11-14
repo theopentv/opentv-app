@@ -3060,6 +3060,7 @@ export type LocaleKey =
   | "whatsNew.v241.share"
   | "whatsNew.v241.suggestions"
   | "whatsNew.v241.together"
+  | "whatsNew.v242.imports"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"

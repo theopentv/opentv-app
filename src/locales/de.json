@@ -2983,6 +2983,9 @@
       "share": "„Als Bild teilen“ für jede Liste, in ihrer Reihenfolge, mit „Nummern“ auf den Postern",
       "private": "Ein privates Profil verbirgt jetzt auch deine Kommentare, außer vor Followern, die du angenommen hast",
       "fixes": "Fehlerbehebungen: Letterboxd-Serien kommen als Serien an, „Empfehlungen“ öffnet sich direkt, keine leere Fläche mehr unter der oberen Leiste auf älteren iPhones"
+    },
+    "v242": {
+      "imports": "Importe finden mehr deiner Filme: kurze Titel wie „Life“, Festivaljahre und Filme mit anderem Namen, wie Nausicaä"
     }
   },
   "pickShows": {

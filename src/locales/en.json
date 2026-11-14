@@ -2983,6 +2983,9 @@
       "share": "“Share as picture” on any list, in its own order, with “Numbers” on the posters",
       "private": "A private profile now hides your comments too, except from the followers you accepted",
       "fixes": "Fixes: Letterboxd series come in as shows, Discover opens straight away, no empty band under the top bar on older iPhones"
+    },
+    "v242": {
+      "imports": "Imports find more of your films: short titles like “Life”, festival years, and films known by another name, like Nausicaä"
     }
   },
   "pickShows": {

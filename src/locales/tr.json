@@ -2983,6 +2983,9 @@
       "share": "Her liste için “Görsel olarak paylaş”, kendi sırasıyla ve posterlerde “Numaralar” ile",
       "private": "Gizli profil artık yorumlarını da gizliyor, kabul ettiğin takipçiler hariç",
       "fixes": "Düzeltmeler: Letterboxd dizileri dizi olarak gelir, Keşfet doğrudan açılır, eski iPhone’larda üst çubuğun altındaki boşluk kalktı"
+    },
+    "v242": {
+      "imports": "İçe aktarma daha çok filmini bulur: “Life” gibi kısa adlar, festival yılları ve Nausicaä gibi başka adla bilinen filmler"
     }
   },
   "pickShows": {

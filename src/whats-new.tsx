@@ -34,6 +34,13 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // TV Time re-import line is the one thing those people most need to read.
   // No free-month row: the offer is switched on from the dashboard and shows
   // itself on the Profile when it is open (Mahmood, 28 Oct).
+  // 2.4.2 repeats 2.4.1's rows: anybody coming from 2.4.0 has not seen them.
+  '2.4.2': [
+    { icon: '📥', tint: '#78BE3D', key: 'whatsNew.v242.imports', to: '/import' },
+    { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v241.together', to: '/together' },
+    { icon: '🔢', tint: '#3E8BFF', key: 'whatsNew.v241.share', to: '/lists' },
+    { icon: '🔒', tint: '#E5484D', key: 'whatsNew.v241.private' },
+  ],
   '2.4.1': [
     { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v241.together', to: '/together' },
     { icon: '🔢', tint: '#3E8BFF', key: 'whatsNew.v241.share', to: '/lists' },

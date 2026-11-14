@@ -3203,6 +3203,9 @@
       "share": "„Udostępnij jako obraz” dla każdej listy, w jej kolejności, z „Numerami” na plakatach",
       "private": "Profil prywatny ukrywa teraz także twoje komentarze, z wyjątkiem zaakceptowanych obserwujących",
       "fixes": "Poprawki: seriale z Letterboxd trafiają do seriali, Odkrywaj otwiera się od razu, koniec pustego pasa pod górnym paskiem na starszych iPhone’ach"
+    },
+    "v242": {
+      "imports": "Import znajduje więcej twoich filmów: krótkie tytuły jak „Life”, lata festiwali i filmy znane pod inną nazwą, jak Nausicaä"
     }
   },
   "pickShows": {
