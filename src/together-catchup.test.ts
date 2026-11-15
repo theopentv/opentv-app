@@ -143,3 +143,48 @@ describe('a together of several shows (2.4.1)', () => {
     expect(entries.filter((e) => e.listId === 'sl_2').map((e) => [e.tvdbId, e.itemId])).toEqual([[SHOW, 'it_a'], [OTHER, 'it_b']]);
   });
 });
+
+describe('every shared list, behind the opt-in (2.4.3)', () => {
+  const FILM_LIST = (s: number, e: number, myTracking: boolean | undefined): SharedListDetail =>
+    ({
+      ...detail(0, 0, true),
+      id: 'sl_list',
+      kind: 'list',
+      members: [
+        { id: 'p_me', handle: 'me', is_me: true, tracking: myTracking },
+        { id: 'p_partner', handle: 'partner', is_me: false, tracking: true },
+      ],
+      items: [
+        // A film, whose key is a name: it must never reach the position code.
+        { id: 'it_f', target_source: 'movie', target_key: 'Inception', title: 'Inception', positions: [] },
+        { id: 'it_s', target_source: 'tvdb', target_key: String(THIRD), title: 'Severance', positions: [{ member_id: 'p_partner', season: s, episode: e, updated_at: '2026-11-15T20:00:00.000Z' }] },
+      ],
+    }) as unknown as SharedListDetail;
+  const THIRD = 371980;
+  const thirdWatched = () => db.getAllSync<{ episode: number }>('SELECT episode FROM watches WHERE showId = ? ORDER BY episode', [THIRD]).map((r) => r.episode);
+
+  beforeAll(() => {
+    setMeta(`showMeta:${THIRD}`, JSON.stringify({ name: 'Severance', seasons: { 1: { count: 9 } }, episodes: {}, structureSource: 'tvdb', fetchedAt: Date.now() }));
+    addShow(THIRD, 'Severance', null);
+  });
+
+  it('moves nothing while my own tracking is off, whatever `all` says', () => {
+    noteTogetherDetail(FILM_LIST(1, 2, false));
+    expect(thirdWatched()).toEqual([]);
+  });
+
+  it('marks the show of a list holding a film too, and skips the film without a throw', () => {
+    expect(() => noteTogetherDetail(FILM_LIST(1, 2, true))).not.toThrow();
+    expect(thirdWatched()).toEqual([1, 2]);
+  });
+
+  it('two lists, two leads: my library ends at the further one, each followed once', () => {
+    noteTogetherDetail({ ...FILM_LIST(1, 3, true), id: 'sl_x' } as SharedListDetail);
+    noteTogetherDetail({ ...FILM_LIST(1, 5, true), id: 'sl_y' } as SharedListDetail);
+    expect(thirdWatched()).toEqual([1, 2, 3, 4, 5]);
+    const caught = JSON.parse(db.getFirstSync<{ value: string }>("SELECT value FROM meta WHERE key = 'communityTogetherCaught'")!.value).caught as Record<string, string>;
+    expect(caught['sl_x:it_s']).toBe('p_partner:1:3');
+    expect(caught['sl_y:it_s']).toBe('p_partner:1:5');
+    expect(Object.keys(caught).some((k) => k.endsWith(':it_f'))).toBe(false);
+  });
+});

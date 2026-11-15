@@ -8,6 +8,8 @@ import {
   resolveTogetherShow,
   togetherSummary,
   trackedEntries,
+  trackingOthers,
+  tracksIn,
 } from './together-pure';
 import type { SharedListRow, SharedRef } from './community-shared-lists';
 
@@ -226,5 +228,21 @@ describe('catchUpEpisodes', () => {
   });
   it('ignores a specials position', () => {
     expect(catchUpEpisodes(null, p(0, 3), counts)).toEqual([]);
+  });
+});
+
+describe('tracksIn / trackingOthers', () => {
+  const m = (id: string, is_me: boolean, tracking?: boolean | null) => ({ id, is_me, tracking });
+  it('reads my own answer, and only true is in', () => {
+    expect(tracksIn({ kind: 'list', members: [m('a', true, true)] })).toBe(true);
+    for (const t of [false, null]) expect(tracksIn({ kind: 'together', members: [m('a', true, t)] })).toBe(false);
+  });
+  it('an older server (no field): a together is in, a list is not', () => {
+    expect(tracksIn({ kind: 'together', members: [m('a', true)] })).toBe(true);
+    expect(tracksIn({ kind: 'list', members: [m('a', true)] })).toBe(false);
+  });
+  it('lists the other opted-in members, never me, never the undecided', () => {
+    const d = { kind: 'list' as const, members: [m('me', true, true), m('jo', false, true), m('al', false, null), m('bo', false, false)] };
+    expect(trackingOthers(d).map((x) => x.id)).toEqual(['jo']);
   });
 });

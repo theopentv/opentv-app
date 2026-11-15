@@ -243,3 +243,23 @@ export function catchUpEpisodes(
   }
   return out;
 }
+
+type TrackingDetail = {
+  kind?: 'list' | 'together';
+  members: readonly { id: string; is_me: boolean; tracking?: boolean | null }[];
+};
+
+/**
+ * Whether I share my episode in this list (2.4.3): my own member row says so.
+ * A server too old to send `tracking` knew no opt-in: there, a together was
+ * the consent (what a 2.4.2 phone did) and an ordinary list never tracked.
+ */
+export function tracksIn(d: TrackingDetail): boolean {
+  const me = d.members.find((m) => m.is_me);
+  return me?.tracking === undefined ? d.kind === 'together' : me.tracking === true;
+}
+
+/** The OTHER members who share their episode here — who the race is against. Same fallback as `tracksIn`. */
+export function trackingOthers<M extends TrackingDetail['members'][number]>(d: { kind?: 'list' | 'together'; members: readonly M[] }): M[] {
+  return d.members.filter((m) => !m.is_me && (m.tracking === undefined ? d.kind === 'together' : m.tracking === true));
+}
