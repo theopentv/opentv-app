@@ -294,9 +294,12 @@ export function memberLabel(
   items: readonly { target_source: string; watched_by: readonly string[]; positions?: readonly { member_id: string; season: number; episode: number }[] }[],
   member: { id: string; tracking?: boolean | null },
   iTrack: boolean,
+  /** The list's kind: on a server too old to send `tracking`, a together means on (`trackingOthers`). */
+  kind?: 'list' | 'together',
 ): MemberLabel {
   if (items.length === 1 && items[0].target_source === 'tvdb') {
-    if (!iTrack || member.tracking !== true) return { kind: 'none' };
+    const theyTrack = member.tracking === undefined ? kind === 'together' : member.tracking === true;
+    if (!iTrack || !theyTrack) return { kind: 'none' };
     const p = items[0].positions?.find((x) => x.member_id === member.id);
     return { kind: 'position', position: p ? { season: p.season, episode: p.episode } : null };
   }

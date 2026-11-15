@@ -447,7 +447,7 @@ export default function SharedListScreen() {
           the end keeps inviting one tap away once the card above is gone. */}
       <MembersStrip
         rows={list.members.map((m) => {
-          const l = member ? memberLabel(list.items, m, iTrack) : ({ kind: 'none' } as const);
+          const l = member ? memberLabel(list.items, m, iTrack, list.kind) : ({ kind: 'none' } as const);
           return {
             member: m,
             label:

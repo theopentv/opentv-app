@@ -319,3 +319,12 @@ describe('one show in two lists (2.4.3)', () => {
     expect(publishedTogether(cards)).toEqual({ shows: [{ title: 'Severance', members: 2 }, { title: 'Andor', members: 3 }] });
   });
 });
+
+describe('memberLabel against an older server (2.4.3)', () => {
+  it('a missing tracking on a together counts as on, as trackingOthers says; on a list it does not', () => {
+    const items = [{ target_source: 'tvdb', watched_by: [], positions: [{ member_id: 'jo', season: 1, episode: 2 }] }];
+    expect(memberLabel(items, { id: 'jo' }, true, 'together')).toEqual({ kind: 'position', position: { season: 1, episode: 2 } });
+    expect(memberLabel(items, { id: 'jo' }, true, 'list')).toEqual({ kind: 'none' });
+    expect(memberLabel(items, { id: 'jo', tracking: false }, true, 'together')).toEqual({ kind: 'none' });
+  });
+});
