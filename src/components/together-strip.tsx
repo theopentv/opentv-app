@@ -25,7 +25,9 @@ import { comparePositions, positionLabel, togetherSummary, trackingOthers, track
 
 /** The show in a together that a show page is about: a together may hold several (2.4.1). */
 export function togetherItemFor(d: SharedListDetail, tvdbId: number): SharedItem | undefined {
-  return d.items.find((i) => Number(i.target_key) === tvdbId) ?? (d.items.length === 1 ? d.items[0] : undefined);
+  // Shows only (2.4.3): a list may hold films, whose key is a name.
+  const shows = d.items.filter((i) => i.target_source === 'tvdb');
+  return shows.find((i) => Number(i.target_key) === tvdbId) ?? (shows.length === 1 ? shows[0] : undefined);
 }
 
 /**
