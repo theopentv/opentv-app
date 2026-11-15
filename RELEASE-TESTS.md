@@ -61,6 +61,14 @@ Mark it for both of us
 - [ ] Two lists holding the same show, both with Mark-for-both on, leads S1E3 and S1E5 → my library ends at S1E5; un-ticking E5 afterwards stays un-ticked until a partner moves
 - [ ] Mark-for-both row only while I share my episode; turning tracking off turns my Mark-for-both off too
 
+Watch together (show ⋯, 16 Nov)
+- [ ] A show's ⋯ has both "Watch together" and "Add to shared list"; a film's ⋯ has only "Add to shared list"
+- [ ] Watch together → picker titled "Watch together" with the hint line; picking a list that does not hold the show adds it, turns my "Show which episode I'm on" ON there (no card), and opens the list
+- [ ] Picking a list that already holds the show (ticked) still turns tracking on and opens it
+- [ ] "Create a shared list for it" → a list named after the show, with the show in it, my tracking on, opened on its invite card; "· Plus" only past the free one (a list handed to me does not count)
+- [ ] The friend who joins that list by code starts OFF and sees the one-time card
+- [ ] "Add to shared list" into a list never turns tracking on (the card still asks)
+
 Adding and the band
 - [ ] Show ⋯ → "Add to shared list" → ticks the lists already holding it; adding to another ticks it; "New shared list" pre-filled with the show's name creates it with the show inside
 - [ ] Film ⋯ → "Add to shared list" does the same for a film
@@ -75,7 +83,7 @@ Lists, links, limits
 - [ ] Invite link from any list opens the join page (theopentv.com/together/<code>) and joins
 - [ ] A 6th person joining a free owner's list → "list is full"; with the owner on Plus it works
 - [ ] A free account that owns one list cannot start a second (paywall)
-- [ ] What's New 2.4.3 shows the shared-lists row after Black Friday, in English and Arabic (RTL, chevrons mirrored)
+- [ ] What's New 2.4.3 shows the Watch together / shared-lists row after Black Friday (and no 2.4.1 Watching together row), in English and Arabic (RTL, chevrons mirrored)
 - [ ] Arabic, German, Polish: the card, the switch, the band heading and the ⋯ entry read right
 
 
