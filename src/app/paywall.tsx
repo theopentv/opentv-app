@@ -23,6 +23,7 @@ import type { PurchasesPackage } from 'react-native-purchases';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/text';
+import { FreeMonthCard } from '@/components/free-month-card';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { track } from '@/analytics';
@@ -432,6 +433,12 @@ export default function PaywallScreen() {
             <Text style={styles.sub}>{t('plus.tagline')}</Text>
           )}
 
+          {/* BLACK FRIDAY (2.4.3): the free month, here too. The Profile card was
+              the only door, so somebody who closed it or never opened the
+              Profile could not find it; the card hides itself when it has
+              nothing to offer (already taken, a server that is not ours). */}
+          <FreeMonthCard from="paywall" style={styles.freeMonth} />
+
           <View style={styles.benefits}>
             {BENEFITS.map((b) =>
               'divider' in b ? (
@@ -693,6 +700,7 @@ const styles = StyleSheet.create({
   },
 
   plans: { gap: 10, marginTop: 8 },
+  freeMonth: { marginTop: space.lg },
   plan: {
     flexDirection: 'row',
     alignItems: 'center',

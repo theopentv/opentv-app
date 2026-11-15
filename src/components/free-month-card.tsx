@@ -36,8 +36,10 @@ import { t } from '@/i18n';
 import { isPlus } from '@/plus';
 import { colors, radius, space } from '@/theme';
 
-export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; style?: StyleProp<ViewStyle> }) {
-  const [shown, setShown] = useState(freeMonthInviteShown);
+export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'paywall'; style?: StyleProp<ViewStyle> }) {
+  // The Plus page offers it even after a "No thanks" elsewhere, and has no "No thanks" of its own.
+  const onPlusPage = from === 'paywall';
+  const [shown, setShown] = useState(() => freeMonthInviteShown({ onPlusPage }));
   const [counted, setCounted] = useState(freeMonthCounted);
   const [soon, setSoon] = useState(() => freeMonthIsSoon(Date.now()));
   const [plus, setPlus] = useState(isPlus);
@@ -45,12 +47,12 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
   const [busy, setBusy] = useState(false);
   useFocusEffect(
     useCallback(() => {
-      setShown(freeMonthInviteShown());
+      setShown(freeMonthInviteShown({ onPlusPage }));
       setCounted(freeMonthCounted());
       setSoon(freeMonthIsSoon(Date.now()));
       setPlus(isPlus());
       setSignedIn(hasAccount());
-    }, []),
+    }, [onPlusPage]),
   );
   if (!shown && !counted) return null;
 
@@ -60,7 +62,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
     setBusy(true);
     await acceptFreeMonth(from);
     setBusy(false);
-    setShown(freeMonthInviteShown());
+    setShown(freeMonthInviteShown({ onPlusPage }));
     setCounted(freeMonthCounted());
     // Signed in and still pending: the claim could not reach the server. It is
     // made at the next launch anyway; say so rather than a button that did nothing.
@@ -110,7 +112,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
           )}
         </Pressable>
       )}
-      {!counted && (
+      {!counted && !onPlusPage && (
         <Pressable
           accessibilityRole="button"
           hitSlop={8}

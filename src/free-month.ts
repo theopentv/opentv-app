@@ -80,7 +80,12 @@ export function closeFreeMonthCounted(): void {
 }
 
 /** Whether either invitation card may be drawn. Read in a focus effect, never in render. */
-export function freeMonthInviteShown(): boolean {
+/**
+ * `onPlusPage` (2.4.3): the Plus page offers it even after "No thanks" on the
+ * Profile. Somebody who opened Plus themselves is asking about Plus, and
+ * without this a dismissed card left no way back to the month at all.
+ */
+export function freeMonthInviteShown(opts: { onPlusPage?: boolean } = {}): boolean {
   // Already counted in: asking again would be the same question twice.
   if (hasAccount() && freeMonthPending() && freeMonthIsSoon(Date.now())) return false;
   return freeMonthInviteDue({
@@ -89,7 +94,7 @@ export function freeMonthInviteShown(): boolean {
     plus: isPlus(),
     available: PLUS_AVAILABLE,
     customServer: isCustomServer(),
-    declined: getMeta(DECLINED_KEY) === 'no',
+    declined: !opts.onPlusPage && getMeta(DECLINED_KEY) === 'no',
     soon: freeMonthIsSoon(Date.now()),
   });
 }
@@ -170,8 +175,10 @@ export async function syncFreeMonthPromos(): Promise<void> {
  * reason that may pass (no network) is made at the next launch. Signed out,
  * the sign-in it opens makes the claim through `refreshSession`.
  */
-export async function acceptFreeMonth(from: 'import' | 'profile'): Promise<void> {
+export async function acceptFreeMonth(from: 'import' | 'profile' | 'paywall'): Promise<void> {
   setMeta(PENDING_KEY, '1');
+  // A yes on the Plus page after a "No thanks" on the Profile: the yes is the answer now.
+  setMeta(DECLINED_KEY, '');
   void syncFreeMonthPromos();
   if (!hasAccount()) {
     track('free_month_invite', { from, answer: 'sign_in' });
@@ -187,7 +194,7 @@ export async function acceptFreeMonth(from: 'import' | 'profile'): Promise<void>
 }
 
 /** "No thanks", on either card. Both stop for good. */
-export function declineFreeMonth(from: 'import' | 'profile'): void {
+export function declineFreeMonth(from: 'import' | 'profile' | 'paywall'): void {
   setMeta(DECLINED_KEY, 'no');
   setMeta(PENDING_KEY, '');
   track('free_month_invite', { from, answer: 'no' });
