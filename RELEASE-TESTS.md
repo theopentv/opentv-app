@@ -37,6 +37,47 @@ The day (1 Dec, on the live server)
 - [ ] "1 Dec: Plus is here" reaches a phone that said yes; "last day" does not
 - [ ] 2 Dec: an account that never said yes cannot take it
 
+Shared lists gain tracking (branch `shared-tracking`; spec 2026-11-16). Needs backend `2.4.4` deployed and migration 0076 applied first. Two accounts: amanda (iPhone 17) and opentvtestamanda (iPhone 17 Pro Max); one of them on the **2.4.2 store build** for the old-phone rows. Agent-run: 2,239 app tests (2,222 pass, 17 skipped), tsc clean, lint 242/59 = baseline; no device run.
+
+Migration and old phones (2.4.2)
+- [ ] A former together shows on Lists → Shared with friends under the name its members saw ("Severance", "Severance +1"); its existing members already share their episode (no card, switch on)
+- [ ] A new member who joins a former together on the new app is asked (card) and starts OFF
+- [ ] A 2.4.2 member of a together keeps publishing: their face moves on the new phone after they tick an episode
+- [ ] A 2.4.2 phone that joins a together publishes on its next tick (opts in) and the new phone sees it
+- [ ] Adding a film to a former together on the new app: on the 2.4.2 phone it moves from Watching together to Lists as an ordinary list; nothing lost
+- [ ] Turning tracking off on the new app: that member reads "Not started" on the 2.4.2 phone; their positions are gone
+- [ ] 2.4.2 "Watch together" for somebody who already owns a list → paywall (plus_required), no crash
+
+Opt-in
+- [ ] An ordinary list with a show: the "Show which episode I'm on" card appears once; "Not now" → it never returns, also on the second device of the same account
+- [ ] Turn on (both accounts) → the other phone's show-page strip appears, named after the list, with both faces and "who's ahead"
+- [ ] Turn off → their face leaves the strip and the list; the strip disappears when only one sharer is left
+- [ ] Opted in alone → the show tile says "Nobody else here shares their episode yet"; no strip, no Profile block
+- [ ] While not opted in: show tiles have ticks and "N have seen it"; no positions anywhere; no Mark-for-both row
+- [ ] While opted in: show tiles have no tick, a summary line, and the long-press sheet offers "Add to my shows" for a show not on this phone (or the dim "can't read" line for a re-keyed one)
+- [ ] Faces: a one-show list shows S2E4 / Not started only between opted-in members; a list with films shows "1 of 2" over films only
+
+Mark it for both of us
+- [ ] Two lists holding the same show, both with Mark-for-both on, leads S1E3 and S1E5 → my library ends at S1E5; un-ticking E5 afterwards stays un-ticked until a partner moves
+- [ ] Mark-for-both row only while I share my episode; turning tracking off turns my Mark-for-both off too
+
+Adding and the band
+- [ ] Show ⋯ → "Add to shared list" → ticks the lists already holding it; adding to another ticks it; "New shared list" pre-filled with the show's name creates it with the show inside
+- [ ] Film ⋯ → "Add to shared list" does the same for a film
+- [ ] "New shared list · Plus" on a free account that owns one; tapping → paywall
+- [ ] "In your shared lists" band: on a film's About tab after the franchise band (Harry Potter: franchise band looks exactly as before) and first on a show's About tab; tap → the list
+- [ ] Offline: a show page still draws the band and the strip from the cache
+
+Lists, links, limits
+- [ ] Lists → Shared with friends lists every shared list; no "Watch a show together ›" link
+- [ ] `/together` (old What's New row, 2.4.1) lands on Lists; Profile ⋯ → "Join a shared list" opens the join box focused
+- [ ] Owner ⋯ → Rename works; the 2.4.2 phone keeps showing the show title for a former together
+- [ ] Invite link from any list opens the join page (theopentv.com/together/<code>) and joins
+- [ ] A 6th person joining a free owner's list → "list is full"; with the owner on Plus it works
+- [ ] A free account that owns one list cannot start a second (paywall)
+- [ ] What's New 2.4.3 shows the shared-lists row after Black Friday, in English and Arabic (RTL, chevrons mirrored)
+- [ ] Arabic, German, Polish: the card, the switch, the band heading and the ⋯ entry read right
+
 
 ## 2.4.1
 
