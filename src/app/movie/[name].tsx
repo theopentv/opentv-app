@@ -639,6 +639,16 @@ export default function MovieScreen() {
         text: t('media.actions.addToList'),
         onPress: () => router.push(`/add-to-list?type=movie&name=${encodeURIComponent(ensureInDb())}`),
       },
+      // ADD TO SHARED LIST (2.4.3): the same picker, its shared lists only. Joined members only.
+      ...(joined
+        ? [
+            {
+              icon: 'people-outline' as const,
+              text: t('shared.addToSharedMenu'),
+              onPress: () => router.push(`/add-to-list?type=movie&name=${encodeURIComponent(ensureInDb())}&shared=1`),
+            },
+          ]
+        : []),
       {
         icon: 'share-outline',
         text: t('media.actions.share'),

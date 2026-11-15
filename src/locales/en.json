@@ -2507,7 +2507,20 @@
       "one": "{{count}} title",
       "other": "{{count}} titles"
     },
-    "handOverBody": "You'll leave and {{name}} becomes its owner. It stays for everyone else, with their progress."
+    "handOverBody": "You'll leave and {{name}} becomes its owner. It stays for everyone else, with their progress.",
+    "addToSharedMenu": "Add to shared list",
+    "addToSharedTitle": "Add to shared list",
+    "newShared": "New shared list",
+    "newSharedPlus": "New shared list · Plus",
+    "inLists": "In your shared lists",
+    "joinMenu": "Join a shared list",
+    "rename": "Rename",
+    "trackTitle": "Show which episode I'm on",
+    "trackBody": "The people in this list will see the furthest episode you've watched of each show in it. Nothing else. Turn it off any time.",
+    "trackOn": "Turn on",
+    "trackNotNow": "Not now",
+    "trackSub": "Only the people in this list see it. Turning it off removes it.",
+    "trackNobodyElse": "Nobody else here shares their episode yet"
   },
   "editLinks": {
     "note": "Up to {{count}} links. Pick a service, paste your page.",

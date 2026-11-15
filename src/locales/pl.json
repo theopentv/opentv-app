@@ -2711,7 +2711,20 @@
       "many": "{{count}} tytułów",
       "other": "{{count}} tytułu"
     },
-    "handOverBody": "Opuścisz ją, a przejmie ją {{name}}. Zostaje dla pozostałych, razem z ich postępami."
+    "handOverBody": "Opuścisz ją, a przejmie ją {{name}}. Zostaje dla pozostałych, razem z ich postępami.",
+    "addToSharedMenu": "Dodaj do wspólnej listy",
+    "addToSharedTitle": "Dodaj do wspólnej listy",
+    "newShared": "Nowa wspólna lista",
+    "newSharedPlus": "Nowa wspólna lista · Plus",
+    "inLists": "W twoich wspólnych listach",
+    "joinMenu": "Dołącz do wspólnej listy",
+    "rename": "Zmień nazwę",
+    "trackTitle": "Pokazuj, na którym odcinku jestem",
+    "trackBody": "Osoby z tej listy zobaczą najdalszy obejrzany przez ciebie odcinek każdego serialu z listy. Nic więcej. Możesz to wyłączyć w każdej chwili.",
+    "trackOn": "Włącz",
+    "trackNotNow": "Nie teraz",
+    "trackSub": "Widzą to tylko osoby z tej listy. Wyłączenie to usuwa.",
+    "trackNobodyElse": "Nikt inny tutaj nie udostępnia jeszcze swojego odcinka"
   },
   "editLinks": {
     "note": "Maksymalnie {{count}} linków. Wybierz serwis, wklej swoją stronę.",

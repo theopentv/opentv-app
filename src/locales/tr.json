@@ -2507,7 +2507,20 @@
       "one": "{{count}} yapım",
       "other": "{{count}} yapım"
     },
-    "handOverBody": "Ayrılacaksın ve {{name}} onu devralacak. Diğerleri için ilerlemeleriyle birlikte kalır."
+    "handOverBody": "Ayrılacaksın ve {{name}} onu devralacak. Diğerleri için ilerlemeleriyle birlikte kalır.",
+    "addToSharedMenu": "Ortak listeye ekle",
+    "addToSharedTitle": "Ortak listeye ekle",
+    "newShared": "Yeni ortak liste",
+    "newSharedPlus": "Yeni ortak liste · Plus",
+    "inLists": "Ortak listelerinde",
+    "joinMenu": "Ortak listeye katıl",
+    "rename": "Yeniden adlandır",
+    "trackTitle": "Hangi bölümde olduğumu göster",
+    "trackBody": "Bu listedeki kişiler, listedeki her dizide izlediğin en ileri bölümü görür. Başka hiçbir şey görmez. İstediğin zaman kapatabilirsin.",
+    "trackOn": "Aç",
+    "trackNotNow": "Şimdi değil",
+    "trackSub": "Bunu yalnızca bu listedeki kişiler görür. Kapatırsan silinir.",
+    "trackNobodyElse": "Burada henüz başka kimse bölümünü paylaşmıyor"
   },
   "editLinks": {
     "note": "En fazla {{count}} bağlantı. Bir servis seç, sayfanı yapıştır.",

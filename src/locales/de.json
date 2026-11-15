@@ -2507,7 +2507,20 @@
       "one": "{{count}} Titel",
       "other": "{{count}} Titel"
     },
-    "handOverBody": "Du verlässt sie und {{name}} übernimmt sie. Für alle anderen bleibt sie, mit ihrem Fortschritt."
+    "handOverBody": "Du verlässt sie und {{name}} übernimmt sie. Für alle anderen bleibt sie, mit ihrem Fortschritt.",
+    "addToSharedMenu": "Zu geteilter Liste hinzufügen",
+    "addToSharedTitle": "Zu geteilter Liste hinzufügen",
+    "newShared": "Neue geteilte Liste",
+    "newSharedPlus": "Neue geteilte Liste · Plus",
+    "inLists": "In deinen geteilten Listen",
+    "joinMenu": "Einer geteilten Liste beitreten",
+    "rename": "Umbenennen",
+    "trackTitle": "Zeigen, bei welcher Folge ich bin",
+    "trackBody": "Die Leute in dieser Liste sehen die weiteste Folge, die du von jeder Serie darin gesehen hast. Sonst nichts. Du kannst es jederzeit ausschalten.",
+    "trackOn": "Einschalten",
+    "trackNotNow": "Nicht jetzt",
+    "trackSub": "Nur die Leute in dieser Liste sehen es. Ausschalten löscht es.",
+    "trackNobodyElse": "Hier teilt noch niemand sonst seine Folge"
   },
   "editLinks": {
     "note": "Bis zu {{count}} Links. Wähl einen Dienst und füg deine Seite ein.",

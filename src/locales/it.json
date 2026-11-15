@@ -2507,7 +2507,20 @@
       "one": "{{count}} titolo",
       "other": "{{count}} titoli"
     },
-    "handOverBody": "La lascerai e passerà a {{name}}. Resta per gli altri, con i loro progressi."
+    "handOverBody": "La lascerai e passerà a {{name}}. Resta per gli altri, con i loro progressi.",
+    "addToSharedMenu": "Aggiungi a una lista condivisa",
+    "addToSharedTitle": "Aggiungi a una lista condivisa",
+    "newShared": "Nuova lista condivisa",
+    "newSharedPlus": "Nuova lista condivisa · Plus",
+    "inLists": "Nelle tue liste condivise",
+    "joinMenu": "Entra in una lista condivisa",
+    "rename": "Rinomina",
+    "trackTitle": "Mostra a che episodio sono",
+    "trackBody": "Le persone in questa lista vedranno l'episodio più avanzato che hai visto di ogni serie che contiene. Nient'altro. Puoi disattivarlo quando vuoi.",
+    "trackOn": "Attiva",
+    "trackNotNow": "Non ora",
+    "trackSub": "Lo vedono solo le persone in questa lista. Disattivarlo lo cancella.",
+    "trackNobodyElse": "Nessun altro qui condivide ancora il suo episodio"
   },
   "editLinks": {
     "note": "Fino a {{count}} link. Scegli un servizio, incolla la tua pagina.",

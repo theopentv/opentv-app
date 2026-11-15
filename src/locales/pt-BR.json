@@ -2507,7 +2507,20 @@
       "one": "{{count}} título",
       "other": "{{count}} títulos"
     },
-    "handOverBody": "Você vai sair e {{name}} fica com ela. Continua para os outros, com o progresso deles."
+    "handOverBody": "Você vai sair e {{name}} fica com ela. Continua para os outros, com o progresso deles.",
+    "addToSharedMenu": "Adicionar a uma lista compartilhada",
+    "addToSharedTitle": "Adicionar a uma lista compartilhada",
+    "newShared": "Nova lista compartilhada",
+    "newSharedPlus": "Nova lista compartilhada · Plus",
+    "inLists": "Nas suas listas compartilhadas",
+    "joinMenu": "Entrar em uma lista compartilhada",
+    "rename": "Renomear",
+    "trackTitle": "Mostrar em que episódio estou",
+    "trackBody": "As pessoas desta lista vão ver o episódio mais avançado que você assistiu de cada série nela. Nada mais. Desative quando quiser.",
+    "trackOn": "Ativar",
+    "trackNotNow": "Agora não",
+    "trackSub": "Só as pessoas desta lista veem. Desativar apaga.",
+    "trackNobodyElse": "Ninguém mais aqui compartilha o episódio ainda"
   },
   "editLinks": {
     "note": "Até {{count}} links. Escolha um serviço e cole sua página.",

@@ -25,7 +25,7 @@
  * map carries the profile it was sent AS — the three-bugs-one-shape lesson
  * in CLAUDE.md: a stamp that records what was sent but not to whom.
  */
-import { router, useFocusEffect } from 'expo-router';
+import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 
 import { track } from '@/analytics';
@@ -42,7 +42,7 @@ import {
 } from '@/community-shared-lists';
 import { furthestWatched, getMeta, getShowBrief, markWatchedMany, notifyRemoteChange, onLocalChange, onRemoteChange, setMeta, showWatchCount } from '@/db';
 import { showMeta } from '@/metadata';
-import { isPlus, PLUS_AVAILABLE } from '@/plus';
+import { isPlus } from '@/plus';
 import {
   catchUpEpisodes,
   comparePositions,
@@ -459,70 +459,6 @@ export async function setTracking(listId: string, on: boolean, from: 'prompt' | 
 export function startsPlus(): boolean {
   // One free shared list across both old kinds (2.4.3): any list I own counts.
   return !isPlus() && readIndex().some((r) => r.is_owner);
-}
-
-/**
- * Start one. The first is free and the server decides the rest (2.4.0, was
- * Plus every time — D11): a `plus_required` is the paywall, the
- * `shared/create` pattern. Null when it did not happen. Resolves to the
- * existing one when I already own a together for this show.
- */
-export async function startTogether(show: {
-  tvdbId: number;
-  title: string;
-  poster: string | null;
-}): Promise<{ id: string } | null> {
-  /*
-   * ONE PER SHOW (22 Oct). Tapping "Watch together" again on a show I already
-   * started one for opens that one rather than a duplicate. Asked of the
-   * server's index, not the cache, and before the create the server may
-   * refuse: a lapsed Plus owner can still open the one they have.
-   */
-  const rows = await fetchSharedLists();
-  noteTogetherIndex(rows);
-  // A together of several shows that already holds this one (2.4.1).
-  const inGroup = readShows().find((e) => {
-    if (e.tvdbId === show.tvdbId) return true;
-    const r = resolve(e.tvdbId);
-    return r.kind === 'local' && r.id === show.tvdbId;
-  });
-  if (inGroup) return { id: inGroup.listId };
-  const token = await getToken();
-  if (!token) throw new ApiError('unauthenticated', 401, 'Not signed in.');
-  try {
-    const r = await api<{ id: string; invite_code: string }>('/v1/shared-lists', {
-      method: 'POST',
-      token,
-      body: {
-        kind: 'together',
-        item: { target_source: 'tvdb', target_key: String(show.tvdbId), title: show.title, poster: show.poster },
-      },
-    });
-    setMeta(ACTIVE_KEY, '1');
-    writeShows([
-      ...readShows().filter((e) => e.listId !== r.id),
-      { listId: r.id, tvdbId: show.tvdbId, title: show.title, poster: show.poster, members: 1, owned: true },
-    ]);
-    track('together_create');
-    // The creator may be halfway through already: publish without waiting for a tick.
-    schedulePublish();
-    return r;
-  } catch (e) {
-    if (e instanceof ApiError && e.code === 'plus_required') {
-      if (PLUS_AVAILABLE) router.push('/paywall?from=together');
-      else {
-        // Lazy, like `requirePlus`'s free-month: this module's tests run in
-        // plain Node, and only this rare branch needs React Native.
-        /* eslint-disable @typescript-eslint/no-require-imports */
-        const { Alert } = require('react-native') as typeof import('react-native');
-        const { t } = require('@/i18n') as typeof import('@/i18n');
-        /* eslint-enable @typescript-eslint/no-require-imports */
-        Alert.alert(t('together.title'), t('together.plusSoon'));
-      }
-      return null;
-    }
-    throw e;
-  }
 }
 
 // ── publishing my cursor ────────────────────────────────────────────────────

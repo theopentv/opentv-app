@@ -46,8 +46,6 @@ import { currentLook } from '@/season';
 import { isPlus, plusUiVisible, requirePlus } from '@/plus';
 import { currentLocale, fmtDecimal, genreText, statusText, t } from '@/i18n';
 import { useRemoteChange } from '@/device-sync';
-import { communityErrorText } from '@/community-error-text';
-import { startTogether, startsPlus } from '@/community-together';
 import { TogetherStrip } from '@/components/together-strip';
 import { intlTag } from '@/locale-resolve';
 
@@ -786,30 +784,15 @@ export default function ShowScreen() {
         text: t('media.actions.addToList'),
         onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}`),
       },
-      // WATCHING TOGETHER (2.0.0): the first one free (2.4.0), Plus past
-      // it, free to join — offered to every member; the server counts.
+      // ADD TO SHARED LIST (2.4.3, was "Watch together"): pick one or
+      // more of my shared lists, or start one. Adding is never Plus; only
+      // "New shared list" in the picker can be. Joined members only.
       ...(joined
         ? [
             {
               icon: 'people-outline' as const,
-              text: startsPlus() ? t('together.startPlus') : t('together.start'),
-              // ASK FIRST (22 Oct): start one, or join the friend's
-              // code — so two people never end up in two separate
-              // togethers for the same show. Already in one for this
-              // show (owned or joined): startTogether just opens it.
-              onPress: () => {
-                const go = () =>
-                  void startTogether({ tvdbId: show.tvdbId, title: show.name, poster: meta?.poster ?? null })
-                    .then((r) => {
-                      if (r) router.push(`/shared/${encodeURIComponent(r.id)}`);
-                    })
-                    .catch((e: unknown) => Alert.alert(t('together.title'), communityErrorText(e)));
-                Alert.alert(t('together.title'), t('together.askBody'), [
-                  { text: startsPlus() ? t('together.askStartPlus') : t('together.askStart'), onPress: go },
-                  { text: t('together.haveCode'), onPress: () => router.push('/together?join=1') },
-                  { text: t('common.cancel'), style: 'cancel' },
-                ]);
-              },
+              text: t('shared.addToSharedMenu'),
+              onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}&shared=1`),
             },
           ]
         : []),
