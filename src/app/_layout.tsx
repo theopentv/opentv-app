@@ -511,7 +511,7 @@ export default function RootLayout() {
           })
           .catch(() => {});
         await syncArchiveIfNeeded();
-        // Watching together: a no-op unless this account is in one (see the module).
+        // Shared-list tracking: a no-op unless this account shares its episode somewhere (see the module).
         startTogetherSync();
         void syncTogetherIfNeeded();
         /*
@@ -953,7 +953,8 @@ export default function RootLayout() {
         <Stack.Screen name="shared/index" />
         <Stack.Screen name="shared/[id]" />
         <Stack.Screen name="shared/create" />
-        {/* Watching together: its own screen, togethers only (22 Oct). */}
+        {/* Watching together became shared lists (2.4.3): kept as a redirect so
+            old What's New rows and links holding /together still land. */}
         <Stack.Screen name="together/index" />
         <Stack.Screen name="timeline" />
         <Stack.Screen name="wrapped" />

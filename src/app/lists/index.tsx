@@ -160,7 +160,7 @@ export default function ListsScreen() {
   // one shape for both so the cap arithmetic below has a single answer.
   const cutRows = lists.map((l) => ({ hidden: (l as { hidden?: boolean }).hidden === true }));
   const publishable = cutRows.filter((l) => !l.hidden).length;
-  // Togethers have their own screen (/together, 22 Oct); only lists here.
+  // Every shared list, whatever kind an old phone started it as (2.4.3).
   const sharedRow = (sl: SharedListRow) => (
     <View key={sl.id} style={{ marginTop: 12 }}>
       <ListCollage
@@ -320,7 +320,6 @@ export default function ListsScreen() {
               onPress={() => router.push(joined ? '/shared/create' : '/shared')}
             />
             <BlueLink label={t('sharedLists.joinLink')} trackId="shared_join" onPress={() => router.push('/shared')} />
-            <BlueLink label={t('sharedLists.togetherLink')} trackId="shared_together" onPress={() => router.push('/together')} />
           </View>
         )}
         {/* Where the lists CAME FROM matters less than what the profile does
