@@ -78,6 +78,12 @@ function currentTmdbHost(): string {
   return tmdbHost;
 }
 
+/** Not TMDB: a reply that says it is something other than JSON (a provider's block page). No type at all is given the benefit of the doubt. */
+const notJson = (r: Response): boolean => {
+  const type = r.headers?.get?.('content-type');
+  return type != null && !type.includes('json');
+};
+
 async function tmdbFetch(host: string, path: string): Promise<Response> {
   // a stuck request must never hang the whole import — abort after 15s so
   // pool() records it as a (retryable) miss and moves on
@@ -108,7 +114,7 @@ export async function tmdb<T = Record<string, unknown>>(path: string): Promise<T
     let blocked = false;
     try {
       res = await tmdbFetch(host, path);
-      blocked = !(res.headers.get('content-type') ?? '').includes('json');
+      blocked = notJson(res);
     } catch (err) {
       if (!isNetworkError(err)) throw err;
       blocked = true;
@@ -117,7 +123,7 @@ export async function tmdb<T = Record<string, unknown>>(path: string): Promise<T
     if (blocked) {
       const other = TMDB_HOSTS.find((h) => h !== host)!;
       const alt = await tmdbFetch(other, path);
-      if ((alt.headers.get('content-type') ?? '').includes('json')) {
+      if (!notJson(alt)) {
         tmdbHost = other;
         setMeta(TMDB_HOST_KEY, other);
       }
