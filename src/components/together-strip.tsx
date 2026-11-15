@@ -1,13 +1,17 @@
 /**
- * Watching together on a show page: the faces, where each one is, and one
- * line saying who is ahead (DESIGN-community §2.2). Tap → the together itself.
+ * A show page's shared lists with friends: one row per list holding this show
+ * where I share my episode and somebody else does too (2.4.3) — the faces,
+ * where each one is, and one line saying who is ahead, under the list's name.
+ * Tap → that list.
  *
- * DRAWN ONLY WHEN THERE IS ONE. Everybody else — not joined, joined but in no
- * together, or in one about another show — gets nothing at all, and nothing is
- * fetched for them (`useTogethersFor` returns before any I/O).
+ * DRAWN ONLY WHEN THERE IS ONE. Everybody else — not joined, in no such list,
+ * or not sharing their episode — gets nothing at all; the opt-in prompt lives
+ * in the list, never here.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+
+import { track } from '@/analytics';
 import { I18nManager, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/text';
 
@@ -82,11 +86,14 @@ export function TogetherStrip({ tvdbId }: { tvdbId: number }) {
             style={styles.card}
             accessibilityRole="button"
             accessibilityLabel={[
-              t('together.title'),
+              d.name,
               summary,
               ...rows.map((r) => `${memberName(r.member)}, ${positionText(r.position)}`),
             ].join('. ')}
-            onPress={() => router.push(`/shared/${encodeURIComponent(d.id)}`)}>
+            onPress={() => {
+              track('shared_strip_open');
+              router.push(`/shared/${encodeURIComponent(d.id)}`);
+            }}>
             <View style={styles.faces}>
               {rows.slice(0, 5).map(({ member, position }) => (
                 <View key={member.id} style={styles.face}>
@@ -98,7 +105,9 @@ export function TogetherStrip({ tvdbId }: { tvdbId: number }) {
               ))}
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.kicker}>{t('together.title')}</Text>
+              <Text style={styles.kicker} numberOfLines={1}>
+                {d.name}
+              </Text>
               <Text style={styles.summary} numberOfLines={2}>
                 {summary}
               </Text>
