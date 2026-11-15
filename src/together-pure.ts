@@ -187,7 +187,15 @@ export function togetherCards(
   >,
   max = 3,
 ): TogetherCard[] {
-  return entries.slice(0, max).map((e) => {
+  // ONE CARD PER SHOW (2.4.3): the same show in two lists I track is one row,
+  // the first — and so is published once.
+  const seen = new Set<number>();
+  const unique = entries.filter((e) => {
+    if (seen.has(e.tvdbId)) return false;
+    seen.add(e.tvdbId);
+    return true;
+  });
+  return unique.slice(0, max).map((e) => {
     const d = details[e.listId];
     // The card's own show: a list may hold several (2.4.1), and films (2.4.3),
     // whose key is a name — "1917" is a film, never TheTVDB id 1917.

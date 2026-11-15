@@ -303,3 +303,19 @@ describe('togetherCards and films (2.4.3)', () => {
     expect(togetherCards([{ listId: 'a', tvdbId: 1917, title: 'Idx' }], filmOnly)[0].title).toBe('Idx');
   });
 });
+
+describe('one show in two lists (2.4.3)', () => {
+  const { togetherCards, publishedTogether } = require('./together-pure') as typeof import('./together-pure');
+  it('is one card, the first, and is published once', () => {
+    const cards = togetherCards(
+      [
+        { listId: 'a', tvdbId: 5, title: 'Severance', members: 2 },
+        { listId: 'b', tvdbId: 5, title: 'Severance', members: 3 },
+        { listId: 'b', tvdbId: 6, title: 'Andor', members: 3 },
+      ],
+      {},
+    );
+    expect(cards.map((c) => [c.listId, c.tvdbId])).toEqual([['a', 5], ['b', 6]]);
+    expect(publishedTogether(cards)).toEqual({ shows: [{ title: 'Severance', members: 2 }, { title: 'Andor', members: 3 }] });
+  });
+});
