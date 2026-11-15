@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "No se pudo entrar",
     "joinNoList": "No hay ninguna lista con ese código. Revísalo e inténtalo de nuevo.",
     "inviteLabel": "Código de invitación",
-    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV: veremos lo que ha visto cada uno. Código: {{code}}",
+    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV: podemos marcar lo que hemos visto. Código: {{code}}",
     "you": "Tú",
     "memberProgress": "{{done}} de {{total}}",
     "addedBy": "Añadido por {{who}}",

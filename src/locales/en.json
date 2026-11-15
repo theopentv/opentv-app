@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "Couldn't join",
     "joinNoList": "No list with that code. Check it and try again.",
     "inviteLabel": "Invite code",
-    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV — we can see what each of us has watched. Code: {{code}}",
+    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV — we can tick off what we've seen. Code: {{code}}",
     "you": "You",
     "memberProgress": "{{done}} of {{total}}",
     "addedBy": "Added by {{who}}",

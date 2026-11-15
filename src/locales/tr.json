@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "Katılınamadı",
     "joinNoList": "Bu koda sahip bir liste yok. Kontrol edip tekrar dene.",
     "inviteLabel": "Davet kodu",
-    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". Hangimizin neyi izlediğini görürüz. Kod: {{code}}",
+    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". İzlediklerimizi işaretleyebiliriz. Kod: {{code}}",
     "you": "Sen",
     "memberProgress": "{{done}} / {{total}}",
     "addedBy": "Ekleyen: {{who}}",

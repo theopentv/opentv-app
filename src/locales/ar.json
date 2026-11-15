@@ -2863,7 +2863,7 @@
     "joinFailedTitle": "تعذّر الانضمام",
     "joinNoList": "لا توجد قائمة بهذا الرمز. تحقّق منه وحاول مجددًا.",
     "inviteLabel": "رمز الدعوة",
-    "inviteMessage": "انضم إلى قائمتي المشتركة «{{name}}» في OpenTV — نرى ما شاهده كلٌّ منا. الرمز: {{code}}",
+    "inviteMessage": "انضم إلى قائمتي المشتركة «{{name}}» في OpenTV — نعلّم فيها ما شاهدناه. الرمز: {{code}}",
     "you": "أنت",
     "memberProgress": "{{done}} من {{total}}",
     "addedBy": "أضافه {{who}}",
