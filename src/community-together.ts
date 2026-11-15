@@ -662,22 +662,25 @@ export function useSharedListsWith(title: { kind: 'show'; tvdbId: number } | { k
   const key = title.kind === 'show' ? title.tvdbId : title.name;
   const [lists, setLists] = useState<SharedListRow[]>([]);
   useEffect(() => {
+    /*
+     * WHICH KEYS MEAN THIS PAGE'S SHOW, worked out once per key for the life
+     * of the page, not on every emit. A key with no `showRemap:` breadcrumb
+     * can only be the page's show by being its id, so only re-keyed ones pay
+     * for `resolve`.
+     */
+    const same = new Map<number, boolean>();
+    const sameShow = (k: number): boolean => {
+      if (k === key) return true;
+      let v = same.get(k);
+      if (v === undefined) {
+        const r = getMeta(`showRemap:${k}`) == null ? null : resolve(k);
+        v = r?.kind === 'local' && r.id === key;
+        same.set(k, v);
+      }
+      return v;
+    };
     const read = () =>
-      setLists(
-        listsContaining(
-          readIndex(),
-          kind === 'film'
-            ? { kind: 'film', name: String(key) }
-            : {
-                kind: 'show',
-                sameShow: (k) => {
-                  if (k === key) return true;
-                  const r = resolve(k);
-                  return r.kind === 'local' && r.id === key;
-                },
-              },
-        ),
-      );
+      setLists(listsContaining(readIndex(), kind === 'film' ? { kind: 'film', name: String(key) } : { kind: 'show', sameShow }));
     read();
     listeners.add(read);
     return () => {
