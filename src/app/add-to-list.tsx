@@ -23,7 +23,7 @@ import { cachedSharedIndex, noteTogetherIndex, useSharedListsWith } from '@/comm
 import { startedAny } from '@/together-pure';
 import { track } from '@/analytics';
 import { ApiError } from '@/api';
-import { isPlus, PLUS_AVAILABLE } from '@/plus';
+import { PLUS_AVAILABLE, usePlus } from '@/plus';
 import { tapLight } from '@/haptics';
 import { colors, space, ls } from '@/theme';
 import { t } from '@/i18n';
@@ -63,6 +63,8 @@ export default function AddToListScreen() {
    * belongs on the list itself where you can see whose suggestion it was.
    */
   const joined = useJoined();
+  // A hook, not a render-time isPlus(): the React Compiler would keep the first answer.
+  const plus = usePlus();
   // Every kind (2.4.3): a together is a shared list like any other now.
   const [shared, setShared] = useState<SharedListRow[]>(() => (joined ? cachedSharedIndex() : []));
   const [sending, setSending] = useState<string | null>(null);
@@ -152,7 +154,7 @@ export default function AddToListScreen() {
     return true;
   };
   // "· Plus" past the free one, as far as this phone can tell (`startedAny`), from state React sets.
-  const newSharedPlus = !isPlus() && startedAny(shared);
+  const newSharedPlus = !plus && startedAny(shared);
 
   const sharedRow = (l: SharedListRow) => {
     const done = holds(l.id);
