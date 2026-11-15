@@ -58,35 +58,81 @@ export async function checkTmdbToken(token: string): Promise<'ok' | 'bad' | 'unr
   }
 }
 
-export async function tmdb<T = Record<string, unknown>>(path: string): Promise<T> {
+/**
+ * TWO ADDRESSES FOR ONE API (2.4.3, Loverank 15 Nov). Some providers block
+ * `api.themoviedb.org` (Jio, in India, is the known case): every TMDB request
+ * fails, search shows TheTVDB alone, and a film only TMDB knows is "No
+ * matches". TMDB serves the same API at `api.tmdb.org` for exactly this. A
+ * network failure on one tries the other once, and the one that answered is
+ * remembered so the next launch does not wait on the blocked one first.
+ */
+const TMDB_HOSTS = ['api.themoviedb.org', 'api.tmdb.org'] as const;
+const TMDB_HOST_KEY = 'tmdbHost';
+let tmdbHost: string | null = null;
+
+function currentTmdbHost(): string {
+  if (tmdbHost == null) {
+    const stored = getMeta(TMDB_HOST_KEY);
+    tmdbHost = stored && (TMDB_HOSTS as readonly string[]).includes(stored) ? stored : TMDB_HOSTS[0];
+  }
+  return tmdbHost;
+}
+
+async function tmdbFetch(host: string, path: string): Promise<Response> {
   // a stuck request must never hang the whole import — abort after 15s so
   // pool() records it as a (retryable) miss and moves on
-  //
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 15000);
+  try {
+    return await fetch(`https://${host}/3${path}`, {
+      headers: { Authorization: `Bearer ${activeTmdbToken()}` },
+      signal: ctrl.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function tmdb<T = Record<string, unknown>>(path: string): Promise<T> {
   // AND THE 15s IS NOT ENOUGH ON ITS OWN. `pool` runs ten of these at a time
   // and swallows each failure, so an unreachable TMDB costs a 500-show library
   // twelve minutes of timeouts before the import gives up — see
   // `net-circuit.ts`. The breaker is asked BEFORE the request, so the four
   // hundredth call can act on what the first ten learned.
   netGuard();
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 15000);
+  const host = currentTmdbHost();
+  let res: Response;
   try {
-    const res = await fetch(`https://api.themoviedb.org/3${path}`, {
-      headers: { Authorization: `Bearer ${activeTmdbToken()}` },
-      signal: ctrl.signal,
-    });
-    // A RESPONSE, whatever its status. A 404 says the server is alive and the
-    // show is not there; counting that as a network failure would let a
-    // library of obscure titles convince the app it is offline.
-    netReachable();
-    if (!res.ok) throw new Error(`TMDB ${res.status}`);
-    return (await res.json()) as T;
+    // BLOCKED LOOKS LIKE EITHER no connection at all, or a provider's own
+    // page instead of TMDB: TMDB answers in JSON even when it says no.
+    let blocked = false;
+    try {
+      res = await tmdbFetch(host, path);
+      blocked = !(res.headers.get('content-type') ?? '').includes('json');
+    } catch (err) {
+      if (!isNetworkError(err)) throw err;
+      blocked = true;
+      res = undefined as unknown as Response;
+    }
+    if (blocked) {
+      const other = TMDB_HOSTS.find((h) => h !== host)!;
+      const alt = await tmdbFetch(other, path);
+      if ((alt.headers.get('content-type') ?? '').includes('json')) {
+        tmdbHost = other;
+        setMeta(TMDB_HOST_KEY, other);
+      }
+      res = alt;
+    }
   } catch (err) {
     if (isNetworkError(err)) netUnreachable();
     throw err;
-  } finally {
-    clearTimeout(timer);
   }
+  // A RESPONSE, whatever its status. A 404 says the server is alive and the
+  // show is not there; counting that as a network failure would let a
+  // library of obscure titles convince the app it is offline.
+  netReachable();
+  if (!res.ok) throw new Error(`TMDB ${res.status}`);
+  return (await res.json()) as T;
 }
 
 /**
