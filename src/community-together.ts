@@ -390,6 +390,17 @@ export function forgetTogether(listId: string): void {
   emit();
 }
 
+/** Renamed on this phone: the band, the strip and the picker read the new name at once. */
+export function noteSharedRenamed(listId: string, name: string): void {
+  writeIndex(readIndex().map((r) => (r.id === listId ? { ...r, name } : r)));
+  const details = readDetails();
+  if (details[listId]) {
+    details[listId] = { ...details[listId], name };
+    writeDetails(details);
+  }
+  emit();
+}
+
 /** One show of a list answered 404/400: that entry only, the list's other shows keep going. */
 function forgetTogetherItem(listId: string, itemId: string): void {
   writeShows(readShows().filter((e) => !(e.listId === listId && e.itemId === itemId)));

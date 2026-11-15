@@ -39,6 +39,7 @@ import { communityErrorText } from '@/community-error-text';
 import {
   cachedTogether,
   forgetTogether,
+  noteSharedRenamed,
   noteTogetherDetail,
   onTogetherChange,
   setTogetherMarkTogether,
@@ -693,7 +694,10 @@ export default function SharedListScreen() {
           if (!name) return false;
           setRenaming(false);
           renameSharedList(String(id), name)
-            .then(load)
+            .then(() => {
+              noteSharedRenamed(String(id), name);
+              return load();
+            })
             .catch((e: unknown) => Alert.alert(t('shared.title'), communityErrorText(e)));
           return true;
         }}

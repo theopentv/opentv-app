@@ -64,6 +64,7 @@ import {
   cachedSharedIndex,
   cachedTogether,
   forgetTogether,
+  noteSharedRenamed,
   noteTogetherIndex,
   publishPositions,
   setTracking,
@@ -135,6 +136,14 @@ it('a list that answered 404 leaves the cached index too, so the band and the pi
   noteTogetherIndex([row('G', { refs: [{ id: 'g1', source: 'tvdb', key: '1' }] }), row('K', { tracking: null })]);
   forgetTogether('G');
   expect(cachedSharedIndex().map((r) => r.id)).toEqual(['K']);
+});
+
+it('a rename shows at once in the cached index and the cached detail', () => {
+  noteTogetherIndex([row('R', { tracking: null })]);
+  meta.communityTogetherDetails = JSON.stringify({ R: { id: 'R', name: 'R', members: [], items: [] } });
+  noteSharedRenamed('R', 'Sunday nights');
+  expect(cachedSharedIndex()[0].name).toBe('Sunday nights');
+  expect(cachedTogether('R')?.name).toBe('Sunday nights');
 });
 
 it('turning it off forgets that list at once — entries, stamps, cached positions — and no other', async () => {
