@@ -2990,7 +2990,7 @@
       "imports": "Imports find more of your films: short titles like “Life”, festival years, and films known by another name, like Nausicaä"
     },
     "v243": {
-      "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Say yes in your Profile by 1 December",
+      "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Say yes in your Profile",
       "offers": "Choose whether OpenTV may tell you about offers, in Notifications"
     }
   },
@@ -4056,7 +4056,7 @@
   },
   "freeMonthOptIn": {
     "cardTitle": "Black Friday: Plus free until 1 January",
-    "cardBody": "No card, and nothing renews. Every Plus feature until 1 January, Cloud Backup included, then it simply ends. Take it by the end of 1 December.",
+    "cardBody": "No card, and nothing renews. Every Plus feature until 1 January, Cloud Backup included, then it simply ends.",
     "cardAccount": "It needs an account: sign in with Apple, Google or email. Everything else in OpenTV works without one.",
     "cardCta": "Try it free",
     "claimFailed": "Could not reach OpenTV. Your free month will be claimed the next time you open the app.",
@@ -4068,12 +4068,12 @@
     "endedAnnual": "Annual plan, {{price}} a year",
     "endedMonthly": "Monthly plan, {{price}} a month",
     "soonTitle": "Black Friday: a free month of Plus",
-    "soonBody": "Say yes by the end of 1 December, and every Plus feature is yours from 1 December to 1 January, Cloud Backup included. No card, and nothing renews.",
+    "soonBody": "Say yes now, and every Plus feature is yours from 1 December to 1 January, Cloud Backup included. No card, and nothing renews.",
     "soonCta": "Count me in",
     "countedTitle": "You're in",
     "countedBody": "Your free month of Plus starts on 1 December and runs until 1 January.",
     "soonPlusTitle": "Black Friday: a free month on top of your Plus",
-    "soonPlusBody": "Say yes by the end of 1 December and we add a month on top of your Plus. No card, and nothing changes on your plan.",
+    "soonPlusBody": "Say yes now and we add a month on top of your Plus on 1 December. No card, and nothing changes on your plan.",
     "countedPlusBody": "A free month goes on top of your Plus on 1 December.",
     "openPlusTitle": "A free month on top of your Plus",
     "openPlusBody": "No card, and your plan stays as it is: your next renewal simply moves a month later.",
@@ -4081,8 +4081,8 @@
     "storeAddedBody": "Your Plus now renews a month later. Nothing else changes.",
     "signInLedeSoon": "Sign in to save your free month of Plus. It runs from 1 December to 1 January. No card, nothing renews.",
     "signInLede": "Sign in to start your free month of Plus. No card, nothing renews.",
-    "pushOpen": "Black Friday at OpenTV: a free month of Plus, 1 December to 1 January. No card, nothing renews. Say yes in your Profile before the end of 1 December.",
-    "pushLast": "Last day: take your free month of Plus in your Profile today. It runs until 1 January, with no card and nothing to cancel."
+    "pushOpen": "Black Friday at OpenTV: a free month of Plus, 1 December to 1 January. No card, nothing renews. Say yes in your Profile.",
+    "pushLast": "From today, Plus is free until 1 January. Take your month in your Profile: no card, nothing to cancel."
   },
   "everythingSection": {
     "profileSwitchSub": "Your own profile only, never published."

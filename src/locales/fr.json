@@ -2990,7 +2990,7 @@
       "imports": "Les imports trouvent plus de tes films : titres courts comme « Life », années de festival et films connus sous un autre nom, comme Nausicaä"
     },
     "v243": {
-      "blackFriday": "Black Friday : un mois de Plus offert, du 1er décembre au 1er janvier. Dites oui depuis votre profil avant le 1er décembre",
+      "blackFriday": "Black Friday : un mois de Plus offert, du 1er décembre au 1er janvier. Dites oui depuis votre profil",
       "offers": "Choisissez dans Notifications si OpenTV peut vous parler de ses offres"
     }
   },
@@ -4056,7 +4056,7 @@
   },
   "freeMonthOptIn": {
     "cardTitle": "Black Friday : Plus offert jusqu'au 1er janvier",
-    "cardBody": "Sans carte, rien ne se renouvelle. Toutes les fonctions Plus jusqu'au 1er janvier, sauvegarde dans le cloud comprise, puis cela s'arrête simplement. À prendre avant la fin du 1er décembre.",
+    "cardBody": "Sans carte, rien ne se renouvelle. Toutes les fonctions Plus jusqu'au 1er janvier, sauvegarde dans le cloud comprise, puis cela s'arrête simplement.",
     "cardAccount": "Il faut un compte : connectez-vous avec Apple, Google ou une adresse e-mail. Tout le reste d'OpenTV fonctionne sans.",
     "cardCta": "Essayer gratuitement",
     "claimFailed": "Impossible de joindre OpenTV. Votre mois gratuit sera activé à la prochaine ouverture de l'app.",
@@ -4068,12 +4068,12 @@
     "endedAnnual": "Formule annuelle, {{price}} par an",
     "endedMonthly": "Formule mensuelle, {{price}} par mois",
     "soonTitle": "Black Friday : un mois de Plus offert",
-    "soonBody": "Dites oui avant la fin du 1er décembre, et toutes les fonctions Plus sont à vous du 1er décembre au 1er janvier, sauvegarde dans le cloud comprise. Sans carte, rien ne se renouvelle.",
+    "soonBody": "Dites oui maintenant, et toutes les fonctions Plus sont à vous du 1er décembre au 1er janvier, sauvegarde dans le cloud comprise. Sans carte, rien ne se renouvelle.",
     "soonCta": "Je m'inscris",
     "countedTitle": "C'est noté",
     "countedBody": "Votre mois de Plus offert commence le 1er décembre et dure jusqu'au 1er janvier.",
     "soonPlusTitle": "Black Friday : un mois offert en plus de votre Plus",
-    "soonPlusBody": "Dites oui avant la fin du 1er décembre et nous ajoutons un mois à votre Plus. Sans carte, et rien ne change dans votre formule.",
+    "soonPlusBody": "Dites oui maintenant et le 1er décembre nous ajoutons un mois à votre Plus. Sans carte, et rien ne change dans votre formule.",
     "countedPlusBody": "Un mois offert s'ajoutera à votre Plus le 1er décembre.",
     "openPlusTitle": "Un mois offert en plus de votre Plus",
     "openPlusBody": "Sans carte, et votre formule ne change pas : votre prochain renouvellement est simplement repoussé d'un mois.",
@@ -4081,8 +4081,8 @@
     "storeAddedBody": "Votre Plus se renouvelle désormais un mois plus tard. Rien d'autre ne change.",
     "signInLedeSoon": "Connectez-vous pour garder votre mois de Plus offert. Il dure du 1er décembre au 1er janvier. Sans carte, rien ne se renouvelle.",
     "signInLede": "Connectez-vous pour commencer votre mois de Plus offert. Sans carte, rien ne se renouvelle.",
-    "pushOpen": "Black Friday chez OpenTV : un mois de Plus offert, du 1er décembre au 1er janvier. Sans carte, rien ne se renouvelle. Dites oui depuis votre profil avant la fin du 1er décembre.",
-    "pushLast": "Dernier jour : prenez aujourd'hui votre mois de Plus offert depuis votre profil. Il dure jusqu'au 1er janvier, sans carte et sans rien à résilier."
+    "pushOpen": "Black Friday chez OpenTV : un mois de Plus offert, du 1er décembre au 1er janvier. Sans carte, rien ne se renouvelle. Dites oui depuis votre profil.",
+    "pushLast": "Dès aujourd'hui, Plus est offert jusqu'au 1er janvier. Prenez votre mois depuis votre profil : sans carte, rien à résilier."
   },
   "everythingSection": {
     "profileSwitchSub": "Votre profil uniquement, jamais publié."

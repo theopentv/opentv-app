@@ -30,7 +30,6 @@ import {
   freeMonthInviteDue,
   freeMonthIsSoon,
   freeMonthReminders,
-  freeMonthWindowClosed,
   FREE_MONTH_PROMOS,
   offersAllowed,
   freeMonthStillWaiting,
@@ -92,7 +91,6 @@ export function freeMonthInviteShown(): boolean {
     customServer: isCustomServer(),
     declined: getMeta(DECLINED_KEY) === 'no',
     soon: freeMonthIsSoon(Date.now()),
-    closed: freeMonthWindowClosed(Date.now()),
   });
 }
 

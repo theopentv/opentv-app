@@ -2990,7 +2990,7 @@
       "imports": "Importe finden mehr deiner Filme: kurze Titel wie „Life“, Festivaljahre und Filme mit anderem Namen, wie Nausicaä"
     },
     "v243": {
-      "blackFriday": "Black Friday: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Sag bis 1. Dezember in deinem Profil zu",
+      "blackFriday": "Black Friday: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Sag in deinem Profil zu",
       "offers": "Wähle unter Mitteilungen, ob OpenTV dich über Angebote informieren darf"
     }
   },
@@ -4056,7 +4056,7 @@
   },
   "freeMonthOptIn": {
     "cardTitle": "Black Friday: Plus gratis bis 1. Januar",
-    "cardBody": "Keine Karte, nichts verlängert sich. Alle Plus-Funktionen bis 1. Januar, Cloud-Backup inklusive, dann endet es einfach. Hol es dir bis Ende 1. Dezember.",
+    "cardBody": "Keine Karte, nichts verlängert sich. Alle Plus-Funktionen bis 1. Januar, Cloud-Backup inklusive, dann endet es einfach.",
     "cardAccount": "Dafür brauchst du ein Konto: Melde dich mit Apple, Google oder E-Mail an. Alles andere in OpenTV funktioniert auch ohne.",
     "cardCta": "Gratis testen",
     "claimFailed": "OpenTV ist gerade nicht erreichbar. Dein Gratismonat wird beim nächsten Öffnen der App aktiviert.",
@@ -4068,12 +4068,12 @@
     "endedAnnual": "Jahresabo, {{price}} pro Jahr",
     "endedMonthly": "Monatsabo, {{price}} pro Monat",
     "soonTitle": "Black Friday: ein Gratismonat Plus",
-    "soonBody": "Sag bis Ende 1. Dezember zu, und alle Plus-Funktionen gehören dir vom 1. Dezember bis 1. Januar, Cloud-Backup inklusive. Keine Karte, nichts verlängert sich.",
+    "soonBody": "Sag jetzt zu, und alle Plus-Funktionen gehören dir vom 1. Dezember bis 1. Januar, Cloud-Backup inklusive. Keine Karte, nichts verlängert sich.",
     "soonCta": "Ich bin dabei",
     "countedTitle": "Du bist dabei",
     "countedBody": "Dein Gratismonat Plus beginnt am 1. Dezember und läuft bis 1. Januar.",
     "soonPlusTitle": "Black Friday: ein Gratismonat zusätzlich zu deinem Plus",
-    "soonPlusBody": "Sag bis Ende 1. Dezember zu, und wir legen einen Monat auf dein Plus drauf. Keine Karte, an deinem Abo ändert sich nichts.",
+    "soonPlusBody": "Sag jetzt zu, und am 1. Dezember legen wir einen Monat auf dein Plus drauf. Keine Karte, an deinem Abo ändert sich nichts.",
     "countedPlusBody": "Am 1. Dezember kommt ein Gratismonat zu deinem Plus dazu.",
     "openPlusTitle": "Ein Gratismonat zu deinem Plus",
     "openPlusBody": "Keine Karte, dein Tarif bleibt: Deine nächste Verlängerung rückt einfach einen Monat nach hinten.",
@@ -4081,8 +4081,8 @@
     "storeAddedBody": "Dein Plus verlängert sich jetzt einen Monat später. Sonst ändert sich nichts.",
     "signInLedeSoon": "Melde dich an, um deinen Gratismonat Plus zu sichern. Er läuft vom 1. Dezember bis 1. Januar. Keine Karte, nichts verlängert sich.",
     "signInLede": "Melde dich an, um deinen Gratismonat Plus zu starten. Keine Karte, nichts verlängert sich.",
-    "pushOpen": "Black Friday bei OpenTV: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Keine Karte, nichts verlängert sich. Sag bis Ende 1. Dezember in deinem Profil zu.",
-    "pushLast": "Letzter Tag: Hol dir heute in deinem Profil deinen Gratismonat Plus. Er läuft bis 1. Januar, ohne Karte und ohne Kündigen."
+    "pushOpen": "Black Friday bei OpenTV: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Keine Karte, nichts verlängert sich. Sag in deinem Profil zu.",
+    "pushLast": "Ab heute ist Plus bis 1. Januar gratis. Hol dir deinen Monat in deinem Profil: keine Karte, nichts zu kündigen."
   },
   "everythingSection": {
     "profileSwitchSub": "Nur in deinem eigenen Profil, wird nie veröffentlicht."

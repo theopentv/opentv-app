@@ -3210,7 +3210,7 @@
       "imports": "Import znajduje więcej twoich filmów: krótkie tytuły jak „Life”, lata festiwali i filmy znane pod inną nazwą, jak Nausicaä"
     },
     "v243": {
-      "blackFriday": "Black Friday: darmowy miesiąc Plus, od 1 grudnia do 1 stycznia. Zapisz się w swoim profilu do 1 grudnia",
+      "blackFriday": "Black Friday: darmowy miesiąc Plus, od 1 grudnia do 1 stycznia. Zapisz się w swoim profilu",
       "offers": "Wybierz w Powiadomieniach, czy OpenTV może informować Cię o ofertach"
     }
   },
@@ -4364,7 +4364,7 @@
   },
   "freeMonthOptIn": {
     "cardTitle": "Black Friday: Plus za darmo do 1 stycznia",
-    "cardBody": "Bez karty i bez odnowień. Wszystkie funkcje Plus do 1 stycznia, łącznie z kopią w chmurze, potem po prostu się kończy. Odbierz do końca 1 grudnia.",
+    "cardBody": "Bez karty i bez odnowień. Wszystkie funkcje Plus do 1 stycznia, łącznie z kopią w chmurze, potem po prostu się kończy.",
     "cardAccount": "Potrzebne jest konto: zaloguj się przez Apple, Google lub e-mail. Cała reszta OpenTV działa bez niego.",
     "cardCta": "Wypróbuj za darmo",
     "claimFailed": "Nie udało się połączyć z OpenTV. Darmowy miesiąc zostanie aktywowany przy następnym otwarciu aplikacji.",
@@ -4376,12 +4376,12 @@
     "endedAnnual": "Plan roczny, {{price}} za rok",
     "endedMonthly": "Plan miesięczny, {{price}} za miesiąc",
     "soonTitle": "Black Friday: darmowy miesiąc Plus",
-    "soonBody": "Zapisz się do końca 1 grudnia, a wszystkie funkcje Plus będą Twoje od 1 grudnia do 1 stycznia, łącznie z kopią w chmurze. Bez karty i bez odnowień.",
+    "soonBody": "Zapisz się teraz, a wszystkie funkcje Plus będą Twoje od 1 grudnia do 1 stycznia, łącznie z kopią w chmurze. Bez karty i bez odnowień.",
     "soonCta": "Wchodzę w to",
     "countedTitle": "Jesteś na liście",
     "countedBody": "Twój darmowy miesiąc Plus zaczyna się 1 grudnia i trwa do 1 stycznia.",
     "soonPlusTitle": "Black Friday: darmowy miesiąc dodatkowo do Twojego Plus",
-    "soonPlusBody": "Zapisz się do końca 1 grudnia, a dodamy miesiąc do Twojego Plus. Bez karty, a Twój plan się nie zmienia.",
+    "soonPlusBody": "Zapisz się teraz, a 1 grudnia dodamy miesiąc do Twojego Plus. Bez karty, a Twój plan się nie zmienia.",
     "countedPlusBody": "1 grudnia do Twojego Plus dojdzie darmowy miesiąc.",
     "openPlusTitle": "Darmowy miesiąc do Twojego Plus",
     "openPlusBody": "Bez karty, a Twój plan się nie zmieni: następne odnowienie przesunie się o miesiąc.",
@@ -4389,8 +4389,8 @@
     "storeAddedBody": "Twój Plus odnowi się teraz miesiąc później. Nic więcej się nie zmienia.",
     "signInLedeSoon": "Zaloguj się, aby zachować darmowy miesiąc Plus. Trwa od 1 grudnia do 1 stycznia. Bez karty i bez odnowień.",
     "signInLede": "Zaloguj się, aby zacząć darmowy miesiąc Plus. Bez karty, nic się nie odnawia.",
-    "pushOpen": "Black Friday w OpenTV: darmowy miesiąc Plus, od 1 grudnia do 1 stycznia. Bez karty i bez odnowień. Zapisz się w swoim profilu do końca 1 grudnia.",
-    "pushLast": "Ostatni dzień: odbierz dziś darmowy miesiąc Plus w swoim profilu. Trwa do 1 stycznia, bez karty i bez anulowania."
+    "pushOpen": "Black Friday w OpenTV: darmowy miesiąc Plus, od 1 grudnia do 1 stycznia. Bez karty i bez odnowień. Zapisz się w swoim profilu.",
+    "pushLast": "Od dziś Plus jest za darmo do 1 stycznia. Odbierz swój miesiąc w profilu: bez karty i bez anulowania."
   },
   "everythingSection": {
     "profileSwitchSub": "Tylko na twoim profilu, nigdy nie jest publikowane."
