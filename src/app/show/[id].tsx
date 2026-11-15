@@ -46,6 +46,7 @@ import { currentLook } from '@/season';
 import { isPlus, plusUiVisible, requirePlus } from '@/plus';
 import { currentLocale, fmtDecimal, genreText, statusText, t } from '@/i18n';
 import { useRemoteChange } from '@/device-sync';
+import { SharedListsBand } from '@/components/poster-band';
 import { TogetherStrip } from '@/components/together-strip';
 import { intlTag } from '@/locale-resolve';
 
@@ -1024,6 +1025,8 @@ export default function ShowScreen() {
           onMomentumScrollEnd={(e) => { pageDrag.onMomentumScrollEnd(); onContentScrollSettled(e); }}
           scrollEventThrottle={16}
           bounces>
+          {/* IN YOUR SHARED LISTS (2.4.3): first on the About tab, before where to watch. */}
+          <SharedListsBand title={{ kind: 'show', tvdbId: show.tvdbId }} divider={<View style={styles.divider} />} />
           <View style={styles.rowBetween}>
             <Text style={styles.h2} accessibilityRole="header">{t('media.whereToWatch')}</Text>
           </View>

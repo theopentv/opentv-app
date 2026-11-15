@@ -40,6 +40,7 @@ import { runtimeLabel } from '@/duration';
 import { tapSelection } from '@/haptics';
 import type { CastMeta } from '@/metadata';
 import { movieMeta, type MovieMeta, type MovieProvider } from '@/movie-metadata';
+import { PosterBand, SharedListsBand } from '@/components/poster-band';
 import { franchiseRows, nextUp, progress, type Row } from '@/franchise';
 import { cachedFranchise, fetchFranchise, type Franchise } from '@/franchise-fetch';
 import { useMovieTvdbRevision } from '@/movie-tvdb-match';
@@ -1102,56 +1103,41 @@ export default function MovieScreen() {
               <>
                 {franRows.length >= 2 && (
                   <>
-                    <View style={styles.rowBetween}>
-                      <Text style={styles.h2}>{fran?.name || t('franchise.title')}</Text>
-                      <Text style={styles.caption2}>
-                        {t('franchise.progress', progress(franRows))}
-                      </Text>
-                    </View>
-                    <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false}
-                      contentContainerStyle={{ gap: 10, paddingHorizontal: space.lg, paddingTop: 10, paddingBottom: 4 }}>
-                      {franRows.map((r) => (
-                        <Pressable
-                          key={r.tmdbId}
-                          style={{ width: 92 }}
-                          accessibilityRole="button"
-                          accessibilityLabel={[r.title, r.unreleased ? t('franchise.soon') : r.release.slice(0, 4), r.watched ? t('a11y.watched') : null]
-                            .filter(Boolean)
-                            .join(', ')}
-                          onPress={() => {
+                    <PosterBand
+                      title={fran?.name || t('franchise.title')}
+                      caption={t('franchise.progress', progress(franRows))}
+                      cards={franRows.map((r) => {
+                        const year = r.unreleased ? t('franchise.soon') : r.release.slice(0, 4);
+                        return {
+                          key: String(r.tmdbId),
+                          title: r.title,
+                          poster: r.poster ?? null,
+                          sub: year,
+                          tick: r.watched,
+                          a11y: [r.title, year, r.watched ? t('a11y.watched') : null].filter(Boolean).join(', '),
+                          onPress: () => {
                             tapSelection();
                             /* A film the library never held opens as a preview by
                                its TMDB id, the way a search result does. The id
                                also keeps a held film from resolving by name alone. */
                             router.push(movieRoute(r.libraryName ?? r.title, { tmdbId: r.tmdbId, poster: r.poster, year: r.release }) as never);
-                          }}>
-                          <View>
-                            {r.poster ? (
-                              <Image source={{ uri: r.poster }} style={styles.franPoster} contentFit="cover" />
-                            ) : (
-                              <View style={[styles.franPoster, { borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.14)' }]} />
-                            )}
-                            {r.watched && (
-                              <View style={styles.franTick}>
-                                <Ionicons name="checkmark" size={13} color="#0B0B0D" />
-                              </View>
-                            )}
-                          </View>
-                          <Text style={styles.franName} numberOfLines={2}>{r.title}</Text>
-                          <Text style={styles.franYear}>
-                            {r.unreleased ? t('franchise.soon') : r.release.slice(0, 4)}
+                          },
+                        };
+                      })}
+                      footer={
+                        nextUp(franRows) && (
+                          <Text style={[styles.caption2, { paddingHorizontal: space.lg, paddingTop: 6 }]}>
+                            {t('franchise.nextUp', { name: nextUp(franRows)!.title })}
                           </Text>
-                        </Pressable>
-                      ))}
-                    </ScrollView>
-                    {nextUp(franRows) && (
-                      <Text style={[styles.caption2, { paddingHorizontal: space.lg, paddingTop: 6 }]}>
-                        {t('franchise.nextUp', { name: nextUp(franRows)!.title })}
-                      </Text>
-                    )}
+                        )
+                      }
+                    />
                     <View style={styles.divider} />
                   </>
                 )}
+
+                {/* IN YOUR SHARED LISTS (2.4.3): after the franchise, before where to watch. */}
+                <SharedListsBand title={{ kind: 'film', name: dbMovie?.name ?? name ?? '' }} divider={<View style={styles.divider} />} />
 
                 <View style={styles.rowBetween}>
                   <Text style={styles.h2} accessibilityRole="header">{t('media.whereToWatch')}</Text>
@@ -1485,20 +1471,6 @@ export default function MovieScreen() {
 
 const styles = StyleSheet.create({
   addedNote: { color: colors.faint, fontSize: 12.5, paddingHorizontal: space.lg, marginTop: -6, marginBottom: 6 },
-  franPoster: { width: 92, height: 138, borderRadius: 8, backgroundColor: colors.panel },
-  franTick: {
-    position: 'absolute',
-    right: 5,
-    top: 5,
-    width: 21,
-    height: 21,
-    borderRadius: 11,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  franName: { color: colors.text, fontSize: 11.5, fontWeight: '700', marginTop: 5 },
-  franYear: { color: colors.faint, fontSize: 10.5, marginTop: 1 },
   fixMatch: {
     flexDirection: 'row',
     alignItems: 'center',
