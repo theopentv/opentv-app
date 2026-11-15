@@ -386,6 +386,8 @@ export function forgetTogether(listId: string): void {
   const details = readDetails();
   delete details[listId];
   writeDetails(details);
+  // And from the cached index (2.4.3): the band, the picker and "· Plus" read it.
+  writeIndex(readIndex().filter((r) => r.id !== listId));
   emit();
 }
 

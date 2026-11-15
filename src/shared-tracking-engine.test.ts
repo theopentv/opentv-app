@@ -61,7 +61,15 @@ jest.mock('@/metadata', () => ({ showMeta: () => null }));
 // eslint-disable-next-line import/first
 import type { SharedListRow } from '@/community-shared-lists';
 // eslint-disable-next-line import/first
-import { cachedSharedIndex, cachedTogether, noteTogetherIndex, publishPositions, setTracking, startsPlus } from '@/community-together';
+import {
+  cachedSharedIndex,
+  cachedTogether,
+  forgetTogether,
+  noteTogetherIndex,
+  publishPositions,
+  setTracking,
+  startsPlus,
+} from '@/community-together';
 
 jest.useFakeTimers();
 
@@ -133,6 +141,12 @@ it('says Plus for a free owner of any shared list, not for a member or a Plus ow
   expect(startsPlus()).toBe(true);
   plus = true;
   expect(startsPlus()).toBe(false);
+});
+
+it('a list that answered 404 leaves the cached index too, so the band and the picker drop it', async () => {
+  noteTogetherIndex([row('G', { refs: [{ id: 'g1', source: 'tvdb', key: '1' }] }), row('K', { tracking: null })]);
+  forgetTogether('G');
+  expect(cachedSharedIndex().map((r) => r.id)).toEqual(['K']);
 });
 
 it('turning it off forgets that list at once — entries, stamps, cached positions — and no other', async () => {
