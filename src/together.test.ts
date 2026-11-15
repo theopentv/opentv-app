@@ -4,6 +4,7 @@ import {
   comparePositions,
   listsContaining,
   memberLabel,
+  startedAny,
   positionLabel,
   positionStamp,
   resolveTogetherShow,
@@ -272,5 +273,14 @@ describe('memberLabel (the shared list screen, 2.4.3)', () => {
   });
   it('two shows and no film: no label', () => {
     expect(memberLabel([show(), show()], jo, true)).toEqual({ kind: 'none' });
+  });
+});
+
+describe('startedAny (the "· Plus" label, 2.4.3)', () => {
+  it('a list I STARTED counts, one handed to me does not; is_owner only when the server says nothing', () => {
+    expect(startedAny([{ is_owner: true, started: false }])).toBe(false);
+    expect(startedAny([{ is_owner: false, started: true }])).toBe(true);
+    expect(startedAny([{ is_owner: true }])).toBe(true);
+    expect(startedAny([{ is_owner: false }])).toBe(false);
   });
 });

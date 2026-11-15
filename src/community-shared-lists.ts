@@ -50,6 +50,8 @@ export type SharedListRow = {
   show?: { target_source: 'tvdb'; target_key: string; title: string | null; poster: string | null } | null;
   /** Every item, oldest first (2.4.3). Absent on an older server. */
   refs?: SharedRef[];
+  /** Whether I STARTED it (`created_by`), which is what the free count counts. Absent on an older server. */
+  started?: boolean;
   /** MY "Show which episode I'm on" here: null = never answered, false = off, true = on. */
   tracking?: boolean | null;
 };

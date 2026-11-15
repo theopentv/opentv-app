@@ -20,6 +20,7 @@ import { communityErrorText } from '@/community-error-text';
 import { useJoined } from '@/community-session';
 import { addSharedItem, createSharedList, fetchSharedLists, type SharedListRow } from '@/community-shared-lists';
 import { cachedSharedIndex, noteTogetherIndex, useSharedListsWith } from '@/community-together';
+import { startedAny } from '@/together-pure';
 import { track } from '@/analytics';
 import { ApiError } from '@/api';
 import { isPlus, PLUS_AVAILABLE } from '@/plus';
@@ -150,8 +151,8 @@ export default function AddToListScreen() {
     }
     return true;
   };
-  // "· Plus" past the free one, as far as this phone can tell (`startsPlus`), from state React sets.
-  const newSharedPlus = !isPlus() && shared.some((r) => r.is_owner);
+  // "· Plus" past the free one, as far as this phone can tell (`startedAny`), from state React sets.
+  const newSharedPlus = !isPlus() && startedAny(shared);
 
   const sharedRow = (l: SharedListRow) => {
     const done = holds(l.id);

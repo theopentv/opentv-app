@@ -42,7 +42,6 @@ import {
 } from '@/community-shared-lists';
 import { furthestWatched, getMeta, getShowBrief, markWatchedMany, notifyRemoteChange, onLocalChange, onRemoteChange, setMeta, showWatchCount } from '@/db';
 import { showMeta } from '@/metadata';
-import { isPlus } from '@/plus';
 import {
   catchUpEpisodes,
   comparePositions,
@@ -77,7 +76,7 @@ const PUSH_AFTER_MS = 1200;
 
 /**
  * `title`/`poster`/`members` come from the index row, for the Profile block;
- * `owned` from its `is_owner`, for the "· Plus" labels (`startsPlus`).
+ * `owned` from its `is_owner`.
  */
 type Entry = {
   listId: string;
@@ -445,22 +444,6 @@ export async function setTracking(listId: string, on: boolean, from: 'prompt' | 
     writeDetails(details);
   }
   emit();
-}
-
-/**
- * Whether starting another one would be Plus, AS FAR AS THIS PHONE CAN TELL —
- * for the "· Plus" on the buttons only, never as a gate.
- *
- * THE FIRST ONE IS FREE, and the SERVER counts it: one a person
- * started, live or deleted after somebody joined it. The phone knows only the
- * live ones it has seen in an index, so a deleted one is missed and the label
- * reads plain; the server's `plus_required` still opens the paywall. A label
- * that is sometimes too quiet costs nothing; one that says Plus to somebody
- * whose first one is free would talk them out of it.
- */
-export function startsPlus(): boolean {
-  // One free shared list across both old kinds (2.4.3): any list I own counts.
-  return !isPlus() && readIndex().some((r) => r.is_owner);
 }
 
 // ── publishing my cursor ────────────────────────────────────────────────────

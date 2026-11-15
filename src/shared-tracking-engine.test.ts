@@ -8,7 +8,6 @@ const calls: { path: string; method: string; body?: unknown }[] = [];
 /** Per-path canned failures: `{ '/v1/…/position': ['tracking_off', 403] }`. */
 let failWith: Record<string, [string, number]> = {};
 let detailById: Record<string, unknown> = {};
-let plus = false;
 
 class FakeApiError extends Error {
   constructor(
@@ -30,7 +29,7 @@ jest.mock('@/api', () => ({
     return {};
   },
 }));
-jest.mock('@/plus', () => ({ PLUS_AVAILABLE: true, isPlus: () => plus }));
+jest.mock('@/plus', () => ({ PLUS_AVAILABLE: true, isPlus: () => false }));
 jest.mock('@/community-session', () => ({ getProfileId: () => 'p_me', getToken: async () => 't', isJoined: () => true }));
 jest.mock('@/community-shared-lists', () => ({
   fetchSharedLists: async () => [],
@@ -68,7 +67,6 @@ import {
   noteTogetherIndex,
   publishPositions,
   setTracking,
-  startsPlus,
 } from '@/community-together';
 
 jest.useFakeTimers();
@@ -94,7 +92,6 @@ beforeEach(() => {
   calls.length = 0;
   failWith = {};
   detailById = {};
-  plus = false;
 });
 
 it('publishes a show in an ordinary list I opted in to, straight from the index', async () => {
@@ -132,15 +129,6 @@ it('without refs (a server before 2.4.3) behaves as 2.4.2: a together is read, a
   await publishPositions();
   await publishPositions();
   expect(calls.map((c) => c.path)).toEqual(['detail:T', '/v1/shared-lists/T/items/it/position']);
-});
-
-it('says Plus for a free owner of any shared list, not for a member or a Plus owner', () => {
-  noteTogetherIndex([row('L', { tracking: null })]);
-  expect(startsPlus()).toBe(false);
-  noteTogetherIndex([row('L', { tracking: null, is_owner: true })]);
-  expect(startsPlus()).toBe(true);
-  plus = true;
-  expect(startsPlus()).toBe(false);
 });
 
 it('a list that answered 404 leaves the cached index too, so the band and the picker drop it', async () => {

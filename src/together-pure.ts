@@ -290,3 +290,14 @@ export function memberLabel(
   const counted = iTrack ? items.filter((i) => i.target_source !== 'tvdb') : items;
   return { kind: 'count', done: counted.filter((i) => i.watched_by.includes(member.id)).length, total: counted.length };
 }
+
+/**
+ * Whether starting another shared list would be Plus, AS FAR AS THIS PHONE CAN
+ * TELL — for the "· Plus" label only, never as a gate. The server counts the
+ * lists a person STARTED (`created_by`), so a list handed to me when its
+ * starter left does not use my free one. `started` says so; a server too old
+ * to send it leaves `is_owner`, the nearest thing. The caller adds `!isPlus`.
+ */
+export function startedAny(rows: readonly { is_owner: boolean; started?: boolean }[]): boolean {
+  return rows.some((r) => r.started ?? r.is_owner);
+}
