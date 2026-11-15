@@ -258,7 +258,7 @@
     "createList": "Liste erstellen",
     "kindJustMe": "Nur ich",
     "kindWithFriends": "Mit Freunden",
-    "kindHint": "Zu einer geteilten Liste können auch andere etwas hinzufügen. Wer den Code von dir bekommt, kann beitreten."
+    "kindHint": "Zu einer geteilten Liste können auch andere etwas hinzufügen. Wer den Code von dir bekommt, kann beitreten, und wer möchte, teilt, bei welcher Folge jeder Serie er ist."
   },
   "listAddRemove": {
     "searchPlaceholder": "Deine Serien und Filme durchsuchen",
@@ -1976,7 +1976,7 @@
       "lists": "Unbegrenzt veröffentlichte Listen und Favoriten",
       "badge": "Ein Supporter-Abzeichen auf deinem Profil",
       "profile": "Bau dein Profil aus Blöcken, die du selbst anordnest",
-      "shared": "Geteilte Listen starten – beitreten ist immer kostenlos",
+      "shared": "Mehr geteilte Listen starten – beitreten ist immer kostenlos",
       "filters": "Erweiterte Filter und gespeicherte Voreinstellungen",
       "heatmap": "Deine Heatmap und Zeitleiste",
       "pictures": "Bilder und GIFs in deinen Kommentaren",
@@ -2453,8 +2453,8 @@
     "startOne": "Geteilte Liste starten",
     "createAction": "Erstellen",
     "namePlaceholder": "Sonntagabende",
-    "newBlurb": "Eine Liste, die du mit jemandem zusammen baust. Ihr fügt beide etwas hinzu und könnt jeweils abhaken, was ihr gesehen habt.",
-    "newFootnote": "Alle, die du einlädst, können kostenlos beitreten – sie brauchen kein OpenTV Plus.",
+    "newBlurb": "Eine Liste, die du mit Freunden zusammen baust: Filme und Serien. Jeder hakt ab, was er gesehen hat, und wer es einschaltet, teilt, bei welcher Folge er ist.",
+    "newFootnote": "Deine erste geteilte Liste ist kostenlos, für bis zu 5 Personen. Alle, die du einlädst, treten kostenlos bei.",
     "plusSoon": "Weitere geteilte Listen nach deiner ersten kommen mit OpenTV Plus.",
     "emptyTitle": "Noch nichts geteilt",
     "emptyBody": "Starte eine Liste mit einem Freund oder füg einen Code ein, den dir jemand geschickt hat.",
@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "Beitritt fehlgeschlagen",
     "joinNoList": "Keine Liste mit diesem Code. Prüfe ihn und versuche es noch einmal.",
     "inviteLabel": "Einladungscode",
-    "inviteMessage": "Tritt meiner geteilten Liste „{{name}}“ auf OpenTV bei. Code: {{code}}",
+    "inviteMessage": "Tritt meiner geteilten Liste „{{name}}“ auf OpenTV bei – wir sehen, was jeder von uns geschaut hat. Code: {{code}}",
     "you": "Du",
     "memberProgress": "{{done}} von {{total}}",
     "addedBy": "Hinzugefügt von {{who}}",
@@ -3027,7 +3027,8 @@
     },
     "v243": {
       "blackFriday": "Black Friday: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Tippe, um zuzusagen",
-      "offers": "Wähle unter Mitteilungen, ob OpenTV dich über Angebote informieren darf"
+      "offers": "Wähle unter Mitteilungen, ob OpenTV dich über Angebote informieren darf",
+      "sharedTracking": "Geteilte Listen verfolgen jetzt Serien: Schalte „Zeigen, bei welcher Folge ich bin“ ein und sieh, wer vorne liegt. Gemeinsam schauen ist jetzt hier"
     }
   },
   "pickShows": {
@@ -3635,19 +3636,11 @@
     "joinPrivacy": "Im Live-Raum sehen die anderen deinen Nutzernamen und dein Bild, und nach dem Abend wird nichts aufbewahrt."
   },
   "together": {
-    "title": "Gemeinsam schauen",
-    "start": "Gemeinsam schauen",
-    "startPlus": "Gemeinsam schauen · Plus",
-    "pickStart": "Eine Serie gemeinsam schauen",
-    "pickStartPlus": "Eine Serie gemeinsam schauen · Plus",
+    "title": "Mit Freunden schauen",
     "markBoth": "Für uns beide abhaken",
     "markBothSub": "Wenn alle hier das einschalten, hakt das Öffnen der App die Folgen ab, die der am weitesten Vorne schon gesehen hat.",
     "markBothWaiting": "Für dich an. Es startet, sobald alle anderen es auch einschalten.",
     "markBothOn": "Für alle an. Folgen, die der am weitesten Vorne gesehen hat, werden auch in deinen Serien abgehakt.",
-    "plusSoon": "Mehr als eine Serie gemeinsam schauen kommt mit OpenTV Plus.",
-    "emptyBlurb": "Verfolge eine Serie mit Freunden — ihr seht jeweils, bei welcher Folge der andere ist.",
-    "inviteMessage": "Lass uns {{show}} zusammen auf OpenTV schauen – wir sehen jeweils, bei welcher Folge der andere ist. Code: {{code}}",
-    "inviteBody": "Schick den Code an die Person, mit der du schaust. Sie macht kostenlos mit und sieht, bei welcher Folge du bist.",
     "notStarted": "Nicht angefangen",
     "ahead": {
       "one": "{{name}} ist {{count}} Folge voraus",
@@ -3659,28 +3652,18 @@
     },
     "level": "Du und {{name}} seid bei derselben Folge",
     "labels": "{{name}} ist bei {{theirs}}, du bei {{mine}}",
-    "alone": "Noch niemand sonst – lade ein, mit wem du schaust.",
-    "rowWith": "Gemeinsam mit {{names}}",
     "addToMyShows": "Zu meinen Serien hinzufügen",
     "cantRead": "Dein Fortschritt in dieser Serie ist auf diesem Handy nicht lesbar.",
-    "privacy": "Wenn du eine Serie mit jemandem zusammen schaust, wird die weiteste Folge, die du davon gesehen hast, mit den Leuten geteilt, die du einlädst – sonst nichts.",
+    "privacy": "Wenn du in einer geteilten Liste „Zeigen, bei welcher Folge ich bin“ einschaltest, sehen die Leute darin die weiteste Folge, die du von jeder Serie darin gesehen hast – sonst nichts. Es ist aus, bis du es einschaltest.",
     "profileMembers": {
       "one": "{{count}} Mitglied",
       "other": "{{count}} Mitglieder"
     },
-    "profileSwitchSub": "Besucher sehen nie, mit wem du schaust.",
-    "askBody": "Starte eins und lade jemanden ein, oder tritt mit dem Code bei, den du bekommen hast.",
-    "haveCode": "Bei Freunden mitmachen",
-    "askStart": "Starten und Freunde einladen",
-    "askStartPlus": "Starten und Freunde einladen · Plus",
-    "addShow": "Serie hinzufügen",
-    "addShowTitle": "Serie zum gemeinsamen Schauen hinzufügen",
-    "addShowEmpty": "Noch keine Serien in deiner Bibliothek.",
-    "ownerPlus": "Jede Person hier bringt eine Serie gratis mit. Für mehr braucht {{name}} OpenTV Plus."
+    "profileSwitchSub": "Besucher sehen nie, mit wem du schaust."
   },
   "sharedLists": {
     "inviteTitle": "Lade zuerst jemanden ein",
-    "inviteBody": "Eine geteilte Liste ist geteilt, sobald jemand anderes dabei ist. Schick den Code – mitmachen ist kostenlos.",
+    "inviteBody": "Schick ihnen den Code. Beitreten ist kostenlos.",
     "inviteAction": "Freund einladen",
     "invite": "Einladen",
     "sectionTitle": "Mit Freunden geteilt",
@@ -3688,9 +3671,8 @@
       "one": "Geteilt · {{count}} Person",
       "other": "Geteilt · {{count}} Personen"
     },
-    "explain": "Erstelle eine Liste mit jemandem. Ihr fügt beide Titel hinzu und hakt jeder seine ab.",
-    "joinLink": "Du hast einen Code? Liste beitreten",
-    "togetherLink": "Eine Serie gemeinsam schauen ›"
+    "explain": "Filme und Serien mit Freunden. Sieh, wer was gesehen hat – und, wenn ihr wollt, wer vorne liegt.",
+    "joinLink": "Du hast einen Code? Liste beitreten"
   },
   "ratingBreakdown": {
     "title": "Community-Bewertungen",

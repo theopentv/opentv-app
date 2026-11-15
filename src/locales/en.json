@@ -258,7 +258,7 @@
     "createList": "Create list",
     "kindJustMe": "Just me",
     "kindWithFriends": "With friends",
-    "kindHint": "A shared list is one other people can add to. Anyone you give the code to joins it."
+    "kindHint": "A shared list is one other people can add to. Anyone you give the code to joins it, and anyone who wants can share which episode of each show they're on."
   },
   "listAddRemove": {
     "searchPlaceholder": "Search your shows and movies",
@@ -1976,7 +1976,7 @@
       "lists": "Unlimited published lists and favourites",
       "badge": "A supporter badge on your profile",
       "profile": "Build your profile out of blocks you arrange",
-      "shared": "Start shared lists — joining is always free",
+      "shared": "Start more shared lists — joining is always free",
       "filters": "Advanced filters and saved presets",
       "heatmap": "Your heatmap and timeline",
       "pictures": "Pictures and GIFs on your comments",
@@ -2453,8 +2453,8 @@
     "startOne": "Start a shared list",
     "createAction": "Create",
     "namePlaceholder": "Sunday nights",
-    "newBlurb": "A list you and a friend build together. You both add to it, and you can each tick things off as you watch them.",
-    "newFootnote": "Anyone you invite can join for free — they don't need OpenTV Plus.",
+    "newBlurb": "A list you and your friends build together: films and shows. You each tick off what you've seen, and anyone who turns it on shares which episode they're on.",
+    "newFootnote": "Your first shared list is free, up to 5 people. Anyone you invite joins free.",
     "plusSoon": "Shared lists beyond your first one are coming with OpenTV Plus.",
     "emptyTitle": "Nothing shared yet",
     "emptyBody": "Start a list with a friend, or paste a code somebody sent you.",
@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "Couldn't join",
     "joinNoList": "No list with that code. Check it and try again.",
     "inviteLabel": "Invite code",
-    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV. Code: {{code}}",
+    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV — we can see what each of us has watched. Code: {{code}}",
     "you": "You",
     "memberProgress": "{{done}} of {{total}}",
     "addedBy": "Added by {{who}}",
@@ -3027,7 +3027,8 @@
     },
     "v243": {
       "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Tap to say yes",
-      "offers": "Choose whether OpenTV may tell you about offers, in Notifications"
+      "offers": "Choose whether OpenTV may tell you about offers, in Notifications",
+      "sharedTracking": "Shared lists can track shows now: turn on \"Show which episode I'm on\" to see who's ahead. Watching together lives here now"
     }
   },
   "pickShows": {
@@ -3635,19 +3636,11 @@
     "joinPrivacy": "Being in a live room shows your handle and picture to the others in it, and nothing is kept after the night."
   },
   "together": {
-    "title": "Watching together",
-    "start": "Watch together",
-    "startPlus": "Watch together · Plus",
-    "pickStart": "Watch a show together",
-    "pickStartPlus": "Watch a show together · Plus",
+    "title": "Watching with friends",
     "markBoth": "Mark it for both of us",
     "markBothSub": "When everyone here turns this on, opening the app marks the episodes whoever is furthest ahead has watched.",
     "markBothWaiting": "On for you. It starts once everyone else turns it on too.",
     "markBothOn": "On for everyone. Episodes the one furthest ahead has watched are marked in your shows too.",
-    "plusSoon": "Watching more than one show together is coming with OpenTV Plus.",
-    "emptyBlurb": "Follow a show with friends — each of you sees which episode the other is on.",
-    "inviteMessage": "Let's watch {{show}} together on OpenTV — we'll each see which episode the other is on. Code: {{code}}",
-    "inviteBody": "Send the code to whoever you are watching with. They join for free and see which episode you are on.",
     "notStarted": "Not started",
     "ahead": {
       "one": "{{name}} is {{count}} episode ahead",
@@ -3659,28 +3652,18 @@
     },
     "level": "You and {{name}} are on the same episode",
     "labels": "{{name}} is on {{theirs}}, you're on {{mine}}",
-    "alone": "Nobody else yet — invite whoever you are watching with.",
-    "rowWith": "Watching together with {{names}}",
     "addToMyShows": "Add to my shows",
     "cantRead": "Can't read your progress in this show on this phone.",
-    "privacy": "If you watch a show together with someone, the furthest episode you have watched of that show is shared with the people you invite — nothing else.",
+    "privacy": "If you turn on \"Show which episode I'm on\" in a shared list, the people in it see the furthest episode you've watched of each show in it — nothing else. It's off until you turn it on.",
     "profileMembers": {
       "one": "{{count}} member",
       "other": "{{count}} members"
     },
-    "profileSwitchSub": "Visitors never see who you are watching with.",
-    "askBody": "Start one and invite a friend, or join with the code a friend sent you.",
-    "haveCode": "Join a friend's",
-    "askStart": "Start and invite friends",
-    "askStartPlus": "Start and invite friends · Plus",
-    "addShow": "Add a show",
-    "addShowTitle": "Add a show to watch together",
-    "addShowEmpty": "No shows in your library yet.",
-    "ownerPlus": "Each person here brings one free show. For more, {{name}} needs OpenTV Plus."
+    "profileSwitchSub": "Visitors never see who you are watching with."
   },
   "sharedLists": {
     "inviteTitle": "Invite someone first",
-    "inviteBody": "A shared list is shared once somebody else is in it. Send them the code — joining is free.",
+    "inviteBody": "Send them the code. Joining is free.",
     "inviteAction": "Invite a friend",
     "invite": "Invite",
     "sectionTitle": "Shared with friends",
@@ -3688,9 +3671,8 @@
       "one": "Shared · {{count}} person",
       "other": "Shared · {{count}} people"
     },
-    "explain": "Build a list with someone. You both add to it, you each tick it off.",
-    "joinLink": "Got a code? Join one",
-    "togetherLink": "Watch a show together ›"
+    "explain": "Films and shows with friends. See who's seen what, and, if you like, who's ahead.",
+    "joinLink": "Got a code? Join one"
   },
   "ratingBreakdown": {
     "title": "Community ratings",

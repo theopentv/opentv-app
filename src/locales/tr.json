@@ -258,7 +258,7 @@
     "createList": "Liste oluştur",
     "kindJustMe": "Sadece ben",
     "kindWithFriends": "Arkadaşlarla",
-    "kindHint": "Ortak liste, başkalarının da ekleme yapabildiği listedir. Kodu verdiğin herkes katılabilir."
+    "kindHint": "Ortak liste, başkalarının da ekleme yapabildiği listedir. Kodu verdiğin herkes katılabilir; isteyen her dizide hangi bölümde olduğunu da paylaşabilir."
   },
   "listAddRemove": {
     "searchPlaceholder": "Dizilerinde ve filmlerinde ara",
@@ -1976,7 +1976,7 @@
       "lists": "Sınırsız yayınlanan liste ve favori",
       "badge": "Profilinde destekçi rozeti",
       "profile": "Profilini kendi dizdiğin bloklardan kur",
-      "shared": "Ortak liste başlat; katılmak her zaman ücretsiz",
+      "shared": "Daha fazla ortak liste başlat; katılmak her zaman ücretsiz",
       "filters": "Gelişmiş filtreler ve kayıtlı ön ayarlar",
       "heatmap": "Isı haritan ve zaman çizelgen",
       "pictures": "Yorumlarında resim ve GIF",
@@ -2453,8 +2453,8 @@
     "startOne": "Ortak liste başlat",
     "createAction": "Oluştur",
     "namePlaceholder": "Pazar akşamları",
-    "newBlurb": "Bir arkadaşınla birlikte oluşturduğun bir liste. İkiniz de ekleyebilir, izledikçe işaretleyebilirsiniz.",
-    "newFootnote": "Davet ettiğin herkes ücretsiz katılabilir; OpenTV Plus'a ihtiyaçları yok.",
+    "newBlurb": "Arkadaşlarınla birlikte oluşturduğun bir liste: filmler ve diziler. Herkes izlediğini işaretler; açan kişi hangi bölümde olduğunu da paylaşır.",
+    "newFootnote": "İlk ortak listen ücretsiz, 5 kişiye kadar. Davet ettiğin herkes ücretsiz katılır.",
     "plusSoon": "İlkinden sonraki ortak listeler OpenTV Plus ile geliyor.",
     "emptyTitle": "Henüz ortak bir şey yok",
     "emptyBody": "Bir arkadaşınla liste başlat ya da sana gönderilen bir kodu yapıştır.",
@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "Katılınamadı",
     "joinNoList": "Bu koda sahip bir liste yok. Kontrol edip tekrar dene.",
     "inviteLabel": "Davet kodu",
-    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". Kod: {{code}}",
+    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". Hangimizin neyi izlediğini görürüz. Kod: {{code}}",
     "you": "Sen",
     "memberProgress": "{{done}} / {{total}}",
     "addedBy": "Ekleyen: {{who}}",
@@ -3027,7 +3027,8 @@
     },
     "v243": {
       "blackFriday": "Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Katılmak için dokun",
-      "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç"
+      "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç",
+      "sharedTracking": "Ortak listeler artık dizileri takip ediyor: kimin önde olduğunu görmek için “Hangi bölümde olduğumu göster”i aç. Birlikte izleme artık burada"
     }
   },
   "pickShows": {
@@ -3635,19 +3636,11 @@
     "joinPrivacy": "Canlı odadayken kullanıcı adın ve resmin odadaki diğerlerine görünür. Gece bitince hiçbir şey saklanmaz."
   },
   "together": {
-    "title": "Birlikte izleme",
-    "start": "Birlikte izle",
-    "startPlus": "Birlikte izle · Plus",
-    "pickStart": "Bir diziyi birlikte izle",
-    "pickStartPlus": "Bir diziyi birlikte izle · Plus",
+    "title": "Arkadaşlarla izleme",
     "markBoth": "İkimiz için işaretle",
     "markBothSub": "Buradaki herkes bunu açınca, uygulamayı açmak en öndekinin izlediği bölümleri işaretler.",
     "markBothWaiting": "Senin için açık. Diğer herkes de açınca başlar.",
     "markBothOn": "Herkes için açık. En öndekinin izlediği bölümler senin dizilerinde de işaretlenir.",
-    "plusSoon": "Birden fazla diziyi birlikte izlemek OpenTV Plus ile geliyor.",
-    "emptyBlurb": "Bir diziyi arkadaşlarınla takip et — her biriniz diğerinin hangi bölümde olduğunu görür.",
-    "inviteMessage": "OpenTV'de birlikte izleyelim: {{show}}. Birbirimizin hangi bölümde olduğunu görürüz. Kod: {{code}}",
-    "inviteBody": "Kodu birlikte izlediğin kişiye gönder. Ücretsiz katılır ve hangi bölümde olduğunu görür.",
     "notStarted": "Başlanmadı",
     "ahead": {
       "one": "{{name}} {{count}} bölüm önde",
@@ -3659,28 +3652,18 @@
     },
     "level": "{{name}} ile aynı bölümdesiniz",
     "labels": "{{name}}: {{theirs}} · Sen: {{mine}}",
-    "alone": "Henüz kimse yok. Birlikte izlediğin kişiyi davet et.",
-    "rowWith": "Birlikte izleniyor: {{names}}",
     "addToMyShows": "Dizilerime ekle",
     "cantRead": "Bu dizideki ilerlemen bu telefonda okunamıyor.",
-    "privacy": "Bir diziyi biriyle birlikte izlersen, o dizide izlediğin en ileri bölüm davet ettiğin kişilerle paylaşılır. Başka hiçbir şey paylaşılmaz.",
+    "privacy": "Bir ortak listede “Hangi bölümde olduğumu göster”i açarsan, listedekiler listedeki her dizide izlediğin en ileri bölümü görür. Başka hiçbir şey görmez. Sen açana kadar kapalıdır.",
     "profileMembers": {
       "one": "{{count}} kişi",
       "other": "{{count}} kişi"
     },
-    "profileSwitchSub": "Ziyaretçiler kiminle izlediğini asla görmez.",
-    "askBody": "Bir tane başlat ve bir arkadaşını davet et ya da arkadaşının gönderdiği kodla katıl.",
-    "haveCode": "Bir arkadaşa katıl",
-    "askStart": "Başlat ve arkadaşlarını davet et",
-    "askStartPlus": "Başlat ve arkadaşlarını davet et · Plus",
-    "addShow": "Dizi ekle",
-    "addShowTitle": "Birlikte izlemek için dizi ekle",
-    "addShowEmpty": "Kitaplığında henüz dizi yok.",
-    "ownerPlus": "Buradaki her kişi bir diziyi ücretsiz getirir. Daha fazlası için {{name}} OpenTV Plus'a ihtiyaç duyar."
+    "profileSwitchSub": "Ziyaretçiler kiminle izlediğini asla görmez."
   },
   "sharedLists": {
     "inviteTitle": "Önce birini davet et",
-    "inviteBody": "Listede başka biri olunca paylaşılmış olur. Kodu gönder, katılmak ücretsiz.",
+    "inviteBody": "Kodu gönder. Katılmak ücretsiz.",
     "inviteAction": "Bir arkadaşını davet et",
     "invite": "Davet et",
     "sectionTitle": "Arkadaşlarla paylaşılan",
@@ -3688,9 +3671,8 @@
       "one": "Paylaşılan · {{count}} kişi",
       "other": "Paylaşılan · {{count}} kişi"
     },
-    "explain": "Biriyle bir liste oluştur. İkiniz de başlık eklersiniz, herkes kendi izlediğini işaretler.",
-    "joinLink": "Kodun mu var? Bir listeye katıl",
-    "togetherLink": "Bir diziyi birlikte izle ›"
+    "explain": "Arkadaşlarla filmler ve diziler. Kimin neyi izlediğini ve istersen kimin önde olduğunu gör.",
+    "joinLink": "Kodun mu var? Bir listeye katıl"
   },
   "ratingBreakdown": {
     "title": "Topluluk puanları",

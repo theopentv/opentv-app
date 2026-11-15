@@ -258,7 +258,7 @@
     "createList": "Crear lista",
     "kindJustMe": "Solo yo",
     "kindWithFriends": "Con amigos",
-    "kindHint": "Una lista compartida es una lista a la que otros pueden añadir. Cualquiera a quien des el código se une."
+    "kindHint": "Una lista compartida es una lista a la que otros pueden añadir. Cualquiera a quien des el código se une, y quien quiera comparte en qué episodio de cada serie va."
   },
   "listAddRemove": {
     "searchPlaceholder": "Busca tus series y películas",
@@ -1976,7 +1976,7 @@
       "lists": "Listas y favoritos publicados sin límite",
       "badge": "Una insignia de apoyo en tu perfil",
       "profile": "Crea tu perfil con bloques que colocas tú",
-      "shared": "Crea listas compartidas: unirse siempre es gratis",
+      "shared": "Crea más listas compartidas: unirse siempre es gratis",
       "filters": "Filtros avanzados y ajustes guardados",
       "heatmap": "Tu mapa de calor y tu cronología",
       "pictures": "Imágenes y GIF en tus comentarios",
@@ -2453,8 +2453,8 @@
     "startOne": "Crear una lista compartida",
     "createAction": "Crear",
     "namePlaceholder": "Los domingos por la noche",
-    "newBlurb": "Una lista que construyes con alguien. Los dos añadís, y cada uno marca lo que ha visto.",
-    "newFootnote": "Quien invites entra gratis — no necesita OpenTV Plus.",
+    "newBlurb": "Una lista que construyes con tus amigos: películas y series. Cada uno marca lo que ha visto, y quien lo active comparte en qué episodio va.",
+    "newFootnote": "Tu primera lista compartida es gratis, hasta 5 personas. Quien invites entra gratis.",
     "plusSoon": "Las listas compartidas más allá de la primera llegan con OpenTV Plus.",
     "emptyTitle": "Nada compartido todavía",
     "emptyBody": "Empieza una lista con alguien, o pega un código que te hayan enviado.",
@@ -2467,7 +2467,7 @@
     "joinFailedTitle": "No se pudo entrar",
     "joinNoList": "No hay ninguna lista con ese código. Revísalo e inténtalo de nuevo.",
     "inviteLabel": "Código de invitación",
-    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV. Código: {{code}}",
+    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV: veremos lo que ha visto cada uno. Código: {{code}}",
     "you": "Tú",
     "memberProgress": "{{done}} de {{total}}",
     "addedBy": "Añadido por {{who}}",
@@ -3027,7 +3027,8 @@
     },
     "v243": {
       "blackFriday": "Black Friday: un mes gratis de Plus, del 1 de diciembre al 1 de enero. Toca para apuntarte",
-      "offers": "Elige en Notificaciones si OpenTV puede avisarte de ofertas"
+      "offers": "Elige en Notificaciones si OpenTV puede avisarte de ofertas",
+      "sharedTracking": "Las listas compartidas ya siguen series: activa «Mostrar en qué episodio voy» para ver quién va por delante. Ver juntos ahora está aquí"
     }
   },
   "pickShows": {
@@ -3635,19 +3636,11 @@
     "joinPrivacy": "Estar en una sala en directo muestra tu nombre de usuario y tu foto a quienes están en ella, y no se guarda nada después de esa noche."
   },
   "together": {
-    "title": "Ver juntos",
-    "start": "Ver juntos",
-    "startPlus": "Ver juntos · Plus",
-    "pickStart": "Ver una serie juntos",
-    "pickStartPlus": "Ver una serie juntos · Plus",
+    "title": "Viendo con amigos",
     "markBoth": "Marcarlo para los dos",
     "markBothSub": "Cuando todos aquí lo activan, al abrir la app se marcan los episodios que ha visto quien va más adelantado.",
     "markBothWaiting": "Activado para ti. Empieza cuando los demás también lo activen.",
     "markBothOn": "Activado para todos. Los episodios que ha visto quien va más adelantado también se marcan en tus series.",
-    "plusSoon": "Ver más de una serie juntos llega con OpenTV Plus.",
-    "emptyBlurb": "Sigue una serie con amigos — cada uno ve en qué episodio va el otro.",
-    "inviteMessage": "Veamos {{show}} juntos en OpenTV — cada uno verá en qué episodio va el otro. Código: {{code}}",
-    "inviteBody": "Envía el código a quien ve la serie contigo. Se une gratis y ve en qué episodio vas.",
     "notStarted": "Sin empezar",
     "ahead": {
       "one": "{{name}} va {{count}} episodio por delante",
@@ -3659,28 +3652,18 @@
     },
     "level": "{{name}} y tú vais por el mismo episodio",
     "labels": "{{name}} va por {{theirs}}, tú vas por {{mine}}",
-    "alone": "Aún no hay nadie más — invita a quien ve la serie contigo.",
-    "rowWith": "Viendo juntos con {{names}}",
     "addToMyShows": "Añadir a mis series",
     "cantRead": "No se puede leer tu progreso en esta serie en este teléfono.",
-    "privacy": "Si ves una serie junto con alguien, el episodio más avanzado que has visto de esa serie se comparte con las personas que invitas — nada más.",
+    "privacy": "Si activas «Mostrar en qué episodio voy» en una lista compartida, sus miembros ven el episodio más avanzado que has visto de cada serie de la lista — nada más. Está desactivado hasta que lo actives.",
     "profileMembers": {
       "one": "{{count}} miembro",
       "other": "{{count}} miembros"
     },
-    "profileSwitchSub": "Quien visite tu perfil nunca ve con quién lo ves.",
-    "askBody": "Empieza una e invita a un amigo, o únete con el código que te envió un amigo.",
-    "haveCode": "Unirme a un amigo",
-    "askStart": "Empezar e invitar amigos",
-    "askStartPlus": "Empezar e invitar amigos · Plus",
-    "addShow": "Añadir una serie",
-    "addShowTitle": "Añade una serie para ver juntos",
-    "addShowEmpty": "Aún no hay series en tu biblioteca.",
-    "ownerPlus": "Cada persona aquí aporta una serie gratis. Para añadir más, {{name}} necesita OpenTV Plus."
+    "profileSwitchSub": "Quien visite tu perfil nunca ve con quién lo ves."
   },
   "sharedLists": {
     "inviteTitle": "Primero invita a alguien",
-    "inviteBody": "Una lista compartida lo es de verdad cuando alguien más está dentro. Envíale el código — unirse es gratis.",
+    "inviteBody": "Envíales el código. Unirse es gratis.",
     "inviteAction": "Invitar a un amigo",
     "invite": "Invitar",
     "sectionTitle": "Compartidas con amigos",
@@ -3688,9 +3671,8 @@
       "one": "Compartida · {{count}} persona",
       "other": "Compartida · {{count}} personas"
     },
-    "explain": "Crea una lista con alguien. Los dos añadís títulos y cada uno marca los suyos.",
-    "joinLink": "¿Tienes un código? Únete a una lista",
-    "togetherLink": "Ver una serie juntos ›"
+    "explain": "Películas y series con amigos. Mira quién ha visto qué y, si queréis, quién va por delante.",
+    "joinLink": "¿Tienes un código? Únete a una lista"
   },
   "ratingBreakdown": {
     "title": "Valoraciones de la comunidad",

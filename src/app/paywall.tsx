@@ -131,7 +131,9 @@ const COMPARE: { key: Parameters<typeof t>[0]; free: string | null | true; plus:
    * THE NUMBER IS THE POINT, not a tick. Starting a shared list past the first
    * is the paid act; JOINING one is free at every tier, for ever. A row reading
    * "—/✓" would say the opposite of the design and put people off inviting the
-   * friends the feature exists for.
+   * friends the feature exists for. Since 2.4.3 it is the WHOLE rule: one free
+   * shared list across both old kinds (films, shows and tracking, up to 5
+   * people), more with Plus; no per-show limit any more.
    */
   { key: 'plus.compare.shared', free: '1', plus: '∞' },
   { key: 'plus.compare.pictures', free: null, plus: true },
