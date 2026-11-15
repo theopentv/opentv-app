@@ -38,6 +38,14 @@ jest.mock('@/community-shared-lists', () => ({
     if (!detailById[id]) throw new FakeApiError('not_found', 404);
     return detailById[id];
   },
+  createSharedList: async (name: string) => {
+    calls.push({ path: 'create', method: 'POST', body: { name } });
+    return { id: 'NEW', invite_code: 'ABCDE12345' };
+  },
+  addSharedItem: async (id: string, item: unknown) => {
+    calls.push({ path: `add:${id}`, method: 'POST', body: item });
+    return { added: true };
+  },
   setSharedTracking: async (id: string, on: boolean) => {
     calls.push({ path: `tracking:${id}`, method: 'PUT', body: { on } });
     return on;
@@ -68,6 +76,7 @@ import {
   noteTogetherIndex,
   publishPositions,
   setTracking,
+  watchTogether,
 } from '@/community-together';
 
 jest.useFakeTimers();
@@ -189,4 +198,31 @@ it('a tracking_off answer drops the whole list (the server says I am not in)', a
   await publishPositions();
   expect(JSON.parse(meta.communityTogetherShows)).toEqual([]);
   expect(positionPuts()).toHaveLength(1);
+});
+
+describe('Watch together (a show\'s ⋯, 16 Nov)', () => {
+  const show = { tvdbId: 1, title: 'Severance', poster: 'p' };
+  it('into a list that already holds the show: no add, my tracking turned ON (coming in this way is the consent)', async () => {
+    noteTogetherIndex([row('L', { tracking: null, refs: [{ id: 'i1', source: 'tvdb', key: '1' }] })]);
+    expect(await watchTogether('L', show)).toBe('L');
+    expect(calls.filter((c) => !c.path.startsWith('detail:'))).toEqual([{ path: 'tracking:L', method: 'PUT', body: { on: true } }]);
+    expect(cachedSharedIndex()[0].tracking).toBe(true);
+    const { track } = jest.requireMock('@/analytics') as { track: jest.Mock };
+    expect(track).toHaveBeenCalledWith('shared_tracking', { on: 1, from: 'watch_together' });
+  });
+  it('into a list without it: the show is added first, then tracking on', async () => {
+    noteTogetherIndex([row('L', { tracking: false, refs: [{ id: 'f', source: 'movie', key: 'Heat' }] })]);
+    await watchTogether('L', show);
+    expect(calls.filter((c) => !c.path.startsWith('detail:')).map((c) => c.path)).toEqual(['add:L', 'tracking:L']);
+    expect(calls[0].body).toEqual({ source: 'tvdb', key: '1', title: 'Severance', poster: 'p' });
+  });
+  it('a new list: named after the show, the show in it, my tracking on', async () => {
+    noteTogetherIndex([]);
+    expect(await watchTogether(null, show)).toBe('NEW');
+    expect(calls.filter((c) => !c.path.startsWith('detail:')).map((c) => [c.path, c.body])).toEqual([
+      ['create', { name: 'Severance' }],
+      ['add:NEW', { source: 'tvdb', key: '1', title: 'Severance', poster: 'p' }],
+      ['tracking:NEW', { on: true }],
+    ]);
+  });
 });

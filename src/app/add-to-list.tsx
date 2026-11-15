@@ -19,7 +19,7 @@ import { listsChanged } from '@/community-publish';
 import { communityErrorText } from '@/community-error-text';
 import { useJoined } from '@/community-session';
 import { addSharedItem, createSharedList, fetchSharedLists, type SharedListRow } from '@/community-shared-lists';
-import { cachedSharedIndex, noteTogetherIndex, useSharedListsWith } from '@/community-together';
+import { cachedSharedIndex, noteTogetherIndex, useSharedListsWith, watchTogether } from '@/community-together';
 import { startedAny } from '@/together-pure';
 import { track } from '@/analytics';
 import { ApiError } from '@/api';
@@ -29,9 +29,15 @@ import { colors, space, ls } from '@/theme';
 import { t } from '@/i18n';
 
 export default function AddToListScreen() {
-  const { type, id, name, shared: sharedParam } = useLocalSearchParams<{ type?: string; id?: string; name?: string; shared?: string }>();
+  const {
+    type,
+    id,
+    name,
+    shared: sharedParam,
+    together: togetherParam,
+  } = useLocalSearchParams<{ type?: string; id?: string; name?: string; shared?: string; together?: string }>();
   /** "Add to shared list" from a title's ⋯ (2.4.3): the shared lists only, as the whole screen. */
-  const sharedOnly = sharedParam === '1';
+  const sharedOnly = sharedParam === '1' || togetherParam === '1';
   const [, setTick] = useState(0);
   const [prompt, setPrompt] = useState(false);
   const refresh = () => setTick((n) => n + 1);
@@ -156,6 +162,34 @@ export default function AddToListScreen() {
   // "· Plus" past the free one, as far as this phone can tell (`startedAny`), from state React sets.
   const newSharedPlus = !plus && startedAny(shared);
 
+  /**
+   * "WATCH TOGETHER" (a show's ⋯, 16 Nov): the same picker, but a pick puts
+   * the show in that list AND turns my "Show which episode I'm on" on there,
+   * then opens the list. Creating names the list after the show and opens it
+   * on its invite card. Shows only.
+   */
+  const watching = togetherParam === '1' && item?.kind === 'show';
+  const goWatch = async (listId: string | null) => {
+    if (!item || item.kind !== 'show' || sending) return;
+    setSending(listId ?? 'new');
+    try {
+      const at = await watchTogether(listId, { tvdbId: item.tvdbId ?? 0, title: item.name, poster: item.poster });
+      if (listId == null) track('shared_create', { from: 'title' });
+      tapLight();
+      void reloadShared();
+      router.replace(`/shared/${encodeURIComponent(at)}`);
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'plus_required') {
+        if (PLUS_AVAILABLE) router.push('/paywall?from=shared_list');
+        else Alert.alert(t('shared.title'), t('shared.plusSoon'));
+      } else {
+        Alert.alert(t('shared.title'), communityErrorText(e));
+      }
+    } finally {
+      setSending(null);
+    }
+  };
+
   const sharedRow = (l: SharedListRow) => {
     const done = holds(l.id);
     return (
@@ -164,8 +198,9 @@ export default function AddToListScreen() {
         accessibilityState={{ checked: done }}
         key={l.id}
         style={styles.row}
-        disabled={done || sending != null}
-        onPress={() => addToShared(l)}>
+        // Watching together into a list that already holds it still turns tracking on.
+        disabled={(done && !watching) || sending != null}
+        onPress={() => (watching ? void goWatch(l.id) : addToShared(l))}>
         <Ionicons name="people-outline" size={17} color={colors.yellow} />
         <Text style={[styles.name, { flex: 1, marginLeft: 10 }]} numberOfLines={1}>
           {l.name}
@@ -185,10 +220,11 @@ export default function AddToListScreen() {
     return (
       <Screen>
         <NavHeader
-          title={t('shared.addToSharedTitle')}
+          title={watching ? t('shared.watchTitle') : t('shared.addToSharedTitle')}
           items={[{ type: 'button', label: t('common.done'), icon: { type: 'sfSymbol', name: 'checkmark' }, onPress: () => router.back() }]}
         />
         {item && <Text style={styles.subject} numberOfLines={1}>{item.name}</Text>}
+        {watching && <Text style={styles.hint}>{t('shared.watchHint')}</Text>}
         <FlatList
           data={shared}
           keyExtractor={(l) => l.id}
@@ -198,10 +234,16 @@ export default function AddToListScreen() {
               accessibilityRole="button"
               style={[styles.row, styles.newRow]}
               disabled={!item || sending != null}
-              onPress={() => setSharedPrompt(true)}>
+              onPress={() => (watching ? void goWatch(null) : setSharedPrompt(true))}>
               <Ionicons name="add" size={22} color={colors.yellow} />
               <Text style={[styles.name, { color: colors.yellow }]}>
-                {newSharedPlus ? t('shared.newSharedPlus') : t('shared.newShared')}
+                {watching
+                  ? newSharedPlus
+                    ? t('shared.watchCreatePlus')
+                    : t('shared.watchCreate')
+                  : newSharedPlus
+                    ? t('shared.newSharedPlus')
+                    : t('shared.newShared')}
               </Text>
               {sending === 'new' && <ActivityIndicator size="small" color={colors.yellow} />}
             </Pressable>
@@ -304,6 +346,7 @@ export default function AddToListScreen() {
 
 const styles = StyleSheet.create({
   subject: { color: colors.dim, fontSize: 14, paddingHorizontal: space.lg, paddingBottom: 8 },
+  hint: { color: colors.faint, fontSize: 13, paddingHorizontal: space.lg, paddingBottom: 8 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -2520,7 +2520,12 @@
     "trackOn": "Einschalten",
     "trackNotNow": "Nicht jetzt",
     "trackSub": "Nur die Leute in dieser Liste sehen es. Ausschalten löscht es.",
-    "trackNobodyElse": "Hier teilt noch niemand sonst seine Folge"
+    "trackNobodyElse": "Hier teilt noch niemand sonst seine Folge",
+    "watchMenu": "Gemeinsam schauen",
+    "watchTitle": "Gemeinsam schauen",
+    "watchCreate": "Eine geteilte Liste dafür erstellen",
+    "watchCreatePlus": "Eine geteilte Liste dafür erstellen · Plus",
+    "watchHint": "In dieser Liste teilst du, bei welcher Folge du bist."
   },
   "editLinks": {
     "note": "Bis zu {{count}} Links. Wähl einen Dienst und füg deine Seite ein.",
@@ -3028,7 +3033,7 @@
     "v243": {
       "blackFriday": "Black Friday: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Tippe, um zuzusagen",
       "offers": "Wähle unter Mitteilungen, ob OpenTV dich über Angebote informieren darf",
-      "sharedTracking": "Geteilte Listen verfolgen jetzt Serien: Schalte „Zeigen, bei welcher Folge ich bin“ ein und sieh, wer vorne liegt. Gemeinsam schauen ist jetzt hier"
+      "sharedTracking": "Gemeinsam schauen gehört jetzt zu den geteilten Listen: Wähl im ⋯ einer Serie eine Liste oder schalte in einer „Zeigen, bei welcher Folge ich bin“ ein und sieh, wer vorne liegt"
     }
   },
   "pickShows": {

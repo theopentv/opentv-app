@@ -2520,7 +2520,12 @@
     "trackOn": "Aç",
     "trackNotNow": "Şimdi değil",
     "trackSub": "Bunu yalnızca bu listedeki kişiler görür. Kapatırsan silinir.",
-    "trackNobodyElse": "Burada henüz başka kimse bölümünü paylaşmıyor"
+    "trackNobodyElse": "Burada henüz başka kimse bölümünü paylaşmıyor",
+    "watchMenu": "Birlikte izle",
+    "watchTitle": "Birlikte izle",
+    "watchCreate": "Bunun için ortak liste oluştur",
+    "watchCreatePlus": "Bunun için ortak liste oluştur · Plus",
+    "watchHint": "O listede hangi bölümde olduğunu paylaşacaksın."
   },
   "editLinks": {
     "note": "En fazla {{count}} bağlantı. Bir servis seç, sayfanı yapıştır.",
@@ -3028,7 +3033,7 @@
     "v243": {
       "blackFriday": "Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Katılmak için dokun",
       "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç",
-      "sharedTracking": "Ortak listeler artık dizileri takip ediyor: kimin önde olduğunu görmek için “Hangi bölümde olduğumu göster”i aç. Birlikte izleme artık burada"
+      "sharedTracking": "Birlikte izleme artık ortak listelerin parçası: bir dizinin ⋯ menüsünden bir liste seç ya da bir listede “Hangi bölümde olduğumu göster”i aç, kimin önde olduğunu gör"
     }
   },
   "pickShows": {

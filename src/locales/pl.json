@@ -2724,7 +2724,12 @@
     "trackOn": "Włącz",
     "trackNotNow": "Nie teraz",
     "trackSub": "Widzą to tylko osoby z tej listy. Wyłączenie to usuwa.",
-    "trackNobodyElse": "Nikt inny tutaj nie udostępnia jeszcze swojego odcinka"
+    "trackNobodyElse": "Nikt inny tutaj nie udostępnia jeszcze swojego odcinka",
+    "watchMenu": "Oglądaj razem",
+    "watchTitle": "Oglądaj razem",
+    "watchCreate": "Utwórz dla niego wspólną listę",
+    "watchCreatePlus": "Utwórz dla niego wspólną listę · Plus",
+    "watchHint": "W tej liście pokażesz, na którym odcinku jesteś."
   },
   "editLinks": {
     "note": "Maksymalnie {{count}} linków. Wybierz serwis, wklej swoją stronę.",
@@ -3250,7 +3255,7 @@
     "v243": {
       "blackFriday": "Black Friday: darmowy miesiąc Plus, od 1 grudnia do 1 stycznia. Dotknij, aby się zapisać",
       "offers": "Wybierz w Powiadomieniach, czy OpenTV może informować Cię o ofertach",
-      "sharedTracking": "Wspólne listy śledzą teraz seriale: włącz „Pokazuj, na którym odcinku jestem”, by zobaczyć, kto jest dalej. Wspólne oglądanie jest teraz tutaj"
+      "sharedTracking": "Wspólne oglądanie jest teraz częścią wspólnych list: wybierz listę z ⋯ serialu albo włącz w niej „Pokazuj, na którym odcinku jestem”, by zobaczyć, kto jest dalej"
     }
   },
   "pickShows": {

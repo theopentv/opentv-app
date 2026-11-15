@@ -2520,7 +2520,12 @@
     "trackOn": "Activer",
     "trackNotNow": "Pas maintenant",
     "trackSub": "Seuls les membres de cette liste le voient. Le désactiver le supprime.",
-    "trackNobodyElse": "Personne d'autre ici ne partage encore son épisode"
+    "trackNobodyElse": "Personne d'autre ici ne partage encore son épisode",
+    "watchMenu": "Regarder ensemble",
+    "watchTitle": "Regarder ensemble",
+    "watchCreate": "Créer une liste partagée pour elle",
+    "watchCreatePlus": "Créer une liste partagée pour elle · Plus",
+    "watchHint": "Dans cette liste, tu partageras l'épisode où tu en es."
   },
   "editLinks": {
     "note": "Jusqu'à {{count}} liens. Choisissez un service, collez votre page.",
@@ -3028,7 +3033,7 @@
     "v243": {
       "blackFriday": "Black Friday : un mois de Plus offert, du 1er décembre au 1er janvier. Touchez pour dire oui",
       "offers": "Choisissez dans Notifications si OpenTV peut vous parler de ses offres",
-      "sharedTracking": "Les listes partagées suivent les séries : activez « Montrer à quel épisode j'en suis » pour voir qui est en avance. Regarder ensemble se trouve désormais ici"
+      "sharedTracking": "Regarder ensemble fait désormais partie des listes partagées : choisissez une liste depuis le ⋯ d'une série, ou activez « Montrer à quel épisode j'en suis » dans l'une d'elles, pour voir qui est en avance"
     }
   },
   "pickShows": {

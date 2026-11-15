@@ -34,6 +34,8 @@ import { getProfileId, getToken, isJoined } from '@/community-session';
 import {
   fetchSharedList,
   fetchSharedLists,
+  addSharedItem,
+  createSharedList,
   setMarkTogether,
   setSharedTracking,
   type MarkTogether,
@@ -390,6 +392,32 @@ export function forgetTogether(listId: string): void {
   emit();
 }
 
+/**
+ * "WATCH TOGETHER" from a show's ⋯ (Mahmood, 16 Nov): put the show in one of
+ * my shared lists — or in a new one named after it (`listId` null) — and turn
+ * MY "Show which episode I'm on" ON there. Coming in this way IS the consent;
+ * "Add to shared list" never touches tracking, and somebody who joins by code
+ * still starts off and is asked. Returns the list's id. A `plus_required`
+ * from creating past the free one is the caller's paywall.
+ */
+export async function watchTogether(
+  listId: string | null,
+  show: { tvdbId: number; title: string; poster: string | null },
+): Promise<string> {
+  const id = listId ?? (await createSharedList(show.title)).id;
+  const row = readIndex().find((r) => r.id === id);
+  const holds = (row?.refs ?? []).some((ref) => {
+    if (ref.source !== 'tvdb') return false;
+    const k = Number(ref.key);
+    if (k === show.tvdbId) return true;
+    const r = resolve(k);
+    return r.kind === 'local' && r.id === show.tvdbId;
+  });
+  if (!holds) await addSharedItem(id, { source: 'tvdb', key: String(show.tvdbId), title: show.title, poster: show.poster });
+  await setTracking(id, true, 'watch_together');
+  return id;
+}
+
 /** Renamed on this phone: the band, the strip and the picker read the new name at once. */
 export function noteSharedRenamed(listId: string, name: string): void {
   writeIndex(readIndex().map((r) => (r.id === listId ? { ...r, name } : r)));
@@ -419,7 +447,7 @@ export function noteTogetherJoined(): void {
  * catch-up stamps and cached positions go at once, so nothing more is sent
  * and nothing of the others is shown. On re-reads the detail and publishes.
  */
-export async function setTracking(listId: string, on: boolean, from: 'prompt' | 'switch'): Promise<void> {
+export async function setTracking(listId: string, on: boolean, from: 'prompt' | 'switch' | 'watch_together'): Promise<void> {
   await setSharedTracking(listId, on);
   track('shared_tracking', { on: on ? 1 : 0, from });
   writeIndex(readIndex().map((r) => (r.id === listId ? { ...r, tracking: on } : r)));

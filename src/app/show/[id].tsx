@@ -785,11 +785,18 @@ export default function ShowScreen() {
         text: t('media.actions.addToList'),
         onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}`),
       },
-      // ADD TO SHARED LIST (2.4.3, was "Watch together"): pick one or
-      // more of my shared lists, or start one. Adding is never Plus; only
-      // "New shared list" in the picker can be. Joined members only.
+      // WATCH TOGETHER (back, 16 Nov) and ADD TO SHARED LIST (2.4.3). Both
+      // open the shared-lists picker; Watch together also turns my "Show
+      // which episode I'm on" on in the list picked — that is the consent.
+      // Adding never changes it. Adding is never Plus; only creating past
+      // the free one can be. Joined members only.
       ...(joined
         ? [
+            {
+              icon: 'tv-outline' as const,
+              text: t('shared.watchMenu'),
+              onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}&together=1`),
+            },
             {
               icon: 'people-outline' as const,
               text: t('shared.addToSharedMenu'),

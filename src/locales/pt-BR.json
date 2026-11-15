@@ -2520,7 +2520,12 @@
     "trackOn": "Ativar",
     "trackNotNow": "Agora não",
     "trackSub": "Só as pessoas desta lista veem. Desativar apaga.",
-    "trackNobodyElse": "Ninguém mais aqui compartilha o episódio ainda"
+    "trackNobodyElse": "Ninguém mais aqui compartilha o episódio ainda",
+    "watchMenu": "Assistir juntos",
+    "watchTitle": "Assistir juntos",
+    "watchCreate": "Criar uma lista compartilhada para ela",
+    "watchCreatePlus": "Criar uma lista compartilhada para ela · Plus",
+    "watchHint": "Nessa lista, você vai compartilhar em que episódio está."
   },
   "editLinks": {
     "note": "Até {{count}} links. Escolha um serviço e cole sua página.",
@@ -3028,7 +3033,7 @@
     "v243": {
       "blackFriday": "Black Friday: um mês de Plus grátis, de 1º de dezembro a 1º de janeiro. Toque para confirmar",
       "offers": "Escolha em Notificações se o OpenTV pode avisar você sobre ofertas",
-      "sharedTracking": "Listas compartilhadas agora acompanham séries: ative “Mostrar em que episódio estou” para ver quem está à frente. Assistindo juntos agora fica aqui"
+      "sharedTracking": "Assistir juntos agora faz parte das listas compartilhadas: escolha uma lista no ⋯ de uma série, ou ative “Mostrar em que episódio estou” em uma, para ver quem está à frente"
     }
   },
   "pickShows": {
