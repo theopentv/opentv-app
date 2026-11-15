@@ -17,17 +17,23 @@ import { MemberDot, memberName } from '@/components/shared-members';
 import { t } from '@/i18n';
 import { showMeta } from '@/metadata';
 import { colors, radius, space, ls } from '@/theme';
-import { comparePositions, positionLabel, togetherSummary, type Position } from '@/together-pure';
+import { comparePositions, positionLabel, togetherSummary, trackingOthers, tracksIn, type Position } from '@/together-pure';
 
 /** The show in a together that a show page is about: a together may hold several (2.4.1). */
 export function togetherItemFor(d: SharedListDetail, tvdbId: number): SharedItem | undefined {
   return d.items.find((i) => Number(i.target_key) === tvdbId) ?? (d.items.length === 1 ? d.items[0] : undefined);
 }
 
-/** Each member with their cursor in one show, furthest first. */
+/**
+ * Each member who SHARES THEIR EPISODE here, with their cursor in one show,
+ * furthest first (2.4.3). Somebody who has not opted in is not in the race at
+ * all — not "Not started" — and I am in it only while I share mine.
+ */
 export function togetherMembers(d: SharedListDetail, item: SharedItem | undefined = d.items[0]) {
   const positions = item?.positions ?? [];
+  const racing = new Set(trackingOthers(d).map((m) => m.id));
   return d.members
+    .filter((m) => racing.has(m.id) || (m.is_me && tracksIn(d)))
     .map((m) => {
       const p = positions.find((x) => x.member_id === m.id);
       return { member: m, position: p ? ({ season: p.season, episode: p.episode } as Position) : null };
@@ -57,7 +63,7 @@ export function togetherSummaryText(d: SharedListDetail, item: SharedItem | unde
     case 'labels':
       return t('together.labels', { name: s.name, theirs: positionText(s.theirs), mine: positionText(s.mine) });
     default:
-      return t('together.alone');
+      return t('shared.trackNobodyElse');
   }
 }
 

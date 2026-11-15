@@ -22,6 +22,8 @@ export type SheetAction = {
   /** for a sheet that is a choice: marks the current one with a green check
    *  and announces it as selected. Left out, the row is a plain action. */
   selected?: boolean;
+  /** a line that informs rather than acts: drawn dim, not pressable */
+  disabled?: boolean;
   onPress: () => void;
 };
 
@@ -125,15 +127,18 @@ export function ActionSheet({
             key={a.text}
             style={({ pressed }) => [styles.row, i > 0 && styles.rowLine, pressed && styles.rowPressed]}
             accessibilityRole="button"
-            accessibilityState={a.selected != null ? { selected: a.selected } : undefined}
+            accessibilityState={a.selected != null ? { selected: a.selected } : a.disabled ? { disabled: true } : undefined}
+            disabled={a.disabled}
             onPress={() => {
               onClose();
               // let the sheet finish closing before the action pushes a screen
               // or opens its own alert, or the two animations fight
               requestAnimationFrame(a.onPress);
             }}>
-            <Ionicons name={a.icon} size={21} color={a.destructive ? colors.danger : colors.text} />
-            <Text style={[styles.label, a.destructive && { color: colors.danger }]} numberOfLines={1}>
+            <Ionicons name={a.icon} size={21} color={a.destructive ? colors.danger : a.disabled ? colors.faint : colors.text} />
+            <Text
+              style={[styles.label, a.destructive && { color: colors.danger }, a.disabled && { color: colors.faint }]}
+              numberOfLines={a.disabled ? 2 : 1}>
               {a.text}
             </Text>
             {a.selected && <Ionicons name="checkmark" size={20} color={colors.green} />}

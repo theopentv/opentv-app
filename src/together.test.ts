@@ -3,6 +3,7 @@ import {
   catchUpEpisodes,
   comparePositions,
   listsContaining,
+  memberLabel,
   positionLabel,
   positionStamp,
   resolveTogetherShow,
@@ -244,5 +245,32 @@ describe('tracksIn / trackingOthers', () => {
   it('lists the other opted-in members, never me, never the undecided', () => {
     const d = { kind: 'list' as const, members: [m('me', true, true), m('jo', false, true), m('al', false, null), m('bo', false, false)] };
     expect(trackingOthers(d).map((x) => x.id)).toEqual(['jo']);
+  });
+});
+
+describe('memberLabel (the shared list screen, 2.4.3)', () => {
+  const show = (positions: { member_id: string; season: number; episode: number }[] = [], watched_by: string[] = []) => ({
+    target_source: 'tvdb',
+    watched_by,
+    positions,
+  });
+  const film = (watched_by: string[] = []) => ({ target_source: 'movie', watched_by });
+  const jo = { id: 'jo', tracking: true };
+  it('one show, both opted in: their position (null is the caller\'s "Not started")', () => {
+    expect(memberLabel([show([{ member_id: 'jo', season: 2, episode: 4 }])], jo, true)).toEqual({ kind: 'position', position: { season: 2, episode: 4 } });
+    expect(memberLabel([show()], jo, true)).toEqual({ kind: 'position', position: null });
+  });
+  it('one show: nothing for a member who has not opted in, nothing while I have not', () => {
+    for (const tracking of [null, false, undefined]) expect(memberLabel([show()], { id: 'jo', tracking }, true)).toEqual({ kind: 'none' });
+    expect(memberLabel([show()], jo, false)).toEqual({ kind: 'none' });
+  });
+  it('films count over films only while I track — a show tick is not counted', () => {
+    expect(memberLabel([show([], ['jo']), film(['jo']), film()], jo, true)).toEqual({ kind: 'count', done: 1, total: 2 });
+  });
+  it('while I do not track, shows are ticked, so they count too', () => {
+    expect(memberLabel([show([], ['jo']), film(['jo']), film()], jo, false)).toEqual({ kind: 'count', done: 2, total: 3 });
+  });
+  it('two shows and no film: no label', () => {
+    expect(memberLabel([show(), show()], jo, true)).toEqual({ kind: 'none' });
   });
 });

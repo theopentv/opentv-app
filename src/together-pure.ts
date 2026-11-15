@@ -263,3 +263,30 @@ export function tracksIn(d: TrackingDetail): boolean {
 export function trackingOthers<M extends TrackingDetail['members'][number]>(d: { kind?: 'list' | 'together'; members: readonly M[] }): M[] {
   return d.members.filter((m) => !m.is_me && (m.tracking === undefined ? d.kind === 'together' : m.tracking === true));
 }
+
+export type MemberLabel = { kind: 'position'; position: Position | null } | { kind: 'count'; done: number; total: number } | { kind: 'none' };
+
+/**
+ * What a face on the shared list screen says (2.4.3, spec §2).
+ *
+ * - The list is ONE SHOW: that member's episode — only when we BOTH share
+ *   ours; never "Not started" for somebody who has not opted in.
+ * - It holds films: "done of total" over the films, counted here from the
+ *   ticks (the server's `watched` counts show ticks too). While I do not
+ *   track, shows are ticked like films, so they count as well.
+ * - Otherwise nothing.
+ */
+export function memberLabel(
+  items: readonly { target_source: string; watched_by: readonly string[]; positions?: readonly { member_id: string; season: number; episode: number }[] }[],
+  member: { id: string; tracking?: boolean | null },
+  iTrack: boolean,
+): MemberLabel {
+  if (items.length === 1 && items[0].target_source === 'tvdb') {
+    if (!iTrack || member.tracking !== true) return { kind: 'none' };
+    const p = items[0].positions?.find((x) => x.member_id === member.id);
+    return { kind: 'position', position: p ? { season: p.season, episode: p.episode } : null };
+  }
+  if (!items.some((i) => i.target_source !== 'tvdb')) return { kind: 'none' };
+  const counted = iTrack ? items.filter((i) => i.target_source !== 'tvdb') : items;
+  return { kind: 'count', done: counted.filter((i) => i.watched_by.includes(member.id)).length, total: counted.length };
+}
