@@ -9,6 +9,8 @@
  * means "not started", and is a real answer rather than a missing one.
  */
 
+import type { SharedListRow, SharedRef } from '@/community-shared-lists';
+
 export type Position = { season: number; episode: number };
 
 /** "S2E4", or null for not started — the caller says "Not started" in its own language. */
@@ -123,24 +125,48 @@ export function resolveTogetherShow(
   return { kind: 'unreadable' };
 }
 
+/** One show this phone tracks in one shared list: what gets a cursor sent. */
+export type TrackedEntry = { listId: string; tvdbId: number; itemId?: string; members: number; owned: boolean };
+
 /**
- * The together I already OWN for this show, if any — so "Watch together" on a
- * show opens that one instead of starting a duplicate (22 Oct). Several
- * togethers stay allowed, one per show. `sameShow` answers for a re-keyed id
- * (the row carries the key it was started with). Rows are the index the
- * server sends, which holds only live (undeleted) lists.
+ * WHICH SHOWS SEND A CURSOR (2.4.3): every TheTVDB item of every shared list
+ * whose index row says I turned "Show which episode I'm on" ON. Nothing for a
+ * list I have not opted in to, and never a film — a film has no position.
+ *
+ * A row WITHOUT `refs` is an older server, which knows no opt-in: only its
+ * togethers published (as a 2.4.2 phone does), by the one show the index
+ * names and no item id, so the detail is read on the next publish.
  */
-export function ownedTogetherFor<R extends { id: string; kind?: string; is_owner: boolean; show?: { target_key: string } | null }>(
+export function trackedEntries(
+  rows: readonly Pick<SharedListRow, 'id' | 'kind' | 'show' | 'refs' | 'members' | 'is_owner' | 'tracking'>[],
+): TrackedEntry[] {
+  return rows.flatMap((r) => {
+    const meta = { members: r.members, owned: r.is_owner };
+    if (!r.refs) {
+      const key = Number(r.show?.target_key);
+      return r.kind === 'together' && r.show && key > 0 ? [{ listId: r.id, tvdbId: key, ...meta }] : [];
+    }
+    if (r.tracking !== true) return [];
+    return r.refs.flatMap((ref) => {
+      const key = Number(ref.key);
+      return ref.source === 'tvdb' && Number.isFinite(key) && key > 0 ? [{ listId: r.id, tvdbId: key, itemId: ref.id, ...meta }] : [];
+    });
+  });
+}
+
+/**
+ * The shared lists holding one title, for the "In your shared lists" band. A
+ * show by TheTVDB id through `sameShow` (which follows a re-key, as the strip
+ * and the publisher do); a film by name, which is what `add-to-list` sends.
+ */
+export function listsContaining<R extends { refs?: readonly SharedRef[] }>(
   rows: readonly R[],
-  sameShow: (key: number) => boolean,
-): R | null {
-  // Owned OR joined (22 Oct): being in a friend's together for this show is
-  // also "already watching it together" — opening that beats starting a
-  // second, separate one for the same show.
-  return (
-    rows.find((r) => r.kind === 'together' && r.is_owner && r.show != null && sameShow(Number(r.show.target_key))) ??
-    rows.find((r) => r.kind === 'together' && r.show != null && sameShow(Number(r.show.target_key))) ??
-    null
+  title: { kind: 'show'; sameShow: (key: number) => boolean } | { kind: 'film'; name: string },
+): R[] {
+  return rows.filter((r) =>
+    (r.refs ?? []).some((ref) =>
+      title.kind === 'film' ? ref.source === 'movie' && ref.key === title.name : ref.source === 'tvdb' && title.sameShow(Number(ref.key)),
+    ),
   );
 }
 

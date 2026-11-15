@@ -2,12 +2,14 @@ import {
   aheadBy,
   catchUpEpisodes,
   comparePositions,
-  ownedTogetherFor,
+  listsContaining,
   positionLabel,
   positionStamp,
   resolveTogetherShow,
   togetherSummary,
+  trackedEntries,
 } from './together-pure';
+import type { SharedListRow, SharedRef } from './community-shared-lists';
 
 const counts = { 1: 10, 2: 8, 3: 6 };
 
@@ -104,25 +106,68 @@ describe('resolveTogetherShow', () => {
   });
 });
 
-describe('ownedTogetherFor', () => {
-  const row = (id: string, key: string, is_owner = true, kind = 'together') => ({ id, kind, is_owner, show: { target_key: key } });
-  const is = (want: number) => (k: number) => k === want;
+describe('trackedEntries (2.4.3: every shared list, opted-in only)', () => {
+  const row = (id: string, refs: SharedRef[] | undefined, extra = {}) => ({
+    id,
+    kind: 'list' as 'list' | 'together',
+    show: null as SharedListRow['show'],
+    refs,
+    members: 2,
+    is_owner: true,
+    tracking: true as boolean | null | undefined,
+    ...extra,
+  });
+  it('tracks every show of every list, never a film', () => {
+    expect(
+      trackedEntries([
+        row('a', [
+          { id: 'i1', source: 'tvdb', key: '1' },
+          { id: 'i2', source: 'movie', key: 'Inception' },
+        ]),
+        row('b', [{ id: 'i3', source: 'tvdb', key: '1' }]),
+      ]),
+    ).toEqual([
+      { listId: 'a', tvdbId: 1, itemId: 'i1', members: 2, owned: true },
+      { listId: 'b', tvdbId: 1, itemId: 'i3', members: 2, owned: true },
+    ]);
+  });
+  it('tracks nothing in a list I have not opted in to', () => {
+    for (const tracking of [null, false, undefined])
+      expect(trackedEntries([row('a', [{ id: 'i1', source: 'tvdb', key: '1' }], { tracking })])).toEqual([]);
+  });
+  it('skips a tvdb ref whose key is not a positive number', () => {
+    expect(trackedEntries([row('a', [{ id: 'i1', source: 'tvdb', key: 'x' }, { id: 'i2', source: 'tvdb', key: '0' }])])).toEqual([]);
+  });
+  it('falls back to the together show when the server sends no refs', () => {
+    // An old server knows no opt-in: its togethers are what a 2.4.2 phone published for.
+    expect(
+      trackedEntries([
+        row('t', undefined, {
+          tracking: undefined,
+          kind: 'together',
+          show: { target_source: 'tvdb', target_key: '7', title: null, poster: null },
+        }),
+        row('l', undefined),
+      ]),
+    ).toEqual([{ listId: 't', tvdbId: 7, members: 2, owned: true }]);
+  });
+});
 
-  it('finds the together I own for this show', () => {
-    expect(ownedTogetherFor([row('A', '1'), row('B', '2')], is(2))?.id).toBe('B');
+describe('listsContaining', () => {
+  const rows = [
+    { id: 'A', refs: [{ id: '1', source: 'tvdb', key: '99' }, { id: '2', source: 'movie', key: 'Inception' }] as SharedRef[] },
+    { id: 'B', refs: [{ id: '3', source: 'tvdb', key: '5' }] as SharedRef[] },
+    { id: 'C', refs: [{ id: '4', source: 'movie', key: 'Heat' }] as SharedRef[] },
+    { id: 'D' },
+  ];
+  it('finds a film by its name', () => {
+    expect(listsContaining(rows, { kind: 'film', name: 'Inception' }).map((r) => r.id)).toEqual(['A']);
+    expect(listsContaining(rows, { kind: 'film', name: 'Nope' })).toEqual([]);
   });
-  it('opens one I joined for this show too, and ignores ordinary lists', () => {
-    expect(ownedTogetherFor([row('A', '2', false), { id: 'L', kind: 'list', is_owner: true, show: null }], is(2))?.id).toBe('A');
-    expect(ownedTogetherFor([{ id: 'L', kind: 'list', is_owner: true, show: null }], is(2))).toBeNull();
-  });
-  it('prefers the one I own over one I joined', () => {
-    expect(ownedTogetherFor([row('J', '2', false), row('O', '2')], is(2))?.id).toBe('O');
-  });
-  it('another show is no duplicate — several togethers are allowed', () => {
-    expect(ownedTogetherFor([row('A', '1')], is(2))).toBeNull();
-  });
-  it('matches through a re-keyed id', () => {
-    expect(ownedTogetherFor([row('A', '100')], (k) => k === 100 || k === 200)?.id).toBe('A');
+  it('finds a show by id, a re-keyed one included, never a film named like an id', () => {
+    // 99 was re-keyed to 5 on this phone.
+    expect(listsContaining(rows, { kind: 'show', sameShow: (k) => k === 5 || k === 99 }).map((r) => r.id)).toEqual(['A', 'B']);
+    expect(listsContaining([{ id: 'X', refs: [{ id: '1', source: 'movie', key: '5' }] as SharedRef[] }], { kind: 'show', sameShow: (k) => k === 5 })).toEqual([]);
   });
 });
 

@@ -22,7 +22,6 @@ import {
   PROFILE_LIST_LIMIT,
   publishCapHit,
   sortLists,
-  splitShared,
   TABLET_MIN_W,
   type ListSort,
   publicCutIndex,
@@ -162,7 +161,6 @@ export default function ListsScreen() {
   const cutRows = lists.map((l) => ({ hidden: (l as { hidden?: boolean }).hidden === true }));
   const publishable = cutRows.filter((l) => !l.hidden).length;
   // Togethers have their own screen (/together, 22 Oct); only lists here.
-  const shared = splitShared(sharedLists);
   const sharedRow = (sl: SharedListRow) => (
     <View key={sl.id} style={{ marginTop: 12 }}>
       <ListCollage
@@ -315,7 +313,7 @@ export default function ListsScreen() {
             </Text>
             <Text style={sharedStyles.explain}>{t('sharedLists.explain')}</Text>
             {/* Full width: the list cards run edge to edge like the ones above. */}
-            <View style={{ alignSelf: 'stretch' }}>{shared.lists.map(sharedRow)}</View>
+            <View style={{ alignSelf: 'stretch' }}>{sharedLists.map(sharedRow)}</View>
             <PillButton
               label={t('shared.startOne')}
               trackId="shared_start"
@@ -330,7 +328,7 @@ export default function ListsScreen() {
             grey under the first. */}
         {/* "No lists yet" only when there are none of ANY kind: it sat under
             a column of shared lists, contradicting them (21 Oct). */}
-        {lists.length === 0 && shared.lists.length === 0 ? (
+        {lists.length === 0 && sharedLists.length === 0 ? (
           <Text style={styles.note}>{t('listsIndex.emptyNote')}</Text>
         ) : null}
       </Animated.ScrollView>

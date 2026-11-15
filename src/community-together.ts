@@ -38,7 +38,7 @@ import {
 import { furthestWatched, getMeta, getShowBrief, markWatchedMany, notifyRemoteChange, onLocalChange, onRemoteChange, setMeta, showWatchCount } from '@/db';
 import { showMeta } from '@/metadata';
 import { isPlus, PLUS_AVAILABLE } from '@/plus';
-import { catchUpEpisodes, comparePositions, ownedTogetherFor, positionStamp, resolveTogetherShow, togetherCards, type ShowResolution, type TogetherCard } from '@/together-pure';
+import { catchUpEpisodes, comparePositions, positionStamp, resolveTogetherShow, togetherCards, type ShowResolution, type TogetherCard } from '@/together-pure';
 
 const ACTIVE_KEY = 'communityTogetherActive';
 /** `[{ listId, tvdbId, itemId? }]` — which togethers this account is in, one entry per SHOW (2.4.1). */
@@ -375,12 +375,6 @@ export async function startTogether(show: {
    */
   const rows = await fetchSharedLists();
   noteTogetherIndex(rows);
-  const mine = ownedTogetherFor(rows, (key) => {
-    if (key === show.tvdbId) return true;
-    const r = resolve(key);
-    return r.kind === 'local' && r.id === show.tvdbId;
-  });
-  if (mine) return { id: mine.id };
   // A together of several shows that already holds this one (2.4.1).
   const inGroup = readShows().find((e) => {
     if (e.tvdbId === show.tvdbId) return true;

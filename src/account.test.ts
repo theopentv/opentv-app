@@ -183,3 +183,10 @@ describe('the publish claim', () => {
     expect(metaKeysClearedOnSignOut()).toContain('communityPublishHold');
   });
 });
+
+describe('the shared-list index cache (2.4.3)', () => {
+  it('is cleared by a sign-out and by a deletion: one account\'s lists are never the next one\'s', () => {
+    expect(metaKeysClearedOnSignOut()).toContain('communitySharedIndex');
+    expect(metaKeysClearedOnAccountDeletion()).toContain('communitySharedIndex');
+  });
+});

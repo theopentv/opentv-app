@@ -3907,6 +3907,8 @@ export const COMMUNITY_META_KEYS = [
   'communityTogetherSent',
   'communityTogetherDetails',
   'communityTogetherIndexAt',
+  // Every shared list's index row (2.4.3): the band and the tracking engine read it.
+  'communitySharedIndex',
   // Which lead "mark it for both of us" last followed (2.4.0).
   'communityTogetherCaught',
 ] as const;
@@ -4045,6 +4047,8 @@ export const COMMUNITY_SIGN_OUT_META_KEYS = [
   'communityTogetherSent',
   'communityTogetherDetails',
   'communityTogetherIndexAt',
+  // Every shared list's index row (2.4.3): the band and the tracking engine read it.
+  'communitySharedIndex',
   // Which lead "mark it for both of us" last followed (2.4.0).
   'communityTogetherCaught',
 ] as const;
@@ -7466,15 +7470,6 @@ export function inviteCodeFrom(pasted: string): string {
     return !/[A-Z0-9]/.test(before) && !/[A-Z0-9]/.test(after);
   });
   return boundaried[boundaried.length - 1] ?? text;
-}
-
-/**
- * The "Shared with friends" shelf, split by kind (22 Oct): a together listed
- * under "Shared lists" read as if it were a list. A row with no `kind` (older
- * server) is a list, which is all an older server had.
- */
-export function splitShared<T extends { kind?: 'list' | 'together' }>(rows: T[]): { lists: T[]; togethers: T[] } {
-  return { lists: rows.filter((r) => r.kind !== 'together'), togethers: rows.filter((r) => r.kind === 'together') };
 }
 
 /**

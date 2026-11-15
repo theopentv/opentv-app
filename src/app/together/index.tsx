@@ -21,7 +21,7 @@ import { NavHeader, PillButton, Screen, useScreenWidth } from '@/components/ui';
 import { tapLight } from '@/haptics';
 import { t } from '@/i18n';
 import { usePlus } from '@/plus';
-import { inviteCodeFrom, splitShared, TABLET_MIN_W } from '@/pure';
+import { inviteCodeFrom, TABLET_MIN_W } from '@/pure';
 import { colors, ls, radius, space } from '@/theme';
 
 // Same band geometry as the Lists page, so a together looks the same in both.
@@ -48,7 +48,7 @@ export default function TogetherScreen() {
     try {
       const all = await fetchSharedLists();
       noteTogetherIndex(all);
-      setRows(splitShared(all).togethers);
+      setRows(all.filter((r) => r.kind === 'together'));
       setError(null);
     } catch (e) {
       setError(communityErrorText(e));

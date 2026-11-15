@@ -19,6 +19,9 @@
 import { ApiError, api } from '@/api';
 import { getToken } from '@/community-session';
 
+/** One item of a shared list as the index names it (2.4.3): enough to track it without a detail read. */
+export type SharedRef = { id: string; source: 'tvdb' | 'tmdb' | 'title' | 'movie'; key: string };
+
 export type SharedListRow = {
   id: string;
   name: string;
@@ -37,13 +40,18 @@ export type SharedListRow = {
    */
   posters?: string[];
   /**
-   * 'together' is a shared list of exactly one show whose tick became a
-   * position (2.0.0, `community-together.ts`). Absent on an older server, which
-   * only ever had ordinary lists.
+   * A HINT FOR 2.4.2 PHONES; THIS APP IGNORES IT (2.4.3). 'together' was a
+   * shared list of shows whose tick became a position; every shared list
+   * tracks now, behind each member's opt-in. Kept on the wire so old phones
+   * still draw their togethers. Read only for the `refs`-less fallback.
    */
   kind?: 'list' | 'together';
-  /** The one show, for a together; null for an ordinary list. */
+  /** The first show, for a together; null for an ordinary list. For old phones. */
   show?: { target_source: 'tvdb'; target_key: string; title: string | null; poster: string | null } | null;
+  /** Every item, oldest first (2.4.3). Absent on an older server. */
+  refs?: SharedRef[];
+  /** MY "Show which episode I'm on" here: null = never answered, false = off, true = on. */
+  tracking?: boolean | null;
 };
 
 export type SharedMember = {
@@ -56,6 +64,8 @@ export type SharedMember = {
   is_me: boolean;
   /** How many of this list's items this person has ticked off. */
   watched: number;
+  /** Their "Show which episode I'm on" (2.4.3). Members only; null for a visitor's view. */
+  tracking?: boolean | null;
 };
 
 export type SharedItem = {
@@ -67,7 +77,7 @@ export type SharedItem = {
   poster: string | null;
   created_at: string;
   watched_by: string[];
-  /** Members only, and only on a together: each member's furthest episode. */
+  /** Opted-in members only, read by an opted-in member: each one's furthest episode. */
   positions?: { member_id: string; season: number; episode: number; updated_at: string }[];
 };
 
@@ -91,9 +101,9 @@ export type SharedListDetail = {
   members: SharedMember[];
   items: SharedItem[];
   /**
-   * A together, read by a member (2.4.0): whether I have "Mark it for both of
-   * us" on, and whether EVERYBODY in it has (and there are two or more).
-   * Absent on an ordinary list and on an older server, which reads as off.
+   * Read by a member who tracks here (2.4.3; a together only, before): whether
+   * I have "Mark it for both of us" on, and whether EVERY opted-in member has
+   * (and there are two or more). Absent otherwise, which reads as off.
    */
   mark_together?: MarkTogether;
 };
@@ -199,4 +209,17 @@ export async function setMarkTogether(id: string, on: boolean): Promise<MarkToge
     body: { on },
   });
   return r.mark_together;
+}
+
+/**
+ * MY "SHOW WHICH EPISODE I'M ON" for one list (2.4.3). Off makes the server
+ * delete my positions there in the same breath. Free at every tier.
+ */
+export async function setSharedTracking(id: string, on: boolean): Promise<boolean> {
+  const r = await api<{ tracking: boolean }>(`/v1/shared-lists/${encodeURIComponent(id)}/tracking`, {
+    method: 'PUT',
+    token: await token(),
+    body: { on },
+  });
+  return r.tracking;
 }
