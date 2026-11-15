@@ -40,7 +40,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
   // The Plus page offers it even after a "No thanks" elsewhere, and has no "No thanks" of its own.
   const onPlusPage = from === 'paywall';
   const [shown, setShown] = useState(() => freeMonthInviteShown({ onPlusPage }));
-  const [counted, setCounted] = useState(freeMonthCounted);
+  const [counted, setCounted] = useState(() => freeMonthCounted({ onPlusPage }));
   const [soon, setSoon] = useState(() => freeMonthIsSoon(Date.now()));
   const [plus, setPlus] = useState(isPlus);
   const [signedIn, setSignedIn] = useState(hasAccount);
@@ -48,7 +48,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
   useFocusEffect(
     useCallback(() => {
       setShown(freeMonthInviteShown({ onPlusPage }));
-      setCounted(freeMonthCounted());
+      setCounted(freeMonthCounted({ onPlusPage }));
       setSoon(freeMonthIsSoon(Date.now()));
       setPlus(isPlus());
       setSignedIn(hasAccount());
@@ -63,10 +63,10 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
     await acceptFreeMonth(from);
     setBusy(false);
     setShown(freeMonthInviteShown({ onPlusPage }));
-    setCounted(freeMonthCounted());
+    setCounted(freeMonthCounted({ onPlusPage }));
     // Signed in and still pending: the claim could not reach the server. It is
     // made at the next launch anyway; say so rather than a button that did nothing.
-    if (signedIn && !soon && freeMonthPending() && !freeMonthCounted()) Alert.alert(t('freeMonthOptIn.claimFailed'));
+    if (signedIn && !soon && freeMonthPending() && !freeMonthCounted({ onPlusPage })) Alert.alert(t('freeMonthOptIn.claimFailed'));
   };
   // Somebody on Plus hears that it goes on top, not that Plus is on offer.
   const title = counted ? 'countedTitle' : plus ? (soon ? 'soonPlusTitle' : 'openPlusTitle') : soon ? 'soonTitle' : 'cardTitle';
@@ -88,7 +88,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
         <Text style={s.title} accessibilityRole="header">
           {t(`freeMonthOptIn.${title}`)}
         </Text>
-        {counted && (
+        {counted && !onPlusPage && (
           <Pressable
             hitSlop={12}
             accessibilityRole="button"

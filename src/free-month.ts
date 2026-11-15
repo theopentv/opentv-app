@@ -89,9 +89,10 @@ function waitingForSwitch(): boolean {
   );
 }
 
-/** Said "Count me in" and signed in: the card says so until its ✕. */
-export function freeMonthCounted(): boolean {
-  return waitingForSwitch() && getMeta(COUNTED_CLOSED_KEY) !== '1';
+/** Said "Count me in" and signed in: the card says so until its ✕. The Plus
+ *  page has no ✕ and always says so: it is where somebody checks. */
+export function freeMonthCounted(opts: { onPlusPage?: boolean } = {}): boolean {
+  return waitingForSwitch() && (opts.onPlusPage === true || getMeta(COUNTED_CLOSED_KEY) !== '1');
 }
 
 /** The ✕ on "You're in". Closes the card only: the claim stays. */
@@ -273,6 +274,9 @@ export function freeMonthAfterRefresh(me: {
   }
   const state: FreeMonthServerState = me.free_month_at ? 'claimed' : me.free_month_open === true ? 'open' : 'closed';
   setMeta(SERVER_KEY, state);
+  // The server holds a yes this phone forgot (another device, a reinstall):
+  // take it as this phone's own, so the card says "You're in".
+  if (me.free_month_counted === true && state !== 'claimed' && !freeMonthPending()) setMeta(PENDING_KEY, '1');
   // A yes given before 2.4.3, or while the server could not be reached.
   if (me.free_month_counted === false && waitingForSwitch()) void reportCountIn();
   void syncFreeMonthPromos();
