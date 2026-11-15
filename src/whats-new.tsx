@@ -36,7 +36,7 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // itself on the Profile when it is open (Mahmood, 28 Oct).
   // 2.4.3 leads with Black Friday and repeats 2.4.2's rows for anybody skipping it.
   '2.4.3': [
-    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/profile' },
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
     { icon: '🔔', tint: '#3E8BFF', key: 'whatsNew.v243.offers', to: '/notifications' },
     { icon: '📥', tint: '#78BE3D', key: 'whatsNew.v242.imports', to: '/import' },
     { icon: '👥', tint: '#9B7BFF', key: 'whatsNew.v241.together', to: '/together' },
