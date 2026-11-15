@@ -284,3 +284,22 @@ describe('startedAny (the "· Plus" label, 2.4.3)', () => {
     expect(startedAny([{ is_owner: false }])).toBe(false);
   });
 });
+
+describe('togetherCards and films (2.4.3)', () => {
+  const { togetherCards } = require('./together-pure') as typeof import('./together-pure');
+  it('never takes a film keyed like a number for the show', () => {
+    const details = {
+      a: {
+        members: [{}, {}],
+        items: [
+          { target_source: 'movie', target_key: '1917', title: '1917', poster: 'film' },
+          { target_source: 'tvdb', target_key: '1917', title: 'Show 1917', poster: 'show' },
+        ],
+      },
+    };
+    expect(togetherCards([{ listId: 'a', tvdbId: 1917 }], details)[0]).toMatchObject({ title: 'Show 1917', poster: 'show' });
+    // A list of one film: no fallback onto it either.
+    const filmOnly = { a: { members: [{}], items: [{ target_source: 'movie', target_key: '1917', title: '1917', poster: 'film' }] } };
+    expect(togetherCards([{ listId: 'a', tvdbId: 1917, title: 'Idx' }], filmOnly)[0].title).toBe('Idx');
+  });
+});

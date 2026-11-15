@@ -208,7 +208,7 @@ export function profileTogetherSnapshot(): string {
   if (cards.length === 0) return '';
   const details = readDetails();
   return JSON.stringify(
-    cards.map((c) => [c, details[c.listId]?.items.find((i) => Number(i.target_key) === c.tvdbId)?.positions ?? furthestWatched(c.tvdbId)]),
+    cards.map((c) => [c, details[c.listId]?.items.find((i) => i.target_source === 'tvdb' && Number(i.target_key) === c.tvdbId)?.positions ?? furthestWatched(c.tvdbId)]),
   );
 }
 

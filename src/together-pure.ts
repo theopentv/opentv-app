@@ -180,14 +180,20 @@ export type TogetherCard = { listId: string; tvdbId: number; title: string | nul
 export function togetherCards(
   entries: readonly { listId: string; tvdbId: number; title?: string | null; poster?: string | null; members?: number }[],
   details: Readonly<
-    Record<string, { members: readonly unknown[]; items: readonly { target_key?: string; title: string | null; poster: string | null }[] } | undefined>
+    Record<
+      string,
+      { members: readonly unknown[]; items: readonly { target_source?: string; target_key?: string; title: string | null; poster: string | null }[] } | undefined
+    >
   >,
   max = 3,
 ): TogetherCard[] {
   return entries.slice(0, max).map((e) => {
     const d = details[e.listId];
-    // The card's own show: a together may hold several (2.4.1).
-    const item = d?.items.find((i) => Number(i.target_key) === e.tvdbId) ?? (d?.items.length === 1 ? d.items[0] : undefined);
+    // The card's own show: a list may hold several (2.4.1), and films (2.4.3),
+    // whose key is a name — "1917" is a film, never TheTVDB id 1917.
+    const shows = d?.items.filter((i) => i.target_source == null || i.target_source === 'tvdb') ?? [];
+    const item =
+      shows.find((i) => i.target_source === 'tvdb' && Number(i.target_key) === e.tvdbId) ?? (shows.length === 1 ? shows[0] : undefined);
     return {
       listId: e.listId,
       tvdbId: e.tvdbId,
