@@ -7,7 +7,9 @@ import {
   startedAny,
   positionLabel,
   positionStamp,
+  publishedTogether,
   resolveTogetherShow,
+  togetherCards,
   togetherSummary,
   trackedEntries,
   trackingOthers,
@@ -286,7 +288,6 @@ describe('startedAny (the "· Plus" label, 2.4.3)', () => {
 });
 
 describe('togetherCards and films (2.4.3)', () => {
-  const { togetherCards } = require('./together-pure') as typeof import('./together-pure');
   it('never takes a film keyed like a number for the show', () => {
     const details = {
       a: {
@@ -305,7 +306,6 @@ describe('togetherCards and films (2.4.3)', () => {
 });
 
 describe('one show in two lists (2.4.3)', () => {
-  const { togetherCards, publishedTogether } = require('./together-pure') as typeof import('./together-pure');
   it('is one card, the first, and is published once', () => {
     const cards = togetherCards(
       [
