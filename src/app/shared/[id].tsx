@@ -27,13 +27,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Share, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, FlatList, Pressable, RefreshControl, Share, StyleSheet, Switch, View } from 'react-native';
 import { Text } from '@/components/text';
 
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
 import { PromptModal } from '@/components/prompt-modal';
 import { TitlePicker } from '@/components/title-picker';
-import { MenuRow, NavHeader, PillButton, Screen, moreMenuItem, useScreenWidth } from '@/components/ui';
+import { MenuRow, NavHeader, PillButton, Screen, ScreenOptions, moreMenuItem, useScreenWidth } from '@/components/ui';
 import { track } from '@/analytics';
 import { communityErrorText } from '@/community-error-text';
 import {
@@ -71,6 +71,15 @@ import { getHandle } from '@/community-session';
 import { withLink } from '@/share-link';
 import { oneAtATime } from '@/one-at-a-time';
 
+/**
+ * WHILE PICKING, BACK MEANS "STOP PICKING" (16 Nov). The picker replaces the
+ * page in place, so the native ‹ and the swipe used to leave the whole list:
+ * two different exits beside the ✕, one of them a step too far. Picking hides
+ * the ‹ and the swipe; the ✕ (and Android's back) closes the picker.
+ */
+const PICKING_OPTIONS = { headerBackVisible: false, gestureEnabled: false };
+const PAGE_OPTIONS = { headerBackVisible: true, gestureEnabled: true };
+
 export default function SharedListScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [list, setList] = useState<SharedListDetail | null>(null);
@@ -93,6 +102,14 @@ export default function SharedListScreen() {
    * a list with no way to add to it reads as a list somebody else fills in.
    */
   const [picking, setPicking] = useState(false);
+  useEffect(() => {
+    if (!picking) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setPicking(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [picking]);
   const [adding, setAdding] = useState(false);
   /** Remove-mode, the same two-state toggle `/lists/[id]` uses. Never a drag:
    *  a shared list has no single owner to decide its order. */
@@ -531,6 +548,7 @@ export default function SharedListScreen() {
           list's own menu (the invite code, a new code, and the way out) is a
           native ⋯ menu now rather than a sheet: each one is about the LIST
           rather than about a title in it. */}
+      <ScreenOptions options={picking ? PICKING_OPTIONS : PAGE_OPTIONS} />
       <NavHeader
         // PICKING TAKES THE HEADER (13 Nov): its title and a ✓ to close, in the
         // bar itself. An overlay drawing its own title row put it under the
