@@ -12,7 +12,7 @@ export const FREE_MONTH_REMIND_DAYS_BEFORE = 5;
  * that never signed in. 'claimed' outlives a sign-out on purpose: the account
  * that had its month is the likeliest one to sign in here again.
  */
-export type FreeMonthServerState = '' | 'open' | 'closed' | 'claimed';
+export type FreeMonthServerState = '' | 'open' | 'closed' | 'claimed' | 'ended';
 
 /**
  * THE MONTH OPENS ON 1 DECEMBER 2026 (the Christmas campaign). The dashboard's
@@ -87,7 +87,7 @@ export function freeMonthInviteDue(s: {
   /** Past FREE_MONTH_OVER. */
   over?: boolean;
 }): boolean {
-  if (!s.available || s.customServer || s.declined || s.server === 'claimed' || s.over) return false;
+  if (!s.available || s.customServer || s.declined || s.server === 'claimed' || s.server === 'ended' || s.over) return false;
   if (s.soon) return true;
   // Open, on Plus: the month goes on top, which needs the account to find it on.
   if (s.plus && !s.signedIn) return false;

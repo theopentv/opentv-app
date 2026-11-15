@@ -189,6 +189,7 @@ async function syncPromosOnce(): Promise<void> {
       !freeMonthPending() &&
       getMeta(DECLINED_KEY) !== 'no' &&
       getMeta(SERVER_KEY) !== 'claimed' &&
+      getMeta(SERVER_KEY) !== 'ended' &&
       !isPlus() &&
       PLUS_AVAILABLE &&
       !isCustomServer();
@@ -255,6 +256,7 @@ export function declineFreeMonth(from: 'import' | 'profile' | 'paywall'): void {
  */
 export function freeMonthAfterRefresh(me: {
   free_month_open?: boolean;
+  free_month_ended?: boolean;
   free_month_at?: string | null;
   free_month_counted?: boolean;
   offers_push?: number | null;
@@ -272,11 +274,19 @@ export function freeMonthAfterRefresh(me: {
     // The language a broadcast is written in follows the app's.
     if (me.offers_lang !== currentLocale()) void sendOffers({ lang: currentLocale() });
   }
-  const state: FreeMonthServerState = me.free_month_at ? 'claimed' : me.free_month_open === true ? 'open' : 'closed';
+  // 'ended': the owner turned it off after it ran. Nothing is offered or
+  // waited for any more: the card goes, everywhere, and so does a yes.
+  const state: FreeMonthServerState = me.free_month_at
+    ? 'claimed'
+    : me.free_month_open === true
+      ? 'open'
+      : me.free_month_ended === true
+        ? 'ended'
+        : 'closed';
   setMeta(SERVER_KEY, state);
   // The server holds a yes this phone forgot (another device, a reinstall):
   // take it as this phone's own, so the card says "You're in".
-  if (me.free_month_counted === true && state !== 'claimed' && !freeMonthPending()) setMeta(PENDING_KEY, '1');
+  if (me.free_month_counted === true && state !== 'claimed' && state !== 'ended' && !freeMonthPending()) setMeta(PENDING_KEY, '1');
   // A yes given before 2.4.3, or while the server could not be reached.
   if (me.free_month_counted === false && waitingForSwitch()) void reportCountIn();
   void syncFreeMonthPromos();
@@ -290,7 +300,7 @@ export function freeMonthAfterRefresh(me: {
   }
   if (state === 'open') {
     if (freeMonthPending()) void claimFreeMonth();
-  } else if (state === 'claimed' || !freeMonthStillWaiting(Date.now())) {
+  } else if (state === 'claimed' || state === 'ended' || !freeMonthStillWaiting(Date.now())) {
     setMeta(PENDING_KEY, '');
   }
 

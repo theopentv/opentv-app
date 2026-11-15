@@ -143,6 +143,11 @@ describe('Black Friday 2026', () => {
     expect(offersAllowed('0', 'android')).toBe(false);
   });
 
+  it('invites nobody once the owner has ended it, even before 1 December', () => {
+    expect(freeMonthInviteDue({ ...base, signedIn: true, server: 'ended', soon: true })).toBe(false);
+    expect(freeMonthInviteDue({ ...base, signedIn: true, server: 'closed', soon: true })).toBe(true);
+  });
+
   it('invites nobody once the campaign is over, signed in or not', () => {
     expect(freeMonthInviteDue({ ...base, over: true })).toBe(false);
     expect(freeMonthInviteDue({ ...base, signedIn: true, server: 'open', over: true })).toBe(false);
