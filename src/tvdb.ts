@@ -660,6 +660,36 @@ export type TvdbSeriesExtended = TvdbSeries & {
  * characters (name + actor + both images), unlike TMDB which returns voice
  * actors for anime, so this replaces the TVmaze/AniList workarounds.
  */
+/**
+ * THE PAGE THEY DELETED AND MADE AGAIN (2.4.3, Loverank 15 Nov). TheTVDB
+ * sometimes deletes a series and re-creates it under a new id (Heartbeats:
+ * Pyaar aur Armaan, 457321 -> 482376), and TMDB goes on pointing at the old
+ * one, so the show never updates and Fix match lands on the dead id again.
+ * The IMDb id survives the move, and `/search/remoteid` finds the new page.
+ *
+ * The id itself while TheTVDB still has it, or when the question could not be
+ * asked (offline: never guess); the new id when it answers 404 and the IMDb id
+ * leads to a series; null when it is gone with nothing in its place. The IMDb
+ * id is only fetched after a 404, so a living show costs one request.
+ */
+export async function liveTvdbSeriesId(id: number, imdb: () => Promise<string | null | undefined>): Promise<number | null> {
+  try {
+    await get(`/series/${id}`);
+    return id;
+  } catch (e) {
+    if (!(e instanceof TvdbHttpError) || e.status !== 404) return id;
+  }
+  try {
+    const imdbId = await imdb();
+    if (!imdbId) return null;
+    const hits = await get<{ series?: { id?: number } }[]>(`/search/remoteid/${encodeURIComponent(imdbId)}`);
+    const next = (hits ?? []).find((h) => (h.series?.id ?? 0) > 0)?.series?.id;
+    return next && next !== id ? next : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function tvdbSeriesExtended(id: number, withTranslations = false): Promise<TvdbSeriesExtended | null> {
   try {
     return await get<TvdbSeriesExtended>(`/series/${id}/extended?short=false${withTranslations ? '&meta=translations' : ''}`);

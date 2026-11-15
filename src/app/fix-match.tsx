@@ -11,7 +11,7 @@ import { tapLight, tapSelection } from '@/haptics';
 import { restoreWatchesFromExport } from '@/importer';
 import { linkShowToMovie, linkShowToSeries } from '@/show-meta-fetch';
 import { tmdb } from '@/tmdb';
-import { tvdbSearchMovies } from '@/tvdb';
+import { liveTvdbSeriesId, tvdbSearchMovies } from '@/tvdb';
 import { colors, radius, space, ls } from '@/theme';
 import { t } from '@/i18n';
 
@@ -166,8 +166,11 @@ export default function FixMatchScreen() {
         // show instead of offering "Add show" and spawning a duplicate. This is
         // one quick request (or none), so it's fine to await before opening.
         if (r.media === 'tv') {
-          const ext = await tmdb<{ tvdb_id?: number }>(`/tv/${r.id}/external_ids`).catch(() => null);
-          if (ext?.tvdb_id && ext.tvdb_id !== canonical) canonical = remapShowId(canonical, ext.tvdb_id);
+          const ext = await tmdb<{ tvdb_id?: number; imdb_id?: string | null }>(`/tv/${r.id}/external_ids`).catch(() => null);
+          // TMDB may still name a TheTVDB page that was deleted and made again
+          // (Loverank, 15 Nov): matching onto it again fixed nothing.
+          const current = ext?.tvdb_id ? ((await liveTvdbSeriesId(ext.tvdb_id, async () => ext.imdb_id)) ?? ext.tvdb_id) : null;
+          if (current && current !== canonical) canonical = remapShowId(canonical, current);
         }
         // a TV movie is a one-episode season (/movie); a series pulls its
         // seasons. Both are now abort-guarded end to end, so we await the match

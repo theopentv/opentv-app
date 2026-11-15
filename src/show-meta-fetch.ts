@@ -5,7 +5,7 @@
  * from bundled shows everywhere: episodes tab, continue tracking, stats.
  */
 import { metaFillRunning, setMetaFill } from '@/meta-fill';
-import db, { getAllShowIds, getMeta, getMoviesMissingPoster, getWatchedMovieIdsMissingRuntime, setMovieRuntime, markMovieGuessed, getPlannedMoviesMissingRelease, getShowsMissingName, getShowsMissingPoster, fillShowPosterIfMissing, markShowNameTried, setMeta, setShowName, setMoviePoster, setMovieRelease, setShowBackdrop, setShowPoster } from '@/db';
+import db, { remapShowId, getAllShowIds, getMeta, getMoviesMissingPoster, getWatchedMovieIdsMissingRuntime, setMovieRuntime, markMovieGuessed, getPlannedMoviesMissingRelease, getShowsMissingName, getShowsMissingPoster, fillShowPosterIfMissing, markShowNameTried, setMeta, setShowName, setMoviePoster, setMovieRelease, setShowBackdrop, setShowPoster } from '@/db';
 import { registerShowMeta, showMeta, type CastMeta, type CharacterMeta, type EpisodeMeta, type SeasonMeta, type ShowMeta } from '@/metadata';
 import * as Localization from 'expo-localization';
 import { plotTmdbCode, plotTvdbCodes } from '@/i18n';
@@ -1153,6 +1153,18 @@ const TMDB_GAP_KEYS: (keyof ShowMeta)[] = ['rating', 'votes', 'similar', 'provid
  * structure over a good cached copy — that would put watch rows back on the
  * wrong episodes. See fetchTmdbFallbackStructure for the degraded path.
  */
+/** The new TheTVDB id of a show whose page was deleted and re-created, found
+ *  through its IMDb id on TMDB; null while the old page lives or nothing replaced it. */
+async function movedTvdbId(tvdbId: number, tmdbId: number | null): Promise<number | null> {
+  if (!tmdbId) return null;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const t = require('@/tvdb') as typeof import('@/tvdb');
+  const live = await t.liveTvdbSeriesId(tvdbId, async () =>
+    (await tmdb<{ imdb_id?: string | null }>(`/tv/${tmdbId}/external_ids`).catch(() => null))?.imdb_id,
+  );
+  return live && live !== tvdbId ? live : null;
+}
+
 async function doFetch(tvdbId: number, tmdbIdHint?: number | null): Promise<ShowMeta | null> {
   try {
     // BOTH SOURCES AT ONCE. They are independent — TMDB is found by the tvdbId
@@ -1163,9 +1175,15 @@ async function doFetch(tvdbId: number, tmdbIdHint?: number | null): Promise<Show
     const gapsP = fetchTmdbGapFields(tvdbId, tmdbIdHint);
     const tvdbRecord = await fetchTvdbStructure(tvdbId);
 
-    // TheTVDB unreachable (revoked key, offline, unknown id) — degrade to a
-    // read-only TMDB render rather than corrupting stored numbering
-    if (!tvdbRecord) return fetchTmdbFallbackStructure(tvdbId, gapsP);
+    if (!tvdbRecord) {
+      // DELETED AND MADE AGAIN UPSTREAM: move the show, with every watch, onto
+      // the new page and fetch it there. Once only: the new id is live.
+      const moved = await movedTvdbId(tvdbId, tmdbIdHint ?? (await gapsP)?.tmdbId ?? null);
+      if (moved) return doFetch(remapShowId(tvdbId, moved), tmdbIdHint);
+      // TheTVDB unreachable (revoked key, offline, unknown id) — degrade to a
+      // read-only TMDB render rather than corrupting stored numbering
+      return fetchTmdbFallbackStructure(tvdbId, gapsP);
+    }
 
     // TMDB is optional now: only providers, similar shows and the rating come
     // from it, so a failure here costs three fields, not a usable screen

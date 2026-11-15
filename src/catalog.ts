@@ -464,8 +464,13 @@ export async function showTvdbIdForTmdb(tmdbId: number): Promise<number | null> 
   const cached = tvdbIdCache.get(tmdbId);
   if (cached !== undefined) return cached;
   try {
-    const ext = await tmdb<{ tvdb_id?: number }>(`/tv/${tmdbId}/external_ids`);
-    const id = ext.tvdb_id && ext.tvdb_id > 0 ? ext.tvdb_id : null;
+    const ext = await tmdb<{ tvdb_id?: number; imdb_id?: string | null }>(`/tv/${tmdbId}/external_ids`);
+    const named = ext.tvdb_id && ext.tvdb_id > 0 ? ext.tvdb_id : null;
+    // TMDB can name a TheTVDB page that was deleted and made again; adding the
+    // show under the dead id gave a show that never updates (15 Nov).
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const t = require('@/tvdb') as typeof import('@/tvdb');
+    const id = named ? ((await t.liveTvdbSeriesId(named, async () => ext.imdb_id)) ?? named) : null;
     tvdbIdCache.set(tmdbId, id);
     return id;
   } catch {
