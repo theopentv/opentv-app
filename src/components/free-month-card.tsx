@@ -66,7 +66,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
     setCounted(freeMonthCounted());
     // Signed in and still pending: the claim could not reach the server. It is
     // made at the next launch anyway; say so rather than a button that did nothing.
-    if (signedIn && !soon && freeMonthPending()) Alert.alert(t('freeMonthOptIn.claimFailed'));
+    if (signedIn && !soon && freeMonthPending() && !freeMonthCounted()) Alert.alert(t('freeMonthOptIn.claimFailed'));
   };
   // Somebody on Plus hears that it goes on top, not that Plus is on offer.
   const title = counted ? 'countedTitle' : plus ? (soon ? 'soonPlusTitle' : 'openPlusTitle') : soon ? 'soonTitle' : 'cardTitle';

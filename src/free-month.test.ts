@@ -7,6 +7,7 @@ import {
   freeMonthReminders,
   freeMonthStillWaiting,
   freeMonthUseOf,
+  FREE_MONTH_OVER,
   FREE_MONTH_PROMOS,
   offersAllowed,
 } from '@/free-month-rules';
@@ -140,6 +141,12 @@ describe('Black Friday 2026', () => {
     expect(offersAllowed('1', 'ios')).toBe(true);
     expect(offersAllowed(null, 'android')).toBe(true);
     expect(offersAllowed('0', 'android')).toBe(false);
+  });
+
+  it('invites nobody once the campaign is over, signed in or not', () => {
+    expect(freeMonthInviteDue({ ...base, over: true })).toBe(false);
+    expect(freeMonthInviteDue({ ...base, signedIn: true, server: 'open', over: true })).toBe(false);
+    expect(new Date(FREE_MONTH_OVER).getMonth()).toBe(0);
   });
 
   it('reminds on 27 November and on 1 December, in that order', () => {
