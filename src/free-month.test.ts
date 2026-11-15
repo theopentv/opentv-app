@@ -7,6 +7,10 @@ import {
   freeMonthReminders,
   freeMonthStillWaiting,
   freeMonthUseOf,
+  freeMonthWindowClosed,
+  FREE_MONTH_COUNT_IN_UNTIL,
+  FREE_MONTH_PROMOS,
+  offersAllowed,
 } from '@/free-month-rules';
 
 const base = {
@@ -128,5 +132,28 @@ describe('the 1 December wait', () => {
     expect(freeMonthIsSoon(FREE_MONTH_OPENS)).toBe(false);
     expect(freeMonthStillWaiting(FREE_MONTH_OPENS + 6 * day)).toBe(true);
     expect(freeMonthStillWaiting(FREE_MONTH_OPENS + 7 * day)).toBe(false);
+  });
+});
+
+describe('Black Friday 2026', () => {
+  it('stops inviting anybody new after the end of 1 December on this phone', () => {
+    const lastMinute = new Date(2026, 11, 1, 23, 59).getTime();
+    expect(freeMonthWindowClosed(lastMinute)).toBe(false);
+    expect(freeMonthWindowClosed(FREE_MONTH_COUNT_IN_UNTIL)).toBe(true);
+    expect(freeMonthInviteDue({ ...base, closed: true })).toBe(false);
+    expect(freeMonthInviteDue({ ...base, closed: false })).toBe(freeMonthInviteDue(base));
+  });
+
+  it('shows an offer on an iPhone only after an explicit yes, and on Android unless switched off', () => {
+    expect(offersAllowed(null, 'ios')).toBe(false);
+    expect(offersAllowed('', 'ios')).toBe(false);
+    expect(offersAllowed('1', 'ios')).toBe(true);
+    expect(offersAllowed(null, 'android')).toBe(true);
+    expect(offersAllowed('0', 'android')).toBe(false);
+  });
+
+  it('reminds on 27 November and on 1 December, in that order, before the window shuts', () => {
+    expect(FREE_MONTH_PROMOS.map((p) => new Date(p.at).getDate())).toEqual([27, 1]);
+    for (const p of FREE_MONTH_PROMOS) expect(p.at).toBeLessThan(FREE_MONTH_COUNT_IN_UNTIL);
   });
 });

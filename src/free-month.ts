@@ -21,7 +21,7 @@ import { router } from 'expo-router';
 import { track } from '@/analytics';
 import { api, ApiError } from '@/api';
 import { getToken, hasAccount, refreshSession } from '@/community-session';
-import { Alert } from 'react-native';
+import { Alert, Platform } from 'react-native';
 
 import { getMeta, setMeta } from '@/db';
 import {
@@ -30,13 +30,16 @@ import {
   freeMonthInviteDue,
   freeMonthIsSoon,
   freeMonthReminders,
+  freeMonthWindowClosed,
+  FREE_MONTH_PROMOS,
+  offersAllowed,
   freeMonthStillWaiting,
   freeMonthUseOf,
   FREE_MONTH_USES,
   type FreeMonthServerState,
   type FreeMonthUse,
 } from '@/free-month-rules';
-import { t } from '@/i18n';
+import { currentLocale, t } from '@/i18n';
 import { isPlus, PLUS_AVAILABLE } from '@/plus';
 import { isCustomServer } from '@/server-url';
 
@@ -56,6 +59,12 @@ const ENDED_KEY = 'freeMonthEndedShown';
 /** The Plus features used during the month, for that screen. See `noteFreeMonthUse`. */
 const USED_KEY = 'freeMonthUsed';
 const COUNTED_CLOSED_KEY = 'freeMonthCountedClosed';
+/** The scheduled Black Friday reminders on a phone with no account. */
+const PROMO_IDS_KEY = 'freeMonthPromoIds';
+/** News and offers: '1' yes, '0' no, '' never answered. The server's copy wins on refresh. */
+export const OFFERS_KEY = 'offersPush';
+/** The name, never translated: the server's messages carry the same title. */
+const APP_NAME = 'OpenTV';
 
 export function freeMonthPending(): boolean {
   return getMeta(PENDING_KEY) === '1';
@@ -83,7 +92,79 @@ export function freeMonthInviteShown(): boolean {
     customServer: isCustomServer(),
     declined: getMeta(DECLINED_KEY) === 'no',
     soon: freeMonthIsSoon(Date.now()),
+    closed: freeMonthWindowClosed(Date.now()),
   });
+}
+
+/**
+ * "COUNT ME IN", ON THE SERVER TOO (2.4.3). So it can be counted, so the month
+ * arrives on 1 December without waiting for this phone, and so the reminders
+ * skip somebody who already said yes. Best effort: the phone's own pending
+ * claim is still what makes the month happen if this never gets through.
+ */
+async function reportCountIn(): Promise<void> {
+  try {
+    const token = await getToken();
+    if (!token) return;
+    await api('/v1/me/free-month/count-in', { method: 'POST', token, body: { lang: currentLocale() } });
+  } catch {
+    // Sent again at the next launch: `free_month_counted` is still false.
+  }
+}
+
+export function offersOn(): boolean {
+  return offersAllowed(getMeta(OFFERS_KEY), Platform.OS);
+}
+
+/** The switch in Notifications. Signed in, the server holds it for its messages. */
+export async function setOffers(on: boolean): Promise<void> {
+  setMeta(OFFERS_KEY, on ? '1' : '0');
+  void syncFreeMonthPromos();
+  try {
+    const token = await getToken();
+    if (token) await api('/v1/me/offers', { method: 'PUT', token, body: { on, lang: currentLocale() } });
+  } catch {
+    // Kept here; sent again the next time it is switched.
+  }
+}
+
+/**
+ * THE BLACK FRIDAY REMINDERS FOR A PHONE WITH NO ACCOUNT, scheduled here
+ * because the server cannot reach it (it never talks to the server, by
+ * design). Signed in, the server's messages do it instead. Re-done on every
+ * call: cancelled first, then scheduled only while they still make sense.
+ */
+export async function syncFreeMonthPromos(): Promise<void> {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const Notifications = require('expo-notifications') as typeof import('expo-notifications');
+    for (const id of (getMeta(PROMO_IDS_KEY) ?? '').split(',').filter(Boolean)) {
+      await Notifications.cancelScheduledNotificationAsync(id).catch(() => {});
+    }
+    setMeta(PROMO_IDS_KEY, '');
+    const wanted =
+      offersOn() &&
+      !hasAccount() &&
+      !freeMonthPending() &&
+      getMeta(DECLINED_KEY) !== 'no' &&
+      getMeta(SERVER_KEY) !== 'claimed' &&
+      PLUS_AVAILABLE &&
+      !isCustomServer();
+    if (!wanted) return;
+    const ids: string[] = [];
+    for (const p of FREE_MONTH_PROMOS) {
+      if (p.at <= Date.now()) continue;
+      ids.push(
+        await Notifications.scheduleNotificationAsync({
+          content: { title: APP_NAME, body: t(`freeMonthOptIn.${p.key}`), data: { kind: 'message', route: '/profile' } },
+          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: new Date(p.at) },
+        }),
+      );
+    }
+    setMeta(PROMO_IDS_KEY, ids.join(','));
+  } catch {
+    // No permission, or no notifications here: the card in the Profile still says it.
+  }
 }
 
 /**
@@ -93,6 +174,7 @@ export function freeMonthInviteShown(): boolean {
  */
 export async function acceptFreeMonth(from: 'import' | 'profile'): Promise<void> {
   setMeta(PENDING_KEY, '1');
+  void syncFreeMonthPromos();
   if (!hasAccount()) {
     track('free_month_invite', { from, answer: 'sign_in' });
     // `for` puts the month on the sign-in page: tapping "Try it free" and
@@ -103,6 +185,7 @@ export async function acceptFreeMonth(from: 'import' | 'profile'): Promise<void>
   track('free_month_invite', { from, answer: 'claim' });
   // Before it opens this is "Count me in": the claim waits for the switch.
   if (!freeMonthIsSoon(Date.now())) await claimFreeMonth();
+  else await reportCountIn();
 }
 
 /** "No thanks", on either card. Both stop for good. */
@@ -110,6 +193,7 @@ export function declineFreeMonth(from: 'import' | 'profile'): void {
   setMeta(DECLINED_KEY, 'no');
   setMeta(PENDING_KEY, '');
   track('free_month_invite', { from, answer: 'no' });
+  void syncFreeMonthPromos();
 }
 
 /**
@@ -128,8 +212,15 @@ export function declineFreeMonth(from: 'import' | 'profile'): void {
 export function freeMonthAfterRefresh(me: {
   free_month_open?: boolean;
   free_month_at?: string | null;
+  free_month_counted?: boolean;
+  offers_push?: number | null;
   is_plus?: boolean;
 }): void {
+  // The server's answer to the offers switch wins; never answered stays as this phone has it.
+  if (me.offers_push === 0 || me.offers_push === 1) setMeta(OFFERS_KEY, String(me.offers_push));
+  // A yes given before 2.4.3, or while the server could not be reached.
+  if (me.free_month_counted === false && freeMonthPending() && freeMonthIsSoon(Date.now())) void reportCountIn();
+  void syncFreeMonthPromos();
   const state: FreeMonthServerState = me.free_month_at ? 'claimed' : me.free_month_open === true ? 'open' : 'closed';
   setMeta(SERVER_KEY, state);
   if (state === 'open') {

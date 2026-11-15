@@ -667,7 +667,9 @@
       "duoFullWidth": "Açıkken tam genişlik",
       "duoFullWidthSub": "iPhone Duo açıkken iki bölme yerine tüm ekranı kullanır.",
       "simpleView": "Sade görünüm",
-      "simpleViewSub": "Sadece kaç dizi, bölüm ve film. İzleme süresini, gün haritasını, Wrapped'i, anıları ve yıllık hedefi gizler."
+      "simpleViewSub": "Sadece kaç dizi, bölüm ve film. İzleme süresini, gün haritasını, Wrapped'i, anıları ve yıllık hedefi gizler.",
+      "offers": "Haberler ve teklifler",
+      "offersSub": "Arada bir, Black Friday gibi bir teklif hakkında bildirim. Yılda yalnızca birkaç kez."
     },
     "data": {
       "icloudSection": "iCloud yedeği",
@@ -2986,6 +2988,10 @@
     },
     "v242": {
       "imports": "İçe aktarma daha çok filmini bulur: “Life” gibi kısa adlar, festival yılları ve Nausicaä gibi başka adla bilinen filmler"
+    },
+    "v243": {
+      "blackFriday": "Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. 1 Aralık'a kadar profilinden katıl",
+      "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç"
     }
   },
   "pickShows": {
@@ -4023,7 +4029,7 @@
     "cardNo": "Hayır, teşekkürler",
     "grantedTitle": "Bir ay Plus senin",
     "grantedUntil": "Tüm Plus özellikleri {{date}} tarihine kadar açık. Ödeme yok ve hiçbir şey yenilenmez: sadece biter.",
-    "grantedNoDate": "Tüm Plus özellikleri 30 gün boyunca açık. Ödeme yok ve hiçbir şey yenilenmez: sadece biter.",
+    "grantedNoDate": "Tüm Plus özellikleri 1 Ocak'a kadar açık. Ödeme yok, yenileme yok: kendiliğinden biter.",
     "heardTitle": "OpenTV'yi nereden duydun?",
     "heardOptional": "İsteğe bağlı. Neyin işe yaradığını bize söyler.",
     "heard": {
@@ -4049,8 +4055,8 @@
     "notifyBody": "Yılın tüm dizileri ve filmleri, yılbaşı dahil. Açmak için dokun."
   },
   "freeMonthOptIn": {
-    "cardTitle": "Plus'ı bir ay ücretsiz dene",
-    "cardBody": "Kart yok, hiçbir şey yenilenmez. 30 gün boyunca tüm Plus özellikleri, Bulut Yedekleme dahil, sonra ay kendiliğinden biter.",
+    "cardTitle": "Black Friday: 1 Ocak'a kadar ücretsiz Plus",
+    "cardBody": "Kart yok, yenileme yok. Bulut Yedekleme dahil tüm Plus özellikleri 1 Ocak'a kadar, sonra kendiliğinden biter. 1 Aralık bitmeden al.",
     "cardAccount": "Bir hesap gerekir: Apple, Google veya e-posta ile giriş yap. OpenTV'nin geri kalanı hesapsız da çalışır.",
     "cardCta": "Ücretsiz dene",
     "claimFailed": "OpenTV'ye ulaşılamadı. Ücretsiz ayın, uygulamayı bir sonraki açışında etkinleşecek.",
@@ -4061,20 +4067,22 @@
     "endedSafe": "Tüm verilerin hâlâ burada. Hiçbir şey silinmedi ve takip ücretsiz kalıyor.",
     "endedAnnual": "Yıllık plan, yılda {{price}}",
     "endedMonthly": "Aylık plan, ayda {{price}}",
-    "soonTitle": "1 Aralık'tan itibaren bir ay ücretsiz Plus",
-    "soonBody": "Şimdi katıl, ayın 1 Aralık'tan sonra OpenTV'yi ilk açtığında başlasın. Kart yok, yenileme yok. Bulut Yedekleme dahil tüm Plus özellikleri 30 gün boyunca.",
+    "soonTitle": "Black Friday: bir ay ücretsiz Plus",
+    "soonBody": "1 Aralık bitmeden katıl, Bulut Yedekleme dahil tüm Plus özellikleri 1 Aralık'tan 1 Ocak'a kadar senin. Kart yok, yenileme yok.",
     "soonCta": "Beni de ekle",
     "countedTitle": "Listedesin",
-    "countedBody": "Ücretsiz Plus ayın, 1 Aralık'tan sonra OpenTV'yi ilk açtığında başlar.",
-    "soonPlusTitle": "Ücretsiz ayın geliyor",
-    "soonPlusBody": "1 Aralık'ta Plus'ına bir ay ücretsiz ekliyoruz. Kart yok, planında hiçbir şey değişmiyor.",
+    "countedBody": "Ücretsiz Plus ayın 1 Aralık'ta başlar ve 1 Ocak'a kadar sürer.",
+    "soonPlusTitle": "Black Friday: Plus'ının üstüne bir ay ücretsiz",
+    "soonPlusBody": "1 Aralık bitmeden katıl, Plus'ının üstüne bir ay ekleyelim. Kart yok, planında hiçbir şey değişmez.",
     "countedPlusBody": "1 Aralık'ta Plus'ına bir ay ücretsiz eklenecek.",
     "openPlusTitle": "Plus'ına bir ay ücretsiz",
     "openPlusBody": "Kart yok, planın aynı kalıyor: bir sonraki yenilemen yalnızca bir ay sonraya kayıyor.",
     "storeAddedTitle": "Bir ay eklendi",
     "storeAddedBody": "Plus'ın artık bir ay sonra yenilenecek. Başka bir şey değişmiyor.",
-    "signInLedeSoon": "Ücretsiz Plus ayını ayırtmak için giriş yap. 1 Aralık'ta başlar. Kart yok, yenileme yok.",
-    "signInLede": "Ücretsiz Plus ayını başlatmak için giriş yap. Kart yok, yenilenmez."
+    "signInLedeSoon": "Ücretsiz Plus ayını ayırmak için giriş yap. 1 Aralık'tan 1 Ocak'a kadar sürer. Kart yok, yenileme yok.",
+    "signInLede": "Ücretsiz Plus ayını başlatmak için giriş yap. Kart yok, yenilenmez.",
+    "pushOpen": "OpenTV'de Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Kart yok, yenileme yok. 1 Aralık bitmeden profilinden katıl.",
+    "pushLast": "Son gün: Ücretsiz Plus ayını bugün profilinden al. 1 Ocak'a kadar sürer, kart yok, iptal edilecek bir şey yok."
   },
   "everythingSection": {
     "profileSwitchSub": "Yalnızca kendi profilinde, asla yayınlanmaz."

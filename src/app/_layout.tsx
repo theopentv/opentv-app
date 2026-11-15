@@ -541,6 +541,9 @@ export default function RootLayout() {
     // app heads to the background — right before the home screen is visible
     void syncWidgets();
     void syncEpisodeNotifications(true); // launch: do the full pass once
+    // Black Friday 2026: the two reminders for a phone with no account.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    void (require('@/free-month') as typeof import('@/free-month')).syncFreeMonthPromos();
     /*
      * ON MY SERVICES (2.0.0, Plus): a minute after launch, well clear of the
      * first screen and the metadata pass, and nothing at all unless this is a

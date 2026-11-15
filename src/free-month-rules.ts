@@ -24,6 +24,28 @@ export const FREE_MONTH_OPENS = new Date(2026, 11, 1).getTime();
 export const freeMonthIsSoon = (nowMs: number): boolean => nowMs < FREE_MONTH_OPENS;
 
 /**
+ * BLACK FRIDAY 2026 (15 Nov): THE WINDOW SHUTS at the end of 1 December on this
+ * phone, and the month runs to 1 January for everybody. After that only a yes
+ * already given is honoured (the server keeps the same rule, more leniently).
+ */
+export const FREE_MONTH_COUNT_IN_UNTIL = new Date(2026, 11, 2).getTime();
+export const freeMonthWindowClosed = (nowMs: number): boolean => nowMs >= FREE_MONTH_COUNT_IN_UNTIL;
+
+/** The two Black Friday reminders for a phone with no account, 10:00 on 27 Nov and on 1 Dec. */
+export const FREE_MONTH_PROMOS = [
+  { at: new Date(2026, 10, 27, 10).getTime(), key: 'pushOpen' },
+  { at: new Date(2026, 11, 1, 10).getTime(), key: 'pushLast' },
+] as const;
+
+/**
+ * MAY THIS PHONE SHOW AN OFFER. Apple allows promotional notifications only
+ * after an explicit yes (guideline 4.5.4): on an iPhone only '1' counts. On
+ * Android "never answered" is yes; the switch in Notifications turns it off.
+ */
+export const offersAllowed = (stored: string | null, os: string): boolean =>
+  stored === '1' || (os === 'android' && (stored == null || stored === ''));
+
+/**
  * "Count me in" outlives a closed switch for a week past the date, so a switch
  * turned on a little late still honours it. After that the promise has lapsed
  * and the claim is dropped rather than granted in some later campaign.
@@ -60,8 +82,10 @@ export function freeMonthInviteDue(s: {
   customServer: boolean;
   declined: boolean;
   soon?: boolean;
+  /** Past the end of 1 December: nobody new is invited. */
+  closed?: boolean;
 }): boolean {
-  if (!s.available || s.customServer || s.declined || s.server === 'claimed') return false;
+  if (!s.available || s.customServer || s.declined || s.server === 'claimed' || s.closed) return false;
   if (s.soon) return true;
   // Open, on Plus: the month goes on top, which needs the account to find it on.
   if (s.plus && !s.signedIn) return false;

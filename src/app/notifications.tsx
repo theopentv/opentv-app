@@ -32,6 +32,7 @@ import {
   setReminderHour,
 } from '@/notifications';
 import { MenuRow, NavHeader, PlusChip, Screen } from '@/components/ui';
+import { offersOn, setOffers } from '@/free-month';
 import { t } from '@/i18n';
 import { requirePlus, usePlus, usePlusUi } from '@/plus';
 import { PUZZLE_LAST_CHANCE_HOUR } from '@/puzzle';
@@ -64,6 +65,7 @@ export default function NotificationsScreen() {
   // ITS OWN SWITCH, and that is the point of it. Wanting to know an episode
   // aired and wanting to be reminded of three years ago are different people.
   const [memory, setMemory] = useState(() => notifyKindEnabled('memory'));
+  const [offers, setOffersState] = useState(offersOn);
   // The daily puzzle's reminder, also on its own settings screen with its hour.
   const [puzzle, setPuzzle] = useState(puzzleReminderOn);
   const plus = usePlus();
@@ -201,6 +203,22 @@ export default function NotificationsScreen() {
               onValueChange={(v) => {
                 setMemory(v);
                 void setNotifyKind('memory', v);
+              }}
+              trackColor={{ true: colors.green }}
+            />
+          }
+        />
+        {/* NEWS AND OFFERS (2.4.3). Apple allows a promotional notification
+            only after an explicit yes (4.5.4), so on an iPhone this starts off. */}
+        <MenuRow trackId="settings.app.offers"
+          title={t('settings.app.offers')}
+          sub={t('settings.app.offersSub')}
+          right={
+            <Switch
+              value={offers}
+              onValueChange={(v) => {
+                setOffersState(v);
+                void setOffers(v);
               }}
               trackColor={{ true: colors.green }}
             />
