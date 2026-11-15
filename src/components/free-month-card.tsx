@@ -69,7 +69,10 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
     if (signedIn && !soon && freeMonthPending() && !freeMonthCounted({ onPlusPage })) Alert.alert(t('freeMonthOptIn.claimFailed'));
   };
   // Somebody on Plus hears that it goes on top, not that Plus is on offer.
-  const title = counted ? 'countedTitle' : plus ? (soon ? 'soonPlusTitle' : 'openPlusTitle') : soon ? 'soonTitle' : 'cardTitle';
+  // AFTER A YES THE CARD STILL SAYS WHAT IT IS (15 Nov): the offer's own title
+  // and words, with "You're in" where the button was. A bare "You're in"
+  // left somebody who came back later not knowing what they had said yes to.
+  const title = plus ? (soon || counted ? 'soonPlusTitle' : 'openPlusTitle') : soon || counted ? 'soonTitle' : 'cardTitle';
   const body = counted
     ? plus
       ? 'countedPlusBody'
@@ -103,6 +106,12 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'p
       </View>
       <Text style={s.body}>{t(`freeMonthOptIn.${body}`)}</Text>
       {!signedIn && <Text style={s.small}>{t('freeMonthOptIn.cardAccount')}</Text>}
+      {counted && (
+        <View style={s.inRow}>
+          <Ionicons name="checkmark-circle" size={18} color={colors.green} />
+          <Text style={s.inText}>{t('freeMonthOptIn.countedTitle')}</Text>
+        </View>
+      )}
       {!counted && (
         <Pressable accessibilityRole="button" style={s.cta} disabled={busy} onPress={() => void accept()}>
           {busy ? (
@@ -149,5 +158,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   ctaText: { color: colors.onYellow, fontSize: 15, fontWeight: '700' },
+  inRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs },
+  inText: { color: colors.green, fontSize: 15, fontWeight: '700' },
   no: { color: colors.dim, fontSize: 14, fontWeight: '600', textAlign: 'center', paddingVertical: space.xs },
 });
