@@ -6,7 +6,7 @@
  * holds the rule; this checks every card is actually wired through it.
  */
 import { registerShowMeta, type ShowMeta } from '@/metadata';
-import { computeCrowdCompare, computeDeepStats, computeShowStats } from '@/stats-calc';
+import { computeCrowdCompare, computeDeepStats, computeShowStats, rankTopRated } from '@/stats-calc';
 
 // stats-calc reads the app language for its month initials; the real module
 // pulls in expo-localization, which this preset-free runner cannot load.
@@ -89,5 +89,17 @@ describe('Deep Stats', () => {
   });
   it('you vs the crowd drops a show the metadata can score but not name', () => {
     expect(computeCrowdCompare(null).rows.map((r) => r.name)).toEqual(['Breaking Bad']);
+  });
+});
+
+describe('your top ratings (Henrike, 15 Nov)', () => {
+  it('puts the highest first, breaks a tie by the later watch, and stops at the limit', () => {
+    const rows = [
+      { id: 'a', stars: 8, at: '2026-01-01' },
+      { id: 'b', stars: 10, at: '2025-01-01' },
+      { id: 'c', stars: 10, at: '2026-03-01' },
+      { id: 'd', stars: 6, at: null },
+    ];
+    expect(rankTopRated(rows, 3).map((r) => r.id)).toEqual(['c', 'b', 'a']);
   });
 });

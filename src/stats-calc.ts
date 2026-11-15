@@ -890,3 +890,74 @@ export function watchTimeline(limit: number, offset: number): TimelineRow[] {
 function monthLetter(d: Date): string {
   return d.toLocaleDateString(intlTag(currentLocale()), { month: 'narrow' }).toLocaleUpperCase(currentLocale());
 }
+
+/**
+ * YOUR TOP RATINGS (2.4.4, Henrike 15 Nov). "The rating you gave most per show"
+ * is not "the best thing you watched", and the data for the second was always
+ * here. Ratings are out of ten. A tie goes to the more recent watch: last
+ * month's 10 is the one somebody remembers. Shows are the average of their
+ * rated episodes, and only from three of them, so one perfect pilot does not
+ * outrank a whole season.
+ */
+export type TopRatedKind = 'episodes' | 'shows' | 'movies';
+export type TopRatedRow = { key: string; name: string; sub: string | null; stars: number; count?: number };
+
+/** Highest first; a tie by the later date. Pure, for the test. */
+export function rankTopRated<T extends { stars: number; at: string | null }>(rows: readonly T[], limit: number): T[] {
+  return [...rows].sort((a, b) => b.stars - a.stars || (b.at ?? '').localeCompare(a.at ?? '')).slice(0, limit);
+}
+
+export const TOP_RATED_MIN_EPISODES = 3;
+
+export function topRated(kind: TopRatedKind, year: number | null, limit = 10): TopRatedRow[] {
+  const inYear = (at: string | null) => year == null || (at ?? '').startsWith(String(year));
+  if (kind === 'movies') {
+    const rows = db
+      .getAllSync<{ name: string; year: string | null; stars: number; at: string | null }>(
+        'SELECT name, year, stars, watchedAt AS at FROM movies WHERE stars IS NOT NULL AND stars > 0',
+      )
+      .filter((r) => inYear(r.at));
+    return rankTopRated(rows, limit).map((r) => ({ key: `m:${r.name}`, name: r.name, sub: r.year?.slice(0, 4) || null, stars: r.stars }));
+  }
+  const names = libraryNames();
+  const nameOf = (id: number) => showNameForStats(id, names.get(id), showMeta(id)?.name);
+  const rated = db
+    .getAllSync<{ showId: number; season: number; episode: number; stars: number; at: string | null }>(
+      `SELECT r.showId AS showId, r.season AS season, r.episode AS episode, r.stars AS stars, MIN(w.watchedAt) AS at
+       FROM episode_ratings r
+       LEFT JOIN watches w ON w.showId = r.showId AND w.season = r.season AND w.episode = r.episode
+       WHERE r.stars > 0
+       GROUP BY r.showId, r.season, r.episode`,
+    )
+    .filter((r) => inYear(r.at));
+  if (kind === 'episodes') {
+    const out: TopRatedRow[] = [];
+    for (const r of rankTopRated(rated, limit * 3)) {
+      const show = nameOf(r.showId);
+      if (!show) continue;
+      const title = showMeta(r.showId)?.episodes?.[`${r.season}-${r.episode}`]?.title ?? null;
+      out.push({ key: `e:${r.showId}:${r.season}:${r.episode}`, name: show, sub: `S${r.season}E${r.episode}${title ? ` · ${title}` : ''}`, stars: r.stars });
+      if (out.length === limit) break;
+    }
+    return out;
+  }
+  const byShow = new Map<number, { sum: number; n: number; at: string | null }>();
+  for (const r of rated) {
+    const acc = byShow.get(r.showId) ?? { sum: 0, n: 0, at: null };
+    acc.sum += r.stars;
+    acc.n++;
+    if ((r.at ?? '') > (acc.at ?? '')) acc.at = r.at;
+    byShow.set(r.showId, acc);
+  }
+  const shows = [...byShow.entries()]
+    .filter(([, a]) => a.n >= TOP_RATED_MIN_EPISODES)
+    .map(([id, a]) => ({ id, stars: a.sum / a.n, at: a.at, n: a.n }));
+  const out: TopRatedRow[] = [];
+  for (const s of rankTopRated(shows, limit * 2)) {
+    const name = nameOf(s.id);
+    if (!name) continue;
+    out.push({ key: `s:${s.id}`, name, sub: null, stars: s.stars, count: s.n });
+    if (out.length === limit) break;
+  }
+  return out;
+}

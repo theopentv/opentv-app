@@ -5,15 +5,28 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/text';
 
 import { ContentColumn, NavHeader, Screen, TopTabs } from '@/components/ui';
 import { addMovieToWatchlist, addShow, getMeta, inLibrary, setMeta } from '@/db';
 import { dayCacheState, parseDayCache } from '@/feed-cache';
-import { trendingByKind, tvdbIdFor, type CatalogItem } from '@/catalog';
+import { discoverList, trendingByKind, tvdbIdFor, type CatalogItem } from '@/catalog';
+import {
+  COUNTRIES,
+  genresFor,
+  HIDDEN_GENRES_KEY,
+  hasFilters,
+  LANGUAGES,
+  NO_FILTERS,
+  parseHidden,
+  yearSpans,
+  type DiscoverFilters,
+} from '@/discover-filters';
+import { genreText } from '@/i18n';
+import { tapLight } from '@/haptics';
 import { alertNotOnTvdb } from '@/not-on-tvdb';
 import { localDayStamp, movieRoute } from '@/pure';
 import { colors, radius, space, ls } from '@/theme';
@@ -131,7 +144,35 @@ export function DiscoverBody({ type }: { type?: string }) {
     } catch {}
   };
 
-  const list = tab === 'Shows' ? shows : movies;
+  // YOUR WAY (2.4.4): filters here, hidden genres from Settings. Either one
+  // swaps TheTVDB's trending for TMDB's lists, which know every row's genres.
+  const [filters, setFilters] = useState<DiscoverFilters>(NO_FILTERS);
+  const [hiddenRaw, setHiddenRaw] = useState(() => getMeta(HIDDEN_GENRES_KEY) ?? '');
+  // Changed in Settings while this tab stayed mounted: read again on the way back.
+  useFocusEffect(
+    useCallback(() => {
+      setHiddenRaw(getMeta(HIDDEN_GENRES_KEY) ?? '');
+    }, []),
+  );
+  const hidden = useMemo(() => parseHidden(hiddenRaw), [hiddenRaw]);
+  const custom = hasFilters(filters) || hidden.length > 0;
+  const kind = tab === 'Shows' ? 'tv' : 'movie';
+  const [mine, setMine] = useState<{ key: string; items: Trend[] } | null>(null);
+  const mineKey = `${kind}:${JSON.stringify(filters)}:${hidden.join(',')}`;
+  useEffect(() => {
+    if (!custom) return;
+    let alive = true;
+    void discoverList(kind, filters, hidden)
+      .then((items) => alive && setMine({ key: mineKey, items }))
+      .catch(() => alive && setMine({ key: mineKey, items: [] }));
+    return () => {
+      alive = false;
+    };
+    // mineKey carries every input
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mineKey]);
+
+  const list = custom ? (mine?.key === mineKey ? mine.items : null) : tab === 'Shows' ? shows : movies;
 
   return (
     <>
@@ -139,8 +180,13 @@ export function DiscoverBody({ type }: { type?: string }) {
         tabs={TABS}
         labels={{ Shows: t('discover.tabs.shows'), Movies: t('discover.tabs.movies') }}
         active={tab}
-        onChange={setTab}
+        onChange={(next) => {
+          setTab(next);
+          // a genre chip is per side: TV has no "Horror", films no "Reality"
+          setFilters((f) => ({ ...f, genre: null }));
+        }}
       />
+      <FilterBar kind={kind} filters={filters} onChange={setFilters} />
       {list == null ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <ActivityIndicator color={colors.yellow} />
@@ -151,7 +197,10 @@ export function DiscoverBody({ type }: { type?: string }) {
               show MORE cards, it just inflates each one — on a 13" iPad one card
               filled the screen. Capped so a card stays a card. */}
           <ContentColumn>
-          <Text accessibilityRole="header" style={styles.section}>{t('discover.trendingThisWeek')}</Text>
+          <Text accessibilityRole="header" style={styles.section}>
+            {t(hasFilters(filters) ? 'discover.filtered' : 'discover.trendingThisWeek')}
+          </Text>
+          {list.length === 0 && <Text style={styles.empty}>{t('discover.noMatches')}</Text>}
           {list.map((t) => (
             <Pressable accessibilityRole="button"
               key={t.key}
@@ -202,7 +251,113 @@ export function DiscoverBody({ type }: { type?: string }) {
   );
 }
 
+type Facet = 'genre' | 'years' | 'country' | 'language';
+
+function regionName(code: string): string {
+  try {
+    return new Intl.DisplayNames([currentLocale(), 'en'], { type: 'region' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+function languageName(code: string): string {
+  try {
+    return new Intl.DisplayNames([currentLocale(), 'en'], { type: 'language' }).of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/**
+ * Four chips; tapping one opens its choices underneath, one facet at a time,
+ * so the trending cards stay where they were. A chosen value shows in its chip
+ * in yellow (it acts), and a second tap on the same choice clears it.
+ */
+function FilterBar({ kind, filters, onChange }: { kind: 'tv' | 'movie'; filters: DiscoverFilters; onChange: (f: DiscoverFilters) => void }) {
+  const [open, setOpen] = useState<Facet | null>(null);
+  const spans = useMemo(() => yearSpans(new Date().getFullYear()), []);
+  const yearLabel = (key: string) => (key === 'older' ? t('discover.filters.older') : key);
+  const label: Record<Facet, string> = {
+    genre: filters.genre ? genreText(genresFor(kind).find((g) => g.key === filters.genre)?.raw ?? '') : t('discover.filters.genre'),
+    years: filters.years ? yearLabel(filters.years.key) : t('discover.filters.years'),
+    country: filters.country ? regionName(filters.country) : t('discover.filters.country'),
+    language: filters.language ? languageName(filters.language) : t('discover.filters.language'),
+  };
+  const set = (f: DiscoverFilters) => {
+    tapLight();
+    onChange(f);
+    setOpen(null);
+  };
+  const choices: { key: string; text: string; on: boolean; pick: () => void }[] =
+    open === 'genre'
+      ? genresFor(kind).map((g) => ({ key: g.key, text: genreText(g.raw), on: filters.genre === g.key, pick: () => set({ ...filters, genre: filters.genre === g.key ? null : g.key }) }))
+      : open === 'years'
+        ? spans.map((y) => ({ key: y.key, text: yearLabel(y.key), on: filters.years?.key === y.key, pick: () => set({ ...filters, years: filters.years?.key === y.key ? null : y }) }))
+        : open === 'country'
+          ? COUNTRIES.map((c) => ({ key: c, text: regionName(c), on: filters.country === c, pick: () => set({ ...filters, country: filters.country === c ? null : c }) }))
+          : open === 'language'
+            ? LANGUAGES.map((l) => ({ key: l, text: languageName(l), on: filters.language === l, pick: () => set({ ...filters, language: filters.language === l ? null : l }) }))
+            : [];
+  return (
+    <View style={styles.filterWrap}>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+        {(['genre', 'years', 'country', 'language'] as const).map((facet) => {
+          const set_ = facet === 'genre' ? filters.genre : facet === 'years' ? filters.years : facet === 'country' ? filters.country : filters.language;
+          return (
+            <Pressable
+              key={facet}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: open === facet, selected: set_ != null }}
+              style={[styles.chip, set_ != null && styles.chipOn]}
+              onPress={() => {
+                tapLight();
+                setOpen(open === facet ? null : facet);
+              }}>
+              <Text style={[styles.chipText, set_ != null && styles.chipTextOn]} numberOfLines={1}>{label[facet]}</Text>
+              <Ionicons name={open === facet ? 'chevron-up' : 'chevron-down'} size={13} color={set_ != null ? colors.onYellow : colors.dim} />
+            </Pressable>
+          );
+        })}
+        {hasFilters(filters) && (
+          <Pressable accessibilityRole="button" style={styles.clear} onPress={() => set(NO_FILTERS)}>
+            <Text style={styles.clearText}>{t('discover.filters.clear')}</Text>
+          </Pressable>
+        )}
+      </ScrollView>
+      {open != null && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+          {choices.map((c) => (
+            <Pressable key={c.key} accessibilityRole="button" accessibilityState={{ selected: c.on }} style={[styles.option, c.on && styles.chipOn]} onPress={c.pick}>
+              <Text style={[styles.chipText, c.on && styles.chipTextOn]}>{c.text}</Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  filterWrap: { paddingTop: 10, gap: 8 },
+  chips: { paddingHorizontal: space.lg, gap: 8 },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    height: 34,
+    paddingHorizontal: 12,
+    borderRadius: radius.pill,
+    backgroundColor: colors.card,
+    maxWidth: 200,
+  },
+  option: { height: 34, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.panel, justifyContent: 'center' },
+  chipOn: { backgroundColor: colors.yellow },
+  chipText: { color: colors.text, fontSize: 14, fontWeight: '600' },
+  chipTextOn: { color: colors.onYellow },
+  clear: { height: 34, paddingHorizontal: 10, justifyContent: 'center' },
+  clearText: { color: colors.blue, fontSize: 14, fontWeight: '600' },
+  empty: { color: colors.dim, fontSize: 14, marginHorizontal: space.lg, marginBottom: 10 },
   section: {
     color: colors.yellow,
     fontSize: 13,

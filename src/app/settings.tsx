@@ -609,6 +609,13 @@ export default function SettingsScreen() {
               sub={t('settings.app.notificationsRowSub')}
               onPress={() => router.push('/notifications')}
             />
+            {/* GENRES TO HIDE (2.4.4): what Discover never suggests. */}
+            <MenuRow
+              trackId="settings.app.hiddenGenresRow"
+              title={t('hiddenGenres.title')}
+              sub={t('hiddenGenres.rowSub')}
+              onPress={() => router.push('/hidden-genres')}
+            />
             {/* MY STREAMING SERVICES (2.0.0, PLUS): "tell me when it's on my
                 services", and the library filter that goes with it. Next to
                 Notifications because hearing about an arrival is the point. */}

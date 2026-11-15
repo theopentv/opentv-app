@@ -794,6 +794,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="backup" />
         <Stack.Screen name="notifications" />
+        <Stack.Screen name="hidden-genres" />
         <Stack.Screen name="inbox" />
         <Stack.Screen name="sign-in" />
         {/* The free month, just granted (2.0.3): opened by `claimFreeMonth`

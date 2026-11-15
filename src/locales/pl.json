@@ -899,6 +899,21 @@
       "pace": "{{pace}} filmów/tydzień",
       "basedOnRecent": "na podstawie filmów obejrzanych w ostatnich dwóch miesiącach",
       "catchUpTitle": "Kiedy nadrobisz swoje filmy"
+    },
+    "topRated": {
+      "title": "Twoje najwyższe oceny",
+      "episodes": "Odcinki",
+      "shows": "Seriale",
+      "movies": "Filmy",
+      "allTime": "Cały czas",
+      "empty": "Brak ocen w tym okresie.",
+      "starsA11y": "{{stars}} gwiazdek",
+      "ratedEpisodes": {
+        "one": "{{count}} oceniony odcinek",
+        "few": "{{count}} ocenione odcinki",
+        "many": "{{count}} ocenionych odcinków",
+        "other": "{{count}} ocenionego odcinka"
+      }
     }
   },
   "media": {
@@ -1327,7 +1342,17 @@
       "shows": "Seriale",
       "movies": "Filmy"
     },
-    "trendingThisWeek": "Popularne w tym tygodniu"
+    "trendingThisWeek": "Popularne w tym tygodniu",
+    "filtered": "Twoje filtry",
+    "noMatches": "Nic jeszcze nie pasuje do tych filtrów.",
+    "filters": {
+      "genre": "Gatunek",
+      "years": "Lata",
+      "country": "Kraj",
+      "language": "Język",
+      "older": "Przed 1980",
+      "clear": "Wyczyść"
+    }
   },
   "profile": {
     "notifOffBody": "iOS blokuje powiadomienia z OpenTV. Możesz je z powrotem włączyć w Ustawieniach — przypomnienia nadal działają w całości na tym urządzeniu.",
@@ -4461,5 +4486,10 @@
     "sub": "Wybrane na twoim telefonie z seriali, które oglądałeś.",
     "setting": "Propozycje z mojej biblioteki",
     "settingSub": "Wybierane na twoim telefonie z seriali, które oglądałeś. Nic nie jest nigdzie wysyłane."
+  },
+  "hiddenGenres": {
+    "title": "Ukryte gatunki",
+    "lede": "Odkrywaj nigdy nie proponuje tych gatunków. Twoja biblioteka i wyszukiwanie zostają bez zmian.",
+    "rowSub": "Nigdy nie proponowane w Odkrywaj"
   }
 }

@@ -861,6 +861,19 @@
       "pace": "{{pace}} film/settimana",
       "basedOnRecent": "in base ai film guardati negli ultimi due mesi",
       "catchUpTitle": "Quando ti aggiornerai con i tuoi film"
+    },
+    "topRated": {
+      "title": "I tuoi voti migliori",
+      "episodes": "Episodi",
+      "shows": "Serie",
+      "movies": "Film",
+      "allTime": "Sempre",
+      "empty": "Ancora nessun voto in questo periodo.",
+      "starsA11y": "{{stars}} stelle",
+      "ratedEpisodes": {
+        "one": "{{count}} episodio votato",
+        "other": "{{count}} episodi votati"
+      }
     }
   },
   "media": {
@@ -1255,7 +1268,17 @@
       "shows": "Serie TV",
       "movies": "Film"
     },
-    "trendingThisWeek": "Di tendenza questa settimana"
+    "trendingThisWeek": "Di tendenza questa settimana",
+    "filtered": "I tuoi filtri",
+    "noMatches": "Ancora nulla corrisponde a questi filtri.",
+    "filters": {
+      "genre": "Genere",
+      "years": "Anni",
+      "country": "Paese",
+      "language": "Lingua",
+      "older": "Prima del 1980",
+      "clear": "Azzera"
+    }
   },
   "profile": {
     "notifOffBody": "iOS sta bloccando le notifiche per OpenTV. Puoi riattivarle nelle Impostazioni — i promemoria funzionano comunque interamente su questo dispositivo.",
@@ -4149,5 +4172,10 @@
     "sub": "Scelti sul tuo telefono dalle serie che hai visto.",
     "setting": "Suggerimenti dalla mia libreria",
     "settingSub": "Scelti sul tuo telefono dalle serie che hai visto. Non viene inviato nulla."
+  },
+  "hiddenGenres": {
+    "title": "Generi da nascondere",
+    "lede": "Scopri non suggerisce mai questi generi. La tua libreria e la ricerca restano esattamente come sono.",
+    "rowSub": "Mai suggeriti in Scopri"
   }
 }

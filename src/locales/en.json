@@ -861,6 +861,19 @@
       "pace": "{{pace}} movies/week",
       "basedOnRecent": "based on movies you watched in the last two months",
       "catchUpTitle": "When will you catch up on your movies"
+    },
+    "topRated": {
+      "title": "Your top ratings",
+      "episodes": "Episodes",
+      "shows": "Shows",
+      "movies": "Films",
+      "allTime": "All time",
+      "empty": "Nothing rated in this period yet.",
+      "starsA11y": "{{stars}} stars",
+      "ratedEpisodes": {
+        "one": "{{count}} rated episode",
+        "other": "{{count}} rated episodes"
+      }
     }
   },
   "media": {
@@ -1255,7 +1268,17 @@
       "shows": "Shows",
       "movies": "Movies"
     },
-    "trendingThisWeek": "Trending this week"
+    "trendingThisWeek": "Trending this week",
+    "filtered": "Your filters",
+    "noMatches": "Nothing matches these filters yet.",
+    "filters": {
+      "genre": "Genre",
+      "years": "Years",
+      "country": "Country",
+      "language": "Language",
+      "older": "Before 1980",
+      "clear": "Clear"
+    }
   },
   "profile": {
     "notifOffBody": "iOS is blocking notifications for OpenTV. You can turn them back on in Settings — reminders still work entirely on this device.",
@@ -4149,5 +4172,10 @@
     "sub": "Picked on your phone from the shows you've watched.",
     "setting": "Suggestions from my library",
     "settingSub": "Picked on your phone from the shows you've watched. Nothing is sent anywhere."
+  },
+  "hiddenGenres": {
+    "title": "Genres to hide",
+    "lede": "Discover never suggests these. Your library and search stay exactly as they are.",
+    "rowSub": "Never suggested in Discover"
   }
 }

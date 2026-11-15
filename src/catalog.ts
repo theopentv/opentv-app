@@ -352,6 +352,60 @@ export async function trendingByKind(): Promise<{ shows: CatalogItem[]; movies: 
   return { shows, movies };
 }
 
+type TmdbListRow = {
+  id: number;
+  name?: string;
+  title?: string;
+  backdrop_path?: string | null;
+  poster_path?: string | null;
+  overview?: string;
+  first_air_date?: string;
+  release_date?: string;
+  vote_average?: number;
+  genre_ids?: number[];
+};
+
+const tmdbRow = (kind: 'tv' | 'movie') => (r: TmdbListRow): CatalogItem => ({
+  key: `${kind}-tmdb-${r.id}`,
+  kind,
+  tvdbId: null,
+  tmdbId: r.id,
+  title: (kind === 'movie' ? r.title : r.name) ?? '',
+  backdrop: r.backdrop_path ? `${TMDB_IMG}/w1280${r.backdrop_path}` : null,
+  poster: r.poster_path ? `${TMDB_IMG}/w500${r.poster_path}` : null,
+  overview: r.overview ?? '',
+  sub: ((kind === 'movie' ? r.release_date : r.first_air_date) ?? '').slice(0, 4),
+  votes: Math.round((r.vote_average ?? 0) * 10),
+});
+
+/**
+ * DISCOVER, YOUR WAY (2.4.4). With filters: TMDB's /discover, which takes
+ * genre, years, country, language and the hidden genres in one request. With
+ * only hidden genres: this week's TMDB trending with those genres taken out,
+ * so the list is still "trending" and not merely "popular". Two pages, so a
+ * strict filter still fills the screen.
+ */
+export async function discoverList(
+  kind: 'tv' | 'movie',
+  filters: import('@/discover-filters').DiscoverFilters,
+  hidden: readonly import('@/discover-filters').GenreKey[],
+): Promise<CatalogItem[]> {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const f = require('@/discover-filters') as typeof import('@/discover-filters');
+  if (!f.hasFilters(filters)) {
+    const banned = f.hiddenIds(kind, hidden);
+    const d = await tmdb<{ results: TmdbListRow[] }>(`/trending/${kind}/week`);
+    return (d.results ?? []).filter((r) => f.passesHidden(r.genre_ids, banned)).map(tmdbRow(kind));
+  }
+  const path = f.discoverPath(kind, filters, hidden);
+  const pages = await Promise.all([1, 2].map((p) => tmdb<{ results: TmdbListRow[] }>(`${path}&page=${p}`).catch(() => ({ results: [] as TmdbListRow[] }))));
+  const seen = new Set<number>();
+  return pages
+    .flatMap((d) => d.results ?? [])
+    .filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)))
+    .map(tmdbRow(kind));
+}
+
 async function tmdbTrendingList(kind: 'tv' | 'movie'): Promise<CatalogItem[]> {
   const d = await tmdb<{
     results: { id: number; name?: string; title?: string; backdrop_path?: string | null; poster_path?: string | null; overview?: string; first_air_date?: string; release_date?: string; vote_average?: number }[];

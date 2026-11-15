@@ -861,6 +861,19 @@
       "pace": "Haftada {{pace}} film",
       "basedOnRecent": "son iki ayda izlediğin filmlere göre",
       "catchUpTitle": "Filmlerine ne zaman yetişeceksin"
+    },
+    "topRated": {
+      "title": "En yüksek puanların",
+      "episodes": "Bölümler",
+      "shows": "Diziler",
+      "movies": "Filmler",
+      "allTime": "Tüm zamanlar",
+      "empty": "Bu dönemde henüz puan yok.",
+      "starsA11y": "{{stars}} yıldız",
+      "ratedEpisodes": {
+        "one": "{{count}} puanlanmış bölüm",
+        "other": "{{count}} puanlanmış bölüm"
+      }
     }
   },
   "media": {
@@ -1255,7 +1268,17 @@
       "shows": "Diziler",
       "movies": "Filmler"
     },
-    "trendingThisWeek": "Bu haftanın trendleri"
+    "trendingThisWeek": "Bu haftanın trendleri",
+    "filtered": "Filtrelerin",
+    "noMatches": "Bu filtrelere uyan bir şey yok henüz.",
+    "filters": {
+      "genre": "Tür",
+      "years": "Yıllar",
+      "country": "Ülke",
+      "language": "Dil",
+      "older": "1980 öncesi",
+      "clear": "Temizle"
+    }
   },
   "profile": {
     "notifOffBody": "iOS, OpenTV bildirimlerini engelliyor. Ayarlar'dan tekrar açabilirsin — hatırlatıcılar tamamen bu cihazda çalışmaya devam eder.",
@@ -4149,5 +4172,10 @@
     "sub": "İzlediğin dizilerden telefonunda seçildi.",
     "setting": "Kitaplığımdan öneriler",
     "settingSub": "İzlediğin dizilerden telefonunda seçilir. Hiçbir yere bir şey gönderilmez."
+  },
+  "hiddenGenres": {
+    "title": "Gizlenecek türler",
+    "lede": "Keşfet bu türleri asla önermez. Kütüphanen ve arama olduğu gibi kalır.",
+    "rowSub": "Keşfet'te asla önerilmez"
   }
 }

@@ -15,7 +15,8 @@ import { currentLocale, genreText, t } from '@/i18n';
 import { isSeedLibrary } from '@/library';
 import { formatCount, intlTag } from '@/locale-resolve';
 import { requirePlus, usePlus, usePlusUi } from '@/plus';
-import { computeMovieStats, computeShowStats } from '@/stats-calc';
+import { computeMovieStats, computeShowStats, topRated, type TopRatedKind } from '@/stats-calc';
+import { starText } from '@/star-rating';
 import { colors, radius, space, ls } from '@/theme';
 
 const TABS = ['Shows', 'Movies'] as const;
@@ -175,6 +176,66 @@ const BADGE_TITLE = {
   showoff: 'badge.showoffTitle',
   app: 'badge.defaultTitle',
 } as const;
+
+/**
+ * YOUR TOP RATINGS (2.4.4, Henrike 15 Nov): the best of what you watched, by
+ * your own stars, for all time, this year or last year. Here and not in
+ * Wrapped, which stays as it is.
+ */
+function RangeChip({ on, text, onPress }: { on: boolean; text: string; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected: on }}
+      style={[styles.trChip, on && styles.trChipOn]}
+      onPress={() => {
+        tapLight();
+        onPress();
+      }}>
+      <Text style={[styles.trChipText, on && styles.trChipTextOn]}>{text}</Text>
+    </Pressable>
+  );
+}
+
+function TopRatedCard({ kinds }: { kinds: readonly TopRatedKind[] }) {
+  const [kind, setKind] = useState<TopRatedKind>(kinds[0]!);
+  const thisYear = new Date().getFullYear();
+  const [year, setYear] = useState<number | null>(null);
+  const rows = useMemo(() => topRated(kind, year), [kind, year]);
+  return (
+    <StatCard title={t('stats.topRated.title')}>
+      {kinds.length > 1 && (
+        <View style={styles.trChips}>
+          {kinds.map((k) => (
+            <RangeChip key={k} on={kind === k} text={t(`stats.topRated.${k}`)} onPress={() => setKind(k)} />
+          ))}
+        </View>
+      )}
+      <View style={styles.trChips}>
+        <RangeChip on={year == null} text={t('stats.topRated.allTime')} onPress={() => setYear(null)} />
+        <RangeChip on={year === thisYear} text={String(thisYear)} onPress={() => setYear(thisYear)} />
+        <RangeChip on={year === thisYear - 1} text={String(thisYear - 1)} onPress={() => setYear(thisYear - 1)} />
+      </View>
+      {rows.length === 0 ? (
+        <Text style={styles.sub}>{t('stats.topRated.empty')}</Text>
+      ) : (
+        rows.map((r, i) => (
+          <View key={r.key} style={styles.trRow}>
+            <Text style={styles.trRank}>{i + 1}</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.trName} numberOfLines={1}>{r.name}</Text>
+              {!!r.sub && <Text style={styles.trSub} numberOfLines={1}>{r.sub}</Text>}
+              {r.count != null && <Text style={styles.trSub}>{t('stats.topRated.ratedEpisodes', { count: r.count })}</Text>}
+            </View>
+            <Text style={styles.trStars} accessibilityLabel={t('stats.topRated.starsA11y', { stars: formatCount(Math.round(r.stars) / 2, currentLocale()) })}>
+              {starText(Math.round(r.stars))}
+            </Text>
+          </View>
+        ))
+      )}
+    </StatCard>
+  );
+}
 
 export default function StatsScreen() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('Shows');
@@ -338,6 +399,8 @@ export default function StatsScreen() {
               <Text style={styles.sub}>{t('stats.shows.onShows', { count: s.voteShows })}</Text>
             </StatCard>
 
+            <TopRatedCard kinds={['episodes', 'shows']} />
+
             {s.mostVoted.length > 0 && (
               <StatCard title={t('stats.shows.mostVotedRating')}>
                 <StatTable
@@ -499,6 +562,8 @@ export default function StatsScreen() {
               ]}
             />
 
+            <TopRatedCard kinds={['movies']} />
+
             <StatCard title={t('stats.movies.added')}>
               <Text style={styles.bigNum}>{formatCount(m.added, currentLocale())}</Text>
               <Text style={styles.sub}>{t('stats.movies.onWatchlist', { count: m.watchlist })}</Text>
@@ -604,6 +669,16 @@ export default function StatsScreen() {
 }
 
 const styles = StyleSheet.create({
+  trChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 10 },
+  trChip: { height: 30, paddingHorizontal: 12, borderRadius: radius.pill, backgroundColor: colors.panel, justifyContent: 'center' },
+  trChipOn: { backgroundColor: colors.yellow },
+  trChipText: { color: colors.text, fontSize: 13, fontWeight: '600' },
+  trChipTextOn: { color: colors.onYellow },
+  trRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7 },
+  trRank: { width: 22, color: colors.dim, fontSize: 15, fontWeight: '800', textAlign: 'center' },
+  trName: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  trSub: { color: colors.dim, fontSize: 12.5, marginTop: 1 },
+  trStars: { color: colors.yellow, fontSize: 14, letterSpacing: 1 },
   clockRow: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 8 },
   clockNum: { color: colors.text, fontSize: 30, fontWeight: '800', fontVariant: ['tabular-nums'] },
   clockUnit: { color: colors.dim, fontSize: 11, fontWeight: '700', letterSpacing: ls(1), marginTop: 2 },

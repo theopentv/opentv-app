@@ -861,6 +861,19 @@
       "pace": "{{pace}} filmes/semana",
       "basedOnRecent": "com base nos filmes que você assistiu nos últimos dois meses",
       "catchUpTitle": "Quando você vai colocar seus filmes em dia"
+    },
+    "topRated": {
+      "title": "Suas melhores notas",
+      "episodes": "Episódios",
+      "shows": "Séries",
+      "movies": "Filmes",
+      "allTime": "Sempre",
+      "empty": "Nada avaliado neste período ainda.",
+      "starsA11y": "{{stars}} estrelas",
+      "ratedEpisodes": {
+        "one": "{{count}} episódio avaliado",
+        "other": "{{count}} episódios avaliados"
+      }
     }
   },
   "media": {
@@ -1255,7 +1268,17 @@
       "shows": "Séries",
       "movies": "Filmes"
     },
-    "trendingThisWeek": "Em alta esta semana"
+    "trendingThisWeek": "Em alta esta semana",
+    "filtered": "Seus filtros",
+    "noMatches": "Nada combina com esses filtros ainda.",
+    "filters": {
+      "genre": "Gênero",
+      "years": "Anos",
+      "country": "País",
+      "language": "Idioma",
+      "older": "Antes de 1980",
+      "clear": "Limpar"
+    }
   },
   "profile": {
     "notifOffBody": "O iOS está bloqueando as notificações do OpenTV. Você pode reativá-las em Configurações — os avisos continuam funcionando totalmente neste aparelho.",
@@ -4149,5 +4172,10 @@
     "sub": "Escolhidas no seu celular a partir das séries que você assistiu.",
     "setting": "Sugestões da minha biblioteca",
     "settingSub": "Escolhidas no seu celular a partir das séries que você assistiu. Nada é enviado para lugar nenhum."
+  },
+  "hiddenGenres": {
+    "title": "Gêneros ocultos",
+    "lede": "Descobrir nunca sugere esses gêneros. Sua biblioteca e a busca continuam exatamente como estão.",
+    "rowSub": "Nunca sugeridos em Descobrir"
   }
 }
