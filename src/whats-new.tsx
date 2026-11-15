@@ -34,15 +34,12 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // TV Time re-import line is the one thing those people most need to read.
   // No free-month row: the offer is switched on from the dashboard and shows
   // itself on the Profile when it is open (Mahmood, 28 Oct).
-  // 2.4.3 leads with Black Friday (it has a date), then shared lists gaining
-  // tracking (Watching together folded in), then repeats 2.4.2's rows for
-  // anybody skipping it — except 2.4.1's "Watching together" row, which the
-  // shared-lists row replaces (Mahmood, 16 Nov). Older entries keep theirs.
+  // 2.4.3 leads with Black Friday and repeats 2.4.2's rows for anybody skipping it.
   '2.4.3': [
     { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
-    { icon: '👥', tint: '#9B7BFF', key: 'whatsNew.v243.sharedTracking', to: '/lists' },
     { icon: '🔔', tint: '#3E8BFF', key: 'whatsNew.v243.offers', to: '/notifications' },
     { icon: '📥', tint: '#78BE3D', key: 'whatsNew.v242.imports', to: '/import' },
+    { icon: '👥', tint: '#9B7BFF', key: 'whatsNew.v241.together', to: '/together' },
   ],
   // 2.4.2 repeats 2.4.1's rows: anybody coming from 2.4.0 has not seen them.
   '2.4.2': [
