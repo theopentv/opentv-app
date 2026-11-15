@@ -13,6 +13,31 @@ failure written next to it, not in a commit message.
 ---
 
 
+## 2.4.3
+
+Black Friday is the free month. Server deployed 15 Nov (Worker d826560f, migration 0075). Already run: 25 server tests on the window, count-in, auto-grant, offers and the three messages; 24 app rule tests; 2,206 app tests; the Arabic Plus card on a dev simulator (15 Nov).
+
+The card
+- [x] A Plus account sees "Black Friday: a free month on top of your Plus" (ar, dev simulator, 15 Nov)
+- [ ] No account: "Black Friday: a free month of Plus", "Count me in" opens sign-in, and after sign-in the dashboard's "Said Count me in" goes up by one
+- [ ] Signed in: "Count me in" → "You're in", and the dashboard count goes up
+- [ ] A phone that said yes on 2.4.2 and updates: the count goes up at its first launch
+- [ ] English, German and Arabic texts read right; nothing says "30 days" any more
+
+News and offers
+- [ ] Notifications → "News and offers": off on iPhone, on on Android at first launch
+- [ ] Switching it saves on the server (dashboard broadcast count changes)
+
+Reminders (no account)
+- [ ] With the clock set to 27 Nov 09:59, the Black Friday notification arrives at 10:00 and opens the Profile
+- [ ] After "Count me in" or "No thanks" neither reminder arrives
+
+The day (1 Dec, on the live server)
+- [ ] Switch on → everybody who said yes has Plus to 1 January without opening the app
+- [ ] "1 Dec: Plus is here" reaches a phone that said yes; "last day" does not
+- [ ] 2 Dec: an account that never said yes cannot take it
+
+
 ## 2.4.1
 
 Server deployed 12 Nov (Worker 37232f8d, migration 0074). iOS 2.4.1 (119) archived and uploaded 13 Nov; Android AAB built locally 13 Nov.
