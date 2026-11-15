@@ -48,6 +48,33 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.3 — shared lists gain tracking ("Watching together" folded in), branch `shared-tracking` (16 Nov 2026)
+
+2.4.3 never shipped, so this rides in it (no version bump). Spec:
+`docs/superpowers/specs/2026-11-16-shared-lists-tracking-design.md`; plan beside it.
+Needs the backend `2.4.4` branch deployed with migration 0076 **before** this app ships
+(it also works against the old server: no `refs` → the 2.4.2 together-only path).
+
+- **One feature.** Every shared list holds films and shows. Films: ticks and "N of M".
+  Shows, for members who turn on **"Show which episode I'm on"** (off by default, asked
+  once per list, the answer kept on the server): each one's furthest episode, who's
+  ahead, and "Mark it for both of us" among the opted-in. Nothing is sent for a list
+  you have not opted in to; turning it off deletes your positions there.
+- **Add to shared list** from a show's or film's ⋯ (`/add-to-list?shared=1`): one or
+  more of your shared lists, or New shared list with the title in it. "Watch together"
+  is gone from the ⋯ and from Lists.
+- **In your shared lists**: a band on the show and film About tabs, in the franchise
+  card (`components/poster-band.tsx`, which the franchise band now uses too).
+- Show-page strip: one row per shared list where you and somebody else share your
+  episode, named after the list. Profile block "Watching with friends", same rule.
+- Lists is the only home: every shared list under Shared with friends; `/together`
+  redirects to Lists (`?join=1` → the join box); Profile ⋯ "Join a shared list".
+- The shared list screen: one layout; the one-time opt-in card and the switch; the
+  owner can rename (a former together arrives named after its show, " +N" for more).
+- One limit (server): your first shared list is free across both old kinds, up to 5
+  people (20 with Plus); no per-show limit.
+- What's New: a 2.4.3 row after Black Friday. Copy in all nine languages.
+
 ## Later — close the backend, publish `opentv-core` (decided 6 Nov 2026, not started)
 
 Mahmood: the full server should not stay public ("anyone can take it and make his own
