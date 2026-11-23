@@ -927,7 +927,8 @@
       "other": "Other",
       "unofficial": "Unofficial"
     },
-    "addedOn": "Added {{date}}"
+    "addedOn": "Added {{date}}",
+    "inMyLibrary": "In your library"
   },
   "movie": {
     "genericLabel": "Movie",
@@ -1984,6 +1985,7 @@
       "backup": "Back up your library to OpenTV, automatically",
       "sync": "Your library in sync on every device",
       "calendar": "Your shows in a calendar of their own",
+      "assistants": "Ask Claude or ChatGPT about what you watched",
       "streak": "3 puzzle streak freezes a month, and a streak repair"
     },
     "monthly": "Monthly",
@@ -2955,6 +2957,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Using Plex or Jellyfin? Films and episodes you have there now say “In your library”, one tap to open them",
+      "episodes": "Seasons that drop all at once now show every episode sooner",
+      "fixes": "Fixes: a list opened from somebody's profile opens on top"
+    },
     "v240": {
       "together": "Watching together: your first one is free, and \"Mark it for both of us\" ticks the episodes on both phones",
       "share": "Share shows and films: one picture from your whole library, with your own title",

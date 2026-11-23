@@ -927,7 +927,8 @@
       "other": "Altro",
       "unofficial": "Non ufficiale"
     },
-    "addedOn": "Aggiunto il {{date}}"
+    "addedOn": "Aggiunto il {{date}}",
+    "inMyLibrary": "Nella tua libreria"
   },
   "movie": {
     "genericLabel": "Film",
@@ -1984,6 +1985,7 @@
       "backup": "Backup automatico della tua libreria su OpenTV",
       "sync": "La tua libreria sincronizzata su ogni dispositivo",
       "calendar": "Le tue serie in un calendario tutto loro",
+      "assistants": "Chiedi a Claude o ChatGPT di ciò che hai guardato",
       "streak": "3 congelamenti al mese per la serie dell'enigma, e una riparazione"
     },
     "monthly": "Mensile",
@@ -2955,6 +2957,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Usi Plex o Jellyfin? Film ed episodi che hai lì ora mostrano “Nella tua libreria”, a un tocco",
+      "episodes": "Le stagioni pubblicate tutte insieme mostrano prima tutti gli episodi",
+      "fixes": "Correzioni: una lista aperta dal profilo di qualcuno ora si apre in primo piano"
+    },
     "v240": {
       "together": "Guardare insieme: la prima è gratis, e «Segna per tutti e due» segna gli episodi su entrambi i telefoni",
       "share": "Condividi serie e film: un'immagine da tutta la tua libreria, con il tuo titolo",

@@ -41,6 +41,7 @@ import { tapSelection } from '@/haptics';
 import type { CastMeta } from '@/metadata';
 import { movieMeta, type MovieMeta, type MovieProvider } from '@/movie-metadata';
 import { PosterBand, SharedListsBand } from '@/components/poster-band';
+import { InMyLibrary } from '@/components/in-my-library';
 import { franchiseRows, nextUp, progress, type Row } from '@/franchise';
 import { cachedFranchise, fetchFranchise, type Franchise } from '@/franchise-fetch';
 import { useMovieTvdbRevision } from '@/movie-tvdb-match';
@@ -1155,6 +1156,7 @@ export default function MovieScreen() {
                 ) : (
                   <Text style={[styles.body, { paddingHorizontal: space.lg, marginTop: 2 }]}>{t('media.providersUnavailable')}</Text>
                 )}
+                <InMyLibrary film={tmdbId} style={[styles.body, { paddingHorizontal: space.lg, marginTop: 2 }]} kindStyle={styles.providerKind} />
 
                 {/* Private, on this phone only — see components/note-row.tsx.
                     Keyed by the library name when there is a row, else the

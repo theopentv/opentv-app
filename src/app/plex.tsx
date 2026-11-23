@@ -31,6 +31,7 @@ import { MenuRow, NavHeader, PillButton, Screen } from '@/components/ui';
 import { tapLight } from '@/haptics';
 import { currentLocale, t } from '@/i18n';
 import { pinAuthUrl, pollForPin, requestPin, type PinResult, type PlexPin } from '@/plex';
+import { refreshMyLibrary } from '@/my-library';
 import { disconnectPlex, getPlexToken, plexClientId, plexSyncedAt, setPlexToken, syncPlex } from '@/plex-sync';
 import { mixHex } from '@/pure';
 import { colors, radius, space, ls } from '@/theme';
@@ -126,6 +127,7 @@ export default function PlexScreen() {
   const run = async () => {
     setBusy(true);
     const out = await syncPlex();
+    await refreshMyLibrary(true);
     setBusy(false);
     setLastSync(plexSyncedAt());
     if (!out.ran) {

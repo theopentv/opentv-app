@@ -63,6 +63,7 @@ export async function disconnectJellyfin(): Promise<void> {
   setMeta(SERVER_KEY, '');
   setMeta(MARK_KEY, '');
   setMeta(LAST_KEY, '');
+  (require('@/my-library') as typeof import('@/my-library')).forgetMyLibrary('jellyfin'); // eslint-disable-line @typescript-eslint/no-require-imports
 }
 
 export function jellyfinSyncedAt(): string | null {

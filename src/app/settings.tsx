@@ -10,7 +10,7 @@ import { communityErrorText } from '@/community-error-text';
 import { fetchFollowRequests, fetchProfile, pushHiddenSections, pushPrivate, republishWidgets } from '@/community-profiles';
 import { pushDevPlus } from '@/community-plus-dev';
 import { appLinks } from '@/links';
-import { HIDDEN_SECTIONS_KEY, HIDE_UNSEEN_KEY, SIMPLE_VIEW_KEY, isSafeLinkUrl, parseHiddenSections, PRIVATE_PROFILE_KEY, sectionHidden, withSectionHidden } from '@/pure';
+import { STOREFRONT_KEY, assistantsBlocked, HIDDEN_SECTIONS_KEY, HIDE_UNSEEN_KEY, SIMPLE_VIEW_KEY, isSafeLinkUrl, parseHiddenSections, PRIVATE_PROFILE_KEY, sectionHidden, withSectionHidden } from '@/pure';
 import { backupNow, icloudSupported } from '@/backup';
 import { crashReportsOn, setCrashReports } from '@/crash';
 import { calendarSupported, calendarSyncOn } from '@/calendar-sync';
@@ -845,7 +845,7 @@ export default function SettingsScreen() {
                 OpenTV Backup and nothing else, so the row lives with the copy
                 it depends on. The screen itself explains each missing piece
                 (Plus, account, backup) rather than this row refusing. */}
-            {plusUi && (
+            {plusUi && !assistantsBlocked(getMeta(STOREFRONT_KEY)) && (
               <MenuRow
                 trackId="aiConnect.row"
                 title={t('aiConnect.title')}

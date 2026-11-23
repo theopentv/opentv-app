@@ -927,7 +927,8 @@
       "other": "Diğer",
       "unofficial": "Resmi olmayan"
     },
-    "addedOn": "Eklendi: {{date}}"
+    "addedOn": "Eklendi: {{date}}",
+    "inMyLibrary": "Kitaplığında"
   },
   "movie": {
     "genericLabel": "Film",
@@ -1984,6 +1985,7 @@
       "backup": "Kitaplığını otomatik olarak OpenTV'ye yedekle",
       "sync": "Kitaplığın tüm cihazlarında senkronize",
       "calendar": "Dizilerin kendi takviminde",
+      "assistants": "Claude veya ChatGPT'ye izlediklerini sor",
       "streak": "Bulmaca serisi için ayda 3 dondurma ve bir onarım"
     },
     "monthly": "Aylık",
@@ -2955,6 +2957,11 @@
     "overlayAuto": "Otomatik"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Plex veya Jellyfin mi kullanıyorsun? Orada olan film ve bölümlerde artık “Kitaplığında” yazıyor, tek dokunuşla açılıyor",
+      "episodes": "Tek seferde yayınlanan sezonların tüm bölümleri artık daha hızlı görünüyor",
+      "fixes": "Düzeltmeler: birinin profilinden açılan liste artık en üstte açılıyor"
+    },
     "v240": {
       "together": "Birlikte izleme: İlki ücretsiz ve \"İkimiz için işaretle\" bölümleri iki telefonda da işaretliyor",
       "share": "Dizileri ve filmleri paylaş: tüm kitaplığından, kendi başlığınla tek görsel",

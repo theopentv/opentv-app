@@ -9091,3 +9091,96 @@ export function oneTickPerRow(
   }
   return ticked;
 }
+
+/**
+ * NEW EPISODES SINCE THE LAST FETCH (2.4.4). A running show only refetched every
+ * seven days, so a season that drops whole — Campus Diaries S2, 21 Nov: cached
+ * while S2 was one untitled placeholder, all ten aired 18 Nov — sat at "1 of 10"
+ * for up to a week. Stale when an episode's air date has passed since the fetch
+ * (one refetch per air date, after which fetchedAt is newer than it), or when the
+ * newest season is a lone untitled placeholder and the copy is two days old.
+ */
+export function airedSinceFetch(
+  episodes: Record<string, { title: string | null; air: string | null } | undefined>,
+  fetchedAt: number,
+  now: number,
+): boolean {
+  let newest = -1;
+  const bySeason = new Map<number, { title: string | null }[]>();
+  for (const [key, e] of Object.entries(episodes)) {
+    if (!e) continue;
+    const t = e.air ? Date.parse(e.air) : NaN;
+    if (t > fetchedAt && t <= now) return true;
+    const s = Number(key.split('-')[0]);
+    if (!(s > 0)) continue;
+    newest = Math.max(newest, s);
+    bySeason.set(s, [...(bySeason.get(s) ?? []), e]);
+  }
+  const last = bySeason.get(newest);
+  const placeholder = !!last && last.length === 1 && !last[0].title;
+  return placeholder && now - fetchedAt > 2 * 24 * 3600 * 1000;
+}
+
+/** meta key: the store country RevenueCat reports (`CHN` on iOS, `CN` elsewhere). */
+export const STOREFRONT_KEY = 'storefront';
+
+/**
+ * CLAUDE & CHATGPT ARE HIDDEN IN CHINA (2.4.4). Apple rejected 2.4.3 under
+ * Guideline 5 because China bans ChatGPT, so China mainland was taken off the
+ * store. With the Settings row gone for that storefront it can go back on.
+ * Unknown storefront (offline first launch, sideload) → shown, as before.
+ */
+export function assistantsBlocked(storefront: string | null | undefined): boolean {
+  return /^(CHN|CN)$/i.test(storefront ?? '');
+}
+
+/**
+ * IN MY LIBRARY (2.4.4) — the pure half of `my-library.ts`.
+ *
+ * `guidNumber` reads one agent's id out of a Plex `Guid` list (`tmdb://603`,
+ * `tvdb://121361?lang=en`) or a Jellyfin `ProviderIds` map. Ids only, never a
+ * title: a film shown as "in your library" that isn't is worse than no badge.
+ */
+export function guidNumber(
+  ids: { id?: string }[] | Record<string, string | undefined> | undefined,
+  agent: 'tmdb' | 'tvdb',
+): number | null {
+  const raw = Array.isArray(ids)
+    ? ids.map((g) => new RegExp(`^${agent}://(\\d+)`).exec(g.id ?? '')?.[1]).find(Boolean)
+    : Object.entries(ids ?? {}).find(([k]) => k.toLowerCase() === agent)?.[1];
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+export type LibraryIndexRow = { key: string; source: string; item: string; eps: Record<string, string> | null };
+
+/** Films, shows and episodes as read from one server → index rows. Episodes of
+ *  a show with no TheTVDB id are dropped with it. */
+export function libraryIndex(
+  source: string,
+  films: { item: string; tmdb: number | null }[],
+  shows: { item: string; tvdb: number | null }[],
+  episodes: { show: string; season: number; episode: number; item: string }[],
+): LibraryIndexRow[] {
+  const out: LibraryIndexRow[] = [];
+  for (const f of films) if (f.tmdb) out.push({ key: `m:${f.tmdb}`, source, item: f.item, eps: null });
+  const byShow = new Map<string, Record<string, string>>();
+  for (const e of episodes) {
+    const eps = byShow.get(e.show) ?? {};
+    eps[`${e.season}-${e.episode}`] = e.item;
+    byShow.set(e.show, eps);
+  }
+  for (const s of shows) if (s.tvdb) out.push({ key: `s:${s.tvdb}`, source, item: s.item, eps: byShow.get(s.item) ?? {} });
+  return out;
+}
+
+/** Where "Open" goes. Plex: its web app, which hands off to the Plex app when
+ *  installed. Jellyfin: the user's own server's web client. */
+export function libraryOpenUrl(source: string, item: string, jellyfinServer: string | null): string | null {
+  if (source.startsWith('plex:')) {
+    const machine = source.slice(5);
+    return `https://app.plex.tv/desktop/#!/server/${machine}/details?key=${encodeURIComponent(`/library/metadata/${item}`)}`;
+  }
+  if (source === 'jellyfin' && jellyfinServer) return `${jellyfinServer}/web/#/details?id=${encodeURIComponent(item)}`;
+  return null;
+}

@@ -76,6 +76,7 @@ export async function disconnectPlex(): Promise<void> {
   }
   setMeta(MARK_KEY, '');
   setMeta(LAST_KEY, '');
+  (require('@/my-library') as typeof import('@/my-library')).forgetMyLibrary('plex:'); // eslint-disable-line @typescript-eslint/no-require-imports
 }
 
 export function plexSyncedAt(): string | null {

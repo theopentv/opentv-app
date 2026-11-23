@@ -41,7 +41,7 @@ import type {
 import { getProfileId } from '@/community-session';
 import { matchPlayOption, offerSecondsLeft } from '@/offers';
 import { setStorePlus } from '@/plus';
-import { annualSavingPercent, liveCreatorCode } from '@/pure';
+import { STOREFRONT_KEY, annualSavingPercent, liveCreatorCode } from '@/pure';
 import { RC_API_KEY_ANDROID, RC_API_KEY_IOS } from '@/rc-keys';
 import { SIDELOADED } from '@/sideload';
 
@@ -62,6 +62,7 @@ type PurchasesSdk = {
   setAttributes(attributes: Record<string, string | null>): void;
   restorePurchases(): Promise<CustomerInfo>;
   getCustomerInfo(): Promise<CustomerInfo>;
+  getStorefront(): Promise<{ countryCode: string } | null>;
   // iOS only, all four (react-native-purchases 10.7 types).
   checkTrialOrIntroductoryPriceEligibility(productIds: string[]): Promise<Record<string, IntroEligibility>>;
   getEligibleWinBackOffersForPackage(pkg: PurchasesPackage): Promise<PurchasesWinBackOffer[] | undefined>;
@@ -193,6 +194,14 @@ export function initPurchases(): void {
     // after a restore, and when a subscription lapses or is refunded — so the
     // entitlement follows the store rather than the last thing the UI saw.
     sdk.addCustomerInfoUpdateListener(applyEntitlement);
+    // Which store country this phone buys from — see `assistantsBlocked`.
+    void sdk
+      .getStorefront()
+      .then((s) => {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        if (s?.countryCode) (require('@/db') as typeof import('@/db')).setMeta(STOREFRONT_KEY, s.countryCode);
+      })
+      .catch(() => {});
     void sdk.getCustomerInfo().then(applyEntitlement).catch(() => {
       // Offline. The cached entitlement in meta stands, which is the point of
       // caching it — a bought app must be Plus on a plane.

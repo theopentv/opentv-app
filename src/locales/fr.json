@@ -927,7 +927,8 @@
       "other": "Autre",
       "unofficial": "Non officiel"
     },
-    "addedOn": "Ajouté le {{date}}"
+    "addedOn": "Ajouté le {{date}}",
+    "inMyLibrary": "Dans votre bibliothèque"
   },
   "movie": {
     "genericLabel": "Film",
@@ -1984,6 +1985,7 @@
       "backup": "Sauvegarde automatique de votre bibliothèque sur OpenTV",
       "sync": "Votre bibliothèque synchronisée sur tous vos appareils",
       "calendar": "Vos séries dans leur propre calendrier",
+      "assistants": "Interrogez Claude ou ChatGPT sur ce que vous avez regardé",
       "streak": "3 gels de série de l'énigme par mois, et une réparation de série"
     },
     "monthly": "Mensuel",
@@ -2955,6 +2957,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Vous utilisez Plex ou Jellyfin ? Les films et épisodes que vous y avez affichent désormais « Dans votre bibliothèque », à un toucher",
+      "episodes": "Les saisons publiées d'un coup affichent tous leurs épisodes plus vite",
+      "fixes": "Corrections : une liste ouverte depuis le profil de quelqu'un s'ouvre par-dessus"
+    },
     "v240": {
       "together": "Regarder ensemble : la première est gratuite, et « Cocher pour nous deux » coche les épisodes sur les deux téléphones",
       "share": "Partager séries et films : une image de toute ta bibliothèque, avec ton propre titre",

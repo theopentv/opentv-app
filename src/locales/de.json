@@ -927,7 +927,8 @@
       "other": "Sonstiges",
       "unofficial": "Inoffiziell"
     },
-    "addedOn": "Hinzugefügt am {{date}}"
+    "addedOn": "Hinzugefügt am {{date}}",
+    "inMyLibrary": "In deiner Bibliothek"
   },
   "movie": {
     "genericLabel": "Film",
@@ -1984,6 +1985,7 @@
       "backup": "Automatisches Backup deiner Bibliothek bei OpenTV",
       "sync": "Deine Bibliothek auf jedem Gerät synchron",
       "calendar": "Deine Serien in einem eigenen Kalender",
+      "assistants": "Frag Claude oder ChatGPT, was du gesehen hast",
       "streak": "3 Serienschutz-Tage im Monat beim Rätsel, und eine Reparatur"
     },
     "monthly": "Monatlich",
@@ -2955,6 +2957,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Du nutzt Plex oder Jellyfin? Filme und Folgen, die du dort hast, zeigen jetzt „In deiner Bibliothek“, mit einem Tipp geöffnet",
+      "episodes": "Staffeln, die auf einmal erscheinen, zeigen alle Folgen schneller",
+      "fixes": "Fehlerbehebungen: Eine Liste aus dem Profil einer anderen Person öffnet sich jetzt im Vordergrund"
+    },
     "v240": {
       "together": "Gemeinsam schauen: Das erste ist kostenlos, und „Für uns beide abhaken“ hakt die Folgen auf beiden Handys ab",
       "share": "Serien und Filme teilen: ein Bild aus deiner ganzen Bibliothek, mit eigenem Titel",

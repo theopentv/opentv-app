@@ -35,6 +35,13 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // No free-month row: the offer is switched on from the dashboard and shows
   // itself on the Profile when it is open (Mahmood, 28 Oct).
   // 2.4.3 leads with Black Friday and repeats 2.4.2's rows for anybody skipping it.
+  // 2.4.4 repeats Black Friday: 2.4.3 sat in review, so many come straight here.
+  '2.4.4': [
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
+    { icon: '📚', tint: '#E5A00D', key: 'whatsNew.v244.library' },
+    { icon: '📺', tint: '#3E8BFF', key: 'whatsNew.v244.episodes' },
+    { icon: '🛠️', tint: '#78BE3D', key: 'whatsNew.v244.fixes' },
+  ],
   '2.4.3': [
     { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
     { icon: '🔔', tint: '#3E8BFF', key: 'whatsNew.v243.offers', to: '/notifications' },

@@ -48,6 +48,54 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
+
+- **ChatGPT hidden in China, then China back on the App Store.** On 21 Nov Apple rejected
+  2.4.3 (125) under Guideline 5. The store description names ChatGPT, which China bans.
+  China mainland was removed from Availability and the same build was resubmitted.
+  To return:
+  - The app reads the storefront country (StoreKit `Storefront.countryCode`, or
+    RevenueCat's). When it is `CHN`, it hides the "Claude & ChatGPT" setting and every
+    ChatGPT string.
+  - Store metadata is per language, not per country. The China storefront falls back
+    to English, which names ChatGPT, so it also needs a zh-Hans listing without
+    ChatGPT.
+  - The Review Notes say the feature is off in China.
+  - Then tick China mainland again.
+- **DONE (23 Nov, code): the Settings row is hidden on the China storefront.** RevenueCat's
+  `getStorefront()` is stored in meta `storefront` at launch; `assistantsBlocked()` (pure.ts)
+  hides "Claude & ChatGPT" for `CHN`/`CN`. Unknown storefront → shown. STILL TO DO in App
+  Store Connect: zh-Hans listing without ChatGPT, Review Notes, re-tick China mainland.
+- **DONE (23 Nov): `airedSinceFetch()` (pure.ts) in `showMetaIsStale`** — stale when an
+  episode aired after `fetchedAt`, or the newest season is a lone untitled placeholder
+  more than 2 days old. The Shows tab's stale pass picks it up. Tests: `release-244.test.ts`.
+- **New episodes that drop all at once show up sooner.** Reported on Discord on 21 Nov:
+  Campus Diaries S2 showed 1 of 10 episodes.
+  - TheTVDB and TMDB both had all 10, aired 18 Nov. The phone had cached the show while
+    S2 was a single nameless placeholder.
+  - Running shows only refetch after 7 days (`STALE_RUNNING_MS`).
+  - Fix: a show is also stale when an episode's air date has passed since `fetchedAt`,
+    or when the newest season looks like a placeholder (one untitled episode).
+  - Maybe: a per-show refresh. Today the only manual path is Settings → Advanced →
+    Refresh all metadata, which refetches everything.
+
+- **DONE (23 Nov, code): "In your library · Plex ›" on film and episode pages.** Asked by
+  @josephprather58 (Plus, 23 Nov, support chat). `my-library.ts` reads every film (TMDB
+  id), show (TheTVDB id) and episode from the connected Plex servers and Jellyfin, once a
+  day after the launch sync (forced by the Sync button), into `library_items` (no _dirty
+  trigger: a cache, not user data). A source is only replaced when its read finished.
+  Disconnect clears it. Tap opens app.plex.tv or the Jellyfin web client. NOT YET: search
+  badge, show-page count. Device test with a real Plex + Jellyfin pending — unverified:
+  `includeGuids=1` on `/library/all`.
+- **DONE (24 Nov): the Plus screen names Claude & ChatGPT** ("Ask Claude or ChatGPT about what
+  you watched", nine languages, `plus.benefit.assistants`). The Settings row shipped in 2.3.0 but
+  the paywall never listed it. Hidden on the China storefront with the row (`assistantsBlocked`).
+- **Device-tested 24 Nov on Mahmood's iPhone (dev build + Metro):** list from somebody's Lists opens
+  on top ✅; Campus Diaries S2 shows 10/10 ✅; Claude & ChatGPT row still shown outside China ✅.
+- **DONE (23 Nov): a list opened from somebody's Lists now opens on top.** `user-lists`
+  was a modal and `list/[id]` a card (since 2.0.1), so on iOS the list opened UNDER the
+  Lists sheet. `user-lists` is now a card like its siblings. Device test pending.
+
 ## 2.4.3 — shared lists gain tracking ("Watching together" folded in), branch `shared-tracking` (16 Nov 2026)
 
 2.4.3 never shipped, so this rides in it (no version bump). Spec:

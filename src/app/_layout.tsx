@@ -44,6 +44,7 @@ import { syncStremio } from '@/stremio-sync';
 import { syncSimkl } from '@/simkl-sync';
 import { syncNuvio } from '@/nuvio-sync';
 import { syncPlex } from '@/plex-sync';
+import { refreshMyLibrary } from '@/my-library';
 import { syncDevices } from '@/device-sync';
 import { UpdateGate } from '@/components/update-gate';
 
@@ -568,6 +569,8 @@ export default function RootLayout() {
     });
     // Jellyfin, the same way and for the same reasons.
     void syncJellyfin().catch(() => {});
+    // In My Library: what those two servers HOLD, once a day (my-library.ts).
+    void refreshMyLibrary();
     // Stremio too: one library request on launch, nothing at all if not connected.
     void syncStremio().catch(() => {});
     // Simkl: one `/sync/activities` request, and not even that within 15
@@ -1041,7 +1044,15 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="user-lists"
-          options={{ presentation: 'modal', animation: 'slide_from_bottom', headerShown: true }}
+          options={{
+            headerShown: true,
+            // A card, not a modal: list/[id] is a card push, and a card pushed
+            // from a modal lands UNDER it on iOS — the list opened beneath.
+            presentation: 'card',
+            animation: 'slide_from_bottom',
+            gestureDirection: 'vertical',
+            fullScreenGestureEnabled: true,
+          }}
         />
         <Stack.Screen
           name="user-comments"

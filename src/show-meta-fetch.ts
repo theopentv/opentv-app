@@ -22,6 +22,7 @@ import {
   validWatchRegion,
   watchOptions,
   namelessListShow,
+  airedSinceFetch,
   type WatchKind,
 } from '@/pure';
 
@@ -757,6 +758,7 @@ export function showMetaIsStale(m: ShowMeta): boolean {
   // reader who actually wants another language pays one refetch per show —
   // through this same background pass, with the old text on screen meanwhile.
   if (wrongPlotLang(m)) return true;
+  if (airedSinceFetch(m.episodes ?? {}, m.fetchedAt ?? 0, Date.now())) return true;
   const ended = m.status === 'Ended' || m.status === 'Canceled';
   return Date.now() - (m.fetchedAt ?? 0) > (ended ? STALE_ENDED_MS : STALE_RUNNING_MS);
 }

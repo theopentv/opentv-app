@@ -257,6 +257,54 @@ db.execSync(`
 `);
 
 /**
+ * IN MY LIBRARY (2.4.4): what the user's own Plex / Jellyfin holds, keyed
+ * `m:<tmdbId>` for films and `s:<tvdbId>` for shows, `eps` mapping
+ * `season-episode` to the server's item id. A cache rebuilt from the server,
+ * never user data — so no _dirty trigger, and a lost row costs one refresh.
+ */
+db.execSync(`
+  CREATE TABLE IF NOT EXISTS library_items (
+    key    TEXT NOT NULL,
+    source TEXT NOT NULL,
+    item   TEXT NOT NULL,
+    eps    TEXT,
+    PRIMARY KEY (key, source)
+  );
+`);
+
+export type LibraryRow = { key: string; source: string; item: string; eps: Record<string, string> | null };
+
+/** Swap one source's whole index in one transaction. */
+export function replaceLibrary(source: string, rows: readonly LibraryRow[]): void {
+  db.withTransactionSync(() => {
+    db.runSync('DELETE FROM library_items WHERE source = ?', [source]);
+    for (const r of rows) {
+      db.runSync('INSERT OR REPLACE INTO library_items (key, source, item, eps) VALUES (?, ?, ?, ?)', [
+        r.key,
+        r.source,
+        r.item,
+        r.eps ? JSON.stringify(r.eps) : null,
+      ]);
+    }
+  });
+}
+
+/** Every source holding this key (a film can be on Plex AND Jellyfin). */
+export function libraryRows(key: string): LibraryRow[] {
+  return db
+    .getAllSync<{ key: string; source: string; item: string; eps: string | null }>(
+      'SELECT key, source, item, eps FROM library_items WHERE key = ?',
+      [key],
+    )
+    .map((r) => ({ ...r, eps: r.eps ? (JSON.parse(r.eps) as Record<string, string>) : null }));
+}
+
+/** Drop a disconnected source's rows (`plex:` prefix covers every server). */
+export function clearLibrary(sourcePrefix: string): void {
+  db.runSync('DELETE FROM library_items WHERE source LIKE ?', [`${sourcePrefix}%`]);
+}
+
+/**
  * THE ECHO GUARD, and the reason it is a module variable rather than a column.
  *
  * Applying another device's op calls the very functions that queue ops. Left

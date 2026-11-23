@@ -35,6 +35,7 @@ import { formatCount, intlTag } from '@/locale-resolve';
 import { formatCountdown, offerSecondsLeft, planOffer, type ShownOffer } from '@/offers';
 import { FREE_PUBLISHED_FAVOURITES, FREE_PUBLISHED_LISTS, onlyGrantedPlus, setPlusEntitled, usePlus } from '@/plus';
 import { getMeta } from '@/db';
+import { assistantsBlocked, STOREFRONT_KEY } from '@/pure';
 import { FREE_MONTH_UNTIL_KEY } from '@/free-month';
 import {
   annualSaving,
@@ -77,6 +78,9 @@ const BENEFITS = [
   { icon: 'cloud-upload-outline', key: 'plus.benefit.backup' },
   { icon: 'sync-outline', key: 'plus.benefit.sync' },
   { icon: 'calendar-outline', key: 'plus.benefit.calendar' },
+  // 2.4.4: the Settings row existed since 2.3.0 but this screen never said so.
+  // Dropped on the China storefront, like the row itself (see assistantsBlocked).
+  { icon: 'sparkles-outline', key: 'plus.benefit.assistants' },
   { icon: 'stats-chart-outline', key: 'plus.benefit.stats' },
   { icon: 'flame-outline', key: 'plus.benefit.heatmap' },
   { icon: 'funnel-outline', key: 'plus.benefit.filters' },
@@ -442,7 +446,7 @@ export default function PaywallScreen() {
           <FreeMonthCard from="paywall" style={styles.freeMonth} />
 
           <View style={styles.benefits}>
-            {BENEFITS.map((b) =>
+            {BENEFITS.filter((b) => !('key' in b && b.key === 'plus.benefit.assistants' && assistantsBlocked(getMeta(STOREFRONT_KEY)))).map((b) =>
               'divider' in b ? (
                 <Text key={b.divider} style={styles.benefitHeading}>
                   {t(b.divider)}
