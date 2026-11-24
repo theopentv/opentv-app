@@ -3605,6 +3605,16 @@ export function getShowsMissingPoster(): { tvdbId: number }[] {
   return db.getAllSync<{ tvdbId: number }>("SELECT tvdbId FROM shows WHERE posterUrl IS NULL OR posterUrl = ''");
 }
 
+/** Ids of watched films (TheTVDB) and started shows, for the actor page's
+ *  "You've watched X of Y". */
+export function getWatchedLibraryIds(): { movies: Set<number>; shows: Set<number> } {
+  const ids = (sql: string) => new Set(db.getAllSync<{ id: number }>(sql).map((r) => r.id));
+  return {
+    movies: ids('SELECT tvdbId AS id FROM movies WHERE watchedAt IS NOT NULL AND tvdbId IS NOT NULL'),
+    shows: ids('SELECT tvdbId AS id FROM shows WHERE episodesSeen > 0'),
+  };
+}
+
 /** Every tracked show's tvdbId, most-likely-to-be-opened first (followed +
  *  not archived), so the offline pre-cache fills the important shows first. */
 export function getAllShowIds(): number[] {

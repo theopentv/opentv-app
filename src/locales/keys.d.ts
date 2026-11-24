@@ -1401,6 +1401,7 @@ export type LocaleKey =
   | "person.knownFor"
   | "person.noCredits"
   | "person.unavailable"
+  | "person.watchedOf"
   | "pickArtwork.empty"
   | "pickArtwork.title"
   | "pickGif.coverTitle"

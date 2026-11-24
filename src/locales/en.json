@@ -2373,6 +2373,7 @@
       "one": "{{count}} credit",
       "other": "{{count}} credits"
     },
+    "watchedOf": "You've watched {{watched}} of {{total}}",
     "noCredits": "TheTVDB lists nothing for them yet.",
     "unavailable": "Couldn't load this person. Check your connection and try again."
   },

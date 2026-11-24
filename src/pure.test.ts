@@ -44,6 +44,7 @@ import {
   pickBiography,
   personLife,
   personCredits,
+  personWatchedProgress,
   airCountdown,
   wrappedToOffer,
   collagePosters,
@@ -4334,5 +4335,21 @@ describe('a Letterboxd episode row (2.4.1)', () => {
     expect(pickTmdbMovieResultLoose([f('Drunken Master III', '1994-07-02')], 'Drunken Master II', '1994')).toBeNull();
     expect(sameTitleLoose('Violet & Daisy', 'Violet and Daisy')).toBe(true);
     expect(sameTitleLoose('Life', 'Wild')).toBe(false);
+  });
+});
+
+describe('personWatchedProgress', () => {
+  const c = (kind: 'movie' | 'series', id: number) => ({ kind, id, name: 'x', role: null, image: null, year: null });
+  const credits = [c('movie', 1), c('movie', 2), c('series', 1), c('series', 3)];
+  it('matches by id and kind, not by number alone', () => {
+    // movie id 1 watched, but series id 1 is a different thing
+    expect(personWatchedProgress(credits, new Set([1]), new Set([3]))).toEqual({ watched: 2, total: 4, percent: 50 });
+  });
+  it('is null when nothing is watched or there are no credits', () => {
+    expect(personWatchedProgress(credits, new Set(), new Set())).toBeNull();
+    expect(personWatchedProgress([], new Set([1]), new Set([1]))).toBeNull();
+  });
+  it('rounds the percentage', () => {
+    expect(personWatchedProgress(credits.slice(0, 3), new Set([1]), new Set())?.percent).toBe(33);
   });
 });

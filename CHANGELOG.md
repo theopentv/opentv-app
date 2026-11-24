@@ -64,6 +64,11 @@ Play Console record rather than per-change.
     because the library's "Negative" (2017) was found by name and year although its
     TMDB id was different. A different TMDB id is now a different film. Search also
     keeps two same-titled films apart when their ids differ.
+- **"You've watched 2 of 4" on an actor's page.** A small card with a thin bar counts the
+  films you've watched and the shows you've started among their credits. Hidden when it
+  would say 0.
+- **Google Play warning fixed.** The app no longer claims to need a portrait screen
+  (`android.hardware.screen.portrait` is now optional), so no devices are filtered out.
 
 ## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
 

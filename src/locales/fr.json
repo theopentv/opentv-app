@@ -2373,6 +2373,7 @@
       "one": "{{count}} rôle",
       "other": "{{count}} rôles"
     },
+    "watchedOf": "Tu as vu {{watched}} sur {{total}}",
     "noCredits": "TheTVDB ne lui attribue encore aucun rôle.",
     "unavailable": "Impossible de charger cette personne. Vérifie ta connexion et réessaie."
   },
