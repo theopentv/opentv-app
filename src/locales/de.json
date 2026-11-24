@@ -3050,6 +3050,11 @@
       "blackFriday": "Black Friday: ein Gratismonat Plus, vom 1. Dezember bis 1. Januar. Tippe, um zuzusagen",
       "offers": "Wähle unter Mitteilungen, ob OpenTV dich über Angebote informieren darf",
       "sharedTracking": "Gemeinsam schauen gehört jetzt zu den geteilten Listen: Wähl im ⋯ einer Serie eine Liste oder schalte in einer „Zeigen, bei welcher Folge ich bin“ ein und sieh, wer vorne liegt"
+    },
+    "v245": {
+      "films": "Filme mit gleichem Titel werden jetzt unterschieden, lokale Filme werden richtig importiert und geöffnet",
+      "actors": "Tippe auf jemanden in der Besetzung eines Films: Die Seite zeigt, wie viel du von ihren Werken gesehen hast",
+      "library": "„In deiner Mediathek“ jetzt auf Serienseiten und in der Suche, und ⋯ → Serieninfos aktualisieren für eine Serie"
     }
   },
   "pickShows": {

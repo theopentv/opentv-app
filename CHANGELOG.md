@@ -48,7 +48,7 @@ Play Console record rather than per-change.
 ---
 
 
-## 2.4.5 — the next update
+## 2.4.5 — submitted 25 Nov 2026 (iOS 127), branch `2.4.5`
 
 - **Arabic films that share a title with a better-known film got the wrong film.**
   Reported by a podcaster from Oman, 24 Nov, after a Letterboxd import. Three causes:

@@ -3050,6 +3050,11 @@
       "blackFriday": "Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Katılmak için dokun",
       "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç",
       "sharedTracking": "Birlikte izleme artık ortak listelerin parçası: bir dizinin ⋯ menüsünden bir liste seç ya da bir listede “Hangi bölümde olduğumu göster”i aç, kimin önde olduğunu gör"
+    },
+    "v245": {
+      "films": "Aynı adı taşıyan filmler artık ayırt ediliyor; yerel filmler doğru içe aktarılıp doğru açılıyor",
+      "actors": "Bir filmin oyuncu kadrosunda birine dokun: sayfası onun işlerinden ne kadarını izlediğini gösteriyor",
+      "library": "“Kütüphanende” artık dizi sayfalarında ve aramada; ⋯ → Dizi bilgilerini yenile tek bir diziyi günceller"
     }
   },
   "pickShows": {

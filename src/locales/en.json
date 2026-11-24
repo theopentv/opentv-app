@@ -3050,6 +3050,11 @@
       "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Tap to say yes",
       "offers": "Choose whether OpenTV may tell you about offers, in Notifications",
       "sharedTracking": "Watch together is part of shared lists now: pick a list from a show's ⋯, or turn on \"Show which episode I'm on\" in one, to see who's ahead"
+    },
+    "v245": {
+      "films": "Films that share a title are told apart now, so local films import and open as the right film",
+      "actors": "Tap anyone in a film’s cast: their page shows how much of their work you’ve watched",
+      "library": "“In your library” now on show pages and in search, and ⋯ → Refresh show info updates one show"
     }
   },
   "pickShows": {

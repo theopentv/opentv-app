@@ -3050,6 +3050,11 @@
       "blackFriday": "Black Friday : un mois de Plus offert, du 1er décembre au 1er janvier. Touchez pour dire oui",
       "offers": "Choisissez dans Notifications si OpenTV peut vous parler de ses offres",
       "sharedTracking": "Regarder ensemble fait désormais partie des listes partagées : choisissez une liste depuis le ⋯ d'une série, ou activez « Montrer à quel épisode j'en suis » dans l'une d'elles, pour voir qui est en avance"
+    },
+    "v245": {
+      "films": "Les films qui portent le même titre sont désormais distingués : les films locaux s’importent et s’ouvrent correctement",
+      "actors": "Touchez quelqu’un dans la distribution d’un film : sa page montre ce que vous avez vu de son travail",
+      "library": "« Dans votre bibliothèque » arrive sur les séries et dans la recherche, et ⋯ → Actualiser met à jour une seule série"
     }
   },
   "pickShows": {
