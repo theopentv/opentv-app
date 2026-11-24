@@ -77,6 +77,8 @@ Play Console record rather than per-change.
   only show pages linked to people. Tiles are matched to TheTVDB's performer by name and
   open the same page (with "You've watched X of Y"); someone TheTVDB doesn't list stays a
   plain tile. Asked by the same podcaster (Letterboxd's actor pages).
+- **Every credit on an actor's page opens.** Films were listed but could not be tapped
+  (only shows could); a film now opens its page by its TheTVDB id, as search does.
 - **Refresh show info** in a show's ⋯ menu: re-downloads just that show's episodes and art,
   instead of Settings → Refresh all metadata. Keeps what you have if the fetch fails.
 
