@@ -1,5 +1,5 @@
 import { letterboxdImportRows, letterboxdRows } from '@/foreign-import';
-import { letterboxdFilmUrl, letterboxdTmdbId, mergeSearchFallback, pickTmdbMovieResult, resolveMovieRow, tmdbMovieCandidates } from '@/pure';
+import { dominantTmdbMovie, letterboxdFilmUrl, letterboxdTmdbId, mergeSearchFallback, pickTmdbMovieResult, resolveMovieRow, tmdbMovieCandidates } from '@/pure';
 
 // Live TMDB answers, 24 Nov 2026 (a podcaster in Oman, Letterboxd import).
 const sniperHK = { id: 17082, title: 'The Sniper', original_title: '神鎗手', release_date: '2009-03-24', vote_count: 80 };
@@ -13,6 +13,15 @@ describe('Case A: two films, one title, one year', () => {
   it('is no answer, not the most-voted', () => {
     expect(pickTmdbMovieResult([sniper1952, sniperHK, sniperCN, sniperAR], 'The Sniper', '2009')).toBeNull();
     expect(tmdbMovieCandidates([sniper1952, sniperHK, sniperCN, sniperAR], 'The Sniper', '2009').hits.map((h) => h.id)).toEqual([17082, 654853, 1007523]);
+  });
+  it('without a link, the most-voted only when it dominates', () => {
+    const venom = { id: 335983, title: 'Venom', release_date: '2018-10-03', vote_count: 16000 };
+    const short = { id: 1, title: 'Venom', release_date: '2018-05-01', vote_count: 3 };
+    expect(dominantTmdbMovie([short, venom])?.id).toBe(335983);
+    expect(dominantTmdbMovie([venom, { ...short, vote_count: 0 }])?.id).toBe(335983);
+    expect(dominantTmdbMovie([sniperCN, sniperAR])).toBeNull(); // 2 vs 2
+    expect(dominantTmdbMovie([{ ...sniperHK, vote_count: 15 }, { ...sniperAR, vote_count: 0 }])).toBeNull(); // under 20
+    expect(dominantTmdbMovie([sniperHK, { ...sniperAR, vote_count: 9 }])).toBeNull(); // under 10x
   });
   it('one exact year beats others only ±1', () => {
     expect(pickTmdbMovieResult([sniperHK, { ...sniperAR, release_date: '2010-01-01' }], 'The Sniper', '2009')?.id).toBe(17082);

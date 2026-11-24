@@ -207,6 +207,18 @@ export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly
   return hits[0] ?? null;
 }
 
+/**
+ * The tie's most-voted film when it DOMINATES: 20+ votes and ten times the
+ * runner-up's (0 counts as 1), else null (2.4.5). A TV Time "Venom" (2018)
+ * beside a 3-vote short is still Venom; two films of 2 votes are a guess.
+ */
+export function dominantTmdbMovie<T extends TmdbMovieResult>(hits: readonly T[]): T | null {
+  const [top, next] = [...hits].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0));
+  if (!top) return null;
+  const v = top.vote_count ?? 0;
+  return !next || (v >= 20 && v >= 10 * Math.max(1, next.vote_count ?? 0)) ? top : null;
+}
+
 /** The TMDB id on a Letterboxd film page (`data-tmdb-id="17082"`), or null. */
 export function letterboxdTmdbId(html: string): number | null {
   const id = Number((/data-tmdb-id="(\d+)"/.exec(html) ?? [])[1]);

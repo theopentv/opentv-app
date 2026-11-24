@@ -33,7 +33,7 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
+import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
@@ -1877,14 +1877,16 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       /*
        * TWO FILMS, ONE TITLE, ONE YEAR: "The Sniper" (2009) from Hong Kong and
        * the Arabic one. Letterboxd's own page says which (`data-tmdb-id`), so
-       * it is asked, once, for exactly these films. No answer: left unmatched
-       * for Fix match rather than guessed.
+       * it is asked, once, for exactly these films and BEFORE the votes (80 to
+       * 2 would pick Hong Kong). No link or no answer: the most-voted only
+       * when it dominates (a TV Time "Venom" beside a short), else left
+       * unmatched for Fix match rather than guessed.
        */
-      const ambiguous = !pick && y > 1800 && tmdbMovieCandidates(pool, m.name, knownYear).hits.length > 1;
-      if (ambiguous) {
+      const tie = pick || !(y > 1800) ? [] : tmdbMovieCandidates(pool, m.name, knownYear).hits;
+      if (tie.length > 1) {
         const uri = foreignMovieLetterboxd.get(m.name);
         const id = uri ? await letterboxdFilmTmdbId(uri) : null;
-        pick = tmdbMovieCandidates(pool, m.name, knownYear).hits.find((h) => h.id === id) ?? null;
+        pick = tie.find((h) => h.id === id) ?? dominantTmdbMovie(tie);
         if (!pick) return null;
       }
       /*

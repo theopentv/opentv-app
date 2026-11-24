@@ -55,8 +55,9 @@ Play Console record rather than per-change.
   - "The Sniper" (2009): TMDB has a Hong Kong film and the Arabic one, both 2009, and
     the import always took the one with more votes. Now, when two films share the title
     and the year, the import reads the film's Letterboxd page (it names the TMDB id) and
-    takes that one. With no Letterboxd link, the film is imported unmatched for Fix
-    match instead of guessed.
+    takes that one. With no Letterboxd link (or no answer), the most-voted film is
+    taken only when it clearly dominates (20+ votes and ten times the next one);
+    otherwise the film is imported unmatched for Fix match instead of guessed.
   - "Banana" (2009): a 2010 "Banana" was accepted as "a year either side" before the
     search for 2009 itself was ever made. An exact year now always beats a year off.
   - Search: "الشريط" showed the Kuwaiti "Negative" (2017) but opened the American one,
