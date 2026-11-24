@@ -986,7 +986,9 @@
       "markFinished": "Als beendet markieren",
       "customizePosterBackdrop": "Poster & Hintergrund anpassen",
       "refresh": "Serieninfos aktualisieren",
-      "refreshing": "Wird aktualisiert…"
+      "refreshing": "Wird aktualisiert…",
+      "refreshed": "Serieninfos aktualisiert",
+      "refreshFailed": "Aktualisieren fehlgeschlagen. Alles Bisherige bleibt erhalten."
     },
     "removeConfirmBody": "Damit werden die Serie und ihr gesamter Verlauf, alle Bewertungen und Stimmen von diesem Gerät gelöscht. Ein erneuter Import deines Exports bringt sie NICHT zurück.",
     "fixMatchTitle": "Wir konnten diese Serie nicht zuordnen",

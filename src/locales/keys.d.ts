@@ -2514,6 +2514,8 @@ export type LocaleKey =
   | "show.actions.markFinished"
   | "show.actions.markNotFinished"
   | "show.actions.refresh"
+  | "show.actions.refreshFailed"
+  | "show.actions.refreshed"
   | "show.actions.refreshing"
   | "show.actions.resumeWatching"
   | "show.actions.stopFollowing"

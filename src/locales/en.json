@@ -986,7 +986,9 @@
       "markFinished": "Mark as finished",
       "customizePosterBackdrop": "Customize poster & backdrop",
       "refresh": "Refresh show info",
-      "refreshing": "Refreshing…"
+      "refreshing": "Refreshing…",
+      "refreshed": "Show info updated",
+      "refreshFailed": "Couldn't refresh. You still have everything you had."
     },
     "removeConfirmBody": "This deletes the show and all its watch history, ratings and votes from this device. Re-importing your export will NOT bring it back.",
     "fixMatchTitle": "We couldn't identify this show",

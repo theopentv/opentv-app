@@ -986,7 +986,9 @@
       "markFinished": "Marcar como concluído",
       "customizePosterBackdrop": "Personalizar pôster e capa",
       "refresh": "Atualizar info da série",
-      "refreshing": "Atualizando…"
+      "refreshing": "Atualizando…",
+      "refreshed": "Informações da série atualizadas",
+      "refreshFailed": "Não foi possível atualizar. Você mantém tudo o que tinha."
     },
     "removeConfirmBody": "Isso apaga a série e todo o histórico, avaliações e votos deste dispositivo. Reimportar seu export NÃO vai trazê-la de volta.",
     "fixMatchTitle": "Não conseguimos identificar esta série",

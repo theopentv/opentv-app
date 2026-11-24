@@ -242,9 +242,14 @@ export default function ShowScreen() {
     // fetchShowMeta never rejects; a failed pull hands back the cached copy
     fetchShowMeta(tvdbId, tmdbId ? Number(tmdbId) : null, true)
       .then((m) => {
-        if (m && m.fetchedAt !== before) tapLight();
+        // Said out loud: the menu closes at once, and a refresh that changes
+        // nothing visible otherwise looks like a tap that did nothing.
+        if (m && m.fetchedAt !== before) {
+          tapLight();
+          Alert.alert(t('show.actions.refreshed'));
+        } else Alert.alert(t('show.actions.refreshFailed'));
       })
-      .catch(() => {})
+      .catch(() => Alert.alert(t('show.actions.refreshFailed')))
       .finally(() => {
         setRefreshing(false);
         setTick((t) => t + 1);

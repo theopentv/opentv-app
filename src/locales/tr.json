@@ -986,7 +986,9 @@
       "markFinished": "Bitti olarak işaretle",
       "customizePosterBackdrop": "Afişi ve arka planı özelleştir",
       "refresh": "Dizi bilgilerini yenile",
-      "refreshing": "Yenileniyor…"
+      "refreshing": "Yenileniyor…",
+      "refreshed": "Dizi bilgileri güncellendi",
+      "refreshFailed": "Yenilenemedi. Elindeki her şey olduğu gibi duruyor."
     },
     "removeConfirmBody": "Bu, diziyi ve tüm izleme geçmişini, puanlarını ve oylarını bu cihazdan siler. Dışa aktardığın dosyayı yeniden içe aktarmak onu GERİ GETİRMEZ.",
     "fixMatchTitle": "Bu diziyi tanımlayamadık",

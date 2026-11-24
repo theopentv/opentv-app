@@ -1028,7 +1028,9 @@
       "markFinished": "Oznacz jako ukończony",
       "customizePosterBackdrop": "Dostosuj plakat i tło",
       "refresh": "Odśwież informacje o serialu",
-      "refreshing": "Odświeżanie…"
+      "refreshing": "Odświeżanie…",
+      "refreshed": "Zaktualizowano informacje o serialu",
+      "refreshFailed": "Nie udało się odświeżyć. Wszystko, co było, zostaje."
     },
     "removeConfirmBody": "To usunie serial wraz z całą historią oglądania, ocenami i głosami z tego urządzenia. Ponowny import eksportu NIE przywróci go.",
     "fixMatchTitle": "Nie udało się rozpoznać tego serialu",
