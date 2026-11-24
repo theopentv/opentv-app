@@ -928,7 +928,11 @@
       "unofficial": "Unofficial"
     },
     "addedOn": "Added {{date}}",
-    "inMyLibrary": "In your library"
+    "inMyLibrary": "In your library",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} of {{count}} episode",
+      "other": "{{have}} of {{count}} episodes"
+    }
   },
   "movie": {
     "genericLabel": "Movie",
@@ -980,7 +984,9 @@
       "stopWatching": "Stop watching",
       "markNotFinished": "Mark as not finished",
       "markFinished": "Mark as finished",
-      "customizePosterBackdrop": "Customize poster & backdrop"
+      "customizePosterBackdrop": "Customize poster & backdrop",
+      "refresh": "Refresh show info",
+      "refreshing": "Refreshing…"
     },
     "removeConfirmBody": "This deletes the show and all its watch history, ratings and votes from this device. Re-importing your export will NOT bring it back.",
     "fixMatchTitle": "We couldn't identify this show",

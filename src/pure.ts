@@ -9256,3 +9256,28 @@ export function libraryOpenUrl(source: string, item: string, jellyfinServer: str
   if (source === 'jellyfin' && jellyfinServer) return `${jellyfinServer}/web/#/details?id=${encodeURIComponent(item)}`;
   return null;
 }
+
+/** `library_items` key for a search/detail row: films by TMDB id, shows by
+ *  TheTVDB id. Never the title — a missing id means no badge, not a guess. */
+export function libraryKeyFor(kind: 'show' | 'movie', tmdbId: number | null, tvdbId: number | null): string | null {
+  if (kind === 'movie') return tmdbId ? `m:${tmdbId}` : null;
+  return tvdbId ? `s:${tvdbId}` : null;
+}
+
+/** How many of the episodes a show page knows (numbered seasons, not Specials)
+ *  the server holds. `have` only counts episodes inside the known range. */
+export function libraryEpisodeCount(
+  eps: Record<string, string> | null | undefined,
+  seasons: Record<string, { count?: number } | undefined> | undefined,
+): { have: number; total: number } {
+  let have = 0;
+  let total = 0;
+  for (const [sn, sv] of Object.entries(seasons ?? {})) {
+    const s = Number(sn);
+    if (s < 1) continue;
+    const n = sv?.count ?? 0;
+    total += n;
+    for (let e = 1; e <= n; e++) if (eps?.[`${s}-${e}`]) have++;
+  }
+  return { have, total };
+}

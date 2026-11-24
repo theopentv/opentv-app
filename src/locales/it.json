@@ -928,7 +928,11 @@
       "unofficial": "Non ufficiale"
     },
     "addedOn": "Aggiunto il {{date}}",
-    "inMyLibrary": "Nella tua libreria"
+    "inMyLibrary": "Nella tua libreria",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} di {{count}} episodio",
+      "other": "{{have}} di {{count}} episodi"
+    }
   },
   "movie": {
     "genericLabel": "Film",
@@ -980,7 +984,9 @@
       "stopWatching": "Interrompi la visione",
       "markNotFinished": "Segna come non concluso",
       "markFinished": "Segna come concluso",
-      "customizePosterBackdrop": "Personalizza poster e sfondo"
+      "customizePosterBackdrop": "Personalizza poster e sfondo",
+      "refresh": "Aggiorna info serie",
+      "refreshing": "Aggiornamento…"
     },
     "removeConfirmBody": "Questo elimina la serie e tutta la sua cronologia, valutazioni e voti da questo dispositivo. Ripetere l'importazione non la recupererà.",
     "fixMatchTitle": "Non siamo riusciti a identificare questa serie",

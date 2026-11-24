@@ -928,7 +928,11 @@
       "unofficial": "Resmi olmayan"
     },
     "addedOn": "Eklendi: {{date}}",
-    "inMyLibrary": "Kitaplığında"
+    "inMyLibrary": "Kitaplığında",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} / {{count}} bölüm",
+      "other": "{{have}} / {{count}} bölüm"
+    }
   },
   "movie": {
     "genericLabel": "Film",
@@ -980,7 +984,9 @@
       "stopWatching": "İzlemeyi bırak",
       "markNotFinished": "Bitmedi olarak işaretle",
       "markFinished": "Bitti olarak işaretle",
-      "customizePosterBackdrop": "Afişi ve arka planı özelleştir"
+      "customizePosterBackdrop": "Afişi ve arka planı özelleştir",
+      "refresh": "Dizi bilgilerini yenile",
+      "refreshing": "Yenileniyor…"
     },
     "removeConfirmBody": "Bu, diziyi ve tüm izleme geçmişini, puanlarını ve oylarını bu cihazdan siler. Dışa aktardığın dosyayı yeniden içe aktarmak onu GERİ GETİRMEZ.",
     "fixMatchTitle": "Bu diziyi tanımlayamadık",

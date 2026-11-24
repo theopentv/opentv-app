@@ -48,7 +48,7 @@ Play Console record rather than per-change.
 ---
 
 
-## 2.4.5
+## 2.4.5 — the next update
 
 - **Arabic films that share a title with a better-known film got the wrong film.**
   Reported by a podcaster from Oman, 24 Nov, after a Letterboxd import. Three causes:
@@ -69,6 +69,12 @@ Play Console record rather than per-change.
   would say 0.
 - **Google Play warning fixed.** The app no longer claims to need a portrait screen
   (`android.hardware.screen.portrait` is now optional), so no devices are filtered out.
+- **Your Plex / Jellyfin library on show pages.** A show you hold on a connected server
+  says "In your library · 8 of 10 episodes · Plex" under Where to watch; tap to open it there.
+- **A small server icon in search** next to films and shows your server holds. Matched by
+  TMDB / TheTVDB id, never by title; nothing happens if you never connected a server.
+- **Refresh show info** in a show's ⋯ menu: re-downloads just that show's episodes and art,
+  instead of Settings → Refresh all metadata. Keeps what you have if the fetch fails.
 
 ## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
 

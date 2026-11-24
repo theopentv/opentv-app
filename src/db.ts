@@ -299,6 +299,16 @@ export function libraryRows(key: string): LibraryRow[] {
     .map((r) => ({ ...r, eps: r.eps ? (JSON.parse(r.eps) as Record<string, string>) : null }));
 }
 
+/** Which of these keys any server holds — one query for a whole results list. */
+export function libraryKeys(keys: readonly string[]): Set<string> {
+  if (!keys.length) return new Set();
+  return new Set(
+    db
+      .getAllSync<{ key: string }>(`SELECT DISTINCT key FROM library_items WHERE key IN (${keys.map(() => '?').join(',')})`, [...keys])
+      .map((r) => r.key),
+  );
+}
+
 /** Drop a disconnected source's rows (`plex:` prefix covers every server). */
 export function clearLibrary(sourcePrefix: string): void {
   db.runSync('DELETE FROM library_items WHERE source LIKE ?', [`${sourcePrefix}%`]);
