@@ -1008,7 +1008,15 @@
       "unofficial": "غير رسمي"
     },
     "addedOn": "أُضيف في {{date}}",
-    "inMyLibrary": "في مكتبتك"
+    "inMyLibrary": "في مكتبتك",
+    "inMyLibraryEpisodes": {
+      "zero": "{{have}} من {{count}} حلقة",
+      "one": "{{have}} من حلقة واحدة",
+      "two": "{{have}} من حلقتين",
+      "few": "{{have}} من {{count}} حلقات",
+      "many": "{{have}} من {{count}} حلقة",
+      "other": "{{have}} من {{count}} حلقة"
+    }
   },
   "movie": {
     "genericLabel": "فيلم",
@@ -1060,7 +1068,9 @@
       "stopWatching": "إيقاف المشاهدة",
       "markNotFinished": "تعليم كغير مكتمل",
       "markFinished": "تعليم كمكتمل",
-      "customizePosterBackdrop": "تخصيص الملصق والخلفية"
+      "customizePosterBackdrop": "تخصيص الملصق والخلفية",
+      "refresh": "تحديث معلومات المسلسل",
+      "refreshing": "جارٍ التحديث…"
     },
     "removeConfirmBody": "سيؤدي هذا إلى حذف المسلسل وكل سجل المشاهدة والتقييمات والأصوات من هذا الجهاز. إعادة استيراد بياناتك لن تُعيده.",
     "fixMatchTitle": "لم نتمكن من التعرف على هذا المسلسل",

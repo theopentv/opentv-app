@@ -968,7 +968,13 @@
       "unofficial": "Nieoficjalnie"
     },
     "addedOn": "Dodano {{date}}",
-    "inMyLibrary": "W twojej bibliotece"
+    "inMyLibrary": "W twojej bibliotece",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} z {{count}} odcinka",
+      "few": "{{have}} z {{count}} odcinków",
+      "many": "{{have}} z {{count}} odcinków",
+      "other": "{{have}} z {{count}} odcinka"
+    }
   },
   "movie": {
     "genericLabel": "Film",
@@ -1020,7 +1026,9 @@
       "stopWatching": "Przestań oglądać",
       "markNotFinished": "Oznacz jako nieukończony",
       "markFinished": "Oznacz jako ukończony",
-      "customizePosterBackdrop": "Dostosuj plakat i tło"
+      "customizePosterBackdrop": "Dostosuj plakat i tło",
+      "refresh": "Odśwież informacje o serialu",
+      "refreshing": "Odświeżanie…"
     },
     "removeConfirmBody": "To usunie serial wraz z całą historią oglądania, ocenami i głosami z tego urządzenia. Ponowny import eksportu NIE przywróci go.",
     "fixMatchTitle": "Nie udało się rozpoznać tego serialu",

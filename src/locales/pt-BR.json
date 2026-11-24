@@ -928,7 +928,11 @@
       "unofficial": "Não oficial"
     },
     "addedOn": "Adicionado em {{date}}",
-    "inMyLibrary": "Na sua biblioteca"
+    "inMyLibrary": "Na sua biblioteca",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} de {{count}} episódio",
+      "other": "{{have}} de {{count}} episódios"
+    }
   },
   "movie": {
     "genericLabel": "Filme",
@@ -980,7 +984,9 @@
       "stopWatching": "Parar de assistir",
       "markNotFinished": "Marcar como não concluído",
       "markFinished": "Marcar como concluído",
-      "customizePosterBackdrop": "Personalizar pôster e capa"
+      "customizePosterBackdrop": "Personalizar pôster e capa",
+      "refresh": "Atualizar info da série",
+      "refreshing": "Atualizando…"
     },
     "removeConfirmBody": "Isso apaga a série e todo o histórico, avaliações e votos deste dispositivo. Reimportar seu export NÃO vai trazê-la de volta.",
     "fixMatchTitle": "Não conseguimos identificar esta série",

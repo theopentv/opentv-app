@@ -928,7 +928,11 @@
       "unofficial": "Inoffiziell"
     },
     "addedOn": "Hinzugefügt am {{date}}",
-    "inMyLibrary": "In deiner Bibliothek"
+    "inMyLibrary": "In deiner Bibliothek",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} von {{count}} Folge",
+      "other": "{{have}} von {{count}} Folgen"
+    }
   },
   "movie": {
     "genericLabel": "Film",
@@ -980,7 +984,9 @@
       "stopWatching": "Nicht mehr schauen",
       "markNotFinished": "Als nicht beendet markieren",
       "markFinished": "Als beendet markieren",
-      "customizePosterBackdrop": "Poster & Hintergrund anpassen"
+      "customizePosterBackdrop": "Poster & Hintergrund anpassen",
+      "refresh": "Serieninfos aktualisieren",
+      "refreshing": "Wird aktualisiert…"
     },
     "removeConfirmBody": "Damit werden die Serie und ihr gesamter Verlauf, alle Bewertungen und Stimmen von diesem Gerät gelöscht. Ein erneuter Import deines Exports bringt sie NICHT zurück.",
     "fixMatchTitle": "Wir konnten diese Serie nicht zuordnen",
