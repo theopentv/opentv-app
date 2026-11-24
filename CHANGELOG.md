@@ -48,6 +48,14 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.5
+
+- **"You've watched 2 of 4" on an actor's page.** A small card with a thin bar counts the
+  films you've watched and the shows you've started among their credits. Hidden when it
+  would say 0.
+- **Google Play warning fixed.** The app no longer claims to need a portrait screen
+  (`android.hardware.screen.portrait` is now optional), so no devices are filtered out.
+
 ## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
 
 - **ChatGPT hidden in China, then China back on the App Store.** On 21 Nov Apple rejected

@@ -26,13 +26,14 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { getWatchedLibraryIds } from '@/db';
 import { NavHeader, Screen } from '@/components/ui';
 import { currentLocale, t } from '@/i18n';
-import { artworkUrl, personCredits, personLife, pickBiography, type PersonCredit } from '@/pure';
+import { artworkUrl, personCredits, personLife, personWatchedProgress, pickBiography, type PersonCredit } from '@/pure';
 import { colors, radius, space } from '@/theme';
 import { tvdbPerson, type TvdbPerson } from '@/tvdb';
 
@@ -64,6 +65,10 @@ export default function PersonScreen() {
   const bio = pickBiography(person?.biographies ?? [], currentLocale());
   const life = personLife(person ?? {});
   const credits = personCredits(person?.characters ?? []);
+  // Read on focus into state, never during render (React Compiler memoises it).
+  const [owned, setOwned] = useState(getWatchedLibraryIds);
+  useFocusEffect(useCallback(() => setOwned(getWatchedLibraryIds()), []));
+  const progress = personWatchedProgress(credits, owned.movies, owned.shows);
 
   return (
     <Screen>
@@ -103,6 +108,17 @@ export default function PersonScreen() {
                 <View style={styles.section}>
                   <Text style={styles.h2}>{t('person.biography')}</Text>
                   <Text style={styles.body}>{bio}</Text>
+                </View>
+              ) : null}
+
+              {progress ? (
+                <View style={styles.progress}>
+                  <Text style={styles.progressText}>
+                    {t('person.watchedOf', { watched: progress.watched, total: progress.total })} · {progress.percent}%
+                  </Text>
+                  <View style={styles.track}>
+                    <View style={[styles.fill, { width: `${progress.percent}%` }]} />
+                  </View>
                 </View>
               ) : null}
 
@@ -177,6 +193,18 @@ const styles = StyleSheet.create({
   section: { paddingHorizontal: space.lg, marginTop: 24, gap: 10 },
   h2: { color: colors.text, fontSize: 16, fontWeight: '800' },
   body: { color: colors.dim, fontSize: 14.5, lineHeight: 21 },
+  progress: {
+    marginHorizontal: space.lg,
+    marginTop: 20,
+    backgroundColor: colors.card,
+    borderRadius: radius.card,
+    padding: 14,
+    gap: 10,
+  },
+  progressText: { color: colors.text, fontSize: 14, fontWeight: '700' },
+  track: { height: 4, borderRadius: 2, backgroundColor: colors.panel, overflow: 'hidden' },
+  // starts at the leading edge, so Arabic fills from the right on its own
+  fill: { height: 4, borderRadius: 2, backgroundColor: colors.green },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

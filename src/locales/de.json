@@ -2373,6 +2373,7 @@
       "one": "{{count}} Mitwirkung",
       "other": "{{count}} Mitwirkungen"
     },
+    "watchedOf": "Du hast {{watched}} von {{total}} gesehen",
     "noCredits": "TheTVDB hat für diese Person noch nichts eingetragen.",
     "unavailable": "Diese Person konnte nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal."
   },

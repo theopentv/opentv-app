@@ -79,6 +79,7 @@
     },
     "plugins": [
       "./plugins/with-font-scale-config",
+      "./plugins/with-optional-portrait",
       "expo-router",
       [
         "expo-splash-screen",

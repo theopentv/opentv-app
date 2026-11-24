@@ -6887,6 +6887,26 @@ export function personCredits(list: readonly RawCredit[]): PersonCredit[] {
   return out.sort((a, b) => (b.year ?? '0').localeCompare(a.year ?? '0'));
 }
 
+/**
+ * "You've watched 2 of 4" on an actor's page.
+ *
+ * Matched by id, never by title: films by TheTVDB movie id (the id the
+ * credits carry), series by TheTVDB series id. A film counts when it is
+ * watched; a series counts once at least one episode is seen -- "started" is
+ * what the actor's page can honestly claim. Null when there is nothing to
+ * say (no credits, or none seen), so the card never shows "0 of N".
+ */
+export function personWatchedProgress(
+  credits: readonly PersonCredit[],
+  watchedMovieTvdbIds: ReadonlySet<number>,
+  startedShowIds: ReadonlySet<number>,
+): { watched: number; total: number; percent: number } | null {
+  const total = credits.length;
+  const watched = credits.filter((c) => (c.kind === 'movie' ? watchedMovieTvdbIds : startedShowIds).has(c.id)).length;
+  if (total === 0 || watched === 0) return null;
+  return { watched, total, percent: Math.round((watched / total) * 100) };
+}
+
 // ── where to watch ───────────────────────────────────────────────────────────
 
 /** Meta key for the region streaming availability is asked about. */

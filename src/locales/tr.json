@@ -2373,6 +2373,7 @@
       "one": "{{count}} yapım",
       "other": "{{count}} yapım"
     },
+    "watchedOf": "{{total}} yapımdan {{watched}} tanesini izledin",
     "noCredits": "TheTVDB'de bu kişi için henüz bir şey yok.",
     "unavailable": "Bu kişi yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },

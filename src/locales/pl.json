@@ -2563,6 +2563,7 @@
       "many": "{{count}} produkcji",
       "other": "{{count}} produkcji"
     },
+    "watchedOf": "Obejrzano: {{watched}} z {{total}}",
     "noCredits": "TheTVDB nie ma jeszcze nic o tej osobie.",
     "unavailable": "Nie udało się wczytać tej osoby. Sprawdź połączenie i spróbuj ponownie."
   },

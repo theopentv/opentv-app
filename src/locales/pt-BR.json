@@ -2373,6 +2373,7 @@
       "one": "{{count}} papel",
       "other": "{{count}} papéis"
     },
+    "watchedOf": "Você assistiu a {{watched}} de {{total}}",
     "noCredits": "O TheTVDB ainda não lista nenhum papel para ela.",
     "unavailable": "Não foi possível carregar esta pessoa. Verifique sua conexão e tente de novo."
   },
