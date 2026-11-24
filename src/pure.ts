@@ -3413,6 +3413,31 @@ function castKey(c: PollCastEntry): string | null {
 }
 
 /**
+ * TheTVDB performer ids by name, so a film's TMDB cast can open the actor's
+ * page (2.4.5). The person page reads TheTVDB, and TMDB's cast carries only
+ * TMDB ids, so the bridge is the performer's name as both catalogues spell
+ * it. A name TheTVDB never listed stays untappable rather than a guess.
+ */
+export function castPersonIdsByName(tvdbCast: readonly { name?: string | null; personId?: number | null }[] | null | undefined): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const c of tvdbCast ?? []) {
+    const k = castNameKey(c.name);
+    if (k && c.personId && !out.has(k)) out.set(k, c.personId);
+  }
+  return out;
+}
+
+/** The key `castPersonIdsByName` files a performer under: case, accents and punctuation aside. */
+export function castNameKey(name: string | null | undefined): string {
+  return (name ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/**
  * The cast the "Who was your favourite?" poll draws — both catalogues, merged
  * per person rather than one chosen wholesale.
  *

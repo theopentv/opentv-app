@@ -414,7 +414,7 @@ export type TvdbMovieDetail = {
    *  split as `CastMeta` in metadata.ts, and for the same two consumers. An old
    *  film is exactly where taking only the headshot showed most: the actor as
    *  they look now, decades after the part. */
-  cast: { name: string | null; character: string | null; photo: string | null; charPhoto: string | null }[];
+  cast: { name: string | null; character: string | null; photo: string | null; charPhoto: string | null; personId?: number | null }[];
   /** ms epoch of the fetch that produced this — drives cache staleness. */
   fetchedAt: number;
   /** TheTVDB code the plot was asked for — see `ShowMeta.plotLang`. */
@@ -448,7 +448,9 @@ export async function tvdbMovieDetail(id: number, force = false): Promise<TvdbMo
         // under an animated favourite and a present-day face under an old one.
         // Absent (not null) is the tell — a character with genuinely no art is
         // stored as null and must not refetch for ever.
-        const missingCharPhoto = (parsed.cast ?? []).some((c) => !('charPhoto' in c));
+        // `personId` the same way (2.4.5): without it a film's cast cannot open
+        // the actor's page, so a cast cached before it existed is fetched once.
+        const missingCharPhoto = (parsed.cast ?? []).some((c) => !('charPhoto' in c) || !('personId' in c));
         // A plot cached in another language than the one now wanted (Settings
         // → Plot language, or the app's own) — absent is English, so an
         // English reader's cache stays valid.
@@ -483,6 +485,7 @@ export async function tvdbMovieDetail(id: number, force = false): Promise<TvdbMo
         character: c.name ?? null,
         photo: artworkUrl(c.personImgURL),
         charPhoto: artworkUrl(c.image),
+        personId: c.peopleId ?? null,
       })),
       fetchedAt: Date.now(),
     };

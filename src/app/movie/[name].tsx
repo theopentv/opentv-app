@@ -45,7 +45,7 @@ import { InMyLibrary } from '@/components/in-my-library';
 import { franchiseRows, nextUp, progress, type Row } from '@/franchise';
 import { cachedFranchise, fetchFranchise, type Franchise } from '@/franchise-fetch';
 import { useMovieTvdbRevision } from '@/movie-tvdb-match';
-import { characterFace, characterPercents, emotionNames, emotionPercents, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type WatchKind } from '@/pure';
+import { castNameKey, castPersonIdsByName, characterFace, characterPercents, emotionNames, emotionPercents, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type WatchKind } from '@/pure';
 import { useJoined } from '@/community-session';
 import {
   clearCharacterVote,
@@ -326,6 +326,8 @@ export default function MovieScreen() {
   // keeps reading `mm.cast` and `c.photo`: that row is about the PERFORMERS and
   // prints their names.
   const pollCast = useMemo(() => mergeCastForPoll<CastMeta>(tvdbCast, mm?.cast), [tvdbCast, mm?.cast]);
+  // Which cast tiles can open the actor's page: TheTVDB's ids, by name (2.4.5).
+  const castPersonIds = useMemo(() => castPersonIdsByName(tvdbCast), [tvdbCast]);
   // A CHOSEN BACKDROP WINS, because the metadata behind it is refreshed on a
   // schedule and the choice is not.
   //
@@ -1249,9 +1251,21 @@ export default function MovieScreen() {
                     <View style={styles.divider} />
                     <Text style={[styles.h2, { paddingHorizontal: space.lg, marginBottom: 12 }]} accessibilityRole="header">{t('media.castTitle')}</Text>
                     <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: space.lg }}>
-                      {mm.cast.map((c, i) => (
+                      {mm.cast.map((c, i) => {
+                        // Tappable ONLY with a TheTVDB id to follow, as on the show
+                        // screen: a tile that opens nothing is worse than a plain one.
+                        const pid = ('personId' in c ? (c.personId as number | null | undefined) : null) ?? castPersonIds.get(castNameKey(c.name));
+                        return (
                         // one stop per actor, "Margot Robbie, Barbie", as on the show screen
-                        <View key={`${c.name}-${i}`} style={{ width: 96 }} accessible accessibilityLabel={[c.name, c.character].filter(Boolean).join(', ')}>
+                        <Pressable
+                          key={`${c.name}-${i}`}
+                          style={{ width: 96 }}
+                          disabled={!pid}
+                          accessibilityRole={pid ? 'button' : undefined}
+                          accessibilityLabel={[c.name, c.character].filter(Boolean).join(', ')}
+                          onPress={() => {
+                            if (pid) router.push(`/person/${pid}?name=${encodeURIComponent(c.name ?? '')}`);
+                          }}>
                           <View style={styles.charCard}>
                             {c.photo ? (
                               <Image source={{ uri: c.photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
@@ -1265,8 +1279,9 @@ export default function MovieScreen() {
                           <Text style={styles.charName} numberOfLines={1}>
                             {(c.character ?? '').toUpperCase()}
                           </Text>
-                        </View>
-                      ))}
+                        </Pressable>
+                        );
+                      })}
                     </ScrollView>
                   </>
                 )}

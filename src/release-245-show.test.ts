@@ -14,3 +14,22 @@ test('libraryEpisodeCount counts only episodes the page knows, skipping Specials
   expect(libraryEpisodeCount(null, seasons)).toEqual({ have: 0, total: 5 });
   expect(libraryEpisodeCount(eps, undefined)).toEqual({ have: 0, total: 0 });
 });
+
+import { castNameKey, castPersonIdsByName } from '@/pure';
+
+describe('castPersonIdsByName (2.4.5: a film cast tile opens the actor page)', () => {
+  it('maps TheTVDB performer ids by name, case and accents aside', () => {
+    const ids = castPersonIdsByName([
+      { name: 'Nezar Al-Qandi', personId: 101 },
+      { name: 'Penélope Cruz', personId: 202 },
+      { name: 'No Id', personId: null },
+    ]);
+    expect(ids.get(castNameKey('nezar al qandi'))).toBe(101);
+    expect(ids.get(castNameKey('Penelope Cruz'))).toBe(202);
+    expect(ids.get(castNameKey('No Id'))).toBeUndefined();
+    expect(ids.get(castNameKey('Somebody Else'))).toBeUndefined();
+  });
+  it('is empty with no TheTVDB cast', () => {
+    expect(castPersonIdsByName(null).size).toBe(0);
+  });
+});

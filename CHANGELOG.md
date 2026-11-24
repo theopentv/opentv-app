@@ -73,6 +73,10 @@ Play Console record rather than per-change.
   says "In your library · 8 of 10 episodes · Plex" under Where to watch; tap to open it there.
 - **A small server icon in search** next to films and shows your server holds. Matched by
   TMDB / TheTVDB id, never by title; nothing happens if you never connected a server.
+- **A film's cast now opens the actor's page.** Tapping someone in a film's Cast did nothing;
+  only show pages linked to people. Tiles are matched to TheTVDB's performer by name and
+  open the same page (with "You've watched X of Y"); someone TheTVDB doesn't list stays a
+  plain tile. Asked by the same podcaster (Letterboxd's actor pages).
 - **Refresh show info** in a show's ⋯ menu: re-downloads just that show's episodes and art,
   instead of Settings → Refresh all metadata. Keeps what you have if the fetch fails.
 
