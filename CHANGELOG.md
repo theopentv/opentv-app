@@ -48,6 +48,22 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.5
+
+- **Arabic films that share a title with a better-known film got the wrong film.**
+  Reported by a podcaster from Oman, 24 Nov, after a Letterboxd import. Three causes:
+  - "The Sniper" (2009): TMDB has a Hong Kong film and the Arabic one, both 2009, and
+    the import always took the one with more votes. Now, when two films share the title
+    and the year, the import reads the film's Letterboxd page (it names the TMDB id) and
+    takes that one. With no Letterboxd link, the film is imported unmatched for Fix
+    match instead of guessed.
+  - "Banana" (2009): a 2010 "Banana" was accepted as "a year either side" before the
+    search for 2009 itself was ever made. An exact year now always beats a year off.
+  - Search: "الشريط" showed the Kuwaiti "Negative" (2017) but opened the American one,
+    because the library's "Negative" (2017) was found by name and year although its
+    TMDB id was different. A different TMDB id is now a different film. Search also
+    keeps two same-titled films apart when their ids differ.
+
 ## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
 
 - **ChatGPT hidden in China, then China back on the App Store.** On 21 Nov Apple rejected

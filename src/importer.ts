@@ -33,7 +33,7 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { findEpisodeByTitle, importVerdict, isTitleOfFilm, pickTmdbMovieResult, pickTmdbMovieResultLoose, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
+import { findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
@@ -805,6 +805,25 @@ async function imdbTvLinks(refs: readonly ImdbTvRef[], onProgress: (p: Progress)
   return link;
 }
 
+/**
+ * The TMDB id a Letterboxd link points at, or null (2.4.5). A watched.csv link
+ * opens the film page, which carries `data-tmdb-id`; a diary link opens a log
+ * entry, which does not, so its film page is asked next. Short timeout, any
+ * failure is null: this only ever breaks a tie.
+ */
+async function letterboxdFilmTmdbId(uri: string): Promise<number | null> {
+  const get = (u: string) => fetch(u, { signal: AbortSignal.timeout(8000) });
+  try {
+    const page = await get(uri);
+    const id = letterboxdTmdbId(await page.text());
+    if (id) return id;
+    const film = letterboxdFilmUrl(page.url || uri);
+    return film ? letterboxdTmdbId(await (await get(film)).text()) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The whole import pipeline from raw ZIP bytes — shared by the file picker
  * and the iCloud restore path. Merges when a real library already exists:
  * local rows always win, export rows only fill gaps, nothing is deleted. */
@@ -946,6 +965,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   let foreignComments: { entity: string; text: string; date: string }[] = [];
   let foreignNotes: NonNullable<ReturnType<typeof simklRows>['notes']> = { shows: [], movies: [] };
   let foreignMovieTmdb = new Map<string, number>();
+  let foreignMovieLetterboxd = new Map<string, string>();
   // Bingers alone brings these: emotions, favourite characters by name, lists.
   let foreignExtra: Pick<ForeignRows, 'episodeEmotions' | 'movieEmotions' | 'episodeCharacters' | 'movieCharacters' | 'listRows'> = {};
   if (v2all.length === 0 && showRows.length === 0 && detectForeignSource(Object.keys(files)) === 'letterboxd') {
@@ -957,6 +977,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     const mapped = letterboxdRows(parsed);
     v1 = mapped.movieRows;
     foreignMovieRatings = mapped.movieRatings;
+    foreignMovieLetterboxd = new Map((mapped.movieLetterboxd ?? []).map((x) => [x.name, x.uri]));
     source = 'letterboxd';
   }
 
@@ -1036,6 +1057,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       const mapped = letterboxdImportRows(parsed);
       v1 = [...v1, ...mapped.movieRows];
       foreignMovieRatings = [...foreignMovieRatings, ...mapped.movieRatings];
+      for (const x of mapped.movieLetterboxd ?? []) foreignMovieLetterboxd.set(x.name, x.uri);
       // The import shape is Letterboxd's own; IMDb wins a ZIP holding both.
       source = source ?? 'letterboxd';
     }
@@ -1836,25 +1858,51 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         m.year ??
         db.getFirstSync<{ year: string | null }>('SELECT year FROM movies WHERE name = ? OR originalName = ?', [m.name, m.name])?.year ??
         null;
-      let pick = pickTmdbMovieResult(res.results, m.name, knownYear);
+      const y = Number((knownYear ?? '').slice(0, 4));
       /*
-       * THREE MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
+       * AN EXACT YEAR BEATS ±1 (2.4.5, a podcaster in Oman, 24 Nov). The Arabic
+       * "Banana" (2009) is not on page one of a plain search; the 2010 "Banana"
+       * is, and ±1 took it. When the first page has nothing from that very
+       * year, the dated search is asked too and its same-year film wins.
+       */
+      let pool = res.results;
+      if (y > 1800 && !tmdbMovieCandidates(pool, m.name, knownYear).sameYear) {
+        try {
+          pool = [...(await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}&primary_release_year=${y}`)).results, ...pool];
+        } catch {
+          // the first page is all there is
+        }
+      }
+      let pick = pickTmdbMovieResult(pool, m.name, knownYear);
+      /*
+       * TWO FILMS, ONE TITLE, ONE YEAR: "The Sniper" (2009) from Hong Kong and
+       * the Arabic one. Letterboxd's own page says which (`data-tmdb-id`), so
+       * it is asked, once, for exactly these films. No answer: left unmatched
+       * for Fix match rather than guessed.
+       */
+      const ambiguous = !pick && y > 1800 && tmdbMovieCandidates(pool, m.name, knownYear).hits.length > 1;
+      if (ambiguous) {
+        const uri = foreignMovieLetterboxd.get(m.name);
+        const id = uri ? await letterboxdFilmTmdbId(uri) : null;
+        pick = tmdbMovieCandidates(pool, m.name, knownYear).hits.find((h) => h.id === id) ?? null;
+        if (!pick) return null;
+      }
+      /*
+       * TWO MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
        * friend's Letterboxd file: 1,491 titles, 23 unmatched before these).
-       * - A short common title ("Life", "Wild", "Good") is not on the first page
-       *   of a plain search; asked again with the year, it is the first hit.
+       * A short common title ("Life", "Wild", "Good") is found by the dated
+       * search above; these come after it.
        * - Letterboxd dates a film by its festival year ("Prozac Nation" 2001,
        *   released 2003): the same title, a little further off (`pickTmdbMovieResultLoose`).
        * - The file's title is not TMDB's ("Nausicaä of the Valley of the Wind" is
        *   "Warriors of the Wind" there): checked against the alternative titles
        *   of the candidates from that year.
        */
-      const y = Number((knownYear ?? '').slice(0, 4));
       if (!pick && y > 1800) {
         try {
-          const dated = await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}&primary_release_year=${y}`);
-          pick = pickTmdbMovieResult(dated.results, m.name, knownYear) ?? pickTmdbMovieResultLoose([...res.results, ...dated.results], m.name, knownYear);
+          pick = pickTmdbMovieResultLoose(pool, m.name, knownYear);
           if (!pick) {
-            const near = [...dated.results, ...res.results].filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1).slice(0, 3);
+            const near = pool.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1).slice(0, 3);
             for (const c of near) {
               const alt = await tmdb<{ titles?: { title?: string }[] }>(`/movie/${c.id}/alternative_titles`);
               if ((alt.titles ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
