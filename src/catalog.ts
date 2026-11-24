@@ -180,6 +180,7 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
     image_url?: string;
     genres?: string[];
     translations?: Record<string, string>;
+    remote_ids?: { id?: string; sourceName?: string }[];
   };
   let raw: Hit[];
   try {
@@ -200,7 +201,9 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
         key: `${kind}-tvdb-${h.tvdb_id}`,
         kind,
         tvdbId: Number(h.tvdb_id),
-        tmdbId: null,
+        // A film's TMDB id when TheTVDB knows it: what lets search keep two
+        // same-titled, same-year films apart (2.4.5, "Negative" 2017).
+        tmdbId: kind === 'movie' ? Number(h.remote_ids?.find((r) => r.sourceName === 'TheMovieDB.com')?.id) || null : null,
         title: tvdbHitName(h, lang),
         backdrop: null,
         poster: artworkUrl(h.image_url),

@@ -53,6 +53,9 @@ export type ForeignRows = {
    *  for that film instead of searching its title: Simkl names anime films in
    *  romaji ("Sen to Chihiro no Kamikakushi"), which no title search finds. */
   movieTmdb?: { name: string; tmdbId: number }[];
+  /** A film's Letterboxd link (boxd.it/…), whose page names its TMDB id: asked
+   *  only when two TMDB films share the title and year (2.4.5). */
+  movieLetterboxd?: { name: string; uri: string }[];
   /** Episode emotions as the app's own index, `EMOTION_NAMES` order, keyed by
    *  show NAME like the ratings. Bingers only. */
   episodeEmotions?: { name: string; season: number; episode: number; emotion: number }[];
@@ -175,6 +178,12 @@ export function letterboxdRows(files: Record<string, Record<string, string>[]>):
     if (!r.name || ten == null) continue;
     rows.movieRatings.push({ name: r.name, ten });
   }
+
+  // watched.csv's link is the film itself; a diary link is a log entry, one
+  // redirect further, so watched wins.
+  const uris = new Map<string, string>();
+  for (const r of [...table('diary'), ...table('watchlist'), ...table('watched')]) if (r.name && r['letterboxd uri']) uris.set(r.name, r['letterboxd uri']);
+  if (uris.size) rows.movieLetterboxd = [...uris].map(([name, uri]) => ({ name, uri }));
 
   return rows;
 }
@@ -322,6 +331,8 @@ export function letterboxdImportRows(table: readonly Record<string, string>[]): 
     if (!name) continue;
     const year = r.year ?? '';
     const watched = r.watcheddate || r['watched date'];
+    const uri = r.letterboxduri || r['letterboxd uri'];
+    if (uri) (rows.movieLetterboxd ??= []).push({ name, uri });
 
     /* RATING10 FIRST. A file that carries both is giving the same opinion at
        two resolutions, and ten points survives the trip better: 3.5 stars is

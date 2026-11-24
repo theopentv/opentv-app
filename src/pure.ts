@@ -147,17 +147,18 @@ export function pickMovieMatch<T extends MovieCandidate>(
 export type TmdbMovieResult = { id: number; title?: string; original_title?: string; poster_path?: string; release_date?: string; vote_count?: number };
 
 /**
- * The importer's TMDB pick for a film known by NAME (and maybe a year).
+ * Every confident TMDB candidate for a film known by NAME (and maybe a year).
  *
  * Same title or original title once case, accents, Arabic diacritics/letter
- * variants and punctuation are ignored; the most-voted wins. A wrong match is
- * worse than none: unmatched films still import bare and get reported.
+ * variants and punctuation are ignored, most-voted first.
  *
- * WITH A YEAR, ONLY THAT YEAR (±1: a festival premiere and a release can
- * straddle New Year). "Hope" (2026) must never become the better-known "Hope"
- * (2013) because it shares the title — its id is what the film page opens.
+ * WITH A YEAR, THAT YEAR FIRST, then ±1 only when nothing has that year (a
+ * festival premiere and a release can straddle New Year). "Hope" (2026) must
+ * never become the better-known "Hope" (2013), and the Arabic "Banana" (2009)
+ * must not become the 2010 "Banana" just because that one is on page one
+ * (Oman, 24 Nov). `sameYear` says which tier the hits came from.
  */
-export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+export function tmdbMovieCandidates<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): { hits: T[]; sameYear: boolean } {
   const norm = (s: string) =>
     s
       .toLowerCase()
@@ -169,21 +170,65 @@ export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
   const want = norm(name);
-  let exact = results.filter((x) => norm(x.title || '') === want || norm(x.original_title || '') === want);
+  // One film can come back from both the plain and the dated search.
+  const unique = results.filter((x, i) => results.findIndex((r) => r.id === x.id) === i);
+  const sorted = (xs: T[]) => [...xs].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0));
+  const exact = unique.filter((x) => norm(x.title || '') === want || norm(x.original_title || '') === want);
   const y = Number((year ?? '').slice(0, 4));
-  if (y > 1800) exact = exact.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1);
+  if (!(y > 1800)) return { hits: sorted(exact), sameYear: false };
+  const yearOf = (x: T) => Number((x.release_date || '').slice(0, 4));
+  const same = exact.filter((x) => yearOf(x) === y);
+  if (same.length) return { hits: sorted(same), sameYear: true };
+  const near = exact.filter((x) => Math.abs(yearOf(x) - y) === 1);
+  if (near.length) return { hits: sorted(near), sameYear: false };
   /*
    * THE TITLE WITHOUT ITS SUBTITLE (2.4.1). Letterboxd writes "Glass Onion";
    * TMDB's title is "Glass Onion: A Knives Out Mystery". Only with the year,
    * and only the SAME year: the name alone is how a different film gets the
    * poster.
    */
-  if (exact.length === 0 && y > 1800) {
-    exact = results.filter(
-      (x) => Number((x.release_date || '').slice(0, 4)) === y && norm(x.title || '').startsWith(`${want} `) && /[:\-–(]/.test((x.title || '').slice(name.trim().length, name.trim().length + 3)),
-    );
-  }
-  return [...exact].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
+  const sub = unique.filter(
+    (x) => yearOf(x) === y && norm(x.title || '').startsWith(`${want} `) && /[:\-–(]/.test((x.title || '').slice(name.trim().length, name.trim().length + 3)),
+  );
+  return { hits: sorted(sub), sameYear: sub.length > 0 };
+}
+
+/**
+ * The importer's TMDB pick: the one candidate above, or null. A wrong match is
+ * worse than none: unmatched films still import bare and get reported.
+ *
+ * WITH A YEAR, TWO CANDIDATES IS NO ANSWER (2.4.5). "The Sniper" (2009) is a
+ * Hong Kong film with 80 votes and an Omani-reported Arabic one with 2; the
+ * most-voted always won. No year known: the most-voted, as before.
+ */
+export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+  const { hits } = tmdbMovieCandidates(results, name, year);
+  if (hits.length > 1 && Number((year ?? '').slice(0, 4)) > 1800) return null;
+  return hits[0] ?? null;
+}
+
+/**
+ * The tie's most-voted film when it DOMINATES: 20+ votes and ten times the
+ * runner-up's (0 counts as 1), else null (2.4.5). A TV Time "Venom" (2018)
+ * beside a 3-vote short is still Venom; two films of 2 votes are a guess.
+ */
+export function dominantTmdbMovie<T extends TmdbMovieResult>(hits: readonly T[]): T | null {
+  const [top, next] = [...hits].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0));
+  if (!top) return null;
+  const v = top.vote_count ?? 0;
+  return !next || (v >= 20 && v >= 10 * Math.max(1, next.vote_count ?? 0)) ? top : null;
+}
+
+/** The TMDB id on a Letterboxd film page (`data-tmdb-id="17082"`), or null. */
+export function letterboxdTmdbId(html: string): number | null {
+  const id = Number((/data-tmdb-id="(\d+)"/.exec(html) ?? [])[1]);
+  return id > 0 ? id : null;
+}
+
+/** A diary entry's page (letterboxd.com/<user>/film/<slug>/) → the film's own page. */
+export function letterboxdFilmUrl(url: string): string | null {
+  const slug = (/letterboxd\.com\/(?:[^/]+\/)?film\/([^/?#]+)/.exec(url) ?? [])[1];
+  return slug ? `https://letterboxd.com/film/${slug}/` : null;
 }
 
 /** "Black Mirror: Nosedive" → { show: 'Black Mirror', episode: 'Nosedive' }; null without a colon (2.4.1). */
@@ -1755,12 +1800,15 @@ export function resolveMovieRow<T extends MovieLibraryEntry>(candidate: MovieIde
   // movies no TMDB id, so for two films sharing a title BOTH candidates fall
   // to the name compare, and tapping "Amado" (2011) opened "Amado" (2022)
   // simply because that row was found first.
-  return rows.find((r) => movieIdentityMatches({ tmdbId: null, name: candidate.name, year: candidate.year }, r)) ?? null;
+  // And the ids come along too (2.4.5): a row holding a DIFFERENT real TMDB id
+  // is a different film. Search's Kuwaiti "Negative" (2017, 1007551) opened the
+  // library's American "Negative" (2017, 452410) on name and year alone.
+  return rows.find((r) => movieIdentityMatches(candidate, r)) ?? null;
 }
 
 // ---- search catalogue merge -------------------------------------------------
 
-type SearchHit = { kind: 'tv' | 'movie'; title: string; sub: string };
+type SearchHit = { kind: 'tv' | 'movie'; title: string; sub: string; tmdbId?: number | null };
 
 /**
  * The four-digit year embedded in a catalog row's `sub` line ("2026",
@@ -1774,6 +1822,16 @@ function searchHitYear(sub: string): string {
 
 function searchDedupeKey(h: SearchHit): string {
   return `${h.kind}:${h.title.trim().toLowerCase()}:${searchHitYear(h.sub)}`;
+}
+
+/**
+ * The same title and year is the same film UNLESS both rows name a TMDB id and
+ * the ids differ (2.4.5): TheTVDB's "Negative" (2017) must not swallow TMDB's
+ * Kuwaiti "Negative" (2017), a different film. Without an id on both sides,
+ * title and year are all there is, or every film would be listed twice.
+ */
+function sameSearchHit(a: SearchHit, b: SearchHit): boolean {
+  return searchDedupeKey(a) === searchDedupeKey(b) && !(a.tmdbId && b.tmdbId && a.tmdbId !== b.tmdbId);
 }
 
 /**
@@ -1802,15 +1860,11 @@ export function mergeSearchFallback<T extends SearchHit>(primary: readonly T[], 
   // wrong one: a row with no TheTVDB id, so search showed it twice beside the
   // library copy and never marked it as added (11 Nov). A supplement row is
   // only ever for what TheTVDB does not have.
-  const primaryKeys = new Set(primary.map(searchDedupeKey));
-  const seen = new Set<string>();
   const out: T[] = [];
   for (let i = 0; i < Math.max(primary.length, supplement.length); i++) {
     for (const [row, isPrimary] of [[primary[i], true], [supplement[i], false]] as const) {
       if (!row) continue;
-      const key = searchDedupeKey(row);
-      if (seen.has(key) || (!isPrimary && primaryKeys.has(key))) continue;
-      seen.add(key);
+      if (out.some((o) => sameSearchHit(o, row)) || (!isPrimary && primary.some((p) => sameSearchHit(p, row)))) continue;
       out.push(row);
     }
   }
@@ -1836,10 +1890,8 @@ export function rankSearchByPopularity<T extends SearchHit & { popularity?: numb
   supplement: readonly T[],
   query = '',
 ): T[] {
-  const pop = new Map<string, number>();
-  for (const r of supplement) if (r.popularity != null) pop.set(searchDedupeKey(r), r.popularity);
   const merged = mergeSearchFallback(
-    primary.map((r) => ({ ...r, popularity: r.popularity ?? pop.get(searchDedupeKey(r)) })),
+    primary.map((r) => ({ ...r, popularity: r.popularity ?? supplement.find((s) => s.popularity != null && sameSearchHit(r, s))?.popularity })),
     supplement,
   );
   const slots = merged.flatMap((r, i) => (r.popularity != null ? [i] : []));
