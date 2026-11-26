@@ -958,6 +958,7 @@
     "matchToDatabase": "Eşleşmeyi düzelt",
     "removeConfirmBody": "Bu, filmi ve puanlarını bu cihazdan siler. Dışa aktardığın dosyayı yeniden içe aktarmak onu GERİ GETİRMEZ.",
     "requireWatchedTitle": "Bu filmi izledin mi?",
+    "personNotFound": "Bu kişi için henüz bir sayfa bulamadık.",
     "requireWatchedBody": "Oyunu kaydetmek için filmin izlendi olarak işaretlenmesi gerekiyor.",
     "markAsWatched": "İzlendi olarak işaretle",
     "spoilersTitle": "Spoiler uyarısı!",

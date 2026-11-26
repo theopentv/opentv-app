@@ -1000,6 +1000,7 @@
     "matchToDatabase": "Popraw dopasowanie",
     "removeConfirmBody": "To usunie film i jego oceny z tego urządzenia. Ponowny import eksportu NIE przywróci go.",
     "requireWatchedTitle": "Obejrzany?",
+    "personNotFound": "Nie znaleźliśmy jeszcze strony tej osoby.",
     "requireWatchedBody": "Aby oddać głos, film musi być oznaczony jako obejrzany.",
     "markAsWatched": "Oznacz jako obejrzane",
     "spoilersTitle": "Uwaga, spoilery!",

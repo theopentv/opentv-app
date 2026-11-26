@@ -958,6 +958,7 @@
     "matchToDatabase": "Zuordnung korrigieren",
     "removeConfirmBody": "Damit werden der Film und seine Bewertungen von diesem Gerät gelöscht. Ein erneuter Import deines Exports bringt ihn NICHT zurück.",
     "requireWatchedTitle": "Film gesehen?",
+    "personNotFound": "Wir haben noch keine Seite für diese Person gefunden.",
     "requireWatchedBody": "Damit deine Stimme zählt, muss der Film als gesehen markiert sein.",
     "markAsWatched": "Als gesehen markieren",
     "spoilersTitle": "Achtung, Spoiler!",

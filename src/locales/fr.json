@@ -958,6 +958,7 @@
     "matchToDatabase": "Corriger la correspondance",
     "removeConfirmBody": "Cela supprime le film et ses notes de cet appareil. Réimporter ton export ne le fera PAS revenir.",
     "requireWatchedTitle": "Tu as vu ce film ?",
+    "personNotFound": "Nous n'avons pas encore trouvé de page pour cette personne.",
     "requireWatchedBody": "Pour enregistrer ton vote, le film doit être marqué comme vu.",
     "markAsWatched": "Marquer comme vu",
     "spoilersTitle": "Attention, spoilers !",

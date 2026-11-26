@@ -11,7 +11,7 @@
  */
 import { getMeta, setMeta } from '@/db';
 import { plotTvdbCodes } from '@/i18n';
-import { artworkUrl, firstPlot, pickMovieMatch, rankByQuery, tvdbHitName } from '@/pure';
+import { artworkUrl, firstPlot, pickMovieMatch, pickTvdbPerson, rankByQuery, tvdbHitName } from '@/pure';
 import { THETVDB_API_KEY } from '@/tvdb-key';
 import { isNetworkError, netGuard, netReachable, netUnreachable } from '@/net-circuit';
 
@@ -592,6 +592,23 @@ export async function tvdbPerson(id: number): Promise<TvdbPerson | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * A performer's TheTVDB id by name, for a cast tile the film's own TheTVDB cast
+ * did not name (2.4.6) — see `pickTvdbPerson`. Kept for the session, misses
+ * too, so tapping again costs nothing; a failed request is not kept.
+ */
+const personByName = new Map<string, Promise<number | null>>();
+export function tvdbPersonByName(name: string): Promise<number | null> {
+  const hit = personByName.get(name);
+  if (hit) return hit;
+  const ask = get<{ tvdb_id?: string; name?: string; aliases?: string[]; translations?: Record<string, string> }[]>(
+    `/search?query=${encodeURIComponent(name)}&type=people&limit=20`,
+  ).then((r) => pickTvdbPerson(r ?? [], name));
+  personByName.set(name, ask);
+  ask.catch(() => personByName.delete(name));
+  return ask;
 }
 
 /** One character record, by id — `/characters/{id}`. */

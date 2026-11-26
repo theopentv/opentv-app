@@ -1042,6 +1042,7 @@
     "matchToDatabase": "تصحيح المطابقة",
     "removeConfirmBody": "سيؤدي هذا إلى حذف الفيلم وتقييماته من هذا الجهاز. إعادة استيراد بياناتك لن تُعيده.",
     "requireWatchedTitle": "هل شاهدت هذا الفيلم؟",
+    "personNotFound": "لم نجد صفحة لهذا الشخص بعد.",
     "requireWatchedBody": "لتسجيل تقييمك، يجب تعليم الفيلم كمُشاهَد أولًا.",
     "markAsWatched": "تعليم كمُشاهَد",
     "spoilersTitle": "تحذير من الحرق!",

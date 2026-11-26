@@ -769,7 +769,10 @@ export default function MovieScreen() {
       return;
     }
     // same as episodes: the check on a watched movie opens Mark as…
-    router.push(`/mark-as?movie=${encodeURIComponent(title)}`);
+    // THE ROW KEY, NOT THE TITLE (2.4.6): every Mark as… write matches
+    // `name`/`originalName`, and `title` is the display name — "الشريط" for a
+    // row stored under its imported title — so a changed date matched nothing.
+    router.push(`/mark-as?movie=${encodeURIComponent(currentDbName())}`);
   };
 
   // votes require the movie to be watched first, like the real app
@@ -937,7 +940,9 @@ export default function MovieScreen() {
       );
       return;
     }
-    router.push(`/comments?title=${encodeURIComponent(title)}`);
+    // Filtered and written by the row key (the archive's entity), labelled
+    // with the title the reader can read.
+    router.push(`/comments?title=${encodeURIComponent(currentDbName())}&label=${encodeURIComponent(title)}`);
   };
   const openComments = () => {
     if (watched) {
@@ -955,6 +960,23 @@ export default function MovieScreen() {
       },
       { text: t('common.cancel'), style: 'cancel' },
     ]);
+  };
+
+  // Which cast tile is asking TheTVDB for its performer — see the Cast row.
+  const [lookingUp, setLookingUp] = useState<number | null>(null);
+  const openPersonByName = async (personName: string, i: number) => {
+    setLookingUp(i);
+    let id: number | null = null;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { tvdbPersonByName } = require('@/tvdb') as typeof import('@/tvdb');
+      id = await tvdbPersonByName(personName);
+    } catch {
+      // offline or no key: the same answer as "not found", which is honest enough
+    }
+    setLookingUp(null);
+    if (id) router.push(`/person/${id}?name=${encodeURIComponent(personName)}`);
+    else Alert.alert(personName, t('movie.personNotFound'));
   };
 
   const rating5 = mm?.rating ? mm.rating / 2 : null;
@@ -1252,19 +1274,23 @@ export default function MovieScreen() {
                     <Text style={[styles.h2, { paddingHorizontal: space.lg, marginBottom: 12 }]} accessibilityRole="header">{t('media.castTitle')}</Text>
                     <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: space.lg }}>
                       {mm.cast.map((c, i) => {
-                        // Tappable ONLY with a TheTVDB id to follow, as on the show
-                        // screen: a tile that opens nothing is worse than a plain one.
+                        // TheTVDB's id when the film's own cast named the performer;
+                        // otherwise a tap asks TheTVDB by name (2.4.6) — Arabic films
+                        // often have no TheTVDB cast to map from. A tile with no name
+                        // has nothing to ask about and stays plain.
                         const pid = ('personId' in c ? (c.personId as number | null | undefined) : null) ?? castPersonIds.get(castNameKey(c.name));
+                        const canOpen = !!pid || !!c.name;
                         return (
                         // one stop per actor, "Margot Robbie, Barbie", as on the show screen
                         <Pressable
                           key={`${c.name}-${i}`}
-                          style={{ width: 96 }}
-                          disabled={!pid}
-                          accessibilityRole={pid ? 'button' : undefined}
+                          style={{ width: 96, opacity: lookingUp === i ? 0.5 : 1 }}
+                          disabled={!canOpen || lookingUp != null}
+                          accessibilityRole={canOpen ? 'button' : undefined}
                           accessibilityLabel={[c.name, c.character].filter(Boolean).join(', ')}
                           onPress={() => {
                             if (pid) router.push(`/person/${pid}?name=${encodeURIComponent(c.name ?? '')}`);
+                            else if (c.name) void openPersonByName(c.name, i);
                           }}>
                           <View style={styles.charCard}>
                             {c.photo ? (

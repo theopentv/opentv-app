@@ -958,6 +958,7 @@
     "matchToDatabase": "Fix match",
     "removeConfirmBody": "This deletes the movie and its ratings from this device. Re-importing your export will NOT bring it back.",
     "requireWatchedTitle": "Watched this movie?",
+    "personNotFound": "We couldn't find a page for this person yet.",
     "requireWatchedBody": "To log your vote, the movie needs to be marked as watched.",
     "markAsWatched": "Mark as watched",
     "spoilersTitle": "Spoilers ahead!",

@@ -958,6 +958,7 @@
     "matchToDatabase": "Corregir coincidencia",
     "removeConfirmBody": "Esto elimina la película y sus valoraciones de este dispositivo. Volver a importar tu export NO la recuperará.",
     "requireWatchedTitle": "¿Has visto esta película?",
+    "personNotFound": "Todavía no encontramos una página para esta persona.",
     "requireWatchedBody": "Para registrar tu voto, la película debe marcarse como vista.",
     "markAsWatched": "Marcar como vista",
     "spoilersTitle": "¡Cuidado con los spoilers!",

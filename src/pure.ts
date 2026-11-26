@@ -3427,6 +3427,26 @@ export function castPersonIdsByName(tvdbCast: readonly { name?: string | null; p
   return out;
 }
 
+/**
+ * The TheTVDB person a cast name means, from a people search: the one hit whose
+ * name, alias or translation is that name exactly (`castNameKey`). Two such
+ * people is no answer — the wrong actor's page is worse than none (2.4.6).
+ */
+export function pickTvdbPerson(
+  hits: readonly { tvdb_id?: string | number; name?: string; aliases?: string[]; translations?: Record<string, string> }[],
+  name: string | null | undefined,
+): number | null {
+  const want = castNameKey(name);
+  if (!want) return null;
+  const ids = new Set<number>();
+  for (const h of hits) {
+    const names = [h.name, ...(h.aliases ?? []), ...Object.values(h.translations ?? {})];
+    const id = Number(h.tvdb_id);
+    if (id > 0 && names.some((n) => castNameKey(n) === want)) ids.add(id);
+  }
+  return ids.size === 1 ? [...ids][0] : null;
+}
+
 /** The key `castPersonIdsByName` files a performer under: case, accents and punctuation aside. */
 export function castNameKey(name: string | null | undefined): string {
   return (name ?? '')

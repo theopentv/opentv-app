@@ -9,11 +9,22 @@ import { NavHeader, Screen } from '@/components/ui';
 import { ensureShowTracked, remapShowId, setMovieMatch, setMovieMatchTvdb, setShowName, setShowPoster } from '@/db';
 import { tapLight, tapSelection } from '@/haptics';
 import { restoreWatchesFromExport } from '@/importer';
+import { backfillMovieTvdbIds } from '@/movie-tvdb-match';
 import { linkShowToMovie, linkShowToSeries } from '@/show-meta-fetch';
 import { tmdb } from '@/tmdb';
 import { liveTvdbSeriesId, tvdbSearchMovies } from '@/tvdb';
 import { colors, radius, space, ls } from '@/theme';
 import { t } from '@/i18n';
+
+/** A re-matched film's names and TheTVDB id now, not at the next launch (2.4.6). */
+function refillFilmFacts(): void {
+  void (async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { fillAltTitles } = require('@/alt-titles') as typeof import('@/alt-titles');
+    await fillAltTitles();
+    await backfillMovieTvdbIds();
+  })().catch(() => {});
+}
 
 type Result = {
   id: number;
@@ -151,7 +162,8 @@ export default function FixMatchScreen() {
   const applyMatch = async (r: Result) => {
     if (r.source === 'tvdb') {
       // TheTVDB pick (movies only for now): save its poster + year, no tmdbId
-      setMovieMatchTvdb(name, r.tvdbImage ?? null, r.tvdbYear ?? null);
+      setMovieMatchTvdb(name, r.tvdbImage ?? null, r.tvdbYear ?? null, r.id);
+      refillFilmFacts();
       tapLight();
       router.back();
       return;
@@ -206,6 +218,7 @@ export default function FixMatchScreen() {
         r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
         yearOf(r) || null,
       );
+      refillFilmFacts();
     }
     tapLight();
     router.back();

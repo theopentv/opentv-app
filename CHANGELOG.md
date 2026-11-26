@@ -48,6 +48,28 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.6 — in development (branch `2.4.6`)
+
+Three things Salman (Arabic, Letterboxd import from before 2.4.5) reported.
+
+- **Changing a film's watch date did nothing.** The film page sent Mark as… the
+  title it shows ("الشريط"), and every Mark as… write looks the film up by its stored
+  name. It now sends the stored name, and so does the local Comments archive. The
+  film writes (watched, date, rewatch, stars, where watched) now change exactly one
+  row: a name that is also another film's original title no longer moves both.
+- **Films an older import matched wrongly stayed wrong.** "The Sniper" (2009) had the
+  Hong Kong film, "Banana" (2009) the 2010 one: their poster, cast and names, so
+  searching "موز" found the real film as not in the library. Importing the SAME
+  Letterboxd file again now corrects them, when the new answer is certain (the
+  Letterboxd page names the film, or exactly one film has that title and year).
+  Watches, stars and notes stay; nothing is added twice; a film picked by hand in the
+  app or with Fix match is never changed. Fix match itself now forgets the old film's
+  TheTVDB id, names, runtime and release date, which it used to keep.
+- **Some cast members on a film page could not be tapped.** Only performers TheTVDB
+  listed for the film opened a page. Every named tile now opens one: a tap asks
+  TheTVDB for exactly that name, opens the person when there is one, and says politely
+  when there is not (all nine languages). Answers are kept for the session.
+
 ## 2.4.5 — submitted 25 Nov 2026 (iOS 127), branch `2.4.5`
 
 - **Arabic films that share a title with a better-known film got the wrong film.**

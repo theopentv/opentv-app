@@ -35,7 +35,7 @@ import {
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
 import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
-import db, { ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
+import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 import { notesFromSidecar } from '@/notes-pure';
@@ -1797,7 +1797,9 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     }
   }
 
-  type Resolved = { poster: string | null; year: string | null; tmdbId: number | null };
+  /** `sure`: the file named the film, or exactly one film has that title and year —
+   *  confident enough to correct an older import's wrong id (2.4.6). */
+  type Resolved = { poster: string | null; year: string | null; tmdbId: number | null; sure?: boolean };
   const movieInfo = new Map<string, Resolved>();
   /*
    * A SERIES FILED AS A FILM (2.4.1). Letterboxd now lists series too — a
@@ -1836,6 +1838,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
             poster: f.poster_path ? `https://image.tmdb.org/t/p/w342${f.poster_path}` : null,
             year: (f.release_date || '').slice(0, 4) || null,
             tmdbId: f.id,
+            sure: true,
           });
           return null;
         } catch {
@@ -1874,6 +1877,8 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         }
       }
       let pick = pickTmdbMovieResult(pool, m.name, knownYear);
+      const sameYear = y > 1800 && tmdbMovieCandidates(pool, m.name, knownYear).sameYear;
+      let sure = !!pick && sameYear;
       /*
        * TWO FILMS, ONE TITLE, ONE YEAR: "The Sniper" (2009) from Hong Kong and
        * the Arabic one. Letterboxd's own page says which (`data-tmdb-id`), so
@@ -1886,8 +1891,10 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       if (tie.length > 1) {
         const uri = foreignMovieLetterboxd.get(m.name);
         const id = uri ? await letterboxdFilmTmdbId(uri) : null;
-        pick = tie.find((h) => h.id === id) ?? dominantTmdbMovie(tie);
+        const linked = tie.find((h) => h.id === id);
+        pick = linked ?? dominantTmdbMovie(tie);
         if (!pick) return null;
+        sure = !!linked || sameYear;
       }
       /*
        * TWO MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
@@ -1922,6 +1929,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           poster: pick.poster_path ? `https://image.tmdb.org/t/p/w342${pick.poster_path}` : null,
           year: (pick.release_date || '').slice(0, 4) || null,
           tmdbId: pick.id,
+          sure,
         });
       }
       // no confident TMDB match → TheTVDB (v4 covers movies), exact-name only so
@@ -2347,13 +2355,34 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       const bucket = m.watchedAt ? 'moviesWatched' : 'watchlist';
       const info = movieInfo.get(m.name);
       if (merge) {
-        const cur = db.getFirstSync<{ watchedAt: string | null }>('SELECT watchedAt FROM movies WHERE name = ?', [m.name]);
+        const cur = db.getFirstSync<{ watchedAt: string | null; tmdbId: number | null; userAdded: number }>(
+          'SELECT watchedAt, tmdbId, userAdded FROM movies WHERE name = ?',
+          [m.name],
+        );
         if (cur) {
           existing[bucket]++;
           // the export saying "watched" adds information; the reverse would
           // erase a watch the user logged here — never do that
           if (m.watchedAt && !cur.watchedAt) db.runSync('UPDATE movies SET watchedAt = ? WHERE name = ?', [m.watchedAt, m.name]);
-          if (info) {
+          /*
+           * AN OLDER IMPORT'S WRONG FILM, CORRECTED (2.4.6). Before 2.4.5 the
+           * most-voted film of a title won: "The Sniper" (2009) became the Hong
+           * Kong one, "Banana" (2009) the 2010 one. COALESCE below keeps any id
+           * already there, so importing the same file again changed nothing.
+           * A confident new answer now replaces it — never a film picked in the
+           * app or by Fix match — and the row keeps its name, so its watches,
+           * stars and notes stay exactly where they are.
+           */
+          if (
+            info?.sure &&
+            info.tmdbId &&
+            (cur.tmdbId ?? 0) > 0 &&
+            cur.tmdbId !== info.tmdbId &&
+            !cur.userAdded &&
+            !getMeta(`movieFixed:${m.name}`)
+          ) {
+            relinkMovie(m.name, info.tmdbId, info.poster, null);
+          } else if (info) {
             db.runSync('UPDATE movies SET poster = COALESCE(poster, ?), year = COALESCE(year, ?), tmdbId = COALESCE(tmdbId, ?) WHERE name = ?', [
               info.poster,
               info.year,

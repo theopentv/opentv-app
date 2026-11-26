@@ -1294,6 +1294,7 @@ export type LocaleKey =
   | "movie.matchToDatabase"
   | "movie.movieInfoTitle"
   | "movie.noSynopsis"
+  | "movie.personNotFound"
   | "movie.ratePollLabel"
   | "movie.ratingsCount"
   | "movie.removeConfirmBody"
