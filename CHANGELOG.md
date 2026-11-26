@@ -183,6 +183,25 @@ Needs the backend `2.4.4` branch deployed with migration 0076 **before** this ap
   people (20 with Plus); no per-show limit.
 - What's New: a 2.4.3 row after Black Friday. Copy in all nine languages.
 
+## Later — studio and director pages (idea, 25 Nov 2026, not scheduled)
+
+- **A studio page, like the actor page.** Found by accident on 25 Nov: after
+  Wolfwalkers, the only way to learn that Song of the Sea is the same studio was to
+  ask. A film page shows its studio ("Cartoon Saloon"); tapping it opens every film
+  from that studio, with "You've watched 1 of 6" like the actor card. Same idea for
+  the director (Tomm Moore). Check what TheTVDB's movie record carries for
+  companies and directors before choosing a source (the person page already uses
+  TheTVDB people ids). Not before Mahmood says when.
+- **Director, writer and producer on a film's and a show's About** (asked by Salman,
+  25 Nov: "the actor idea works for the whole crew, I follow directors and
+  producers"). A line under Cast: "Director: Tomm Moore · Writer: … · Producer: …",
+  each name opening the same person page with "You've watched X of Y". Small: TheTVDB
+  already sends the crew with each film and show (every person carries a type), the
+  person page already works for anyone, so it is a filter, one row on two pages and
+  the role names in nine languages. To decide: what the person page shows next to a
+  credit for someone who both acts and directs (e.g. Clint Eastwood), "Director" or
+  the character. Planned for the next update; build only on Mahmood's "start".
+
 ## Later — close the backend, publish `opentv-core` (decided 6 Nov 2026, not started)
 
 Mahmood: the full server should not stay public ("anyone can take it and make his own
