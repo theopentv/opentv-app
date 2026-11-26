@@ -6822,11 +6822,17 @@ export const TVDB_LANG: Record<string, string> = {
 };
 
 /** A sibling translation that beats English when ours is missing. */
-const TVDB_NEAR: Record<string, string> = { pt: 'por' };
+const TVDB_NEAR: Record<string, string> = { pt: 'por', por: 'pt' };
+
+/** TheTVDB's code for one of our locales. pt-PT is the one regional tag that
+ *  needs its own: `por` (Portugal), where pt-BR reads `pt` (Brazil). */
+export function tvdbLangOf(locale: string): string | undefined {
+  return locale === 'pt-PT' ? 'por' : TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+}
 
 /** TheTVDB codes to try for this locale, best first, always ending in `eng`. */
 export function tvdbLangChain(locale: string): string[] {
-  const code = TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+  const code = tvdbLangOf(locale);
   if (!code || code === 'eng') return ['eng'];
   const near = TVDB_NEAR[code];
   return near ? [code, near, 'eng'] : [code, 'eng'];

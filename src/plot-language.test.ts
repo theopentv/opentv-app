@@ -43,6 +43,12 @@ describe('plot language', () => {
 
 describe('TheTVDB language codes outside plots', () => {
   // 15 Oct: TVDB_LANG said pt → 'por', which is Portugal on TheTVDB; Brazil is 'pt'.
+  test('European Portuguese is por first, then pt, then English', () => {
+    expect(tvdbLangChain('pt-PT')).toEqual(['por', 'pt', 'eng']);
+    expect(plotTmdbLang('app', 'pt-PT')).toBe('pt-PT');
+    expect(tvdbHitName({ name: 'X', translations: { pt: 'Brasil', eng: 'EN' } }, 'por')).toBe('Brasil');
+  });
+
   test('Brazilian Portuguese is pt, with por before English', () => {
     expect(TVDB_LANG.pt).toBe('pt');
     expect(tvdbLangChain('pt-BR')).toEqual(['pt', 'por', 'eng']);

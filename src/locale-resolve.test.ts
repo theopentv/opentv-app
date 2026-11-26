@@ -10,9 +10,18 @@ describe('resolveLocale', () => {
   });
 
   it('matches a regional file exactly before falling back to its language', () => {
-    // pt-BR ships; pt-PT does not, and must not silently become Brazilian
+    // pt-BR and pt-PT both ship, and neither may silently become the other
     expect(resolveLocale(null, ['pt-BR'])).toBe('pt-BR');
-    expect(resolveLocale(null, ['pt-PT'])).toBe('en');
+    expect(resolveLocale(null, ['pt-PT'])).toBe('pt-PT');
+  });
+
+  it('reads every non-Brazilian Portuguese region as pt-PT, and bare pt as before', () => {
+    expect(resolveLocale(null, ['pt-AO'])).toBe('pt-PT');
+    expect(resolveLocale(null, ['pt-MZ'])).toBe('pt-PT');
+    expect(resolveLocale('pt-PT', ['pt-BR'])).toBe('pt-PT');
+    expect(resolveLocale('pt-BR', ['pt-PT'])).toBe('pt-BR');
+    // bare `pt` names no region: unchanged, still English
+    expect(resolveLocale(null, ['pt'])).toBe('en');
   });
 
   it('walks the device list rather than giving up on the first miss', () => {
@@ -58,6 +67,8 @@ describe('formatCount', () => {
     expect(formatCount(1234567, 'es')).toBe('1.234.567');
     expect(formatCount(1234567, 'it')).toBe('1.234.567');
     expect(formatCount(1234567, 'pt-BR')).toBe('1.234.567');
+    // pt-PT groups with a no-break space, not pt-BR's dot
+    expect(formatCount(1234567, 'pt-PT')).toBe('1\u00a0234\u00a0567');
   });
 
   it('formats Arabic with Western digits on every platform', () => {

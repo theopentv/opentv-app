@@ -17,6 +17,7 @@ export const NAMES: Record<Locale, string> = {
   it: 'Italiano',
   es: 'Español',
   'pt-BR': 'Português (Brasil)',
+  'pt-PT': 'Português (Portugal)',
   fr: 'Français',
   de: 'Deutsch',
   tr: 'Türkçe',

@@ -3,7 +3,7 @@ import { AR_TAG } from '@/arabic-digits-shim';
  * Which language the app runs in. Pure so it can be tested without a device:
  * the wrapper that reads the phone and the database lives in src/i18n.ts.
  */
-export const SUPPORTED = ['en', 'ar', 'it', 'es', 'pt-BR', 'fr', 'de', 'tr', 'pl'] as const;
+export const SUPPORTED = ['en', 'ar', 'it', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'tr', 'pl'] as const;
 export type Locale = (typeof SUPPORTED)[number];
 
 const isSupported = (tag: string): tag is Locale => (SUPPORTED as readonly string[]).includes(tag);
@@ -15,12 +15,17 @@ const isSupported = (tag: string): tag is Locale => (SUPPORTED as readonly strin
  * A regional tag must match a shipped file exactly before its bare language is
  * tried: pt-PT is not pt-BR, and quietly serving Brazilian Portuguese to a
  * Portuguese speaker is worse than serving English.
+ *
+ * Every Portuguese region but Brazil (pt-AO, pt-MZ, pt-CV…) writes the European
+ * norm, so those read pt-PT. Bare `pt` names no region and stays English, as
+ * before: Apple and CLDR mean Brazil by it, Portugal readers mean Portugal.
  */
 export function resolveLocale(override: string | null, device: readonly string[]): Locale {
   if (override && isSupported(override)) return override;
 
   for (const tag of device) {
     if (isSupported(tag)) return tag;
+    if (/^pt-(?!BR$)[A-Z]{2}$/.test(tag)) return 'pt-PT';
     const bare = tag.split('-')[0];
     if (isSupported(bare)) return bare;
   }

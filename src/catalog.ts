@@ -15,7 +15,7 @@ import { getMeta, setMeta } from '@/db';
 import { runtimeLabel } from '@/duration';
 import { genreText, plotTvdbCodes } from '@/i18n';
 import { tvdbIdForTmdb } from '@/metadata';
-import { TVDB_LANG, artworkUrl, rankByQuery, rankSearchByPopularity, splitYearQuery, translatedOverview, tvdbHitName, tvdbNameRecord } from '@/pure';
+import { artworkUrl, rankByQuery, rankSearchByPopularity, splitYearQuery, translatedOverview, tvdbHitName, tvdbLangOf, tvdbNameRecord } from '@/pure';
 import { readyPrefix } from '@/feed-cache';
 import { pool, tmdb } from '@/tmdb';
 
@@ -67,7 +67,7 @@ async function tvdbFeed({ target, keep, onProgress }: FeedOptions): Promise<Cata
   const localPlots = plotLangs[0] !== 'eng';
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-  const nameLang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+  const nameLang = tvdbLangOf(currentLocale()) ?? 'eng';
 
   // interleave shows and films so the feed isn't all one kind up top
   const picks: { kind: 'tv' | 'movie'; raw: import('@/tvdb').TvdbTrendingItem }[] = [];
@@ -190,7 +190,7 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
   }
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-  const lang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+  const lang = tvdbLangOf(currentLocale()) ?? 'eng';
   const out = rankByQuery(raw, query, (h) => tvdbHitName(h, lang))
     // /search also returns companies, people and lists — none are trackable
     .filter((h) => (h.type === 'series' || h.type === 'movie') && h.tvdb_id && h.name)
@@ -333,7 +333,7 @@ export async function trendingByKind(): Promise<{ shows: CatalogItem[]; movies: 
       // those few — and only those — fetch their translated name.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-      const nameLang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+      const nameLang = tvdbLangOf(currentLocale()) ?? 'eng';
       const foreign = [...shows, ...movies].filter((it) => FOREIGN_SCRIPT.test(it.title));
       await pool(
         foreign,
