@@ -50,6 +50,8 @@ Play Console record rather than per-change.
 
 ## 2.4.6 — in development (branch `2.4.6`)
 
+- **VoiceOver users were locked out by the What's New sheet** (Sophie, Numérique Autrement, 26 Nov, on 2.4.4). The backdrop and the card were Pressables nested inside each other, and an accessible Pressable is one leaf to VoiceOver: ✕, the rows and "Got it" could not be reached, so a blind user could not get past the sheet into the app. The backdrop is now a hidden sibling, the card a plain View marked modal, every control a labelled button, and the two-finger Z closes it. The other modals already used that pattern; this one did not.
+
 Three things Salman (Arabic, Letterboxd import from before 2.4.5) reported.
 
 - **Changing a film's watch date did nothing.** The film page sent Mark as… the
