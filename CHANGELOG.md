@@ -51,6 +51,7 @@ Play Console record rather than per-change.
 ## 2.4.6 — in development (branch `2.4.6`)
 
 - **VoiceOver users were locked out by the What's New sheet** (Sophie, Numérique Autrement, 26 Nov, on 2.4.4). The backdrop and the card were Pressables nested inside each other, and an accessible Pressable is one leaf to VoiceOver: ✕, the rows and "Got it" could not be reached, so a blind user could not get past the sheet into the app. The backdrop is now a hidden sibling, the card a plain View marked modal, every control a labelled button, and the two-finger Z closes it. The other modals already used that pattern; this one did not.
+- **Back and close, checked screen by screen for VoiceOver** (same tester, "the button that goes back is not clearly announced"). Every drawn back/✕ was already a labelled button and every native back reads "Back"; two real gaps were left. Review movies opened as a native sheet with no close at all, so a screen reader had no way out: it now has the same labelled Close as every other sheet. The Tonight row's ✕ sat inside the row's own button, where VoiceOver cannot reach it: the row now names itself and offers Close as an action, like the profile banners.
 
 Three things Salman (Arabic, Letterboxd import from before 2.4.5) reported.
 

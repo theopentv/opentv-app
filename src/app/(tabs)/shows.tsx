@@ -148,6 +148,10 @@ function ShowsScreen() {
   // at the top of every visit that cannot be put away reads as an ad (mike,
   // 12 Oct). Plus keeps it: it is their feature, not an offer.
   const [tonightClosed, setTonightClosed] = useState(() => getMeta('tonightRowClosed') === '1');
+  const closeTonight = () => {
+    setMeta('tonightRowClosed', '1');
+    setTonightClosed(true);
+  };
   const [tonightH, setTonightH] = useState(0);
   const [tick, setTick] = useState(0);
   // The posters' bars are empty while the library fills: redraw when it lands.
@@ -850,7 +854,13 @@ function ShowsScreen() {
           lists so it paints on top on Android too. */}
       {showTonight && (
         <View style={styles.tonightFloat} pointerEvents="box-none" onLayout={(e) => setTonightH(e.nativeEvent.layout.height)}>
-          <Pressable style={styles.tonightRow} onPress={() => router.push(plus ? '/tonight' : '/paywall')} accessibilityRole="button">
+          <Pressable
+            style={styles.tonightRow}
+            onPress={() => router.push(plus ? '/tonight' : '/paywall')}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('tonight.entry')}, ${t('tonight.entrySub')}`}
+            // The ✕ inside is swallowed by this element, so it is offered as an action — see `a11y.ts`.
+            {...(!plus ? a11yAction('dismiss', t('whatsNew.close'), closeTonight) : null)}>
             <Ionicons name="moon-outline" size={18} color={colors.yellow} />
             <View style={{ flex: 1 }}>
               <Text style={styles.tonightTitle}>{t('tonight.entry')}</Text>
@@ -863,10 +873,7 @@ function ShowsScreen() {
                 hitSlop={12}
                 accessibilityRole="button"
                 accessibilityLabel={t('whatsNew.close')}
-                onPress={() => {
-                  setMeta('tonightRowClosed', '1');
-                  setTonightClosed(true);
-                }}>
+                onPress={closeTonight}>
                 <Ionicons name="close" size={18} color={colors.dim} />
               </Pressable>
             )}

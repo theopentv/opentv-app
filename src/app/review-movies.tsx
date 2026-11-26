@@ -46,7 +46,9 @@ export default function ReviewMoviesScreen() {
 
   return (
     <Screen>
-      <NavHeader title={t('reviewMovies.title')} />
+      {/* A native modal with no close was a dead end for VoiceOver: the swipe
+          down is the only way out, and a screen reader cannot make it. */}
+      <NavHeader title={t('reviewMovies.title')} close />
       {items.length === 0 ? (
         <EmptyState
           title={t('reviewMovies.emptyTitle')}
