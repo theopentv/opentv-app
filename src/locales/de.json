@@ -3056,6 +3056,12 @@
       "films": "Filme mit gleichem Titel werden jetzt unterschieden, lokale Filme werden richtig importiert und geöffnet",
       "actors": "Tippe auf jemanden in der Besetzung eines Films: Die Seite zeigt, wie viel du von ihren Werken gesehen hast",
       "library": "„In deiner Mediathek“ jetzt auf Serienseiten und in der Suche, und ⋯ → Serieninfos aktualisieren für eine Serie"
+    },
+    "v246": {
+      "portuguese": "OpenTV spricht jetzt auch europäisches Portugiesisch",
+      "films": "Das Sehdatum eines Films lässt sich wieder ändern, und ein erneuter Letterboxd-Import korrigiert falsch zugeordnete Filme",
+      "actors": "Jede Person aus der Besetzung eines Films öffnet jetzt ihre Seite",
+      "voiceover": "Besser mit VoiceOver: Alle Tasten in diesem Fenster und bei „Filme prüfen“ sind erreichbar"
     }
   },
   "pickShows": {

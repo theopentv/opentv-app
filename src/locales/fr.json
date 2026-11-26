@@ -3056,6 +3056,12 @@
       "films": "Les films qui portent le même titre sont désormais distingués : les films locaux s’importent et s’ouvrent correctement",
       "actors": "Touchez quelqu’un dans la distribution d’un film : sa page montre ce que vous avez vu de son travail",
       "library": "« Dans votre bibliothèque » arrive sur les séries et dans la recherche, et ⋯ → Actualiser met à jour une seule série"
+    },
+    "v246": {
+      "portuguese": "OpenTV parle désormais aussi le portugais du Portugal",
+      "films": "Modifier la date de visionnage d’un film fonctionne à nouveau, et réimporter votre fichier Letterboxd corrige les films associés au mauvais titre",
+      "actors": "Chaque acteur de la distribution d’un film ouvre désormais sa page",
+      "voiceover": "Mieux avec VoiceOver : tous les boutons de cette fenêtre et de Vérifier les films sont accessibles"
     }
   },
   "pickShows": {

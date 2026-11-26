@@ -3056,6 +3056,12 @@
       "films": "Films that share a title are told apart now, so local films import and open as the right film",
       "actors": "Tap anyone in a film’s cast: their page shows how much of their work you’ve watched",
       "library": "“In your library” now on show pages and in search, and ⋯ → Refresh show info updates one show"
+    },
+    "v246": {
+      "portuguese": "OpenTV now speaks European Portuguese too",
+      "films": "Changing a film’s watch date works again, and importing your Letterboxd file again fixes films matched to the wrong title",
+      "actors": "Every actor in a film’s cast now opens their page",
+      "voiceover": "Better with VoiceOver: every button in this window and in Review movies can be reached"
     }
   },
   "pickShows": {

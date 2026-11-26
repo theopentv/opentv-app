@@ -3056,6 +3056,12 @@
       "films": "I film con lo stesso titolo ora si distinguono: i film locali si importano e si aprono correttamente",
       "actors": "Tocca chiunque nel cast di un film: la sua pagina mostra quanto hai visto dei suoi lavori",
       "library": "“Nella tua libreria” ora sulle serie e nella ricerca, e ⋯ → Aggiorna info aggiorna una sola serie"
+    },
+    "v246": {
+      "portuguese": "OpenTV ora parla anche il portoghese europeo",
+      "films": "Cambiare la data di visione di un film funziona di nuovo, e reimportare il file di Letterboxd corregge i film abbinati al titolo sbagliato",
+      "actors": "Ogni attore del cast di un film ora apre la sua pagina",
+      "voiceover": "Meglio con VoiceOver: tutti i pulsanti di questa finestra e di Rivedi i film sono raggiungibili"
     }
   },
   "pickShows": {

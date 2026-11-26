@@ -3056,6 +3056,12 @@
       "films": "Las películas con el mismo título ya se distinguen: las películas locales se importan y abren correctamente",
       "actors": "Toca a cualquiera del reparto de una película: su página muestra cuánto has visto de su obra",
       "library": "“En tu biblioteca” ahora en las series y en la búsqueda, y ⋯ → Actualizar información actualiza una sola serie"
+    },
+    "v246": {
+      "portuguese": "OpenTV ya habla también portugués de Portugal",
+      "films": "Cambiar la fecha en que viste una película vuelve a funcionar, y reimportar tu archivo de Letterboxd corrige las películas emparejadas con el título equivocado",
+      "actors": "Cualquier actor del reparto de una película abre ahora su página",
+      "voiceover": "Mejor con VoiceOver: todos los botones de esta ventana y de Revisar películas son accesibles"
     }
   },
   "pickShows": {

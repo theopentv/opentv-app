@@ -3056,6 +3056,12 @@
       "films": "Aynı adı taşıyan filmler artık ayırt ediliyor; yerel filmler doğru içe aktarılıp doğru açılıyor",
       "actors": "Bir filmin oyuncu kadrosunda birine dokun: sayfası onun işlerinden ne kadarını izlediğini gösteriyor",
       "library": "“Kütüphanende” artık dizi sayfalarında ve aramada; ⋯ → Dizi bilgilerini yenile tek bir diziyi günceller"
+    },
+    "v246": {
+      "portuguese": "OpenTV artık Avrupa Portekizcesi de konuşuyor",
+      "films": "Bir filmin izlenme tarihini değiştirmek yeniden çalışıyor ve Letterboxd dosyanı yeniden içe aktarmak yanlış başlıkla eşleşen filmleri düzeltiyor",
+      "actors": "Bir filmin oyuncu kadrosundaki herkes artık kendi sayfasını açıyor",
+      "voiceover": "VoiceOver ile daha iyi: bu penceredeki ve Filmleri gözden geçir'deki tüm düğmelere ulaşılabiliyor"
     }
   },
   "pickShows": {

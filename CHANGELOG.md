@@ -48,7 +48,7 @@ Play Console record rather than per-change.
 ---
 
 
-## 2.4.6 — in development (branch `2.4.6`)
+## 2.4.6 — built 27 Nov 2026 (iOS 128), branch `2.4.6` (branch `2.4.6`)
 
 - **European Portuguese (pt-PT), the tenth language** — asked by NETthings.pt, whose review of the app listed "Brazilian Portuguese only" as its one weakness. Written as Portugal's Portuguese (tu, ecrã, telemóvel, ficheiro, Definições), not a word swap of pt-BR. A phone set to pt-PT, or any non-Brazilian Portuguese region (pt-AO, pt-MZ…), now gets it instead of English; pt-BR is unchanged and bare `pt` still reads English. Synopses, names and biographies ask TheTVDB for `por` (Portugal) first and `pt` (Brazil) before English; dates and numbers use pt-PT.
 - **VoiceOver users were locked out by the What's New sheet** (Sophie, Numérique Autrement, 26 Nov, on 2.4.4). The backdrop and the card were Pressables nested inside each other, and an accessible Pressable is one leaf to VoiceOver: ✕, the rows and "Got it" could not be reached, so a blind user could not get past the sheet into the app. The backdrop is now a hidden sibling, the card a plain View marked modal, every control a labelled button, and the two-finger Z closes it. The other modals already used that pattern; this one did not.
