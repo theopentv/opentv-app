@@ -279,7 +279,8 @@
     "itemsCountFull": {
       "one": "{{count}} item · in your order",
       "other": "{{count}} items · in your order"
-    }
+    },
+    "removeNamed": "Remove {{title}}"
   },
   "setupProfile": {
     "title": "What should we call you?",
@@ -669,7 +670,8 @@
       "simpleView": "Simple view",
       "simpleViewSub": "Just how many shows, episodes and films. Hides watch time, the heatmap, Wrapped, memories and the yearly goal.",
       "offers": "News and offers",
-      "offersSub": "Now and then, a notification about an offer like Black Friday. Only a few a year."
+      "offersSub": "Now and then, a notification about an offer like Black Friday. Only a few a year.",
+      "reminderTimeHint": "Swipe up or down to change the hour"
     },
     "data": {
       "icloudSection": "iCloud backup",
@@ -3062,6 +3064,10 @@
       "films": "Changing a film’s watch date works again, and importing your Letterboxd file again fixes films matched to the wrong title",
       "actors": "Every actor in a film’s cast now opens their page",
       "voiceover": "Better with VoiceOver: every button in this window and in Review movies can be reached"
+    },
+    "v247": {
+      "languages": "OpenTV now speaks 30 languages: Dutch, Japanese, Korean, Chinese, Russian, Ukrainian, Swedish, Danish, Norwegian, Finnish, Czech, Hungarian, Romanian, Greek, Hebrew, Indonesian, Vietnamese, Thai, Hindi and Catalan are new",
+      "voiceover": "Better with VoiceOver: the reminder time, the Create button above the keyboard, and Remove that says what it removes"
     }
   },
   "pickShows": {

@@ -12,7 +12,7 @@ import { createElement, Fragment, useSyncExternalStore, type ReactElement, type 
 import { I18nManager } from 'react-native';
 
 import { getMeta, setMeta } from '@/db';
-import { isRtlLocale, localiseNumbers, resolveLocale, type Locale, intlTag } from '@/locale-resolve';
+import { isRtlLocale, localiseNumbers, NEW_PLURAL_LOCALES, pluralRuleFor, resolveLocale, type Locale, intlTag } from '@/locale-resolve';
 import type { LocaleKey } from '@/locales/keys';
 import { needsDirectionChange, plotTmdbLang, plotTvdbLangs, showEnumKey, type PlotLanguage } from '@/pure';
 
@@ -26,10 +26,33 @@ import pl from '@/locales/pl.json';
 import ptBR from '@/locales/pt-BR.json';
 import ptPT from '@/locales/pt-PT.json';
 import tr from '@/locales/tr.json';
+import nl from '@/locales/nl.json';
+import ja from '@/locales/ja.json';
+import ko from '@/locales/ko.json';
+import zhHant from '@/locales/zh-Hant.json';
+import ru from '@/locales/ru.json';
+import uk from '@/locales/uk.json';
+import sv from '@/locales/sv.json';
+import da from '@/locales/da.json';
+import nb from '@/locales/nb.json';
+import fi from '@/locales/fi.json';
+import cs from '@/locales/cs.json';
+import hu from '@/locales/hu.json';
+import ro from '@/locales/ro.json';
+import el from '@/locales/el.json';
+import he from '@/locales/he.json';
+import id from '@/locales/id.json';
+import vi from '@/locales/vi.json';
+import th from '@/locales/th.json';
+import hi from '@/locales/hi.json';
+import ca from '@/locales/ca.json';
 
 const META_KEY = 'locale';
 
-const i18n = new I18n({ en, ar, it, es, 'pt-BR': ptBR, 'pt-PT': ptPT, fr, de, tr, pl });
+const i18n = new I18n({
+  en, ar, it, es, 'pt-BR': ptBR, 'pt-PT': ptPT, fr, de, tr, pl,
+  nl, ja, ko, 'zh-Hant': zhHant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th, hi, ca,
+});
 i18n.enableFallback = true;
 i18n.defaultLocale = 'en';
 
@@ -61,6 +84,16 @@ i18n.pluralization.register('fr', useMakePlural({ pluralizer: frPluralRule }));
 // number, so its two forms are usually the same text) and need no rule.
 // eslint-disable-next-line react-hooks/rules-of-hooks
 i18n.pluralization.register('pl', useMakePlural({ pluralizer: plPluralRule }));
+
+// 2.4.7's twenty languages each take their own CLDR rule from make-plural:
+// Russian, Ukrainian and Czech have few/many, Romanian few, Hebrew two, and
+// Japanese, Korean, Chinese, Indonesian, Vietnamese and Thai have no plural at
+// all (`other` only). `pluralRuleFor` is shared with locales.test.ts so the
+// test asks the same rule the app runs.
+for (const locale of NEW_PLURAL_LOCALES) {
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  i18n.pluralization.register(locale, useMakePlural({ pluralizer: pluralRuleFor(locale) }));
+}
 
 let active: Locale = 'en';
 

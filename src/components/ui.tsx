@@ -755,6 +755,7 @@ export function MenuRow({
   right,
   icon,
   trackId,
+  adjust,
 }: {
   title: string;
   sub?: string;
@@ -764,6 +765,10 @@ export function MenuRow({
   right?: ReactNode;
   icon?: ReactNode;
   trackId?: string;
+  /** A row whose tap steps through values (the reminder hour) reads to
+   *  VoiceOver as adjustable: swipe up or down, with the current value and a
+   *  hint (Sophie, 27 Nov: "no idea what it does or how to change it"). */
+  adjust?: { value: string; hint: string; onIncrement: () => void; onDecrement: () => void };
 }) {
   /*
    * A SWITCH ROW READS AS THE SWITCH, the way the system Settings app does it:
@@ -791,8 +796,12 @@ export function MenuRow({
       // A row that opens something is one button. A row that only HOLDS a
       // control must not be an element itself, or nothing inside it is.
       accessible={onPress != null || infoRow}
-      accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={infoRow ? [title, sub, value].filter(Boolean).join(', ') : undefined}
+      accessibilityRole={adjust ? 'adjustable' : onPress ? 'button' : undefined}
+      accessibilityLabel={infoRow ? [title, sub, value].filter(Boolean).join(', ') : adjust ? [title, sub].filter(Boolean).join(', ') : undefined}
+      accessibilityValue={adjust ? { text: adjust.value } : undefined}
+      accessibilityHint={adjust?.hint}
+      accessibilityActions={adjust ? [{ name: 'increment' }, { name: 'decrement' }] : undefined}
+      onAccessibilityAction={adjust ? (e) => (e.nativeEvent.actionName === 'decrement' ? adjust.onDecrement() : adjust.onIncrement()) : undefined}
       onPress={
         onPress
           ? () => {

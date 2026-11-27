@@ -31,6 +31,7 @@ import {
   type GridSplit,
 } from '@/pure';
 import { t } from '@/i18n';
+import { posterSpeech } from '@/components/poster';
 import { useScreenWidth } from '@/components/ui';
 import { colors, radius, space, ls } from '@/theme';
 
@@ -335,7 +336,18 @@ function Tile({
   return (
     <GestureDetector gesture={gesture}>
       <Animated.View style={style}>
-        <View style={styles.tile}>
+        {/* A TILE IS A BUTTON TO VOICEOVER (Sophie, 27 Nov). It was a bare
+            picture opened by a gesture, so a screen reader met only the ✕, read
+            as "Remove" with no name and ahead of the show it belonged to. The
+            tile now names itself and opens on a double tap; the ✕ after it says
+            what it removes, and Remove is also an action on the tile. */}
+        <View
+          style={styles.tile}
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel={posterSpeech(item.name)}
+          accessibilityActions={editing ? [{ name: 'activate' }, { name: 'remove', label: t('common.remove') }] : [{ name: 'activate' }]}
+          onAccessibilityAction={(e) => (e.nativeEvent.actionName === 'remove' ? onRemove(item) : onOpen(item))}>
           {item.poster ? (
             <Image source={{ uri: item.poster }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
           ) : (
@@ -343,7 +355,7 @@ function Tile({
           )}
         </View>
         {editing && (
-          <Pressable accessibilityRole="button" accessibilityLabel={t('common.remove')} style={styles.removeBadge} hitSlop={8} onPress={() => onRemove(item)}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('listDetail.removeNamed', { title: item.name })} style={styles.removeBadge} hitSlop={8} onPress={() => onRemove(item)}>
             <Ionicons name="close" size={15} color="#fff" />
           </Pressable>
         )}

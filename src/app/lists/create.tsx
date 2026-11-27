@@ -14,7 +14,7 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import { ApiError } from '@/api';
 import { communityErrorText } from '@/community-error-text';
@@ -90,6 +90,10 @@ export default function CreateListScreen() {
 
   return (
     <Screen>
+      {/* THE BUTTON RIDES ABOVE THE KEYBOARD (Sophie, VoiceOver, 27 Nov): Create
+          sat at the bottom under the open keyboard, so it could be neither seen
+          nor found. Same pattern as puzzle.tsx. */}
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View style={styles.head}>
         <Text accessibilityRole="header" style={styles.headTitle}>{editing ? t('listCreate.editTitle') : t('listCreate.createTitle')}</Text>
         <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
@@ -129,6 +133,8 @@ export default function CreateListScreen() {
             placeholderTextColor={colors.faint}
             value={name}
             onChangeText={setName}
+            returnKeyType="done"
+            onSubmitEditing={() => { if (name.trim()) submit(); }}
           />
         </View>
         {/* Neither belongs to a shared list: the server stores no description,
@@ -162,6 +168,7 @@ export default function CreateListScreen() {
           )}
         </View>
       </View>
+      </KeyboardAvoidingView>
     </Screen>
   );
 }

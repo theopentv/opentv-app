@@ -1,3 +1,4 @@
+import * as makePlural from 'make-plural';
 import { AR_TAG } from '@/arabic-digits-shim';
 /**
  * Which language the app runs in. Pure so it can be tested without a device:
@@ -116,4 +117,17 @@ export function formatPeriod(key: string, locale: Locale): string {
   if (!/^\d{4}-\d{2}$/.test(key)) return key;
   const d = new Date(`${key}-01T00:00:00`);
   return Number.isNaN(d.getTime()) ? key : d.toLocaleDateString(intlTag(locale), { month: 'long', year: 'numeric' });
+}
+
+/** The 2.4.7 languages, which each register make-plural's CLDR rule. */
+export const NEW_PLURAL_LOCALES = [
+  'nl', 'ja', 'ko', 'zh-Hant', 'ru', 'uk', 'sv', 'da', 'nb', 'fi', 'cs', 'hu', 'ro', 'el', 'he', 'id', 'vi', 'th', 'hi', 'ca',
+] as const satisfies readonly Locale[];
+
+type PluralRule = (n: number | string, ord?: boolean) => string;
+
+/** make-plural's rule for a locale (zh-Hant uses Chinese's: no plural). */
+export function pluralRuleFor(locale: (typeof NEW_PLURAL_LOCALES)[number]): PluralRule {
+  const key = locale === 'zh-Hant' ? 'zh' : locale;
+  return (makePlural as unknown as Record<string, PluralRule>)[key]!;
 }

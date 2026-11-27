@@ -56,6 +56,11 @@ export default function NotificationsScreen() {
   // mute the category and lose the useful ones.
   const [finales, setFinales] = useState(() => notifyKindEnabled('finale'));
   const [remindAt, setRemindAt] = useState(() => reminderHour());
+  const stepHour = (by: 1 | -1) => {
+    const next = (remindAt + by + 24) % 24;
+    setRemindAt(next);
+    void setReminderHour(next);
+  };
   const [catchup, setCatchup] = useState(() => notifyKindEnabled('catchup'));
   const [movieNight, setMovieNight] = useState(() => notifyKindEnabled('movieNight'));
   const [inactivity, setInactivity] = useState(() => notifyKindEnabled('inactivity'));
@@ -101,10 +106,12 @@ export default function NotificationsScreen() {
             <MenuRow trackId="settings.app.reminderTime"
               title={t('settings.app.reminderTime')}
               sub={t('settings.app.reminderTimeSub')}
-              onPress={() => {
-                const next = (remindAt + 1) % 24;
-                setRemindAt(next);
-                void setReminderHour(next);
+              onPress={() => stepHour(1)}
+              adjust={{
+                value: `${String(remindAt).padStart(2, '0')}:00`,
+                hint: t('settings.app.reminderTimeHint'),
+                onIncrement: () => stepHour(1),
+                onDecrement: () => stepHour(-1),
               }}
               right={<Text style={styles.reminderAt}>{`${String(remindAt).padStart(2, '0')}:00`}</Text>}
             />
