@@ -25,11 +25,11 @@ describe('resolveLocale', () => {
   });
 
   it('walks the device list rather than giving up on the first miss', () => {
-    expect(resolveLocale(null, ['ja-JP', 'it-IT'])).toBe('it');
+    expect(resolveLocale(null, ['sw-KE', 'it-IT'])).toBe('it');
   });
 
   it('falls back to English for anything unsupported', () => {
-    expect(resolveLocale(null, ['ja-JP'])).toBe('en');
+    expect(resolveLocale(null, ['sw-KE'])).toBe('en');
     expect(resolveLocale(null, [])).toBe('en');
   });
 
@@ -40,18 +40,19 @@ describe('resolveLocale', () => {
     expect(resolveLocale(null, ['tr-TR'])).toBe('tr');
     expect(resolveLocale(null, ['pl-PL'])).toBe('pl');
     expect(resolveLocale('pl', ['en-US'])).toBe('pl');
-    expect(resolveLocale(null, ['nl-NL'])).toBe('en');
+    expect(resolveLocale(null, ['fa-IR'])).toBe('en');
   });
 
   it('ignores an override naming a locale that is not shipped', () => {
-    expect(resolveLocale('ja', ['it-IT'])).toBe('it');
+    expect(resolveLocale('sw', ['it-IT'])).toBe('it');
   });
 });
 
 describe('isRtlLocale', () => {
-  it('is true for Arabic only', () => {
+  it('is true for Arabic and Hebrew only', () => {
     expect(isRtlLocale('ar')).toBe(true);
-    for (const l of SUPPORTED.filter((x) => x !== 'ar')) {
+    expect(isRtlLocale('he')).toBe(true);
+    for (const l of SUPPORTED.filter((x) => x !== 'ar' && x !== 'he')) {
       expect(isRtlLocale(l)).toBe(false);
     }
   });
@@ -86,5 +87,31 @@ describe('formatPagedCount', () => {
     expect(formatPagedCount(25, true, 'en')).toBe('25+');
     expect(formatPagedCount(41, false, 'en')).toBe('41');
     expect(formatPagedCount(12345, true, 'es')).toBe('12.345+');
+  });
+});
+
+describe('2.4.7 languages', () => {
+  it('reads Traditional Chinese from the script tag or a region that writes it, never Simplified', () => {
+    expect(resolveLocale(null, ['zh-Hant-TW'])).toBe('zh-Hant');
+    expect(resolveLocale(null, ['zh-TW'])).toBe('zh-Hant');
+    expect(resolveLocale(null, ['zh-HK'])).toBe('zh-Hant');
+    expect(resolveLocale(null, ['zh-Hans-CN'])).toBe('en');
+    expect(resolveLocale(null, ['zh-CN'])).toBe('en');
+    expect(resolveLocale(null, ['zh'])).toBe('en');
+  });
+
+  it('maps old and sibling codes: no/nn to nb, iw to he, in to id', () => {
+    expect(resolveLocale(null, ['nb-NO'])).toBe('nb');
+    expect(resolveLocale(null, ['no-NO'])).toBe('nb');
+    expect(resolveLocale(null, ['nn-NO'])).toBe('nb');
+    expect(resolveLocale(null, ['iw-IL'])).toBe('he');
+    expect(resolveLocale(null, ['in-ID'])).toBe('id');
+    expect(resolveLocale(null, ['nl-BE'])).toBe('nl');
+    expect(resolveLocale(null, ['ja-JP'])).toBe('ja');
+  });
+
+  it('lays Hebrew out right to left, like Arabic', () => {
+    expect(isRtlLocale('he')).toBe(true);
+    expect(isRtlLocale('nl')).toBe(false);
   });
 });

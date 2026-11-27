@@ -1,4 +1,4 @@
-import { episodePlotsById, firstPlot, pickBiography, plotTmdbLang, plotTvdbLangs, TVDB_LANG, translatedOverview, tvdbHitName, tvdbLangChain } from '@/pure';
+import { episodePlotsById, firstPlot, pickBiography, plotTmdbLang, plotTvdbLangs, TVDB_LANG, tmdbTranslationFor, translatedOverview, tvdbHitName, tvdbLangChain } from '@/pure';
 
 describe('plot language', () => {
   test('English setting asks for English only, whatever the app language', () => {
@@ -106,3 +106,29 @@ describe('episode plots and Explore blurbs in the reader\'s language', () => {
   });
 });
 
+
+describe('2.4.7 languages on TheTVDB and TMDB', () => {
+  it('asks TheTVDB for its own codes', () => {
+    expect(tvdbLangChain('nl')).toEqual(['nld', 'eng']);
+    expect(tvdbLangChain('zh-Hant')).toEqual(['zhtw', 'eng']);
+    expect(tvdbLangChain('nb')).toEqual(['nor', 'eng']);
+    expect(tvdbLangChain('he')).toEqual(['heb', 'eng']);
+  });
+
+  it('spells Traditional Chinese and Bokmål the way TMDB does', () => {
+    expect(plotTmdbLang('app', 'zh-Hant')).toBe('zh-TW');
+    expect(plotTmdbLang('app', 'nb')).toBe('no');
+    expect(plotTmdbLang('app', 'ja')).toBe('ja');
+  });
+
+  it('never hands a Traditional reader the Simplified translation', () => {
+    const list = [
+      { iso_639_1: 'zh', iso_3166_1: 'CN', data: { overview: 'simplified' } },
+      { iso_639_1: 'zh', iso_3166_1: 'TW', data: { overview: 'traditional' } },
+      { iso_639_1: 'nl', iso_3166_1: 'NL', data: { overview: 'dutch' } },
+    ];
+    expect(tmdbTranslationFor(list, 'zh-TW')?.data.overview).toBe('traditional');
+    expect(tmdbTranslationFor(list.slice(0, 1), 'zh-TW')).toBeUndefined();
+    expect(tmdbTranslationFor(list, 'nl')?.data.overview).toBe('dutch');
+  });
+});

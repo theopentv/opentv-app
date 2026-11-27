@@ -6819,6 +6819,26 @@ export const TVDB_LANG: Record<string, string> = {
   de: 'deu',
   tr: 'tur',
   pl: 'pol',
+  // 2.4.7 — codes read from TheTVDB's /languages on 28 Nov 2026
+  nl: 'nld',
+  ja: 'jpn',
+  ko: 'kor',
+  ru: 'rus',
+  uk: 'ukr',
+  sv: 'swe',
+  da: 'dan',
+  nb: 'nor',
+  fi: 'fin',
+  cs: 'ces',
+  hu: 'hun',
+  ro: 'ron',
+  el: 'ell',
+  he: 'heb',
+  id: 'ind',
+  vi: 'vie',
+  th: 'tha',
+  hi: 'hin',
+  ca: 'cat',
 };
 
 /** A sibling translation that beats English when ours is missing. */
@@ -6827,7 +6847,10 @@ const TVDB_NEAR: Record<string, string> = { pt: 'por', por: 'pt' };
 /** TheTVDB's code for one of our locales. pt-PT is the one regional tag that
  *  needs its own: `por` (Portugal), where pt-BR reads `pt` (Brazil). */
 export function tvdbLangOf(locale: string): string | undefined {
-  return locale === 'pt-PT' ? 'por' : TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+  if (locale === 'pt-PT') return 'por';
+  // Traditional Chinese is TheTVDB's Taiwan entry; `zho` is Simplified.
+  if (locale === 'zh-Hant') return 'zhtw';
+  return TVDB_LANG[locale.slice(0, 2).toLowerCase()];
 }
 
 /** TheTVDB codes to try for this locale, best first, always ending in `eng`. */
@@ -6870,8 +6893,26 @@ export function plotTvdbLangs(setting: PlotLanguage, locale: string): string[] {
  *  live on 14 Oct 2026) and answers an untranslated overview with "". */
 export function plotTmdbLang(setting: PlotLanguage, locale: string): string | null {
   if (setting === 'eng' || locale.slice(0, 2).toLowerCase() === 'en') return null;
-  return locale;
+  return TMDB_LANG[locale] ?? locale;
 }
+
+/** The TMDB translation for a plot code ("it", "pt-BR", "zh-TW"). A region in
+ *  the code must match too when TMDB has it, and for Chinese it is required:
+ *  zh-CN is Simplified, the one thing a Traditional reader must not get. */
+export function tmdbTranslationFor<T extends { iso_639_1?: string; iso_3166_1?: string }>(
+  list: readonly T[] | undefined,
+  code: string,
+): T | undefined {
+  const [lang, region] = code.split('-');
+  const same = (list ?? []).filter((x) => x.iso_639_1 === lang!.toLowerCase());
+  const exact = region ? same.find((x) => x.iso_3166_1 === region.toUpperCase()) : undefined;
+  if (exact || lang === 'zh') return exact;
+  return same[0];
+}
+
+/** The two locales TMDB spells differently: it has no script tags, and files
+ *  Norwegian Bokmål under `no`. */
+const TMDB_LANG: Record<string, string> = { 'zh-Hant': 'zh-TW', nb: 'no' };
 
 /** The first plot with any text in it. An empty string from a translation
  *  endpoint means "not translated", never "this show has no plot". */

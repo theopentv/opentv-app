@@ -1,4 +1,4 @@
-import { SUPPORTED } from './locale-resolve';
+import { NEW_PLURAL_LOCALES, pluralRuleFor, SUPPORTED } from './locale-resolve';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { I18n, useMakePlural } from 'i18n-js';
@@ -57,11 +57,13 @@ describe('locale files', () => {
   pluralI18n.pluralization.register('ar', useMakePlural({ pluralizer: arPluralRule }));
   pluralI18n.pluralization.register('fr', useMakePlural({ pluralizer: frPluralRule }));
   pluralI18n.pluralization.register('pl', useMakePlural({ pluralizer: plPluralRule }));
+  for (const l of NEW_PLURAL_LOCALES) pluralI18n.pluralization.register(l, useMakePlural({ pluralizer: pluralRuleFor(l) }));
 
   // Polish `other` is CLDR's form for fractions ("1,5 odcinka"); no integer
   // reaches it, so the sweep below can't, but dropping it would print
   // "[missing …]" for the first fractional count. Required, not dead.
-  const FRACTION_ONLY: Record<string, string[]> = { pl: ['other'] };
+  // Russian and Ukrainian likewise keep `other` for fractions, Czech `many`.
+  const FRACTION_ONLY: Record<string, string[]> = { pl: ['other'], ru: ['other'], uk: ['other'], cs: ['many'] };
 
   // Every count from 0-200: enough to hit every CLDR Arabic boundary (zero,
   // one, two, few 3-10, many 11-99, other) AND its n%100 repeats across

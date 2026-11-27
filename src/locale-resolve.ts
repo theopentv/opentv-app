@@ -3,10 +3,16 @@ import { AR_TAG } from '@/arabic-digits-shim';
  * Which language the app runs in. Pure so it can be tested without a device:
  * the wrapper that reads the phone and the database lives in src/i18n.ts.
  */
-export const SUPPORTED = ['en', 'ar', 'it', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'tr', 'pl'] as const;
+export const SUPPORTED = [
+  'en', 'ar', 'it', 'es', 'pt-BR', 'pt-PT', 'fr', 'de', 'tr', 'pl',
+  // 2.4.7: twenty more, in one release (Mahmood, 28 Nov)
+  'nl', 'ja', 'ko', 'zh-Hant', 'ru', 'uk', 'sv', 'da', 'nb', 'fi', 'cs', 'hu', 'ro', 'el', 'he', 'id', 'vi', 'th', 'hi', 'ca',
+] as const;
 export type Locale = (typeof SUPPORTED)[number];
 
 const isSupported = (tag: string): tag is Locale => (SUPPORTED as readonly string[]).includes(tag);
+
+const ALIASES: Record<string, Locale> = { no: 'nb', nn: 'nb', iw: 'he', in: 'id' };
 
 /**
  * @param override what the user picked in Settings, or null to follow the phone
@@ -26,15 +32,22 @@ export function resolveLocale(override: string | null, device: readonly string[]
   for (const tag of device) {
     if (isSupported(tag)) return tag;
     if (/^pt-(?!BR$)[A-Z]{2}$/.test(tag)) return 'pt-PT';
+    // Traditional Chinese: the script tag, or a region that writes it. Simplified
+    // (zh-Hans, zh-CN, zh-SG) and bare zh stay English, as for pt-BR vs pt-PT.
+    if (/^zh-Hant(-|$)/.test(tag) || /^zh-(TW|HK|MO)$/.test(tag)) return 'zh-Hant';
     const bare = tag.split('-')[0];
     if (isSupported(bare)) return bare;
+    // Old or sibling codes some phones still send: Norwegian (no, nn), Hebrew
+    // (iw), Indonesian (in).
+    const alias = ALIASES[bare];
+    if (alias) return alias;
   }
   return 'en';
 }
 
-/** Arabic is the only right-to-left language shipped. */
+/** The right-to-left languages shipped: Arabic and Hebrew. */
 export function isRtlLocale(locale: Locale): boolean {
-  return locale === 'ar';
+  return locale === 'ar' || locale === 'he';
 }
 
 /**

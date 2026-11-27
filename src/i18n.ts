@@ -209,12 +209,12 @@ export function plotTmdbCode(): string | null {
 /** Look up a string. The key is typechecked against en.json. */
 export function t(key: LocaleKey, vars?: Record<string, string | number>): string {
   const out = i18n.t(key, vars);
-  // ARABIC LINES ARE RIGHT-TO-LEFT EVEN WHEN THEY OPEN IN LATIN (12 Oct). A
+  // ARABIC (AND, SINCE 2.4.7, HEBREW) LINES ARE RIGHT-TO-LEFT EVEN WHEN THEY OPEN IN LATIN (12 Oct). A
   // line takes its direction from its first strong letter, so "OpenTV Backup
   // متوقف…" laid itself out left-to-right — aligned left, with "Plus." thrown
   // to the wrong end. An invisible right-to-left mark first settles it for
   // every string in one place.
-  return i18n.locale === 'ar' && out && out[0] !== RLM ? RLM + out : out;
+  return (i18n.locale === 'ar' || i18n.locale === 'he') && out && out[0] !== RLM ? RLM + out : out;
 }
 const RLM = '\u200F';
 

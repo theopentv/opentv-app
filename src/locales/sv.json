@@ -1,0 +1,4209 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "done": "Done",
+    "remove": "Remove",
+    "on": "On",
+    "off": "Off",
+    "later": "Later",
+    "openSettings": "Open Settings",
+    "ok": "OK",
+    "share": "Share",
+    "storageFullTitle": "Your phone is full",
+    "storageFullBody": "OpenTV couldn't save that because your iPhone or Android phone has no storage left. Free some space in Settings, then try again.",
+    "saveFailedTitle": "Couldn't save that"
+  },
+  "duration": {
+    "hoursMinutes": "{{h}}h {{m}}m",
+    "minutesOnly": "{{m}}m",
+    "monthsDaysHours": "{{mo}}mo {{d}}d {{h}}h",
+    "daysHours": "{{d}}d {{h}}h",
+    "hoursOnly": "{{h}}h"
+  },
+  "ui": {
+    "dismiss": "DISMISS",
+    "refresh": "REFRESH"
+  },
+  "popcornGame": {
+    "best": "Best {{score}}",
+    "timesUp": "Time's up!",
+    "newBest": "New best!",
+    "playAgain": "PLAY AGAIN",
+    "shuffle": "Another game",
+    "snakeOver": "Game over"
+  },
+  "promptModal": {
+    "save": "Save"
+  },
+  "markPrevPrompt": {
+    "title": "Mark previous episodes?",
+    "body": "Do you want to mark all previous episodes as watched?",
+    "yes": "Yes",
+    "no": "No",
+    "neverForThisShow": "Never for this show"
+  },
+  "localNotifications": {
+    "movieNightTitle": "Movie Night 🍿",
+    "stillWatchingTitle": "Still watching?",
+    "popcornTitle": "🍿 Beat your best",
+    "episodeTitle": "{{show}} — new episode",
+    "seasonFinaleTitle": "{{show}} — season finale",
+    "seriesFinaleTitle": "{{show}} — series finale",
+    "episodeBody": "{{code}} airs today",
+    "episodeBodyNamed": "{{code}} · {{title}} airs today",
+    "seasonFinaleBody": "🔥 Season finale tonight!",
+    "seriesFinaleBody": "🎬 The final episode airs today",
+    "episodeBodyOut": "{{code}} is out",
+    "episodeBodyNamedOut": "{{code}} · {{title}} is out",
+    "seasonFinaleBodyOut": "🔥 The season finale is out",
+    "seriesFinaleBodyOut": "🎬 The final episode is out",
+    "catchupBody": {
+      "one": "Only {{count}} episode left in Season {{season}}",
+      "other": "Only {{count}} episodes left in Season {{season}}"
+    },
+    "movieNightBody": {
+      "one": "{{count}} film on your watchlist",
+      "other": "{{count}} films on your watchlist"
+    },
+    "inactivityBody": {
+      "one": "{{count}} episode waiting for you",
+      "other": "{{count}} episodes waiting for you"
+    },
+    "popcornBody": "Your popcorn record is {{score}}. Think you can top it?",
+    "wrappedTitle": "Your {{period}} is ready",
+    "wrappedBody": "See how you watched — tap to open your Wrapped."
+  },
+  "updateGate": {
+    "title": "Update required",
+    "body": "This version of OpenTV is no longer supported. Update from the App Store to keep tracking — your library and iCloud backup are untouched.",
+    "cta": "UPDATE ON THE APP STORE",
+    "suggestTitle": "A new version is out",
+    "suggestBody": "It has the newest features, fixes, and security updates, so you get the best experience possible.",
+    "later": "Not now",
+    "bodyAndroid": "This version of OpenTV is no longer supported. Update from Google Play to keep tracking — your library and your backup are untouched.",
+    "ctaAndroid": "UPDATE ON GOOGLE PLAY"
+  },
+  "startupRepair": {
+    "body": "Improving your imported library. This runs once after an update and can take a moment — please keep the app open."
+  },
+  "shareCard": {
+    "untitled": "Untitled",
+    "watched": "WATCHED",
+    "watchlist": "WATCHLIST",
+    "tracked": "TRACKED",
+    "iRated": "I RATED:",
+    "watching": "Watching",
+    "dialogTitle": "Share {{name}}",
+    "shareMessage": "{{name}} on OpenTV",
+    "buildNeededTitle": "One more build needed",
+    "buildNeededBody": "The share-card capture arrives with the next rebuild (npx expo run:ios --device).",
+    "shareFailedTitle": "Share failed",
+    "shareMovieTitle": "Share movie",
+    "shareEpisodeTitle": "Share episode",
+    "shareShowTitle": "Share show",
+    "openSourceTagline": "Open source · your data, forever",
+    "share": "SHARE",
+    "shapeCard": "Card",
+    "shapePost": "Post",
+    "shapeStory": "Story"
+  },
+  "shareProfile": {
+    "title": "Share profile",
+    "dialogTitle": "Share your OpenTV card",
+    "shareMessage": "{{username}} on OpenTV",
+    "episodes": "episodes",
+    "movies": "movies",
+    "ofShowTime": "of show time",
+    "ofMovieTime": "of movie time"
+  },
+  "explore": {
+    "search": "Search",
+    "pills": {
+      "feed": "Feed",
+      "discover": "Discover",
+      "groups": "Groups",
+      "activity": "Activity"
+    },
+    "feedNeedsInternetTitle": "The feed needs internet",
+    "feedNeedsInternetCaption": "Trending shows and movies load from the network. Your own library works offline as always.",
+    "discoverCaption": "Browse this week's trending shows and movies, with their TMDB rating.",
+    "openDiscover": "Open Discover",
+    "sortBy": "SORT BY",
+    "popular": "Popular",
+    "noActivityTitle": "No activity yet",
+    "noActivityCaption": "When people you follow rate, react or comment, it shows up here.",
+    "watchedBy": "Watched by",
+    "groups": {
+      "anime": "Anime",
+      "kdrama": "K-Drama",
+      "horror": "Horror",
+      "sitcoms": "Sitcoms",
+      "romcom": "Rom-Com",
+      "disney": "Disney"
+    }
+  },
+  "allMovies": {
+    "title": "Movies",
+    "searchPlaceholder": "Search your movies",
+    "noMatches": "No movies match “{{query}}”.",
+    "sectionWatched": "WATCHED",
+    "sectionNotWatched": "NOT WATCHED",
+    "filters": "FILTERS"
+  },
+  "allShows": {
+    "title": "Shows",
+    "searchPlaceholder": "Search your shows",
+    "noMatches": "No shows match “{{query}}”.",
+    "openShow": "Open show",
+    "filters": "Filters"
+  },
+  "coverPicker": {
+    "noArtwork": "No artwork available for this title.",
+    "couldNotSetCoverTitle": "Could not set cover",
+    "searchPlaceholder": "Search shows and movies",
+    "tabArt": "Artwork",
+    "coverSetThemeFailedTitle": "Banner changed, colour not",
+    "coverSetThemeFailedBody": "The colour could not be saved, but your banner is set.",
+    "tabUpload": "Upload",
+    "uploadTitle": "Your own GIF or photo",
+    "uploadBody": "Pick a GIF or a picture from your phone for your banner. GIFs up to 8 MB, photos up to 5 MB. Then drag and pinch to choose what shows.",
+    "uploadButton": "Choose from Photos",
+    "uploadTooBig": "That file is too big. GIFs can be up to 8 MB and photos up to 5 MB.",
+    "takeColours": "Take the banner's colours",
+    "takeColoursSub": "Your profile's colours follow the picture. Off keeps the colours you have.",
+    "tabOurs": "OpenTV"
+  },
+  "posterPicker": {
+    "customizeArtwork": "Customize artwork",
+    "postersSection": "POSTERS",
+    "noPosters": "No posters available for this show.",
+    "backdropsSection": "BACKDROPS",
+    "noBackdrops": "No backdrops available for this show."
+  },
+  "badge": {
+    "voterTitle": "Serial Voter",
+    "voterDesc": "You've voted for characters on {{count}} episodes of {{show}}",
+    "emoterTitle": "Serial Emoter",
+    "emoterDesc": "You've picked a feeling on {{count}} episodes of {{show}}",
+    "quizzerTitle": "Quizzer",
+    "quizzerDesc": "You've played {{count}} quizzes on TV Time",
+    "showoffTitle": "Show-off",
+    "showoffDesc": "You shared your {{year}} on TV Time",
+    "share": "SHARE",
+    "shareMessage": "{{title}} — {{desc}} (OpenTV)",
+    "marathonerTitle": "Marathoner",
+    "marathonerDesc": "You've watched {{episodes}} episodes of {{show}} within {{hours}} hours",
+    "quickWatcherTitle": "Quick Watcher",
+    "quickWatcherDesc": "You've watched {{count}} episodes of {{show}} right after they aired",
+    "serialWatcherTitle": "Serial Watcher",
+    "serialWatcherDesc": "You've watched episodes of {{count}} different shows",
+    "defaultTitle": "Badge",
+    "desc": {
+      "votedCharacter": "You've voted for an actor",
+      "gotCommentLike": "Someone liked your comment",
+      "commentedEpisode": "You've commented an episode",
+      "createdMeme": "You've created a meme",
+      "gaveCommentLike": "You've liked a comment",
+      "choseEmotion": "You've chosen an emotion",
+      "usedMobileVersion": "You've used the mobile app",
+      "checkedUserProfile": "You've checked a user profile",
+      "displayedComments": "You've displayed comments",
+      "clearedWatchlist": "You've cleared the watchlist",
+      "reportedSpoiler": "You've reported a spoiler",
+      "usedWebVersion": "You've used the web version",
+      "commentedShow": "You've commented on a show",
+      "archivedShow": "You've archived a TV show"
+    }
+  },
+  "reviewMovies": {
+    "title": "Review movies",
+    "emptyTitle": "Nothing to review",
+    "emptyCaption": "Every movie in your library matched a film we could identify with confidence.",
+    "intro": "Your export gave us these films by name only, and more than one real film shares each name. We picked the most likely one — check the poster looks right.",
+    "matchedToYear": "Matched to the {{year}} film",
+    "wrong": "Wrong",
+    "allLookRight": "These all look right ({{count}})"
+  },
+  "listsIndex": {
+    "title": "Lists",
+    "createNewList": "Create a new list",
+    "importedNote": "Imported from your TV Time export",
+    "emptyNote": "No lists yet — create your first one.",
+    "sortTitle": "Order lists",
+    "sortCustom": "My order",
+    "sortAZ": "Name (A–Z)",
+    "sortRecent": "Date created",
+    "sortSize": "Most titles",
+    "reorder": "Rearrange",
+    "reorderDone": "Done",
+    "capReached": "Free plan holds {{max}} lists",
+    "capBody": "You have {{count}} of {{max}}. OpenTV Plus removes the limit.",
+    "hiddenBadge": "Hidden",
+    "profileCap": "Your profile shows the first {{count}} lists. Drag to choose which.",
+    "joinWithCode": "Join with a code"
+  },
+  "listCreate": {
+    "editTitle": "Edit list",
+    "createTitle": "Create a new list",
+    "nameRequiredTitle": "Name required",
+    "nameRequiredBody": "Give your list a name.",
+    "nameTakenTitle": "That name is taken",
+    "nameTakenBody": "You already have a list with this name — pick another.",
+    "nameLabel": "Name",
+    "namePlaceholder": "New list",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "(optional)",
+    "hideFromProfile": "Hide from profile 🔒",
+    "saveChanges": "Save changes",
+    "createList": "Create list",
+    "kindJustMe": "Just me",
+    "kindWithFriends": "With friends",
+    "kindHint": "A shared list is one other people can add to. Anyone you give the code to joins it, and anyone who wants can share which episode of each show they're on."
+  },
+  "listAddRemove": {
+    "searchPlaceholder": "Search your shows and movies",
+    "kindSeries": "Series",
+    "kindMovie": "Movie",
+    "emptyNoMatches": "No matches in your library.",
+    "emptySearchToAdd": "Search your library to add shows and movies to this list."
+  },
+  "listDetail": {
+    "addShowsMovies": "Add shows & movies",
+    "dragHint": "DRAG A POSTER TO A NEW SPOT",
+    "editHint": "TAP ✕ TO REMOVE · ADD WITH THE BUTTON ABOVE",
+    "sortBy": "SORT BY",
+    "userOrder": "User order",
+    "removeConfirmTitle": "Remove from list",
+    "removeConfirmBody": "Remove \"{{item}}\" from \"{{list}}\"?",
+    "itemsCountPartial": "{{shown}} of {{total}} items · the rest were never tracked, so TV Time's export left their names out",
+    "itemsCountFull": {
+      "one": "{{count}} item · in your order",
+      "other": "{{count}} items · in your order"
+    }
+  },
+  "setupProfile": {
+    "title": "What should we call you?",
+    "sub": "Just a display name — it stays on your phone, and you can change it any time. A username only comes if you join the community.",
+    "placeholder": "Your name",
+    "startTracking": "START TRACKING",
+    "freshLibraryTitle": "Start a fresh library?",
+    "freshLibraryBody": "This erases the library currently on this phone. Export it first from Settings if you want to keep it.",
+    "eraseAndStart": "Erase and start fresh",
+    "addPhoto": "Add a photo (optional)",
+    "changePhoto": "Change photo"
+  },
+  "filters": {
+    "sortByTitle": "Sort by",
+    "sortLastWatched": "Last watched",
+    "sortLastAdded": "Last added",
+    "sortAlpha": "Alphabetical",
+    "progressTitle": "Progress",
+    "progressWatching": "Watching",
+    "progressNotStarted": "Haven't started",
+    "progressUpToDate": "Up to date",
+    "progressFinished": "Finished",
+    "progressStopped": "Stopped",
+    "genreTitle": "Genre",
+    "networkTitle": "Network",
+    "decadeTitle": "Decade",
+    "ratingTitle": "Your rating",
+    "runtimeTitleShow": "Episode length",
+    "runtimeTitleMovie": "Length",
+    "watchedYearTitle": "Watched in",
+    "runtimeShort": "Short",
+    "runtimeStandard": "Standard",
+    "runtimeLong": "Long",
+    "ratingUnrated": "Unrated",
+    "ratingMin": {
+      "one": "{{count}} star and up",
+      "other": "{{count}} stars and up"
+    },
+    "resultShows": {
+      "one": "{{n}} of {{count}} show",
+      "other": "{{n}} of {{count}} shows"
+    },
+    "resultMovies": {
+      "one": "{{n}} of {{count}} movie",
+      "other": "{{n}} of {{count}} movies"
+    },
+    "presetsTitle": "Presets",
+    "presetsHint": "Save a combination you use often and get it back in one tap.",
+    "savePreset": "Save preset",
+    "presetNameTitle": "Name this preset",
+    "presetRename": "Rename",
+    "presetDelete": "Delete",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "reset": "RESET",
+    "apply": "APPLY",
+    "airedTitle": "Season",
+    "airedFull": "Fully aired",
+    "airedStill": "Still airing"
+  },
+  "group": {
+    "defaultName": "Group",
+    "topic1": "Topics from members appear here when the social layer arrives.",
+    "topic2": "Until then this page shows the full group layout.",
+    "discussWith": "Discuss {{name}} with other fans — topics, polls and hot takes.",
+    "join": "○ Join",
+    "sortBy": "SORT BY",
+    "newest": "Newest"
+  },
+  "findPeople": {
+    "title": "Find people to follow",
+    "findX": "Find X friends",
+    "findContacts": "Find contacts",
+    "soonValue": "soon"
+  },
+  "popcorn": {
+    "title": "Popcorn",
+    "hint": "Slide the bucket. Catch the popcorn. That's it."
+  },
+  "favorites": {
+    "addRemoveShows": "Add/remove shows",
+    "addRemoveMovies": "Add/remove movies",
+    "sortBy": "SORT BY",
+    "userOrder": "User order",
+    "reorder": "Reorder",
+    "dragHint": "DRAG A POSTER TO A NEW SPOT",
+    "profileCap": "Your profile shows the first {{count}}. Drag to choose which.",
+    "notOnProfile": "NOT ON YOUR PROFILE",
+    "shareThese": "Share these",
+    "shareRecent": "Share what I've watched"
+  },
+  "markAs": {
+    "title": "Mark as…",
+    "rewatched": "Rewatched",
+    "changeDate": "Watched on…",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "pickDate": "Pick a date…"
+  },
+  "listMenu": {
+    "editDetails": "Edit details",
+    "reorderItems": "Reorder items",
+    "delete": "Delete",
+    "deleteListTitle": "Delete list",
+    "deleteConfirmBody": "Delete \"{{name}}\"? This can't be undone.",
+    "sharePicture": "Share as picture"
+  },
+  "following": {
+    "followersTitle": "Followers",
+    "followingTitle": "Following",
+    "followersSection": "Followers · {{count}}",
+    "followingSection": "People you follow · {{count}}",
+    "unnamedNote": "+{{count}} more — they followed you before the export's notification history begins, so their names weren't included.",
+    "defaultMemberName": "TV Time member",
+    "inviteMessage": "Join me on OpenTV — I brought my whole TV Time history over. {{name}} 👋",
+    "invite": "Invite"
+  },
+  "fixMatch": {
+    "title": "Fix match",
+    "noTitleAlertBody": "This screen opened without a title to match. Reopen it from the show page.",
+    "applyFailedTitle": "Couldn't apply match",
+    "subShow": "Pick the correct show for “{{name}}” — its poster, episode lists and details attach to your watch history. If this was really a one-off TV movie, switch to Movies.",
+    "subMovie": "Pick the correct movie for “{{name}}” — its poster, year and details attach to your watch history.",
+    "searchPlaceholderShow": "Search shows and movies",
+    "searchPlaceholderMovie": "Search movies",
+    "tabShows": "Shows",
+    "tabMovies": "Movies",
+    "emptyNoTvMovies": "No TV movies match — most titles are under Shows.",
+    "emptyNoShowMatches": "No show matches — if this was a one-off TV movie, check Movies.",
+    "emptyNoResults": "No results — try another spelling or the original title.",
+    "kindShow": "Show",
+    "kindMovie": "Movie",
+    "sourceTvdb": "TheTVDB",
+    "sourceTmdb": "TMDB"
+  },
+  "addToList": {
+    "title": "Add to list",
+    "createNewList": "Create a new list",
+    "emptyLists": "No lists yet — create your first one above.",
+    "newListTitle": "New list",
+    "nameTakenTitle": "That name is taken",
+    "nameTakenBody": "You already have a list with this name."
+  },
+  "notifyOptin": {
+    "perkNewEpisode": "A new episode of a show you follow airs",
+    "perkFinale": "It's a season or series finale",
+    "perkMovieNight": "Friday night, and there's a film on your watch list",
+    "title": "Never miss an episode",
+    "sub": "OpenTV can tell you when:",
+    "privacy": "Reminders are scheduled on this device from air dates. Nothing about what you watch ever leaves your phone.",
+    "turnOnReminders": "TURN ON REMINDERS",
+    "notNow": "Not now"
+  },
+  "comments": {
+    "title": "Comments",
+    "sortBy": "SORT BY",
+    "mostRecent": "Most recent",
+    "emptyText": "No comments here yet.",
+    "replyNote": "Your reply",
+    "deleteComment": "Delete comment",
+    "copyLink": "Copy link",
+    "saveImageTitle": "Save image",
+    "saveImageBody": "Saving to your photo library arrives in a future build.",
+    "more": "More…",
+    "shareMessage": "{{entity}}: {{text}} — via OpenTV",
+    "archiveNote": "These are the comments you wrote on TV Time. They live on this phone.",
+    "showAll": "All",
+    "onlyMine": "Mine",
+    "emptyWritable": "No comments here yet — write the first one.",
+    "writePlaceholder": "Write a comment…",
+    "localImageNote": "Stays on this phone. If you join the community, sending it needs OpenTV Plus.",
+    "privateNote": {
+      "one": "{{count}} comment · only you can see it",
+      "other": "{{count}} comments · only you can see them"
+    },
+    "wroteTitle": "You’ve written {{count}} comments",
+    "wroteBody": "Nobody has read a word of them. Joining is what makes them visible — your old ones stay private unless you say otherwise.",
+    "wroteAction": "See who’s here",
+    "joinCta": "Join the community"
+  },
+  "about": {
+    "version": "Version {{version}}",
+    "intro": "The open-source home for your TV Time. Track shows and movies, import your full TV Time history, and export everything back out at any time — your library belongs to you.",
+    "privacyTitle": "Your privacy",
+    "privacyBody": "Your library, watch history, votes, comments and photos live in a local database on your device. Nothing is sent anywhere unless you join the community or turn on a backup. Joining sends only what your profile shows: your comments and ratings, your totals, and which shows and films you watch. The per-episode history, with its dates, leaves this phone only if you turn on OpenTV Backup or Sync, which keep a copy on our server for you; iCloud and Google Drive backups go to your own account. Otherwise the app makes network requests only to TheTVDB and TMDB, for artwork and show information — no account, no analytics, no tracking. The one exception is crash reports: when the app breaks it sends a stack trace (never anything from your library), and you can turn that off in Settings.",
+    "dataSourcesTitle": "Data sources",
+    "dataSourcesBody": "Show and movie metadata and artwork — episode lists, names, air dates, artwork, genres and cast — are supplied by TheTVDB, the same database TV Time was built on. Please consider adding missing information there, or subscribing to support them.",
+    "tvdbLink": "thetvdb.com",
+    "supportTvdb": "Support TheTVDB",
+    "tmdbNote": "This product uses the TMDB API but is not endorsed or certified by TMDB. TMDB supplies streaming availability, similar shows and star ratings.",
+    "tmdbLink": "themoviedb.org",
+    "linksTitle": "Links",
+    "privacyPolicy": "Privacy policy",
+    "terms": "Terms of Use",
+    "rateApp": "Rate OpenTV"
+  },
+  "movieFilters": {
+    "progressWatched": "Watched",
+    "progressNotWatched": "Not watched"
+  },
+  "editProfile": {
+    "title": "Edit profile",
+    "save": "SAVE",
+    "add": "Add",
+    "choosePhoto": "Choose profile photo",
+    "chooseCover": "Choose cover photo",
+    "displayName": "Display name",
+    "personalInfo": "Personal information",
+    "birthYear": "Birth year",
+    "gender": "Gender",
+    "genderMale": "Male",
+    "genderFemale": "Female",
+    "genderNonBinary": "Non-binary",
+    "genderPreferNotSay": "Prefer not to say",
+    "country": "Country",
+    "photoBuildNeededBody": "Photo picking arrives with the next rebuild (npx expo run:ios --device).",
+    "couldNotSetPhotoTitle": "Could not set photo",
+    "visibility": {
+      "title": "What people see on your profile",
+      "note": "Switch off anything you would rather not publish. Everything else about your library stays on this phone either way.",
+      "activitySub": "Your own profile only — the heatmap is never published.",
+      "failedTitle": "Couldn't save that",
+      "comments": "Comments",
+      "freeNote": "Hiding single parts is OpenTV Plus. To hide your whole profile, free: Settings → Set profile to private."
+    },
+    "handle": "Username",
+    "adjustCover": "Adjust banner",
+    "themeColours": "Theme colours",
+    "themeColoursSub": "Pick your own colours. Choosing a new banner takes its colours again.",
+    "decoration": "Avatar decoration",
+    "decorationFree": "Keep it or take it off. Pick any decoration with OpenTV Plus.",
+    "decorationPlus": "Pick any decoration, any season.",
+    "lookSection": "Your profile's look",
+    "arrange": "Arrange blocks",
+    "arrangeSub": "Move, resize or swap the blocks on your profile — or hold any block there.",
+    "aboutSection": "About you"
+  },
+  "welcome": {
+    "pages": {
+      "discover": "Discover your new favorite show",
+      "remember": "Remember where you left off",
+      "privacy": "Your data stays on your device"
+    },
+    "openSource": "The open-source home for your TV Time",
+    "getStarted": "GET STARTED",
+    "icloudOffTitle": "iCloud Drive is still off",
+    "icloudOffBody": "Sign in to iCloud and make sure iCloud Drive is turned on, then check again.",
+    "turnOnIcloudTitle": "Turn on iCloud Drive",
+    "turnOnIcloudBody": "OpenTV keeps a backup of your library in your own iCloud Drive, so deleting the app never deletes your data. Sign in to iCloud and turn on iCloud Drive to continue.",
+    "icloudSteps": "Settings → your name → iCloud → iCloud Drive",
+    "openSettings": "OPEN SETTINGS",
+    "recheckIcloud": "I TURNED IT ON — CHECK AGAIN",
+    "continueWithoutBackup": "CONTINUE WITHOUT BACKUP",
+    "icloudLaterNote": "You can turn on iCloud later — your library uploads automatically once it's on.",
+    "continueWith": "Continue with",
+    "continueAs": "CONTINUE AS {{name}}",
+    "defaultName": "Me",
+    "restoreFromIcloud": "RESTORE FROM ICLOUD",
+    "importTvTimeData": "IMPORT YOUR DATA",
+    "startFresh": "START FRESH",
+    "noAccountIos": "No account needed — your data lives on your device and in your own iCloud.",
+    "noAccountAndroid": "No account needed — your data stays on your device.",
+    "languageButtonLabel": "Change language",
+    "restoreFromDrive": "Restore from Google Drive",
+    "noDriveBackupTitle": "No backup in this Drive",
+    "noDriveBackupBody": "There's no OpenTV backup in this Google account's Drive. Try another account, or start fresh.",
+    "driveTitle": "Back up to Google Drive",
+    "driveBody": "Your library lives on this phone. A copy in your own Google Drive means deleting the app or losing the phone never loses it. Free, and no OpenTV account.",
+    "driveLaterNote": "You can turn it on later in Settings → Backup.",
+    "icloudOffNote": "iCloud Drive is off — turn it on to restore an iCloud backup."
+  },
+  "language": {
+    "title": "Language",
+    "system": "Match the phone",
+    "restartTitle": "Almost there",
+    "restartBody": "Close OpenTV and open it again to finish switching. The layout has to change direction, and that only happens at startup.",
+    "restartConfirm": "Got it"
+  },
+  "settings": {
+    "title": "Settings",
+    "tabs": {
+      "account": "You",
+      "app": "App",
+      "data": "Library"
+    },
+    "account": {
+      "identificationSection": "Identification",
+      "memberSince": "Member since",
+      "yourDataSection": "Your data",
+      "exportData": "Export my data",
+      "exportDataSub": "TV Time-format ZIP — import it back anytime",
+      "privacySection": "Privacy",
+      "privateProfile": "Set profile to private",
+      "privateProfileSub": "New followers have to ask first, and you decide. Only followers see your profile and your comments.",
+      "privateFailedTitle": "Couldn't change that",
+      "logOut": "Log out",
+      "logOutNote": "Logging out keeps your library on this device — the welcome screen lets you back in.",
+      "logOutConfirmTitle": "Log out?",
+      "logOutConfirmBody": "Your library stays safely on this device — you just return to the welcome screen.",
+      "hideUnseenSpoilers": "Hide spoilers for unwatched",
+      "hideUnseenSpoilersSub": "Cover comments about shows and films you haven’t watched yet.",
+      "personalSection": "Make it yours",
+      "spoilersSection": "Spoilers",
+      "accountRow": "Account",
+      "accountRowSub": "Backup and sync need one. It does not make you findable.",
+      "accountSection": "Account",
+      "accountRowSignedInSub": "Plus, backup and sync. Nothing public.",
+      "deleteAccountRow": "Delete my account",
+      "deleteAccountRowSub": "Removes your account and everything you posted from the server"
+    },
+    "app": {
+      "notificationsSection": "Notifications",
+      "newEpisodeReminders": "New episode reminders",
+      "newEpisodeRemindersSub": "Scheduled on-device from air dates",
+      "finaleReminders": "Season & series finales",
+      "finaleRemindersSub": "Flags the finale instead of a plain reminder",
+      "almostDone": "Almost done",
+      "almostDoneSub": "When you're an episode or two from finishing a season",
+      "movieNight": "Movie night",
+      "movieNightSub": "Friday evening, if your watchlist isn't empty",
+      "comeBackReminders": "Come back reminders",
+      "comeBackRemindersSub": "After a week away, only if episodes are waiting",
+      "popcornChallenges": "Popcorn challenges",
+      "popcornChallengesSub": "Saturday afternoons — dares you to beat your own best score",
+      "notificationsOffTitle": "Notifications are off",
+      "notificationsOffBody": "Allow notifications for OpenTV in system Settings to get episode reminders.",
+      "themeSection": "Theme",
+      "startTab": "Opening tab",
+      "startTabSub": "Which tab the app opens on",
+      "metadataSection": "Metadata",
+      "tvdbKey": "TheTVDB key",
+      "tvdbKeyOwnSub": "Using your own key",
+      "tvdbKeyFailedSub": "Shared key not working — add your own",
+      "tvdbKeyDefaultSub": "Optional — improves matching if the shared key fails",
+      "undoMigration": "Undo the episode-numbering update",
+      "undoMigrationSub": "Restore your history as it was on {{date}}",
+      "undoMigrationConfirmTitle": "Undo the episode-numbering update?",
+      "undoMigrationConfirmBody": "Your watch history goes back exactly as it was before the update — {{count}} rows saved on {{date}}.\n\nAnything you marked watched since then will be lost. Seasons will go back to how they looked before.",
+      "undoMigrationRestore": "Restore",
+      "undoMigrationDelete": "Delete the saved copy",
+      "undoMigrationRestoredTitle": "Restored",
+      "undoMigrationRestoredBody": "Your history is back to its pre-update state. Restart the app to see it everywhere.",
+      "undoMigrationRestoreFailedTitle": "Could not restore",
+      "undoMigrationRestoreFailedBody": "The saved copy could not be read. Your current data has not been changed.",
+      "resumedImportSummary": "See your last import's summary",
+      "resumedImportSummarySub": "An import finished in the background — here's what it brought in, and anything that needs attention",
+      "reviewMatchedMovies": "Review matched movies",
+      "reviewMatchedMoviesSub": {
+        "one": "One film shared a name with another — check we picked right",
+        "other": "{{count}} films shared a name with another — check we picked right"
+      },
+      "refreshMetadata": "Refresh all metadata",
+      "refreshMetadataSub": "Re-download every show's episodes, artwork and cast",
+      "refreshingProgress": "Refreshing… {{done}}/{{total}}",
+      "refreshFailedTitle": "Refresh failed",
+      "refreshFailedBody": "Could not reach the metadata service. Check your connection and try again.",
+      "refreshPartialTitle": "Partly refreshed",
+      "refreshPartialBody": "{{ok}} of {{total}} shows updated. The rest will finish on their own over the next few launches.",
+      "funSection": "Fun",
+      "popcornGame": "Popcorn game",
+      "popcornGameSub": "Best score: {{score}}",
+      "aboutSection": "About",
+      "generalSection": "General",
+      "onThisDay": "On this day",
+      "onThisDaySub": "A memory from your own history, on your profile and in the evening",
+      "haptics": "Vibration",
+      "hapticsSub": "A short buzz when you mark something watched or rated.",
+      "communitySection": "Community",
+      "reminderTime": "Reminder time",
+      "reminderTimeSub": "When a new-episode reminder arrives",
+      "theme": "Theme",
+      "themeSub": "Light, dark, or follow your phone",
+      "theme_light": "Light",
+      "theme_dark": "Dark",
+      "theme_system": "Device",
+      "notificationsRowSub": "New episodes, finales, and the ones you can turn off.",
+      "advanced": "Advanced",
+      "advancedSub": "Your own TheTVDB key, refreshing artwork, and recovery tools",
+      "linksSection": "Find us",
+      "seasonal": "Seasonal decorations",
+      "seasonalSub": "Halloween and Christmas decorations and themes for your profile",
+      "classicTabBar": "Classic tab bar",
+      "classicTabBarSub": "The flat bar along the bottom from before iOS 26, instead of the floating one",
+      "classicTabBarRestart": "Close OpenTV and open it again to see the new tab bar.",
+      "duoFullWidth": "Full width when open",
+      "duoFullWidthSub": "Use the whole screen when iPhone Duo is open, instead of two panes.",
+      "simpleView": "Simple view",
+      "simpleViewSub": "Just how many shows, episodes and films. Hides watch time, the heatmap, Wrapped, memories and the yearly goal.",
+      "offers": "News and offers",
+      "offersSub": "Now and then, a notification about an offer like Black Friday. Only a few a year."
+    },
+    "data": {
+      "icloudSection": "iCloud backup",
+      "icloudDrive": "iCloud Drive",
+      "icloudDriveSub": "Your library survives deleting the app",
+      "lastBackedUp": "Last backed up",
+      "never": "Never",
+      "backupNow": "Back up now",
+      "backupNowSub": "Writes OpenTV Backup.zip to Files → iCloud Drive → OpenTV",
+      "icloudOffTitle": "iCloud Drive is off",
+      "icloudOffBody": "Sign in to iCloud and turn on iCloud Drive in Settings, then try again. Until then, use \"Export my data\" to keep a copy safe.",
+      "backedUpTitle": "Backed up ✓",
+      "backedUpBody": "Your library is safe in your iCloud Drive — it survives deleting the app.",
+      "backupFailedTitle": "Backup failed",
+      "yourDataSection": "Your data",
+      "import": "Import your data",
+      "importSub": "Bring your full history",
+      "export": "Export my data",
+      "exportSub": "TV Time-format ZIP",
+      "exportFailedTitle": "Export failed",
+      "backupJsonShareTitle": "Back up your OpenTV data",
+      "backupJson": "Backup as JSON",
+      "backupJsonSub": "Raw full backup",
+      "upcomingSection": "Upcoming",
+      "hideWatched": "Hide watched episodes",
+      "dangerSection": "Danger zone",
+      "eraseAll": "Erase all data",
+      "eraseAllSub": "Deletes the local database. No undo.",
+      "eraseAllConfirmTitle": "Erase all data?",
+      "eraseAllConfirmBodyIcloud": "This deletes your entire library from this device. Your iCloud backup is kept — you can restore from it on the welcome screen.",
+      "eraseAllConfirmBodyNoIcloud": "This deletes your entire library from this device. Export a copy first if you want to keep it.",
+      "eraseAllConfirmAction": "Erase",
+      "driveSection": "Google Drive",
+      "driveBackup": "Back up to Google Drive",
+      "driveBackupSub": "Your whole library and its photos, in your own Drive. Signing in here does not join the community.",
+      "driveBackupNowSub": "Writes OpenTV Backup.zip to your Google Drive",
+      "driveBackedUpBody": "Your library is safe in Google Drive.",
+      "driveFailedTitle": "Couldn't connect to Google Drive",
+      "driveFailedBody": "Nothing was backed up. Check your connection and try again.",
+      "driveRestoreFailedBody": "Nothing was restored. Check your connection and try again.",
+      "driveSyncFailedBody": "Sync wasn't turned on. Check your connection and try again.",
+      "driveUnauthorised": "This copy of the app isn't authorised to sign in to Google. It needs its signing certificate registered before Drive backup can work — a store build will be.",
+      "driveNoPlay": "Google Play services is missing or out of date on this phone, so Drive backup can't sign in.",
+      "serverSection": "Server",
+      "server": "Community server",
+      "serverSub": "Where comments, ratings and profiles live",
+      "serverOfficial": "Official",
+      "serverCustom": "Your own",
+      "serverBadTitle": "That address will not work",
+      "serverBadBody": "Use a full https:// address, e.g. https://opentv.example.com",
+      "serverConfirmTitle": "Change server?",
+      "serverConfirmBody": "You will be signed out of the community. Your library, watch history and backups stay exactly as they are.",
+      "serverConfirmAction": "Change and sign out",
+      "crashReports": "Crash reports",
+      "crashReportsSub": "Sends a stack trace when the app breaks — never anything from your library. Off means the next crash reaches nobody.",
+      "backupFailedSub": "Your last automatic backup did not go through. Nothing was lost from this phone, but there is no fresh copy off it. A full iCloud is the usual reason."
+    },
+    "about": {
+      "title": "About OpenTV",
+      "sub": "Version, data sources, privacy"
+    },
+    "backup": {
+      "title": "Backup",
+      "intro": "Your library lives on this phone. These are the ways to keep a copy of it somewhere else.",
+      "automaticSection": "Automatic",
+      "cloudSection": "Between your devices",
+      "yourselfSection": "A copy you hold"
+    }
+  },
+  "stats": {
+    "title": "Stats",
+    "tabs": {
+      "shows": "Shows",
+      "movies": "Movies"
+    },
+    "comingSoonTitle": "Coming soon",
+    "comingSoonBody": "Comparing with the people you follow arrives with accounts.",
+    "compareWithFollowers": "COMPARE WITH THE PEOPLE YOU FOLLOW",
+    "clock": {
+      "months": {
+        "one": "MONTH",
+        "other": "MONTHS"
+      },
+      "days": {
+        "one": "DAY",
+        "other": "DAYS"
+      },
+      "hours": {
+        "one": "HOUR",
+        "other": "HOURS"
+      },
+      "monthsShort": "mo",
+      "daysShort": "d",
+      "hoursShort": "h"
+    },
+    "axis": {
+      "perWeek": "PER WEEK",
+      "perMonth": "PER MONTH",
+      "episodes": "EPISODES",
+      "movies": "MOVIES",
+      "hours": "HOURS"
+    },
+    "headers": {
+      "show": "Show",
+      "episodes": "Episodes",
+      "hours": "Hours",
+      "genre": "Genre",
+      "shows": "Shows",
+      "network": "Network",
+      "rating": "Rating",
+      "movies": "Movies",
+      "character": "Character"
+    },
+    "character": "Character",
+    "allTime": "ALL TIME",
+    "hoursLast7Days": {
+      "one": "{{count}} hour in the last 7 days",
+      "other": "{{count}} hours in the last 7 days"
+    },
+    "countLast7Days": "{{count}} in the last 7 days",
+    "caughtUp": "You are caught up!",
+    "neverAtThisPace": "Never at this pace 😅",
+    "votedRatings": "Voted ratings",
+    "earnedLikes": "Earned likes",
+    "characterVotes": "Character votes",
+    "timeToWatch": "Time to watch",
+    "hoursLabel": "hours",
+    "futureWatchTime": "Future watch time",
+    "catchingUpTitle": "How fast are you catching up?",
+    "shows": {
+      "timeSpent": "Time spent watching episodes",
+      "episodesWatched": "Episodes watched",
+      "biggestMarathons": "Biggest marathons",
+      "addedShows": "Added shows",
+      "inProduction": "{{count}} in production",
+      "topGenres": "Top show genres",
+      "topNetworks": "Top show networks",
+      "onShows": {
+        "one": "on {{count}} show",
+        "other": "on {{count}} shows"
+      },
+      "mostVotedRating": "Most voted rating per show",
+      "mostVotedCharacters": "Most voted characters per show",
+      "comments": "Show comments",
+      "likesPerComment": {
+        "one": "{{count}} like per show comment",
+        "other": "{{count}} likes per show comment"
+      },
+      "episodeComments": "Episode comments",
+      "remaining": "Remaining episodes",
+      "onStartedShows": {
+        "one": "on {{count}} started show",
+        "other": "on {{count}} started shows"
+      },
+      "upcoming": "Upcoming episodes",
+      "pace": "{{pace}} episodes/week",
+      "basedOnRecent": "based on episodes you watched in the last two months",
+      "catchUpTitle": "When will you catch up on your episodes",
+      "allBadges": "See all",
+      "appBadges": "App badges · {{count}}",
+      "watchBadges": "Watch badges · {{count}}",
+      "ratingsBadges": "Ratings badges",
+      "commentBadges": "Comment badges",
+      "followBadges": "Follow badges"
+    },
+    "movies": {
+      "timeSpent": "Time spent watching movies",
+      "watched": "Movies watched",
+      "added": "Added movies",
+      "onWatchlist": "{{count}} on your watchlist",
+      "topGenres": "Top movie genres",
+      "onMovies": {
+        "one": "on {{count}} movie",
+        "other": "on {{count}} movies"
+      },
+      "comments": "Movie comments",
+      "overMovies": {
+        "one": "over {{count}} movie",
+        "other": "over {{count}} movies"
+      },
+      "likesPerComment": {
+        "one": "{{count}} like per movie comment",
+        "other": "{{count}} likes per movie comment"
+      },
+      "commentsPerMonth": "Movie comments per month",
+      "remaining": "Remaining movies",
+      "notYetReleased": "not yet released, from your watchlist",
+      "upcoming": "Upcoming movies",
+      "pace": "{{pace}} movies/week",
+      "basedOnRecent": "based on movies you watched in the last two months",
+      "catchUpTitle": "When will you catch up on your movies"
+    },
+    "topRated": {
+      "title": "Your top ratings",
+      "episodes": "Episodes",
+      "shows": "Shows",
+      "movies": "Films",
+      "allTime": "All time",
+      "empty": "Nothing rated in this period yet.",
+      "starsA11y": "{{stars}} stars",
+      "ratedEpisodes": {
+        "one": "{{count}} rated episode",
+        "other": "{{count}} rated episodes"
+      }
+    }
+  },
+  "media": {
+    "whereToWatch": "Where to watch",
+    "castTitle": "Cast",
+    "howDidYouFeelPoll": "HOW DID YOU FEEL?",
+    "interests": {
+      "cast": "The cast",
+      "premise": "The premise",
+      "creators": "The creators",
+      "franchise": "The franchise or universe",
+      "other": "Other"
+    },
+    "actions": {
+      "addFavorite": "Add to favorites",
+      "removeFavorite": "Remove from favorites",
+      "addToList": "Add to list",
+      "share": "Share",
+      "changeMatch": "Change match",
+      "removeFromLibrary": "Remove from library…",
+      "customizeArtwork": "Customize artwork"
+    },
+    "removeConfirmTitle": "Remove {{title}}?",
+    "emotions": {
+      "shocked": "Shocked",
+      "frustrated": "Frustrated",
+      "sad": "Sad",
+      "reflective": "Reflective",
+      "touched": "Touched",
+      "amused": "Amused",
+      "scared": "Scared",
+      "bored": "Bored",
+      "understood": "Understood",
+      "thrilled": "Thrilled",
+      "confused": "Confused",
+      "tense": "Tense"
+    },
+    "stars": {
+      "bad": "BAD",
+      "ok": "OK",
+      "good": "GOOD",
+      "super": "SUPER",
+      "wow": "WOW"
+    },
+    "whereDidYouWatchPoll": "WHERE DID YOU WATCH?",
+    "whoWasFavoritePoll": "WHO WAS YOUR FAVORITE?",
+    "commentsPill": "COMMENTS",
+    "notWatched": "Not watched",
+    "providersUnavailable": "Not available",
+    "watchTiles": {
+      "other": "Other",
+      "unofficial": "Unofficial"
+    },
+    "addedOn": "Added {{date}}",
+    "inMyLibrary": "In your library",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} of {{count}} episode",
+      "other": "{{have}} of {{count}} episodes"
+    }
+  },
+  "movie": {
+    "genericLabel": "Movie",
+    "tabs": {
+      "about": "About",
+      "more": "More"
+    },
+    "fixMatchTitle": "We couldn't identify this movie",
+    "fixMatchSub": "Pick the right one to add its poster, year and details.",
+    "interestsPollLabel": "WHAT INTERESTS YOU MOST ABOUT THIS MOVIE?",
+    "interests": {
+      "studio": "The studio"
+    },
+    "movieInfoTitle": "Movie info",
+    "ratingsCount": "{{count}} ratings",
+    "noSynopsis": "No synopsis available.",
+    "watchTrailer": "Watch trailer",
+    "watchTiles": {
+      "theater": "Theater"
+    },
+    "ratePollLabel": "RATE THIS MOVIE",
+    "addMovieButton": "ADD MOVIE",
+    "matchToDatabase": "Fix match",
+    "removeConfirmBody": "This deletes the movie and its ratings from this device. Re-importing your export will NOT bring it back.",
+    "requireWatchedTitle": "Watched this movie?",
+    "personNotFound": "We couldn't find a page for this person yet.",
+    "requireWatchedBody": "To log your vote, the movie needs to be marked as watched.",
+    "markAsWatched": "Mark as watched",
+    "spoilersTitle": "Spoilers ahead!",
+    "spoilersBody": "You haven't watched this movie. Are you sure you want to read the comments?",
+    "displayAnyway": "Display anyway",
+    "watchedThisMovie": "I've watched this movie"
+  },
+  "show": {
+    "loadFailed": "Couldn't load this show — check your connection and try again.",
+    "tabs": {
+      "about": "About",
+      "episodes": "Episodes"
+    },
+    "retry": "Retry",
+    "loading": "Loading…",
+    "interests": {
+      "network": "The network/platform"
+    },
+    "interestsPollLabel": "WHAT INTERESTS YOU MOST ABOUT THIS SHOW?",
+    "actions": {
+      "stopFollowing": "Stop following",
+      "follow": "Follow",
+      "resumeWatching": "Resume watching",
+      "stopWatching": "Stop watching",
+      "markNotFinished": "Mark as not finished",
+      "markFinished": "Mark as finished",
+      "customizePosterBackdrop": "Customize poster & backdrop",
+      "refresh": "Refresh show info",
+      "refreshing": "Refreshing…",
+      "refreshed": "Show info updated",
+      "refreshFailed": "Couldn't refresh. You still have everything you had."
+    },
+    "removeConfirmBody": "This deletes the show and all its watch history, ratings and votes from this device. Re-importing your export will NOT bring it back.",
+    "fixMatchTitle": "We couldn't identify this show",
+    "fixMatchSub": "Pick the right one to add artwork and episode lists.",
+    "providersUnavailable": "Not available in your region",
+    "similarTo": "Similar to",
+    "showInfoTitle": "Show info",
+    "metadataUnavailable": "Metadata unavailable for this show.",
+    "seasonsCount": {
+      "one": "{{count}} season",
+      "other": "{{count}} seasons"
+    },
+    "addedCount": "{{count}} added this show",
+    "peopleAlsoWatched": "People also watched",
+    "communityRatings": "Community ratings",
+    "season": "Season {{n}}",
+    "specials": "Specials",
+    "commentsTitle": "Comments",
+    "continueTracking": "Continue tracking",
+    "catchUpMinutes": "{{m}}m to catch up",
+    "catchUpHours": "{{h}}h to catch up",
+    "catchUpDaysHours": "{{d}}d {{h}}h to catch up",
+    "finishedCardTitle": "Finished",
+    "upToDateCardSub": "New episodes will show up here.",
+    "finishedCardSub": "That's all, folks!",
+    "episodeFallbackTitle": "Episode {{n}}",
+    "watchedOnDate": "Watched {{date}}",
+    "allEpisodesTitle": "All episodes",
+    "markAllTitle": "Mark all of {{title}}?",
+    "markAllBody": {
+      "one": "{{count}} episode will be marked as watched.",
+      "other": "{{count}} episodes will be marked as watched."
+    },
+    "markAll": "Mark all",
+    "unmarkAllTitle": "Unmark all of {{title}}?",
+    "unmarkAllBody": "Every episode goes back to not watched.",
+    "unmarkAll": "Unmark all",
+    "unmarkSeasonTitle": "Unmark {{label}}?",
+    "unmarkSeasonBody": "All its episodes go back to not watched.",
+    "unmarkSeason": "Unmark",
+    "markSeasonTitle": "Mark {{label}} as watched?",
+    "markSeasonBody": {
+      "one": "{{count}} episode will be marked.",
+      "other": "{{count}} episodes will be marked."
+    },
+    "markSeason": "Mark season",
+    "showMoreLeft": {
+      "one": "Show more · {{count}} left",
+      "other": "Show more · {{count}} left"
+    },
+    "noEpisodeData": "No episode data for this show yet.",
+    "tmdbStructureNote": "Episode list from TMDB — add a TheTVDB key in Settings for exact numbering",
+    "addShowButton": "ADD SHOW",
+    "episodesWatchedCount": {
+      "one": "{{count}} episode watched",
+      "other": "{{count}} episodes watched"
+    },
+    "following": "Following",
+    "notFollowing": "Not following",
+    "progressSeen": {
+      "one": "Your progress: {{count}} episode seen.",
+      "other": "Your progress: {{count}} episodes seen."
+    },
+    "episodeNotInCatalogue": "Not in the catalogue — kept from your TV Time history",
+    "episodeUnknownTitle": "Unknown episode",
+    "tmdbRatings": "TMDB ratings",
+    "communityVotes": {
+      "one": "OpenTV · {{avg}}/{{max}} from {{count}} vote",
+      "other": "OpenTV · {{avg}}/{{max}} from {{count}} votes"
+    },
+    "upcomingLeftTitle": "Upcoming episodes left alone",
+    "upcomingLeftBody": "Episodes that haven't aired yet weren't marked. Mark them once they're out, or turn on notifications to be told when they air.",
+    "notOnTvdb": "This one isn't on TheTVDB, so it can't be opened or added.",
+    "removeWithHistory": {
+      "one": "This is in your library with {{count}} episode watched. Removing it deletes that too.",
+      "other": "This is in your library with {{count}} episodes watched. Removing it deletes those too."
+    },
+    "removeAnyway": "Remove anyway",
+    "extremes": {
+      "title": "Best and worst",
+      "onlyOne": "Only one episode rated this season.",
+      "best": "Best season",
+      "worst": "Worst season",
+      "episodes": "{{count}} rated"
+    },
+    "ratingsGrid": {
+      "title": "All your ratings",
+      "avg": "AVG",
+      "specials": "Sp",
+      "empty": "Nothing rated here yet — yours or anybody else's."
+    },
+    "chartHint": "Tap the chart to see which episode",
+    "chartKeyYou": "You",
+    "chartKeyCommunity": "Community",
+    "chartKeyTmdb": "TMDB",
+    "chartNoRating": "Nobody has rated this one",
+    "markThrough": {
+      "one": "Mark this and everything before ({{count}})",
+      "other": "Mark this and everything before ({{count}})"
+    },
+    "markSeasonBodyEarlier": "{{count}} aired episodes here, and {{earlier}} still unwatched in the seasons before it."
+  },
+  "import": {
+    "titleImport": "Import your history",
+    "titleRestore": "Restore from iCloud",
+    "subImport": "Bring your whole history — shows, episodes, movies, ratings, emotions and lists.",
+    "subRestore": "Your backup is downloading from your iCloud Drive.",
+    "steps": {
+      "step1": "Find the export you downloaded — a ZIP from TV Time, a JSON from Trakt or Simkl, or a CSV from Letterboxd or IMDb.",
+      "step2": "Look in Files, Downloads, or the email TV Time sent it to.",
+      "step3": "Pick that file here — whatever it holds imports onto this phone."
+    },
+    "buildNeededTitle": "One more build needed",
+    "buildNeededBody": "The file picker is a native module — rebuild the app once (npx expo run:ios --device) and this will work.",
+    "restoreFailedTitle": "Restore failed",
+    "importFailedTitle": "Import failed",
+    "failedBody": "Something went wrong: {{message}}",
+    "jsonBackup": "This is a raw JSON backup, and it can’t be imported. To move your library, use “Export my data” and import the ZIP file it makes.",
+    "existingLibraryTitle": "You already have a library on this phone",
+    "existingLibraryBody": "Add the import on top of it (nothing gets deleted), or erase this library first and import clean?",
+    "mergeIntoLibrary": "Merge into my library",
+    "eraseAndImportClean": "Erase it and import clean",
+    "gettingEpisodeData": "Getting episode data…",
+    "restoringLists": "Restoring films in your lists…",
+    "countShows": "shows",
+    "countEpisodes": "episodes",
+    "countMovies": "movies",
+    "keepOpenBody": "Keep OpenTV open while it imports — it only takes a moment. If your phone locks or you switch apps, nothing is lost or half-saved; just come back and start the import again.",
+    "donePhase": "Import complete — finish your game, your library is waiting",
+    "doneCta": "SEE YOUR SUMMARY",
+    "chooseFileButton": "CHOOSE EXPORT FILE",
+    "alreadyOnDevice": "My data is already on this device →",
+    "summary": {
+      "completed": "Import completed",
+      "completedMerged": "Import completed — merged into your library",
+      "title": "Import Summary",
+      "allSet": "Everything in this file is already in the app — see the \"In app\" column. \"New\" is 0 because importing twice never creates duplicates.",
+      "colTotal": "Total",
+      "colInApp": "In app",
+      "colNew": "New",
+      "colIssues": "Issues",
+      "rowShows": "Shows",
+      "rowEpisodes": "Episodes",
+      "rowMovies": "Movies",
+      "rowWatchlist": "Watchlist",
+      "movieAudit": {
+        "one": "Your export listed {{count}} watched-movie entry and {{imported}} reached your library.",
+        "other": "Your export listed {{count}} watched-movie entries and {{imported}} reached your library."
+      },
+      "movieAuditWithTitles": {
+        "one": "Your export listed {{count}} watched-movie entry ({{titles}} different titles) and {{imported}} reached your library.",
+        "other": "Your export listed {{count}} watched-movie entries ({{titles}} different titles) and {{imported}} reached your library."
+      },
+      "movieAuditDuplicatesMerged": {
+        "one": "{{count}} shares a title with another film and was merged.",
+        "other": "{{count}} share a title with another film and were merged."
+      },
+      "movieAuditNameless": {
+        "one": "{{count}} had no title recorded.",
+        "other": "{{count}} had no title recorded."
+      },
+      "libraryNow": "Your library now: {{shows}} shows · {{episodes}} episodes · {{movies}} movies · {{watchlist}} watchlist",
+      "nameOnlyNote": "+{{count}} in \"In app\" = saved with their name and your history, but no database match yet.",
+      "duplicatesFoldedNote": {
+        "one": "{{count}} duplicate TV Time entry (an empty “(year)” placeholder next to the real show) was merged into the real show — that's why \"In app\" is {{count}} lower than Total. Nothing was lost.",
+        "other": "{{count}} duplicate TV Time entries (an empty “(year)” placeholder next to the real show) were merged into the real show — that's why \"In app\" is {{count}} lower than Total. Nothing was lost."
+      },
+      "mergedNote": "\"In app\" counts everything from this file that's in your library — items you already had were kept exactly as they are, never duplicated or overwritten.",
+      "needsAttentionTitle": "Needs attention ({{count}})",
+      "copiedCheck": "Copied ✓",
+      "copyAll": "Copy all",
+      "missNameMovie": "Movie: {{name}}",
+      "missNameShow": "Show: {{name}}",
+      "copiedToClipboard": "Copied to clipboard ✓",
+      "reasonPrefix": "Reason: {{reason}}",
+      "fixed": "FIXED",
+      "find": "FIND",
+      "showAll": "Show all {{count}}",
+      "tapToCopyHint": "Tap any item to copy its name, or FIND to match it by hand.",
+      "whyEmptyTitle": "Why some shows look empty ({{count}})",
+      "whyEmptyExplanation": "Nothing to do here — these are matched correctly. TV Time's own export disagrees with itself about them, and OpenTV goes with the episodes it actually lists rather than inventing the rest.",
+      "letsGo": "LET'S GO",
+      "yourComments": {
+        "one": "{{count}} comment you wrote",
+        "other": "{{count}} comments you wrote"
+      },
+      "yourFriends": {
+        "one": "{{count}} person you followed",
+        "other": "{{count}} people you followed"
+      },
+      "yourPrivateNote": "Right now, only you can see any of it."
+    },
+    "from": {
+      "tvtime": "The ZIP file TV Time sent you before it shut down — look in Files, Downloads or that email.",
+      "trakt": "Your export from trakt.tv (Settings → Data → Export) — a JSON or ZIP file.",
+      "simkl": "Your backup from simkl.com/apps/backup: the ZIP with a JSON file inside (the CSV has only your last episode).",
+      "letterboxd": "Your export from letterboxd.com (Settings → Import & Export) — a ZIP or CSV file.",
+      "imdb": "Your ratings or watchlist from imdb.com (the ⋯ menu → Export) — a CSV file.",
+      "title": "Where is your history coming from?",
+      "change": "Another app",
+      "opentv": "The export file from your other phone — in OpenTV there: Settings → Library → Backup → Export my data. A ZIP file."
+    },
+    "nothingRead": "We couldn't find any shows, episodes or films in this file. Check that it's the complete export from the app you're moving from, not a partial file or a screenshot. For Simkl, use the ZIP from simkl.com/apps/backup.",
+    "simklCsv": "This is Simkl's CSV, which keeps only the last episode of each show, so your history can't be rebuilt from it. Download the ZIP from simkl.com/apps/backup instead and import that."
+  },
+  "episode": {
+    "genericShowLabel": "Show",
+    "watchTiles": {
+      "computer": "Computer",
+      "tv": "TV"
+    },
+    "ratePollLabel": "RATE THIS EPISODE",
+    "episodeInfoTitle": "Episode info",
+    "noSynopsis": "No synopsis available for this episode.",
+    "spoilersBody": "You haven't watched this episode. Are you sure you want to read the comments?",
+    "watchedThisEpisode": "I've watched this episode"
+  },
+  "shows": {
+    "tabs": {
+      "watchList": "Watch List",
+      "upcoming": "Upcoming"
+    },
+    "sectionWatchNext": "Watch Next",
+    "sectionStale": "Haven't watched for a while",
+    "sectionNotStarted": "Haven't started",
+    "watchedHistorySection": "WATCHED HISTORY",
+    "emptyTrackingTitle": "You aren't tracking any shows yet!",
+    "emptyTrackingCaption": "Follow shows and check off episodes as you watch.",
+    "discoverShows": "Discover shows",
+    "emptyUpcomingTitle": "Your upcoming list is empty!",
+    "emptyUpcomingCaption": "New episodes of shows you follow appear here with their air dates.",
+    "browseAllShows": "Browse all shows",
+    "upgradeBannerTitle": "Finish upgrading your library",
+    "upgradeBannerBody": "Select your TV Time ZIP once more so OpenTV can keep repairing your history automatically. Nothing is erased or duplicated.",
+    "notStartedYet": "Not started yet",
+    "lastWatched": "Last watched {{date}}",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "lostHistoryTitle": "Your watch history is missing",
+    "lostHistoryBody": "Your ratings and comments imported, but not the episodes you watched. Import again to bring them over.",
+    "lostHistoryRejected": "{{rows}} episode rows were in the file and none could be read.",
+    "lostHistoryNoFile": "The export had no episode file in it.",
+    "allAired": "All aired",
+    "toCome": {
+      "one": "{{count}} to come",
+      "other": "{{count}} to come"
+    }
+  },
+  "movies": {
+    "tabs": {
+      "watchList": "Watch List",
+      "upcoming": "Upcoming"
+    },
+    "watchNextSection": "WATCH NEXT",
+    "notOutYetSection": "NOT OUT YET",
+    "emptyWatchlistTitle": "Your watchlist is empty!",
+    "emptyWatchlistCaption": "Add movies you want to watch.",
+    "browseAllMovies": "Browse all movies",
+    "emptyUpcomingTitle": "Nothing on the horizon",
+    "emptyUpcomingCaption": "Movies you add that haven't been released yet show up here with a countdown."
+  },
+  "search": {
+    "placeholder": "Search shows and movies",
+    "tabs": {
+      "showsMovies": "Shows & Movies",
+      "users": "Users",
+      "groups": "Groups"
+    },
+    "kindSeries": "Series",
+    "kindMovie": "Movie",
+    "noMatches": "No matches found.",
+    "emptyHint": "Search your library and everything else.",
+    "comingSoon": "{{tab}} search arrives with the social layer — COMING SOON.",
+    "addFailedTitle": "Couldn't add this show",
+    "addFailedBody": "Adding it needs a lookup that failed just now — check your connection and try again.",
+    "users": {
+      "hint": "Type a handle to find someone.",
+      "noMatch": "No one with that handle."
+    },
+    "recent": "Recent",
+    "clear": "Clear"
+  },
+  "discover": {
+    "title": "Discover more",
+    "tabs": {
+      "shows": "Shows",
+      "movies": "Movies"
+    },
+    "trendingThisWeek": "Trending this week",
+    "filtered": "Your filters",
+    "noMatches": "Nothing matches these filters yet.",
+    "filters": {
+      "genre": "Genre",
+      "years": "Years",
+      "country": "Country",
+      "language": "Language",
+      "older": "Before 1980",
+      "clear": "Clear"
+    }
+  },
+  "profile": {
+    "notifOffBody": "iOS is blocking notifications for OpenTV. You can turn them back on in Settings — reminders still work entirely on this device.",
+    "backupTitle": "Back up your library",
+    "backupBody": "Keep a copy of your library somewhere safe: export it — photos and all — and save the file to Google Drive or Files. If you ever reinstall or switch phones, import that file to get everything back. Prefer it automatic? Turn on Google Drive backup and this happens on its own.",
+    "exportNow": "Export now",
+    "turnOnDrive": "Turn on Drive backup",
+    "turnOnIcloudTitle": "Turn on iCloud Drive",
+    "turnOnIcloudBody": "Your library isn't backed up — if you delete the app, your data goes with it. Turn on iCloud Drive and OpenTV backs everything up automatically.\n\nSettings → your name → iCloud → iCloud Drive",
+    "cloudBannerText": "Your library isn't backed up — tap to turn on iCloud Drive",
+    "signedOutBanner": "You're signed out of the community — tap to sign back in",
+    "listFixBanner": {
+      "one": "{{count}} film in your lists has no name — tap to restore it",
+      "other": "{{count}} films in your lists have no name — tap to restore them"
+    },
+    "listFixWorking": "Restoring films in your lists…",
+    "listFixTitle": "Your lists",
+    "listFixDone": {
+      "one": "Restored {{count}} film.",
+      "other": "Restored {{count}} films."
+    },
+    "listFixNone": "Nothing found yet. TV Time never included these titles, so they are restored as the catalogue grows — try again later.",
+    "listFixOffline": "Could not reach the catalogue. Try again when you are online.",
+    "backupBannerText": "Back up your library — export a copy to keep it safe",
+    "notifBannerText": "Get told when a new episode airs — turn on reminders",
+    "tvdbBannerText": "Show/movie matching is limited — add your own free TheTVDB key, or ignore (still works via TMDB)",
+    "statFollowing": "following",
+    "statFollowers": "followers",
+    "statComments": "comments",
+    "sectionLists": "Lists",
+    "sectionFavoriteShows": "Favorite shows",
+    "sectionFavoriteMovies": "Favorite movies",
+    "tvTimeCard": "📺 TV time",
+    "episodesWatchedCard": "📺 Episodes watched",
+    "movieTimeCard": "🎬 Movie time",
+    "moviesWatchedCard": "🎬 Movies watched",
+    "showsCard": "📺 Shows",
+    "simpleView": "Simple view",
+    "simpleViewBody": "{{name}} uses Simple view, so their stats aren’t shown.",
+    "emptyTitle": "Nothing tracked yet",
+    "emptyCaption": "Add the shows and films you watch, or bring your whole history over from TV Time.",
+    "emptyCta": "FIND SOMETHING TO WATCH",
+    "edit": "Edit",
+    "joined": "Joined {{date}}",
+    "privateBadge": "Private",
+    "blockSince": "Tracking since",
+    "blockSinceYears": "{{count}} years",
+    "blockCharacter": "Favourite character",
+    "blockStreak": "Streak",
+    "blockStreakDays": "days in a row",
+    "widgetGenre": "Top genre",
+    "widgetGenreShare": "{{pct}}% of what you watch",
+    "widgetThisYear": "{{year}} so far",
+    "widgetEpisodes": "episodes",
+    "widgetBinge": "Longest binge",
+    "widgetPrimeTime": "You watch at",
+    "widgetFinished": "Finished",
+    "widgetShows": "shows",
+    "widgetRated": "Rated",
+    "widgetRatedAvg": "{{avg}} on average",
+    "widgetFirstEver": "First ever",
+    "widgetWatchlist": "Watchlist",
+    "widgetFilms": "films waiting",
+    "widgetEmotions": "How it felt",
+    "widgetVotes": "{{count}} votes",
+    "widgetTopRated": "Your highest rated",
+    "widgetNowWatching": "Watching now",
+    "widgetPhoto": "Poster",
+    "widgetGif": "GIF",
+    "widgetBanner": "Banner",
+    "widgetIntro": "Bio",
+    "widgetCounts": "Followers",
+    "widgetActivity": "Heatmap",
+    "widgetExtra": "Extras",
+    "widgetThisYearShort": "This year",
+    "widgetLinks": "Find me",
+    "widgetEmotionCalendar": "Feelings calendar",
+    "widgetEmotionCalendarEmpty": "Tap how an episode felt and this fills in, day by day.",
+    "plusBackupOff": "OpenTV Backup is off — your Plus includes it. Tap to set it up",
+    "plusBackupStalled": "OpenTV Backup hasn't worked lately — tap to check"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "emptyText": "Nothing here yet. Your TV Time notification history arrives with an import, and follows, likes and replies appear here once you join the community."
+  },
+  "createTopic": {
+    "post": "Post",
+    "placeholder": "Create a topic…"
+  },
+  "tvdbKey": {
+    "title": "TheTVDB key",
+    "warningText": "The app’s shared TheTVDB key isn’t working right now. Adding your own free key restores full show & movie matching. You can also ignore this — OpenTV keeps working using TMDB.",
+    "body": "OpenTV matches shows and movies against TMDB first, and uses TheTVDB to fill what TMDB can’t. It ships with a shared TheTVDB key, so you don’t need one. If that shared key ever stops working, add your own here for the most reliable matching.",
+    "bodyDim": "It’s free: create an account at thetvdb.com, open Dashboard → API, and copy your v4 API key. Stored only on this device.",
+    "placeholder": "Paste your TheTVDB v4 API key",
+    "saveKey": "Save key",
+    "clearKey": "Clear key",
+    "save": "Save",
+    "getFreeKey": "Get a free key at thetvdb.com →",
+    "statusOwn": "Currently using: your own key",
+    "statusSharedFailed": "Shared key: not working — falling back to TMDB",
+    "statusShared": "Currently using: the shared key",
+    "keySavedTitle": "Key saved",
+    "keyClearedTitle": "Key cleared",
+    "keySavedBody": "OpenTV will use your key for TheTVDB matching. It takes effect on the next lookup.",
+    "keyClearedBody": "Removed — OpenTV falls back to its shared key, then to TMDB."
+  },
+  "tabBar": {
+    "shows": "Shows",
+    "movies": "Movies",
+    "explore": "Explore",
+    "profile": "Profile"
+  },
+  "profileMenu": {
+    "settings": "Settings",
+    "share": "Share",
+    "helpCenter": "Help center",
+    "findPeople": "Find people",
+    "memories": "Memories",
+    "shareLibrary": "Share shows and films"
+  },
+  "notOnTvdb": {
+    "title": "Not on TheTVDB yet",
+    "body": "OpenTV tracks episodes using TheTVDB, and \"{{name}}\" hasn't been added there yet — which is common for shows that have only just aired.\n\nIt usually appears within a few weeks, and will add normally once it does."
+  },
+  "community": {
+    "join": {
+      "title": "The OpenTV community is here",
+      "sub": "See what other people thought of an episode, read and write comments, and find the friends you had on TV Time.",
+      "perkRatings": "See how everyone else rated tonight's episode",
+      "perkComments": "Read the reactions — and add your own",
+      "perkFriends": "Find your TV Time friends as they join",
+      "promise": "Either way, the tracker keeps working exactly as it does now. Your watch history stays on this phone — if you join, a summary of it (your totals, shows and films) syncs to your profile, along with the comments and ratings you already wrote. If you join, the app also collects anonymous usage analytics to help improve it — never for anyone who doesn't join.",
+      "continueApple": "CONTINUE WITH APPLE",
+      "continueGoogle": "CONTINUE WITH GOOGLE",
+      "notNow": "Not now",
+      "failedTitle": "Couldn't sign in",
+      "continueEmail": "Continue with email",
+      "terms": "Terms of Use",
+      "agree": "By joining you agree to the Terms of Use. There is zero tolerance for objectionable content or abusive behaviour.",
+      "lastSignedIn": "You signed in here as",
+      "lastEmail": "Use the same address so your profile, comments and followers come back.",
+      "tvtimeLabel": "On TV Time you used",
+      "tvtimeApple": "Continue with Apple and your comments come across under the same name.",
+      "tvtimeAppleNoApple": "You used Apple on TV Time, and Apple sign-in doesn't exist on Android. Continue with email using this address — you'll be asked to set a password.",
+      "tvtimeGoogle": "Continue with Google and your comments come across under the same name.",
+      "tvtimeEmail": "Use the same address and your comments come across under the same name.",
+      "tvtimeFacebook": "OpenTV has no Facebook sign-in. Use your email address instead — it's the one TV Time had for you.",
+      "lastGoogle": "Continue with Google to get the same profile back.",
+      "lastApple": "Continue with Apple to get the same profile back.",
+      "lastSignIn": "Sign in",
+      "useDifferent": "Use a different account",
+      "friendsHere": {
+        "one": "{{count}} of your TV Time friends is already here",
+        "other": "{{count}} of your TV Time friends are already here"
+      }
+    },
+    "handle": {
+      "title": "Pick your handle",
+      "sub": "This is how people find you in the community.",
+      "placeholder": "yourname",
+      "rule": "3–20 characters: lowercase letters, numbers, underscores and dots.",
+      "available": "That one's free.",
+      "taken": "Taken — try another.",
+      "claim": "CLAIM IT",
+      "note": "You can change it later. Nothing about your library is shared.",
+      "failedTitle": "Couldn't save that handle",
+      "errTooShort": "A little longer — at least 3 characters.",
+      "errTooLong": "A bit shorter — 20 characters at most.",
+      "errCharacters": "Lowercase letters, numbers, underscores and dots only — no dot at the start or end, and never two in a row.",
+      "errReserved": "That one's reserved. Try another."
+    },
+    "error": {
+      "network": "No connection. Check your network and try again.",
+      "rateLimited": "Too many attempts. Give it a minute.",
+      "signInRejected": "That sign-in wasn't accepted. Try again.",
+      "handleTaken": "That handle is taken.",
+      "handleInvalid": "That handle isn't allowed.",
+      "generic": "Something went wrong. Try again.",
+      "emailUnverified": "Confirm your email address first.",
+      "listFull": "This list is full."
+    },
+    "banner": {
+      "text": "Join the OpenTV community"
+    },
+    "settings": {
+      "section": "Community",
+      "joinRow": "Join the community",
+      "joinRowSub": "Ratings, comments, and your old TV Time friends",
+      "handleRow": "Your handle",
+      "seedRow": "Bring your TV Time archive",
+      "seedRowSub": "Your own comments, ratings and favorites, with their original dates",
+      "seedRowDone": "Brought over",
+      "leaveRow": "Leave the community",
+      "leaveRowSub": "You stay signed in — Plus, backup and sync keep working",
+      "leaveConfirmTitle": "Leave the community?",
+      "leaveConfirmBody": "This phone stops publishing and you leave the community. Your profile, comments and ratings stay on the server — to remove them, delete your account instead. Your library isn't touched.",
+      "leaveConfirmAction": "Leave",
+      "deleteRow": "Delete my community account",
+      "deleteRowSub": "Removes your profile and everything you posted from the server",
+      "deleteConfirmTitle": "Delete your community account?",
+      "deleteConfirmBody": "This permanently removes your community profile, your comments, likes and ratings, who you follow and who follows you, your blocks, your published lists and your notifications.\n\nSigning in again creates a brand-new profile — your handle is not kept for you.\n\nYour library, watch history and imported data stay on this phone. Only your community presence is removed.",
+      "deleteContinue": "Continue",
+      "deleteFinalTitle": "There is no undo",
+      "deleteFinalBody": "Your community account and everything you posted there will be gone for good.\n\nNothing on this phone is touched — your library and watch history stay exactly as they are.",
+      "deleteFinalAction": "Delete my account",
+      "deleting": "Deleting…",
+      "deletedTitle": "Account deleted",
+      "deletedBody": "Your community account is gone. Your library on this phone is exactly as it was.",
+      "deleteFailedTitle": "Couldn’t delete your account",
+      "deleteFailedStillSignedIn": "You are still signed in and your account still exists. Please try again.",
+      "setPasswordRow": "Set a password",
+      "setPasswordRowSub": "Sign in with your email as well as Google or Apple",
+      "leaveConfirm": "Leave"
+    },
+    "ratings": {
+      "label": "COMMUNITY",
+      "votes": {
+        "one": "{{count}} vote",
+        "other": "{{count}} votes"
+      }
+    },
+    "time": {
+      "now": "just now",
+      "minutes": {
+        "one": "{{count}} minute ago",
+        "other": "{{count}} minutes ago"
+      },
+      "hours": {
+        "one": "{{count}} hour ago",
+        "other": "{{count}} hours ago"
+      },
+      "days": {
+        "one": "{{count}} day ago",
+        "other": "{{count}} days ago"
+      },
+      "weeks": {
+        "one": "{{count}} week ago",
+        "other": "{{count}} weeks ago"
+      },
+      "months": {
+        "one": "{{count}} month ago",
+        "other": "{{count}} months ago"
+      },
+      "years": {
+        "one": "{{count}} year ago",
+        "other": "{{count}} years ago"
+      }
+    },
+    "comments": {
+      "title": "Comments",
+      "row": "Community comments",
+      "rowSub": "Read what everyone thought",
+      "empty": "Nothing here yet. Say the first thing.",
+      "placeholder": "Add a comment…",
+      "send": "Send",
+      "spoilerToggle": "Spoiler",
+      "spoilerHidden": "Spoiler — tap to show",
+      "joinToComment": "Join the community to comment",
+      "reply": "Reply",
+      "replyingTo": "Replying to @{{handle}}",
+      "replies": {
+        "one": "{{count}} reply",
+        "other": "{{count}} replies"
+      },
+      "hideReplies": "Hide replies",
+      "imported": "From TV Time",
+      "edited": "edited",
+      "errTooLong": "That's longer than 2,000 characters.",
+      "errGone": "That comment is no longer there.",
+      "failedTitle": "Couldn't post that",
+      "deleteTitle": "Delete comment",
+      "deleteBody": "Delete your comment? This can't be undone.",
+      "delete": "Delete",
+      "deleteFailedTitle": "Couldn't delete that",
+      "report": "Report",
+      "block": "Block user",
+      "orphanReply": "↩ Reply — the original comment isn’t on OpenTV",
+      "openTitle": "Open what this is about",
+      "gone": "That comment isn't here any more.",
+      "unseenHidden": "You haven't watched this yet — tap to show",
+      "unseenConfirmTitle": "Show this comment?",
+      "unseenConfirmBody": "You haven't watched {{title}} yet. This comment may spoil it.",
+      "unseenConfirmOpen": "Show anyway",
+      "translate": "Translate",
+      "showOriginal": "Show original",
+      "translating": "Translating…",
+      "translateFailed": "Could not translate. Tap to try again.",
+      "translated": "Translated",
+      "attach": "Add a picture",
+      "attachPlus": "Pictures on comments are part of OpenTV Plus.",
+      "inReview": "Your picture is being reviewed — it appears once it is approved.",
+      "pickPhoto": "Photo",
+      "pickGif": "GIF",
+      "tooBig": "That image is too large.",
+      "uploadFailed": "The comment was posted, but the picture did not upload.",
+      "pictureWaiting": "Waiting to be approved",
+      "willReview": "Reviewed before anyone sees it.",
+      "closeWriting": "Close",
+      "sending": "Sending…",
+      "gateTitle": "Comments are for the community",
+      "gateBody": "Join the community to read what people are saying and to write your own. Your library stays on your phone either way.",
+      "gateCta": "Join the community"
+    },
+    "report": {
+      "title": "Report this comment",
+      "sub": "A person reads every report. Nothing is decided automatically.",
+      "spam": "Spam or a scam",
+      "harassment": "Harassment or bullying",
+      "hate": "Hate speech",
+      "sexual": "Sexual content",
+      "violence": "Violence or threats",
+      "spoiler": "Unmarked spoiler",
+      "other": "Something else",
+      "sentTitle": "Report sent",
+      "sentBody": "Thanks. A moderator will look at this, usually within 24 hours.",
+      "failedTitle": "Couldn't send that report"
+    },
+    "block": {
+      "title": "Block @{{handle}}?",
+      "body": "You won't see each other's comments any more, and any follow between you is removed.",
+      "confirm": "Block",
+      "doneTitle": "Blocked",
+      "doneBody": "You won't see @{{handle}} in the community any more.",
+      "failedTitle": "Couldn't block that account"
+    },
+    "profile": {
+      "follow": "Follow",
+      "following": "Following",
+      "request": "Request",
+      "requested": "Requested",
+      "requestPending": "This profile is private. Your request is waiting for an answer.",
+      "joinToFollow": "Join the community to follow people",
+      "private": "This profile is private. Follow them to see their bio, lists and counts.",
+      "notFound": "We couldn't find that profile.",
+      "plus": "PLUS",
+      "lists": "Lists",
+      "listsTitle": "Published lists",
+      "followFailedTitle": "Couldn't do that",
+      "followerLine": "{{followers}} followers · {{following}} following",
+      "photoComment": "📷 Photo",
+      "tvTime": "TV time",
+      "episodesWatched": "Episodes watched",
+      "showsTitle": "Shows",
+      "favouriteShows": "Favourite shows",
+      "moviesTitle": "Movies",
+      "favouriteMovies": "Favourite movies",
+      "months": "MONTHS",
+      "days": "DAYS",
+      "hours": "HOURS",
+      "blocked": "Blocked",
+      "blockConfirm": "Block @{{handle}}?",
+      "blockBody": "They will not see you and you will not see them. Any follow between you is removed.",
+      "reportedTitle": "Reported",
+      "reportedBody": "Thank you — a person will look at this.",
+      "peopleEmpty": "Nobody here yet."
+    },
+    "list": {
+      "items": {
+        "one": "{{count}} item",
+        "other": "{{count}} items"
+      },
+      "by": "A list by @{{handle}}",
+      "empty": "This list is empty.",
+      "notFound": "That list isn't available.",
+      "none": "No lists yet"
+    },
+    "notifications": {
+      "tabCommunity": "Community",
+      "tabArchive": "TV Time",
+      "empty": "Nothing yet. Replies, likes and new followers show up here.",
+      "reply": "@{{handle}} replied to your comment",
+      "replyAnon": "Someone replied to your comment",
+      "like": "@{{handle}} liked your comment",
+      "likeAnon": "Someone liked your comment",
+      "follow": "@{{handle}} started following you",
+      "followAnon": "Someone started following you",
+      "friendFound": "@{{handle}} is here — one of your TV Time friends",
+      "friendFoundAnon": "One of your TV Time friends is here",
+      "moderation": "A moderator acted on something you posted",
+      "unknown": "Something new happened in the community"
+    },
+    "seed": {
+      "title": "Bring your archive with you",
+      "count": {
+        "one": "You imported {{count}} comment.",
+        "other": "You imported {{count}} comments."
+      },
+      "countRatings": {
+        "one": "You have {{count}} rating or reaction saved.",
+        "other": "You have {{count}} ratings and reactions saved."
+      },
+      "countCharacters": {
+        "one": "You picked {{count}} favorite character.",
+        "other": "You picked {{count}} favorite characters."
+      },
+      "ask": "Bring them to the community?",
+      "onlyYours": "Only what you wrote and rated yourself is sent. Your watch history and your library stay on this phone.",
+      "datesKept": "They keep their original dates, so a comment from 2019 still reads as 2019.",
+      "onePerShow": "The community keeps one favorite character per show, so your per-episode picks are folded into a single favorite for each show.",
+      "bring": "BRING THEM OVER",
+      "notNow": "Not now",
+      "working": "Bringing them over…",
+      "progress": "{{done}} of {{total}}",
+      "resultAll": {
+        "one": "{{count}} comment brought over.",
+        "other": "{{count}} comments brought over."
+      },
+      "resultAlready": {
+        "one": "{{count}} comment was already there.",
+        "other": "{{count}} comments were already there."
+      },
+      "resultMixed": "{{imported}} brought over, {{skipped}} already there, {{unmappable}} couldn't be matched to a show or a film.",
+      "resultNone": "There was nothing left to bring.",
+      "ratingsAll": {
+        "one": "{{count}} rating brought over.",
+        "other": "{{count}} ratings brought over."
+      },
+      "ratingsAlready": {
+        "one": "{{count}} rating was already there.",
+        "other": "{{count}} ratings were already there."
+      },
+      "ratingsMixed": "{{imported}} ratings brought over, {{skipped}} already there, {{unmappable}} couldn't be matched to a show or a film.",
+      "ratingsNone": "There were no ratings left to bring.",
+      "charactersAll": {
+        "one": "{{count}} favorite character brought over.",
+        "other": "{{count}} favorite characters brought over."
+      },
+      "charactersAlready": {
+        "one": "{{count}} pick was already counted — the community keeps one favorite per show.",
+        "other": "{{count}} picks were already counted — the community keeps one favorite per show."
+      },
+      "charactersMixed": "{{imported}} favorites brought over. {{skipped}} more picks were folded into them, because the community keeps one favorite per show, and {{unmappable}} had no character name to send.",
+      "charactersNone": "There were no favorite characters left to bring.",
+      "nothingToBring": "There are no comments to bring over.",
+      "interrupted": "That didn't finish. Nothing was lost — starting again picks up where it stopped.",
+      "tryAgain": "TRY AGAIN",
+      "close": "Done",
+      "friendsFound": {
+        "one": "{{count}} person you followed on TV Time is here",
+        "other": "{{count}} people you followed on TV Time are here"
+      }
+    },
+    "reconnect": {
+      "title": "Friends from TV Time",
+      "findRowSub": "See who from your old friends list is already on OpenTV",
+      "hereSection": "Already here",
+      "notHereSection": "Not here yet",
+      "noExportTitle": "No friends list to search",
+      "noExportBody": "Reconnecting reads the friend list out of a TV Time export. Import yours and OpenTV will look for everyone on it.",
+      "importCta": "IMPORT A TV TIME EXPORT",
+      "noneYetTitle": "None of your TV Time friends are here yet",
+      "noneYetBody": "You're early. Your friends list is checked against every new account, so they'll appear here on their own the moment they arrive — there's nothing to come back and check.",
+      "inviteCta": "INVITE A FRIEND",
+      "inviteMessage": "Join me on OpenTV — I brought my whole TV Time history over. 👋",
+      "allHere": "That's everyone — every friend from your TV Time list is already here.",
+      "bannerTitle": {
+        "one": "{{count}} friend from TV Time is here",
+        "other": "{{count}} friends from TV Time are here"
+      },
+      "bannerBody": "Follow them and pick up where you left off."
+    },
+    "email": {
+      "createAction": "Create account",
+      "createTitle": "Create account",
+      "emailPlaceholder": "Email address",
+      "failedTitle": "Could not sign in",
+      "forgotLink": "Forgot your password?",
+      "forgotNeedsEmail": "Type your email address first.",
+      "forgotSent": "If that address has an account, an email is on its way.",
+      "forgotTitle": "Reset password",
+      "haveAccount": "Already have an account? Sign in",
+      "noAccount": "New here? Create an account",
+      "passwordPlaceholder": "Password",
+      "passwordRule": "At least {{n}} characters.",
+      "rejected": "Check the address and password and try again.",
+      "signInAction": "Sign in",
+      "signInTitle": "Sign in",
+      "signInFailed": "There is no OpenTV account with that address yet. Create one to join the community.",
+      "existsTitle": "You already have an account",
+      "existsProvider": "This address already signs in with {{provider}}. Close this and choose Continue with {{provider}}.",
+      "existsNoPassword": "There is no password on it yet. You can set one and use either way in.",
+      "existsPassword": "This address already has an account. Sign in with your password instead.",
+      "existsSignIn": "Sign in instead",
+      "existsSetPassword": "Set a password",
+      "wrongPassword": "That password is not right. Try again, or send yourself a link to set a new one.",
+      "forgotAction": "Send a reset link",
+      "tooManyAccounts": "Several accounts have been created from this connection recently. Try again in an hour."
+    },
+    "verify": {
+      "doneAction": "Continue",
+      "doneBody": "Your account is ready.",
+      "doneTitle": "Email confirmed",
+      "expired": "That link has expired. Ask for a new one.",
+      "failedTitle": "Could not confirm",
+      "lockedNote": "Until you confirm, you cannot comment, follow anyone or view other profiles.",
+      "notNow": "Not now",
+      "openMail": "Open Mail",
+      "pendingBody": "If that address has an account, an email is on its way. Open the link in it to continue.",
+      "resend": "Send it again",
+      "sentBody": "We sent you a confirmation link.",
+      "sentTitle": "Check your inbox",
+      "title": "Confirm your email",
+      "tooSoon": "You just asked for one. Wait a minute and try again.",
+      "checkSpam": "Nothing there? Check your spam folder.",
+      "waitingBody": "Open the link we emailed you to finish setting up your account.",
+      "codeLabel": "OR ENTER THE 6-DIGIT CODE",
+      "codeAction": "Confirm",
+      "badCode": "That code is not right, or it has expired. Ask for a new email.",
+      "resendIn": "Send it again in {{seconds}}s",
+      "wrongAddress": "Wrong address? Use a different one",
+      "wrongTitle": "Use a different address?",
+      "wrongBody": "This account was only just created and has nothing in it. It will be deleted so the address is free again, and you can sign up with the right one.",
+      "wrongAction": "Start again"
+    },
+    "setPassword": {
+      "blurb": "Add a password so you can sign in with your email as well as Google or Apple. Useful on a device where the provider sign-in will not work.",
+      "placeholder": "New password",
+      "rule": "At least {{count}} characters.",
+      "action": "Set password",
+      "doneTitle": "Password set",
+      "doneBody": "You can now sign in with {{email}} and this password, or carry on using Google or Apple.",
+      "failedTitle": "Couldn't set the password",
+      "addressTaken": "That address already has a password on another account.",
+      "alreadySet": "This account already has a password. Use \"Forgot password\" to change it."
+    },
+    "resetPassword": {
+      "title": "New password",
+      "blurb": "Choose a new password for your OpenTV account. This link works once.",
+      "action": "Save password",
+      "doneTitle": "Password changed",
+      "doneBody": "Sign in with your new password. Anywhere else you were signed in has been signed out.",
+      "failedTitle": "Could not change it",
+      "noToken": "This link is incomplete. Open the button in the email again, or ask for a new link from the sign-in screen."
+    },
+    "followRequests": {
+      "title": "Follow requests",
+      "rowSub": "People asking to follow you",
+      "empty": "Nobody is waiting.",
+      "accept": "Accept",
+      "deny": "Deny",
+      "failedTitle": "Couldn't answer that"
+    },
+    "discord": {
+      "announce": "Stuck, or got an idea? Come and say so on Discord"
+    }
+  },
+  "activity": {
+    "thisWeek": "This week",
+    "earlier": "Earlier",
+    "andOthers": {
+      "one": "{{who}} and {{count}} other",
+      "other": "{{who}} and {{count}} others"
+    },
+    "title": "Inbox",
+    "tabArchive": "TV Time",
+    "tabCommunity": "Inbox",
+    "empty": "Nothing yet — follows, likes and replies show up here.",
+    "someone": "someone",
+    "follow": "{{who}} followed you",
+    "followRequest": "{{who}} asked to follow you",
+    "like": "{{who}} liked your comment",
+    "reply": "{{who}} replied to you",
+    "comment": "{{who}} commented",
+    "friendFound": "{{who}} is on OpenTV",
+    "profile": "{{who}} updated their profile",
+    "message": "From OpenTV: {{text}}",
+    "settings": "Notification settings"
+  },
+  "airIn": {
+    "days": "{{count}}",
+    "months": {
+      "one": "in {{count}} month",
+      "other": "in {{count}} months"
+    },
+    "years": {
+      "one": "in {{count}} year",
+      "other": "in {{count}} years"
+    }
+  },
+  "plus": {
+    "appearance": {
+      "title": "Appearance",
+      "accent": "Accent",
+      "previewShow": "Your next show",
+      "previewEp": "S2E7 · up next",
+      "previewCta": "Mark watched",
+      "oled": "OLED black",
+      "oledSub": "Panels and cards go near-black. Kinder to an OLED screen at night.",
+      "restart": "Close OpenTV and open it again to see the new look everywhere.",
+      "icon": "App icon",
+      "iconDefault": "Original",
+      "iconUnsupported": "App icons need a newer build of OpenTV. Your choice of colour still works.",
+      "accents": {
+        "yellow": "Yellow",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "purple": "Purple",
+        "blue": "Blue",
+        "green": "Green",
+        "teal": "Teal"
+      },
+      "profileTheme": "Profile theme",
+      "profileThemeSub": "Everyone who opens your profile sees it — your avatar ring, PLUS badge and numbers in this colour.",
+      "profileThemeNone": "No profile theme",
+      "profileThemeFailed": "Couldn't publish your theme",
+      "noColourTitle": "No colour in that artwork",
+      "noColourBody": "That image is basically black and white, so there is no colour to theme with. The cover is set — pick more colourful artwork to take a theme from.",
+      "profileThemePick": "Theme from a show or film",
+      "profileThemePickSub": "Pick artwork you love — its colour becomes your profile theme, the image becomes your cover. Everyone who opens your profile sees both.",
+      "profileThemeCurrent": "Themed on {{name}}",
+      "profileThemeClear": "Remove profile theme",
+      "profileLayout": "Profile layout",
+      "layoutClassic": "Classic",
+      "layoutCards": "Cards",
+      "profileLayoutSub": "How your numbers are drawn for everyone who opens your profile.",
+      "layoutPoster": "Poster",
+      "profileThemeByHandSub": "Choose the colours yourself instead"
+    },
+    "stats": {
+      "title": "Deep Stats",
+      "entry": "Deep Stats",
+      "entrySub": "Taste DNA, binge report, you vs the crowd",
+      "chip": "PLUS",
+      "lockedTitle": "Deep Stats is part of OpenTV Plus",
+      "lockedBody": "Your taste in genres and decades, your binge record, and how your ratings compare with everyone else's — all computed on this phone.",
+      "unlock": "See OpenTV Plus",
+      "allTimeChip": "All time",
+      "datelessNote": "All time — these carry no date.",
+      "empty": "Nothing watched in this period.",
+      "tasteDna": "Taste DNA",
+      "genres": "Top genres",
+      "decades": "Top decades",
+      "networks": "Top networks",
+      "topShows": "Most-watched shows",
+      "characters": "Favourite characters",
+      "binge": "Binge report",
+      "ratings": "Rating personality",
+      "when": "When you watch",
+      "crowd": "You vs the crowd",
+      "headers": {
+        "decade": "Decade",
+        "character": "Character",
+        "title": "Title",
+        "you": "You",
+        "them": "Crowd"
+      },
+      "biggestDay": "Biggest day",
+      "biggestDayOn": "on {{date}}",
+      "longestStreak": "Longest streak",
+      "daysInARow": "days in a row",
+      "activeDays": "Days watching",
+      "perActiveDay": "Episodes per active day",
+      "meanStars": "Average {{mean}} of {{max}}",
+      "spread": "Spread {{spread}}",
+      "personality": {
+        "unrated": "Not enough ratings yet",
+        "allOrNothing": "All or nothing",
+        "generous": "Generous",
+        "tough": "Tough crowd",
+        "consistent": "Steady hand",
+        "balanced": "Balanced"
+      },
+      "personalityNeedMore": "Rate five things and a pattern appears.",
+      "hourAxis": "HOUR OF DAY",
+      "weekAxis": "DAY OF WEEK",
+      "noClock": "Your imported watches carry dates but no times, so there is no clock to draw here.",
+      "days": {
+        "mon": "Mon",
+        "tue": "Tue",
+        "wed": "Wed",
+        "thu": "Thu",
+        "fri": "Fri",
+        "sat": "Sat",
+        "sun": "Sun"
+      },
+      "agree": "Where you agree",
+      "disagree": "Where you differ",
+      "contrarian": "Contrarian score",
+      "contrarianSub": "0 = you agree with everyone. 100 = you never do.",
+      "crowdNeedMore": "Rate five titles that already have a community score and this unlocks.",
+      "shareTitle": "Share your taste",
+      "share": "Share",
+      "cardTagline": "OpenTV Plus supporter",
+      "cardContrarian": "Contrarian",
+      "cardTaste": "MY TASTE"
+    },
+    "title": "OpenTV Plus",
+    "tagline": "Everything the tracker already does, plus the extras — and it keeps the app independent.",
+    "benefit": {
+      "stats": "Deep Stats and your viewing personality",
+      "crowd": "You vs the crowd on every rating",
+      "themes": "Profile themes, a moving banner and app icons",
+      "lists": "Unlimited published lists and favourites",
+      "badge": "A supporter badge on your profile",
+      "profile": "Build your profile out of blocks you arrange",
+      "shared": "Start more shared lists — joining is always free",
+      "filters": "Advanced filters and saved presets",
+      "heatmap": "Your heatmap and timeline",
+      "pictures": "Pictures and GIFs on your comments",
+      "communityHeading": "If you join the community",
+      "backup": "Back up your library to OpenTV, automatically",
+      "sync": "Your library in sync on every device",
+      "calendar": "Your shows in a calendar of their own",
+      "assistants": "Ask Claude or ChatGPT about what you watched",
+      "streak": "3 puzzle streak freezes a month, and a streak repair"
+    },
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "save": "SAVE {{percent}}%",
+    "trial": "7-day free trial",
+    "noPaymentToday": "No payment today. Cancel any time before the trial ends.",
+    "ctaTrial": "Start free trial",
+    "ctaBuy": "Continue",
+    "restore": "Restore purchases",
+    "restoredTitle": "Purchases restored",
+    "restoredBody": "Your OpenTV Plus subscription is active on this device.",
+    "nothingTitle": "Nothing to restore",
+    "nothingBody": "No OpenTV Plus subscription was found on this store account.",
+    "failedTitle": "Something went wrong",
+    "failedBody": "The store could not complete that. Please try again.",
+    "unavailable": "Not available yet",
+    "unavailableBody": "OpenTV Plus isn't on sale yet. Below is everything it will include.",
+    "footer": "Payment is charged to your store account and renews until cancelled.",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "thanksTitle": "You're Plus",
+    "thanksBody": "Thank you — you're paying for the servers, the metadata bills and the time. Everything is unlocked on this device.",
+    "compare": {
+      "title": "Free and Plus",
+      "free": "Free",
+      "plus": "Plus",
+      "everything": "Everything OpenTV does today",
+      "lists": "Published lists",
+      "favourites": "Published favourites",
+      "stats": "Deep Stats and personality",
+      "crowd": "You vs the crowd",
+      "themes": "Profile themes, moving banner, app icons",
+      "badge": "Supporter badge",
+      "widgets": "Build your own profile",
+      "filters": "Advanced filters and saved presets",
+      "heatmap": "Heatmap and timeline",
+      "shared": "Shared lists you start",
+      "pictures": "Pictures and GIFs on comments",
+      "backup": "OpenTV Backup",
+      "sync": "Sync between your devices",
+      "calendar": "Episodes in your calendar",
+      "freezes": "Puzzle streak freezes a month",
+      "repair": "Repair a broken puzzle streak"
+    },
+    "settingsRow": "OpenTV Plus",
+    "settingsSupporter": "Supporter",
+    "settingsPitch": "Deep stats, profile themes, unlimited published lists",
+    "badge": "PLUS",
+    "lists": {
+      "publishCap": {
+        "one": "Your profile publishes {{count}} list.",
+        "other": "Your profile publishes {{count}} of your lists."
+      },
+      "favouritesCap": {
+        "one": "Your profile publishes {{count}} favourite.",
+        "other": "Your profile publishes {{count}} favourites."
+      },
+      "publishAll": "OpenTV Plus publishes them all.",
+      "setCover": "Set a cover",
+      "removeCover": "Remove cover",
+      "chooseCover": "Choose a cover",
+      "coverNeedsItems": "Add something to this list first — a cover comes from its own titles.",
+      "pin": "Pin to top",
+      "unpin": "Unpin"
+    },
+    "activity": {
+      "title": "Activity",
+      "hide": "Hide from profile",
+      "show": "Show on profile",
+      "plusRow": "Your year, day by day",
+      "plusRowSub": "A heatmap of everything you have watched",
+      "monthEmpty": "Nothing watched in this period",
+      "rangeSummary": "{{count}} watched in this period"
+    },
+    "wrapped": {
+      "activeDaysSub": {
+        "one": "{{count}} day with something on, all told",
+        "other": "{{count}} days with something on, all told"
+      },
+      "saveAll": "SAVE ALL",
+      "saving": "Saving {{done}} of {{total}}…",
+      "biggestDayKicker": "One day stands out",
+      "biggestDaySub": {
+        "one": "{{count}} thing in one day. It happens.",
+        "other": "{{count}} things in one day. It happens."
+      },
+      "closingKicker": "OPENTV WRAPPED",
+      "entry": "Wrapped",
+      "entrySub": "Any month, any year — in a handful of cards",
+      "episodesBig": {
+        "one": "{{count}} episode",
+        "other": "{{count}} episodes"
+      },
+      "filmsBig": {
+        "one": "{{count}} film",
+        "other": "{{count}} films"
+      },
+      "hoursBig": {
+        "one": "{{count}} hour",
+        "other": "{{count}} hours"
+      },
+      "lockedBody": "Any month, any year: what you watched, the show you kept coming back to, the day that stands out — as a card you can post.",
+      "lockedTitle": "Wrapped is part of OpenTV Plus",
+      "minutesBig": {
+        "one": "{{count}} minute",
+        "other": "{{count}} minutes"
+      },
+      "newShowsSub": {
+        "one": "{{count}} show you met for the first time",
+        "other": "{{count}} shows you met for the first time"
+      },
+      "openingSub": "Let's see where the evenings went.",
+      "openingTitle": "Your {{period}}",
+      "pickTitle": "Which month or year?",
+      "quietBody": {
+        "one": "One thing watched — a perfectly good way to spend it. Just not enough here to make cards from.",
+        "other": "{{count}} things watched — a perfectly good way to spend it. Just not enough here to make cards from."
+      },
+      "quietEmpty": "Nothing here at all. Life was happening elsewhere.",
+      "quietPick": "Try another period",
+      "quietTitle": "{{period}} was quiet",
+      "ratingSub": "Your average verdict: {{stars}}★",
+      "share": "SHARE",
+      "shareTitle": "Your Wrapped",
+      "streakDays": {
+        "one": "{{count}} day in a row",
+        "other": "{{count}} days in a row"
+      },
+      "streakKicker": "Day after day",
+      "timeSub": "spent inside somebody else's story",
+      "title": "Wrapped",
+      "topDecadeSub": "with a soft spot for the {{decade}}",
+      "topGenreKicker": "You were in the mood for",
+      "topShowKicker": "You kept coming back",
+      "topShowSub": {
+        "one": "{{count}} episode together",
+        "other": "{{count}} episodes together"
+      },
+      "video": "Save video",
+      "rendering": "Making your video… {{percent}}%",
+      "videoFailedTitle": "Couldn't make the video",
+      "videoFailedBody": "Something went wrong while rendering. The share card still works.",
+      "readyTitle": "{{period}}, wrapped",
+      "readyBody": "A few cards on how the month went",
+      "renderingTitle": "Making your video…",
+      "trackHazy": "Hazy",
+      "trackHipHop": "Hip hop",
+      "trackAmbition": "Uplifting",
+      "newVsContinuedKicker": "New, and not new",
+      "newVsContinuedBig": "{{new}} newly met, {{continued}} still going",
+      "newVsContinuedSub": "Staying with something is its own kind of watching.",
+      "moreShowsKicker": "And then these",
+      "moreShowsSub": "Never far behind.",
+      "genrePairKicker": "Mostly, but not only",
+      "genrePairSub": "though never far from {{second}}",
+      "ratingKicker": "Your average verdict",
+      "ratingBig": "{{stars}}★",
+      "ratingCardSub": {
+        "one": "over {{count}} thing you rated",
+        "other": "over {{count}} things you rated"
+      },
+      "cards": {
+        "hookKicker": "OpenTV Wrapped",
+        "hookLine1": "Your {{period}} in shows and films.",
+        "hookLine2": "Here's what you watched.",
+        "scaleHours": {
+          "one": "hour",
+          "other": "hours"
+        },
+        "scaleMinutes": {
+          "one": "minute",
+          "other": "minutes"
+        },
+        "scaleEpisodes": {
+          "one": "{{count}} episode",
+          "other": "{{count}} episodes"
+        },
+        "scaleFilms": {
+          "one": "{{count}} film",
+          "other": "{{count}} films"
+        },
+        "scaleFoot": "Time well spent.",
+        "obsessionKicker": "You couldn’t leave it alone",
+        "obsessionEpisodes": {
+          "one": "{{count}} episode",
+          "other": "{{count}} episodes"
+        },
+        "obsessionSub": "Your most-watched show this {{unit}}.",
+        "obsessionFoot": "Feels like home.",
+        "tasteKicker": "Your {{period}} taste",
+        "tasteSecond": "{{genre}} wasn’t far behind.",
+        "tasteAlone": "And not much else.",
+        "tasteFoot": "It’s a kind of comfort.",
+        "typeKicker": "Your watching type",
+        "typeNew": {
+          "one": "{{count}} new show",
+          "other": "{{count}} new shows"
+        },
+        "typeContinued": {
+          "one": "{{count}} continued show",
+          "other": "{{count}} continued shows"
+        },
+        "typeFoot": "Consistency hits different.",
+        "types": {
+          "binger": {
+            "name": "The\nMarathoner",
+            "desc": "One more episode was never one more episode."
+          },
+          "loyalist": {
+            "name": "The\nLoyalist",
+            "desc": "You’d rather finish what you started."
+          },
+          "explorer": {
+            "name": "The\nExplorer",
+            "desc": "Something new, most nights."
+          },
+          "regular": {
+            "name": "The\nRegular",
+            "desc": "Same time, most days. It adds up."
+          },
+          "comfort": {
+            "name": "The Comfort\nWatcher",
+            "desc": "One show did most of the work, and that was the point."
+          },
+          "filmPurist": {
+            "name": "The Film\nPurist",
+            "desc": "No episodes. Just the main feature."
+          },
+          "doubleFeature": {
+            "name": "The Double\nFeature",
+            "desc": "One film was never going to be enough."
+          },
+          "nightOwl": {
+            "name": "The Night\nOwl",
+            "desc": "Most of it after 10pm."
+          }
+        },
+        "dayKicker": "What happened on {{date}}?",
+        "dayUnit": {
+          "one": "episode",
+          "other": "episodes"
+        },
+        "dayLine": "We won’t ask.",
+        "dayFoot": "Some days just hit different.",
+        "activityTitle": "You were around\na lot.",
+        "activityDays": "{{active}} / {{total}} days",
+        "activityStreak": {
+          "one": "{{count}} day",
+          "other": "{{count}} days"
+        },
+        "activityStreakSub": "without breaking the streak.",
+        "activityFoot": "A more interesting you.",
+        "heroName": "{{name}}’s",
+        "heroTitles": "And more stories that made this {{unit}} yours.",
+        "heroFoot": "Same passion, next {{unit}}.",
+        "unitMonth": "month",
+        "unitYear": "year",
+        "brand": "OPENTV",
+        "activityTitleSome": "You were\naround.",
+        "proof": {
+          "binger": {
+            "one": "{{count}} episode in one evening",
+            "other": "{{count}} episodes in one evening"
+          },
+          "comfort": "{{share}}% of it was one show",
+          "regular": "{{active}} of {{total}} days",
+          "explorer": {
+            "one": "{{count}} show met for the first time",
+            "other": "{{count}} shows met for the first time"
+          },
+          "loyalist": {
+            "one": "{{count}} show you stayed with",
+            "other": "{{count}} shows you stayed with"
+          },
+          "filmPurist": {
+            "one": "{{count}} film, zero episodes",
+            "other": "{{count}} films, zero episodes"
+          },
+          "doubleFeature": {
+            "one": "{{count}} film in one day",
+            "other": "{{count}} films in one day"
+          },
+          "nightOwl": "{{share}}% after 10pm"
+        },
+        "typeKickerYear": "Your {{period}} watching type",
+        "dayKickerYear": "The day of the year",
+        "dayLineYear": "Apparently this was a normal {{weekday}}.",
+        "activityYearDays": {
+          "one": "day",
+          "other": "days"
+        },
+        "activityYearSub": "{{active}} of {{total}} days had something on.",
+        "m": {
+          "nowShowing": "Now showing",
+          "sheetTitle": "Everything I watched",
+          "sheetMore": {
+            "one": "+{{count}} more",
+            "other": "+{{count}} more"
+          },
+          "ticketKicker": "Film of the month",
+          "admitOne": "Admit one",
+          "ticketSeen": "Seen",
+          "ticketRuntime": "Runtime",
+          "ticketRating": "My rating",
+          "ticketUnrated": "Not rated",
+          "ticketRewatch": "Rewatch",
+          "minutes": "{{count}} min",
+          "guideKicker": "My biggest day",
+          "guideLine": {
+            "one": "{{count}} thing in one day",
+            "other": "{{count}} things in one day"
+          },
+          "rewatchKicker": "New vs. again",
+          "rewatchFirst": "first time",
+          "rewatchAgain": "seen before",
+          "rewatchLine": "Some things are worth seeing twice.",
+          "closingKicker": "My month on OpenTV",
+          "genresKicker": "What I watched most",
+          "genresLine": "Then {{genre}}.",
+          "clockKicker": "When I watch",
+          "clockPeak": "Most at {{time}}",
+          "clockNight": "A night person.",
+          "clockDay": "Daylight viewing.",
+          "verdictKicker": "My verdict",
+          "verdictLine": {
+            "one": "across {{count}} rating",
+            "other": "across {{count}} ratings"
+          },
+          "topKicker": "My top titles",
+          "bookendsKicker": "First and last",
+          "openedWith": "Opened with",
+          "closedWith": "Closed with",
+          "weekdayKicker": "My night",
+          "weekdayLine": "{{day}} was the night.",
+          "summaryTopFilms": "TOP FILMS",
+          "summaryTopShows": "TOP SHOWS",
+          "summaryWrapped": "WRAPPED",
+          "summaryWatched": "WATCHED",
+          "summaryEpisodes": "EPISODES",
+          "summaryFilms": "FILMS",
+          "summaryShows": "SHOWS"
+        }
+      }
+    },
+    "renewsOn": "Renews on {{date}}",
+    "endsOn": "Ends on {{date}}",
+    "trialUntil": "Free trial until {{date}}",
+    "manage": "Manage subscription",
+    "announce": "OpenTV Plus — save your data forever",
+    "backupOnTitle": "OpenTV Backup is on",
+    "backupOnBody": "Your library is now backed up to OpenTV, and Sync is on for your other devices. You can turn either off in Settings.",
+    "nudge1Title": "Your library isn't backed up yet",
+    "nudge1Body": "OpenTV Backup comes with your Plus. Sign in and it starts on its own.",
+    "nudge2Title": "Half your Plus is waiting",
+    "nudge2Body": "Backup, sync between devices, pictures on comments and published lists all need you signed in. One minute.",
+    "nudge3Title": "Last reminder",
+    "nudge3Body": "Your whole history lives only on this phone. Sign in once and it's safe — we won't ask again.",
+    "accountTitle": "One more step for your backup",
+    "accountBody": "Your Plus includes OpenTV Backup and Sync. Sign in with Apple or Google so your library is saved and on all your devices.",
+    "accountCta": "Sign in",
+    "code": {
+      "have": "Have a code?",
+      "placeholder": "Code",
+      "apply": "Apply",
+      "invalid": "That code isn't valid, or it has ended.",
+      "applied": "Code {{code}} applied ✓"
+    }
+  },
+  "timeline": {
+    "title": "Watch timeline",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "empty": "Nothing watched yet.",
+    "lockedTitle": "The watch timeline is part of OpenTV Plus",
+    "lockedBody": "Every episode and film you have watched, newest first, with the dates your TV Time import brought over.",
+    "entry": "Watch timeline",
+    "entrySub": "Everything you have watched, newest first"
+  },
+  "person": {
+    "biography": "Biography",
+    "knownFor": {
+      "one": "{{count}} credit",
+      "other": "{{count}} credits"
+    },
+    "watchedOf": "You've watched {{watched}} of {{total}}",
+    "noCredits": "TheTVDB lists nothing for them yet.",
+    "unavailable": "Couldn't load this person. Check your connection and try again."
+  },
+  "editLayout": {
+    "title": "Arrange profile",
+    "note": "Move widgets, change their size, or take them off. Changes save as you make them.",
+    "add": "Add a widget",
+    "nothingToAdd": "Nothing to add — every widget is already on your profile.",
+    "emptyWidget": "Nothing to show yet",
+    "size": "Size",
+    "howMany": "How many",
+    "addWidget": "Add Widget",
+    "reset": "Reset",
+    "resetTitle": "Reset the arrangement?",
+    "resetBody": "Your profile goes back to the default order and every widget comes back.",
+    "foot": "The banner stays — a profile with nothing on it should still be somebody's. Everything else is yours to arrange.",
+    "resetBodyTemplate": "Your profile goes back to the {{name}} template's arrangement, or to OpenTV's original order.",
+    "resetToTemplate": "Back to {{name}}",
+    "resetToOpenTV": "OpenTV's original"
+  },
+  "pickArtwork": {
+    "title": "Pick a poster",
+    "empty": "Nothing in your library has artwork yet."
+  },
+  "pickGif": {
+    "title": "Pick a GIF",
+    "notice": "Searches go to GIPHY. Nothing else about your library leaves the phone.",
+    "noKey": "GIF search needs a GIPHY API key in this build — see src/giphy-key.example.ts.",
+    "failedTitle": "Couldn't save the GIF",
+    "gif": "GIF",
+    "gifNumber": "GIF {{n}} of {{total}}",
+    "coverTitle": "Pick a banner GIF",
+    "pickTitle": "Choose a show or film from your library.",
+    "none": "No GIFs found for this one.",
+    "searchPlaceholder": "Search GIFs",
+    "trending": "Trending",
+    "poweredBy": "Powered by GIPHY"
+  },
+  "onThisDay": {
+    "title": "On this day",
+    "finale": {
+      "one": "A year ago today you finished {{show}}",
+      "other": "{{count}} years ago today you finished {{show}}"
+    },
+    "binge": {
+      "one": "A year ago today you watched {{n}} episodes of {{show}}",
+      "other": "{{count}} years ago today you watched {{n}} episodes of {{show}}"
+    },
+    "comment": {
+      "one": "A year ago today you wrote about {{show}}",
+      "other": "{{count}} years ago today you wrote about {{show}}"
+    },
+    "episode": {
+      "one": "A year ago today you watched {{show}} {{code}}",
+      "other": "{{count}} years ago today you watched {{show}} {{code}}"
+    }
+  },
+  "emotionCalendar": {
+    "earlier": "Earlier",
+    "latest": "Back to today",
+    "noFeeling": "Watched, no feeling",
+    "title": "Emotion calendar",
+    "blurb": "Every day you watched something, coloured by how it felt. Tap a day to see what it was.",
+    "nothing": "Nothing recorded that day",
+    "entrySub": "What a year felt like, day by day"
+  },
+  "themeColours": {
+    "title": "Theme colours",
+    "blurb": "Pick the colours yourself when artwork will not give you one. Only the first colour is seen by other people.",
+    "primary": "Main colour",
+    "secondary": "Second colour",
+    "secondarySub": "Used for smaller accents. Leave it as the first if you want one colour.",
+    "same": "SAME",
+    "preview": "Preview",
+    "reset": "Reset to OpenTV colours"
+  },
+  "shared": {
+    "title": "Shared lists",
+    "newTitle": "New shared list",
+    "startOne": "Start a shared list",
+    "createAction": "Create",
+    "namePlaceholder": "Sunday nights",
+    "newBlurb": "A list you and your friends build together: films and shows. You each tick off what you've seen, and anyone who turns it on shares which episode they're on.",
+    "newFootnote": "Your first shared list is free, up to 5 people. Anyone you invite joins free.",
+    "plusSoon": "Shared lists beyond your first one are coming with OpenTV Plus.",
+    "emptyTitle": "Nothing shared yet",
+    "emptyBody": "Start a list with a friend, or paste a code somebody sent you.",
+    "needsAccount": "Shared lists need an account, so your friend has somebody to share with.",
+    "join": "Join the community",
+    "haveACode": "Got a code?",
+    "codePlaceholder": "ABCD123456",
+    "joinAction": "Join",
+    "joinIsFree": "Joining is always free.",
+    "joinFailedTitle": "Couldn't join",
+    "joinNoList": "No list with that code. Check it and try again.",
+    "inviteLabel": "Invite code",
+    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV — we can tick off what we've seen. Code: {{code}}",
+    "you": "You",
+    "memberProgress": "{{done}} of {{total}}",
+    "addedBy": "Added by {{who}}",
+    "addedByYou": "You added this",
+    "addedBySomeone": "Added by a former member",
+    "seenByCount": {
+      "one": "{{count}} has seen it",
+      "other": "{{count}} have seen it"
+    },
+    "noItemsTitle": "Empty so far",
+    "noItemsBody": "Add a show or a film from its page, and everyone here will see it.",
+    "open": "Open",
+    "remove": "Remove from list",
+    "leaveTitle": "Leave this list?",
+    "leaveBody": "You'll stop seeing it. What you added stays for everyone else.",
+    "leaveAction": "Leave",
+    "deleteTitle": "Delete this list?",
+    "deleteBody": "It disappears for everyone in it. This can't be undone.",
+    "deleteAction": "Delete",
+    "rotateTitle": "New invite code?",
+    "rotateBody": "Every link you've already sent stops working. People already in the list stay.",
+    "rotateAction": "Replace code",
+    "addToShared": "Add to a shared list",
+    "addedToShared": "Added to {{name}}",
+    "addTitle": "Add to this list",
+    "addEmpty": "Nothing in your library yet.",
+    "shareInvite": "Share the invite",
+    "newCode": "New code",
+    "deleteList": "Delete this list",
+    "leaveList": "Leave this list",
+    "sortAdded": "Recently added",
+    "memberCount": {
+      "one": "{{count}} member",
+      "other": "{{count}} members"
+    },
+    "titleCount": {
+      "one": "{{count}} title",
+      "other": "{{count}} titles"
+    },
+    "handOverBody": "You'll leave and {{name}} becomes its owner. It stays for everyone else, with their progress.",
+    "addToSharedMenu": "Add to shared list",
+    "addToSharedTitle": "Add to shared list",
+    "newShared": "New shared list",
+    "newSharedPlus": "New shared list · Plus",
+    "inLists": "In your shared lists",
+    "joinMenu": "Join a shared list",
+    "rename": "Rename",
+    "trackTitle": "Show which episode I'm on",
+    "trackBody": "The people in this list will see the furthest episode you've watched of each show in it. Nothing else. Turn it off any time.",
+    "trackOn": "Turn on",
+    "trackNotNow": "Not now",
+    "trackSub": "Only the people in this list see it. Turning it off removes it.",
+    "trackNobodyElse": "Nobody else here shares their episode yet",
+    "watchMenu": "Watch together",
+    "watchTitle": "Watch together",
+    "watchCreate": "Create a shared list for it",
+    "watchCreatePlus": "Create a shared list for it · Plus",
+    "watchHint": "You'll share which episode you're on in that list."
+  },
+  "editLinks": {
+    "note": "Up to {{count}} links. Pick a service, paste your page.",
+    "addOne": "Add a link",
+    "badUrlTitle": "That link will not work",
+    "badUrlBody": "It must start with https:// and have no spaces.",
+    "save": "Save links",
+    "addButton": "Add",
+    "updateButton": "Update",
+    "editHint": "Tap a link to change it",
+    "cancelEdit": "Cancel"
+  },
+  "memories": {
+    "title": "Memories",
+    "sub": "Everything worth remembering, newest first",
+    "empty": "Nothing to remember yet. Mark episodes as you watch them and this fills itself in.",
+    "finale": "Finished {{show}}",
+    "binge": "{{n}} episodes of {{show}}",
+    "comment": "Wrote about {{show}}",
+    "episode": "{{show}} {{code}}",
+    "entry": "Memories",
+    "earlier": "Earlier"
+  },
+  "plex": {
+    "title": "Plex",
+    "entrySub": "Bring in what you watched on Plex",
+    "intro": "OpenTV can read what you have already watched on your Plex server and tick those episodes off here.",
+    "rules": "It only ever reads, and only episodes of shows you already track. Your phone stays the source of truth — nothing here is ever sent to Plex.",
+    "connect": "Connect Plex",
+    "step": "Open the page below and enter this code:",
+    "open": "Open plex.tv/link",
+    "waiting": "Waiting for you to approve it…",
+    "connected": "Connected",
+    "disconnect": "Disconnect",
+    "lastSync": "Last checked",
+    "never": "Not yet",
+    "syncNow": "Check now",
+    "syncing": "Checking…",
+    "nothingNew": "Nothing new",
+    "noServer": "No Plex server answered. If you are away from home, try again on the same network.",
+    "failedTitle": "Could not reach Plex",
+    "failedBody": "Check your connection and try again.",
+    "expired": "That code expired. Tap Connect to get a new one.",
+    "disconnectTitle": "Disconnect Plex?",
+    "disconnectBody": "OpenTV will stop checking. Nothing already added is removed.",
+    "applied": {
+      "one": "Added {{count}} episode",
+      "other": "Added {{count}} episodes"
+    },
+    "copy": "Tap to copy",
+    "copied": "Copied ✓",
+    "noServerAtAll": "You're connected, but this Plex account has no server. Plex only knows what you watched if you watch it through a server of your own.",
+    "newWarning": "New in this release. Check what the first sync adds — it only ever adds episodes of shows you already track, and never removes anything."
+  },
+  "jellyfin": {
+    "title": "Jellyfin",
+    "entrySub": "Bring in what you watched on your Jellyfin server",
+    "intro": "OpenTV can read what you have already watched on your own Jellyfin server and tick those episodes off here.",
+    "rules": "It only ever reads, and only episodes of shows you already track. Your phone stays the source of truth — nothing here is ever sent to Jellyfin.",
+    "server": "Server",
+    "serverHint": "Server address, e.g. jellyfin.example.com",
+    "username": "Username",
+    "password": "Password",
+    "passwordHint": "Your password is sent to your own server once, to get a session, and is not kept.",
+    "connect": "Connect Jellyfin",
+    "connecting": "Connecting…",
+    "needAddress": "Enter your server address and username.",
+    "failedTitle": "Could not reach Jellyfin",
+    "failedBody": "Check the address, your username and password, and that the server is reachable from this network.",
+    "disconnectTitle": "Disconnect Jellyfin?"
+  },
+  "selfHost": {
+    "title": "Run it yourself",
+    "intro": "OpenTV can talk to your own community server instead of ours. Comments, ratings and profiles then live on your machine — and so does everything else, which is why your own metadata keys are part of the same step.",
+    "source": "Read the server's source on GitHub",
+    "supportNote": "Running it yourself costs this project nothing — your hardware, your keys. If OpenTV is useful to you, Plus is what keeps the hosted side free for everyone else.",
+    "serverHint": "https://opentv.example.com",
+    "serverNote": "Leave empty to go back to the official server.",
+    "tmdbHint": "TMDB v4 read access token",
+    "tvdbHint": "TheTVDB API key",
+    "tmdbGet": "Get a TMDB token →",
+    "tvdbGet": "Get a TheTVDB key →",
+    "bothRequired": "Both keys are required. Artwork and titles come from TMDB and TheTVDB directly, never through the community server — so running your own means running it on your own keys, not ours.",
+    "save": "Save and switch",
+    "useOfficial": "Use the official server",
+    "resetTitle": "Back to the official server?",
+    "checkFailedTitle": "Could not check the keys",
+    "checkFailedBody": "Nothing was changed. Check your connection and try again — a key is never refused because the network was.",
+    "keyBadTitle": "That key was rejected",
+    "keyBadBoth": "Both the TMDB token and the TheTVDB key were refused. Nothing was changed.",
+    "keyBadTmdb": "The TMDB token was refused. Nothing was changed.",
+    "keyBadTvdb": "The TheTVDB key was refused. Nothing was changed.",
+    "foot": "Your library and watch history stay on the phone and are not affected by any of this. The official server is {{url}}.",
+    "tmdbLabel": "TMDB token"
+  },
+  "cloudBackup": {
+    "title": "OpenTV Backup",
+    "entrySub": "Brings your library back on any phone, iPhone or Android. iCloud and Google Drive only restore to the same kind of phone.",
+    "intro": "Your library lives on this phone. If the phone goes, so does it — unless a copy is kept somewhere else. This keeps one, and it is the only copy that works when you move between an iPhone and an Android.",
+    "rules": "Off unless you turn it on. It sends the same export file you can already make by hand, and turning it off deletes the copy rather than forgetting about it.",
+    "chooseTitle": "Where should the copy go?",
+    "opentv": "OpenTV’s server",
+    "opentvSub": "Needs Plus. Nothing to set up.",
+    "own": "Your own server",
+    "ownSub": "Nextcloud, ownCloud, a Synology box — anything that speaks WebDAV. Free.",
+    "serverHint": "Folder address, e.g. https://cloud.example.com/remote.php/dav/files/me",
+    "username": "Username",
+    "password": "Password",
+    "passwordHint": "Kept in this phone’s keychain, never in the library file.",
+    "connect": "Connect",
+    "connecting": "Connecting…",
+    "connectedTo": "Backing up to",
+    "destOpenTv": "OpenTV’s server",
+    "destOwn": "Your own server",
+    "lastBackup": "Last backup",
+    "never": "Never",
+    "backupNow": "Back up now",
+    "backingUp": "Backing up…",
+    "restore": "Restore from this backup",
+    "restoreSub": "Merges the copy into what is already here. Nothing is deleted.",
+    "restoreTitle": "Restore your library?",
+    "restoreBody": "This adds everything from the backup to what is already on this phone. Nothing here is removed.",
+    "restoreDone": "Restored. {{count}} added.",
+    "disconnect": "Turn off and delete the copy",
+    "disconnectTitle": "Turn off OpenTV Backup?",
+    "disconnectBody": "The copy on the server is deleted. Your library on this phone is untouched.",
+    "plusNeededTitle": "OpenTV Backup needs Plus",
+    "plusNeededBody": "Storing a copy on our server costs us storage, so it comes with Plus. Backing up to your own server is free and needs no subscription.",
+    "failedTitle": "That didn’t work",
+    "failedBody": "The server could not be reached. Check the address and try again.",
+    "unauthorised": "That username or password was refused by the server.",
+    "notFound": "That folder does not exist on the server. Create it first, or check the address.",
+    "needAddress": "Enter the full folder address, starting with https://",
+    "doneTitle": "Backed up",
+    "doneBody": "Your library is safe off this phone.",
+    "noBackup": "There is no backup on the server yet.",
+    "lapsedSub": "Uploading has stopped. Your existing backup is still there and you can still download or delete it."
+  },
+  "ratings": {
+    "entry": "Ratings",
+    "entrySub": "Your best and worst, and every episode",
+    "none": "You have not rated any episode of this show yet.",
+    "highestEpisode": "Highest rated episode",
+    "lowestEpisode": "Lowest rated episode",
+    "highestSeason": "Highest rated season",
+    "lowestSeason": "Lowest rated season",
+    "tabs": {
+      "overview": "Overview",
+      "episodes": "Episodes"
+    },
+    "communityHighest": "Community’s highest rated",
+    "communityLowest": "Community’s lowest rated",
+    "gridCommunityNote": "You have not rated this show, so these are the community's numbers.",
+    "allTheSame": "Every episode you rated here got the same score, so there is no low point.",
+    "yourRatings": "Your ratings",
+    "communityRatings": "The community",
+    "shareTitle": "Share your ratings",
+    "shareFailedTitle": "Could not share that",
+    "figureRated": "rated",
+    "figureAverage": "average",
+    "episodeCount": {
+      "one": "{{count}} episode",
+      "other": "{{count}} episodes"
+    }
+  },
+  "calendarSync": {
+    "title": "Calendar",
+    "sub": "Your upcoming episodes and films, in a calendar of their own",
+    "lastSynced": "Last updated",
+    "never": "Never",
+    "syncNow": "Update now",
+    "deniedTitle": "Calendar access was refused",
+    "deniedBody": "OpenTV needs permission to make its own calendar. You can grant it in Settings.",
+    "failedTitle": "Could not set that up",
+    "failedBody": "The calendar could not be created. Try again in a moment.",
+    "note": "OpenTV makes a calendar of its own — your other calendars are never touched, and turning this off deletes it.",
+    "wrote": "{{total}} entries — {{timed}} at their air time, {{allDay}} as whole days.",
+    "plusTitle": "Calendar needs Plus",
+    "plusBody": "New episodes have stopped being added. Everything already in your calendar stays there — nothing was removed.",
+    "onSub": "On — your upcoming episodes and films are in their own calendar",
+    "openSettings": "Open Settings"
+  },
+  "restore": {
+    "title": "Restore a backup",
+    "intro": "If you had OpenTV Backup on before, your library is waiting. Sign in with the same account you used and it comes straight back.",
+    "withGoogle": "Sign in with Google",
+    "withApple": "Sign in with Apple",
+    "ownServer": "I use my own server",
+    "signInWhy": "Signing in only finds your backup. Nothing is published and no profile is set up.",
+    "looking": "Looking for your backup…",
+    "yourLibrary": "Your library",
+    "shows": "shows",
+    "episodes": "episodes",
+    "movies": "films",
+    "restore": "Restore this",
+    "restoring": "Restoring…",
+    "mergeNote": "This adds everything from the backup to this phone. Nothing here is removed.",
+    "nothingThere": "There is no backup on this account yet.",
+    "importInstead": "Import a TV Time export instead",
+    "doneTitle": "Welcome back",
+    "doneBody": "{{shows}} shows, {{episodes}} episodes and {{movies}} films are back.",
+    "failedTitle": "Could not restore that",
+    "failedBody": "The backup could not be downloaded. Check your connection and try again.",
+    "withEmail": "Sign in with email",
+    "fromDevices": {
+      "one": "{{count}} device has a copy. This is the fullest one.",
+      "other": "{{count}} devices have a copy. This is the fullest one."
+    }
+  },
+  "deviceSync": {
+    "section": "Sync across your devices",
+    "on": "Keep my devices in step",
+    "onSub": "Tick an episode on your phone and it is ticked on your tablet.",
+    "state": "Last sync",
+    "stateSub": "Tap to sync now. It also runs when you open and leave OpenTV.",
+    "waiting": {
+      "one": "{{count}} change waiting",
+      "other": "{{count}} changes waiting"
+    },
+    "onTitle": "Sync is on",
+    "onBody": "From now on, what you do on this device reaches the others. What is already here crossed with your backup — restore it on the other device if you have not yet.",
+    "plusTitle": "Sending needs Plus",
+    "plusBody": "This device still receives changes from your others, and keeps everything it already has. Renew to start sending again.",
+    "paused": "Paused — Plus ended",
+    "failedBody": "Could not reach the server. Nothing was lost — your changes are still queued and go on the next try."
+  },
+  "tonight": {
+    "title": "Tonight",
+    "howLong": "HOW LONG DO YOU HAVE?",
+    "what": "WHAT DO YOU WANT?",
+    "mood": {
+      "light": "Light",
+      "funny": "Funny",
+      "dark": "Dark",
+      "exciting": "Exciting",
+      "any": "Anything"
+    },
+    "time": {
+      "short": "Under 30 min",
+      "medium": "30–60 min",
+      "long": "1–2 hours",
+      "any": "Doesn't matter"
+    },
+    "want": {
+      "continue": "Carry on with something",
+      "new": "Start something new",
+      "movie": "A film",
+      "any": "You choose"
+    },
+    "kind": {
+      "continue": "CARRY ON",
+      "finish": "FINISH IT",
+      "movie": "FROM YOUR WATCHLIST",
+      "start": "START IT"
+    },
+    "left": {
+      "one": "{{count}} episode left",
+      "other": "{{count}} episodes left"
+    },
+    "minutes": {
+      "one": "{{count}} min",
+      "other": "{{count}} min"
+    },
+    "nothingFits": "Nothing in your library fits that. Try a longer evening, or let us choose.",
+    "catchUpSection": "Catch up before it returns",
+    "returns": "{{name}} — season {{season}} in {{days}} days",
+    "planPace": {
+      "one": "You are {{count}} episode behind. Watch {{perWeek}} a week and you finish {{spare}} days early.",
+      "other": "You are {{count}} episodes behind. Watch {{perWeek}} a week and you finish {{spare}} days early."
+    },
+    "planTight": {
+      "one": "{{count}} episode in {{days}} days — that is more than a plan can honestly promise.",
+      "other": "{{count}} episodes in {{days}} days — that is more than a plan can honestly promise."
+    },
+    "entry": "Tonight",
+    "entrySub": "Tell us how long you have",
+    "moodLabel": "MOOD"
+  },
+  "franchise": {
+    "title": "The series",
+    "progress": "{{watched}} of {{total}} watched",
+    "soon": "Soon",
+    "nextUp": "Next up: {{name}}"
+  },
+  "rate": {
+    "title": "Did it all come back?",
+    "body": "OpenTV just put {{count}} episodes back on your phone. If that was worth something, a rating on the App Store helps more than you'd think — it's the first thing the next person sees.",
+    "now": "Rate it",
+    "later": "Not now",
+    "freshTitle": "Enjoying OpenTV?",
+    "freshBody": "You've tracked {{count}} episodes here. If OpenTV is earning its place, a rating on the store helps more than you'd think — it's the first thing the next person sees.",
+    "bodyAndroid": "OpenTV just put {{count}} episodes back on your phone. If that was worth something, a rating on Google Play helps more than you'd think — it's the first thing the next person sees."
+  },
+  "signIn": {
+    "title": "An account",
+    "lede": "Your library stays on this phone. An account gives the copy somewhere to go, and proves the copy is yours.",
+    "apple": "Continue with Apple",
+    "google": "Continue with Google",
+    "email": "Use an email address",
+    "notTitle": "What this does not do",
+    "notProfile": "It does not create a public profile, and nothing about your library is published.",
+    "notFindable": "Nobody can find you. You have no handle anybody can search for.",
+    "notCommunity": "You are not in the community. No comments, no ratings, no followers.",
+    "later": "You can join the community later if you ever want to. Nothing here commits you to it.",
+    "failedTitle": "Couldn't sign in"
+  },
+  "shareFavorites": {
+    "title": "Share favourites",
+    "headingShows": "My favourite shows",
+    "headingMovies": "My favourite films",
+    "recentShows": "Shows I'm watching",
+    "recentMovies": "Films I've watched",
+    "recentTitle": "Share what I've watched",
+    "watchedRange": "Watched {{range}}",
+    "share": "Share",
+    "emptyShows": "Favourite a few shows first — tap the heart on any show, then come back.",
+    "emptyMovies": "Favourite a few films first — tap the heart on any film, then come back.",
+    "hintFull": "Tap another poster to swap it into the last slot.",
+    "hintPick": {
+      "one": "Tap {{count}} more poster",
+      "other": "Tap {{count}} more posters"
+    },
+    "showTitles": "Show titles",
+    "showProfile": "Show my username",
+    "hintRemove": "Tap a chosen poster to remove it.",
+    "titleMixed": "Share shows and films",
+    "headingMixed": "What I watch",
+    "tabShows": "Shows",
+    "tabMovies": "Films",
+    "emptyMixed": "Add a show or a film first, then share them here.",
+    "search": "Search your library",
+    "titleField": "Card title",
+    "showNumbers": "Numbers"
+  },
+  "commsuni": {
+    "byline": "Comments by CommsUni.tv",
+    "sortLiked": "Most liked",
+    "sortRecent": "Newest",
+    "more": "Show more",
+    "infoTitle": "Where these comments come from",
+    "infoCommsuni": "is the shared comments platform OpenTV plugs into. Other apps read and write in the same conversations, so you see comments from people using them too.",
+    "infoArchive": "is a community-built copy of TV Time's conversations, saved in July 2026 before TV Time shut down. Names were anonymised to protect people's privacy. CommsUni grew out of it.",
+    "infoSolo": "Both are made and looked after by one developer.",
+    "support": "Support CommsUni.tv",
+    "archiveLink": "TV Community Archive",
+    "nameCommsuni": "CommsUni.tv",
+    "nameArchive": "TV Community Archive",
+    "gone": "This comment isn't open any more. Go back and tap it again.",
+    "localOnly": "OpenTV only",
+    "consent": {
+      "title": "Share your comments with CommsUni?",
+      "body": "CommsUni is the shared home of TV Time's archived comments, used by several apps. If you share, your new comments here also appear in those apps. If not, they stay on OpenTV only, seen by OpenTV members. You can change this in Settings.",
+      "share": "Share on CommsUni",
+      "keep": "Keep on OpenTV only",
+      "identityTitle": "Which name should they show?",
+      "identityBody": "Your OpenTV name and picture, or a name CommsUni makes up for you. Either way your words are public on CommsUni.",
+      "asProfile": "My OpenTV name",
+      "asPersona": "A generated name"
+    },
+    "settingsRow": "Share comments with CommsUni",
+    "settingsSub": "New comments also appear in other apps connected to CommsUni",
+    "replyNeedsSharingTitle": "Replying shares your words",
+    "replyNeedsSharingBody": "A reply goes to CommsUni, where other apps' users read it. To reply, turn on Settings → Community → Share comments with CommsUni.",
+    "sortTop": "Top",
+    "filterAll": "All",
+    "allLanguages": "All languages",
+    "reportIllegal": "Illegal content",
+    "mineHide": "This is mine — hide it",
+    "mineClaim": "This is mine — claim it later",
+    "mineSentBody": "Thanks. CommsUni's team will look at it, and it's hidden for you here.",
+    "showReplies": "Show replies ({{count}})",
+    "gifRefusedTitle": "GIFs can't go to CommsUni yet",
+    "gifRefusedBody": "Add a few words and it will be sent without the GIF.",
+    "gif": "GIF",
+    "deleteBody": "Delete your comment? It leaves CommsUni and stops showing in other apps. Apps that already fetched it may show it briefly, replies other people wrote stay, and someone may have quoted or screenshotted it. This can't be undone.",
+    "block": {
+      "action": "Block author",
+      "title": "Block {{name}}?",
+      "someone": "this author",
+      "body": "You won't see their comments or replies anywhere in OpenTV, on any of your devices. CommsUni isn't told and nothing is reported. Undo it in Settings → Blocked CommsUni authors.",
+      "confirm": "Block",
+      "failed": "That didn't work. Try again in a moment.",
+      "listTitle": "Blocked CommsUni authors",
+      "listNote": "Blocked authors are hidden from you everywhere in OpenTV. They aren't told, and they can still post in other apps.",
+      "listEmpty": "You haven't blocked anyone on CommsUni.",
+      "unblock": "Unblock"
+    },
+    "notice": {
+      "full": "Your comment is public and goes to CommsUni: people in other connected apps, now and later, can read it, reply, like it, mark it as a spoiler and report it. It shows your chosen name and an OpenTV badge. Comments can't be edited. Don't share anything you wouldn't want strangers to read.",
+      "short": "Public on CommsUni, in other connected apps too. Can't be edited.",
+      "whatHappens": "What happens when you post",
+      "apps": "Connected apps"
+    },
+    "age": {
+      "title": "Are you 16 or older?",
+      "body": "You need to be at least 16 to post to CommsUni. Anyone can read and report comments.",
+      "yes": "I'm 16 or older",
+      "no": "No",
+      "underTitle": "Your comments stay on OpenTV",
+      "underBody": "You can still read and report CommsUni comments. What you write stays on OpenTV."
+    }
+  },
+  "stremio": {
+    "title": "Stremio",
+    "entrySub": "Bring in the episodes you marked watched in Stremio",
+    "intro": "OpenTV can read which episodes you've watched in Stremio and tick them off here.",
+    "rules": "It only ever reads, and only episodes of shows you already track. Stremio doesn't keep the date of each episode, so they're added with today's date. Nothing is ever sent to Stremio.",
+    "account": "Account",
+    "email": "Stremio email",
+    "password": "Password",
+    "passwordHint": "Your password goes to Stremio once, to sign in, and isn't kept.",
+    "connect": "Connect Stremio",
+    "connecting": "Connecting…",
+    "needLogin": "Enter your Stremio email and password.",
+    "failedTitle": "Couldn't sign in to Stremio",
+    "failedBody": "Check your email and password. If you sign in to Stremio with Facebook, set a password in Stremio first.",
+    "disconnectTitle": "Disconnect Stremio?"
+  },
+  "coverAdjust": {
+    "title": "Adjust banner",
+    "hint": "Drag to choose what shows. Pinch to zoom.",
+    "reset": "Reset",
+    "resizeHint": "Drag the yellow handle down for a taller banner.",
+    "fade": "Smooth edge",
+    "fadeSub": "The banner melts into the page, no line",
+    "overlay": "Banner overlay",
+    "overlayAuto": "Auto"
+  },
+  "whatsNew": {
+    "v244": {
+      "library": "Using Plex or Jellyfin? Films and episodes you have there now say “In your library”, one tap to open them",
+      "episodes": "Seasons that drop all at once now show every episode sooner",
+      "fixes": "Fixes: a list opened from somebody's profile opens on top"
+    },
+    "v240": {
+      "together": "Watching together: your first one is free, and \"Mark it for both of us\" ticks the episodes on both phones",
+      "share": "Share shows and films: one picture from your whole library, with your own title",
+      "search": "Search puts the most popular show first, and descriptions appear in your language more often",
+      "fixes": "Fixes: a double tap opens a page once, no white corners when you swipe back, and the back button stays after a language change"
+    },
+    "v230": {
+      "assistants": "OpenTV in Claude and ChatGPT: with Plus, ask about what you watched and have it mark, rate or add to your watchlist, with your OK each time",
+      "unmark": "Un-marking an episode now asks first, offers Undo, and takes its rating and feelings with it",
+      "fixes": "Fixes: in search, a bookmark marks films on your watchlist and a green tick the ones you've watched, and tapping it takes the film out. Tidier Edit Profile and avatar decoration screens, and backups with lots of pictures no longer slow the app"
+    },
+    "v220": {
+      "saveAll": "Wrapped: Save all puts every card of your month in one share, ready for Photos or a post",
+      "puzzleMonths": "Daily puzzle: page back through past months and see every day you played",
+      "duo": "iPhone Duo: open it and your shows, films and profile sit in two panes, the page you tap on the right",
+      "fixes": "Fixes: films with no length from your import now show their real runtime in Wrapped and Stats"
+    },
+    "v211": {
+      "calendar": "The Emotion calendar now stands upright, with large squares and its colours explained on top",
+      "films": "Importing from two apps folds one film under two languages into one, and keeps films that share a name apart",
+      "rewatches": "Merging an import now keeps your rewatches",
+      "fixes": "Fixes: no blank band under headers, and the email code reminds you to check spam"
+    },
+    "v210": {
+      "cover": "Choosing a cover works again: pick a title, pick a picture, and Cancel really puts the old one back",
+      "badges": "Your TV Time badges are here. See them in Stats and share them",
+      "imports": "Imports open straight away, and episode data fills in behind the app",
+      "upcoming": "New Upcoming widget, with a countdown to the next episodes",
+      "fixes": "Fixes: comments no longer jump, shows still airing say Up to date, and notifications are tidier"
+    },
+    "title": "What's new",
+    "done": "Got it",
+    "close": "Close",
+    "v166": {
+      "comments": "TV Time's comments are back — the whole archive, under every show, episode and film, through CommsUni.tv",
+      "translate": "Translate any comment into your language with one tap",
+      "banner": "Your own GIF or photo as a banner — drag it, resize it, and the app takes its colours",
+      "username": "Change your username in Edit profile",
+      "backup": "Plus: Cloud Backup now turns on by itself and keeps up with Sync"
+    },
+    "v168": {
+      "templates": "Plus: Profile templates — 12 ready-made looks, or one made from your own shows and films. Edit profile → Profile templates",
+      "seasonal": "Seasonal decorations: dress your picture up for Halloween, Christmas and more — free while the season is on",
+      "icons": "Plus: new app icons, Halloween and Christmas included. Settings → Appearance",
+      "blocks": "Plus: arranging your profile, tap any block to change its style or size, or swap it for another",
+      "message": "Message the developer: a bug, an idea, something missing — Settings → Message the developer"
+    },
+    "v170": {
+      "goal": "Yearly goal: pick how many films and episodes to watch this year, and watch it fill up — Settings → You → Yearly goal",
+      "moving": "Moving from another phone? Bring your library over from an old iPhone or Android — Settings → Library → Moving from another phone?",
+      "ipad": "iPad: posters and cards now use the whole width of the screen",
+      "devices": "Plus: Your devices — see every phone and tablet on your account, and remove one — Settings → Library → Backup",
+      "fixes": "Fixed: Hide watched episodes now stays on, and the Tonight row can be closed"
+    },
+    "v204": {
+      "simpleView": "Simple view: just how many shows, episodes and films, none of the extra stats. Settings → App → Simple view"
+    },
+    "v203": {
+      "imports": "Moving from Sofa Time or Bingers? Bring your whole library over: Settings → Import your data",
+      "freeMonth": "Sign in and get a month of Plus free. Nothing renews, nothing to cancel",
+      "everything": "\"Everything I watch\": every show, anime and film you've watched on one shelf, free. Turn it on in Edit profile. Plus: a widget gallery with real previews",
+      "puzzle": "Daily puzzle: a reminder when it's ready and a last call at 22:00, even if you don't open the app",
+      "classic": "Prefer the flat tab bar from before iOS 26? Settings → Classic tab bar",
+      "fixes": "Fixed: a TV Time import finds your shows again. Imported one since 23 October? Import it again. Also: the app opens on the tab you chose, long seasons open faster, and missing posters fill in"
+    },
+    "v241": {
+      "together": "Watching together holds several shows now: “Add a show” puts them all under one invite",
+      "suggestions": "“Suggested from your library” on Explore: picked on your phone from the shows you've watched",
+      "share": "“Share as picture” on any list, in its own order, with “Numbers” on the posters",
+      "private": "A private profile now hides your comments too, except from the followers you accepted",
+      "fixes": "Fixes: Letterboxd series come in as shows, Discover opens straight away, no empty band under the top bar on older iPhones"
+    },
+    "v242": {
+      "imports": "Imports find more of your films: short titles like “Life”, festival years, and films known by another name, like Nausicaä"
+    },
+    "v243": {
+      "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Tap to say yes",
+      "offers": "Choose whether OpenTV may tell you about offers, in Notifications",
+      "sharedTracking": "Watch together is part of shared lists now: pick a list from a show's ⋯, or turn on \"Show which episode I'm on\" in one, to see who's ahead"
+    },
+    "v245": {
+      "films": "Films that share a title are told apart now, so local films import and open as the right film",
+      "actors": "Tap anyone in a film’s cast: their page shows how much of their work you’ve watched",
+      "library": "“In your library” now on show pages and in search, and ⋯ → Refresh show info updates one show"
+    },
+    "v246": {
+      "portuguese": "OpenTV now speaks European Portuguese too",
+      "films": "Changing a film’s watch date works again, and importing your Letterboxd file again fixes films matched to the wrong title",
+      "actors": "Every actor in a film’s cast now opens their page",
+      "voiceover": "Better with VoiceOver: every button in this window and in Review movies can be reached"
+    }
+  },
+  "pickShows": {
+    "title": "Add your shows",
+    "sub": "Tap the shows you watch. You can add more any time.",
+    "search": "Search for a show",
+    "skip": "Skip",
+    "pickOne": "Pick at least one",
+    "continue": "Continue · {{count}}",
+    "none": "Nothing found",
+    "whereTitle": "Where are you?",
+    "whereSub": "So the next episode we show you is the right one.",
+    "notStarted": "Not started",
+    "upToDate": "Up to date",
+    "done": "Done",
+    "filmsTitle": "Films you've seen",
+    "filmsSub": "Tap the ones you have watched. Skip if films are not your thing.",
+    "filmsSearch": "Search for a film",
+    "nextUp": "Next up",
+    "finished": "Finished",
+    "partway": "Partway"
+  },
+  "support": {
+    "title": "Message the developer",
+    "rowSub": "A bug, an idea, something missing — straight to me",
+    "intro": "This goes straight to me, Noddy. I read every message and reply here — you get a notification when I do.",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "failedTitle": "Not sent",
+    "failedBody": "Check your connection and try again.",
+    "needAccount": "Sign in so a reply can reach you. Nothing is published and no profile is set up.",
+    "signIn": "Sign in",
+    "from": "Noddy"
+  },
+  "backupPrompt": {
+    "title": "Keep your library safe",
+    "icloudBody": {
+      "one": "Your {{count}} episode lives only on this phone. Turn on iCloud Drive and OpenTV keeps a copy there automatically — free, in your own iCloud.",
+      "other": "Your {{count}} episodes live only on this phone. Turn on iCloud Drive and OpenTV keeps a copy there automatically — free, in your own iCloud."
+    },
+    "driveBody": {
+      "one": "Your {{count}} episode lives only on this phone. A copy in your own Google Drive means losing the phone never loses it — free, no account.",
+      "other": "Your {{count}} episodes live only on this phone. A copy in your own Google Drive means losing the phone never loses them — free, no account."
+    },
+    "later": "Not now",
+    "openSettings": "Open Settings",
+    "turnOnDrive": "Back up to Google Drive"
+  },
+  "seasonal": {
+    "title": "Seasonal look",
+    "switchSub": "Avatar decorations and a theme for the season, on your profile",
+    "halloween": "Halloween",
+    "christmas": "Christmas",
+    "now": "now",
+    "auto": "Follow the season",
+    "themeTitle": "{{name}} theme",
+    "themeSub": "A frame around your picture and a few seconds of the season on your banner",
+    "on": "On",
+    "off": "Off",
+    "noDecoration": "No decoration",
+    "freeNote": "Free while the event lasts: keep its decoration or take it off. With OpenTV Plus you pick any decoration and keep every season's look.",
+    "nothingNow": "No seasonal event right now.",
+    "plusKeeps": "With OpenTV Plus, every season's look is yours to keep",
+    "looks": "Looks",
+    "decoration": "On top",
+    "companions": "Companions",
+    "companionsSub": "up to two",
+    "ring": "Ring",
+    "glow": "Glow",
+    "effect": "On your banner",
+    "plusLocked": "Change every part with OpenTV Plus",
+    "preset": {
+      "pumpkin": "Pumpkin",
+      "haunted": "Haunted",
+      "witch": "Witch",
+      "spider": "Spider web",
+      "classic": "Classic",
+      "frost": "Frost",
+      "cozy": "Cosy",
+      "reindeer": "Reindeer",
+      "calavera": "Calavera",
+      "marigold": "Marigold",
+      "altar": "Altar",
+      "fiesta": "Fiesta",
+      "party": "Party",
+      "midnight": "Midnight",
+      "silver": "Silver",
+      "balloons": "Balloons",
+      "cupid": "Cupid",
+      "datenight": "Date night",
+      "sweet": "Sweet",
+      "letters": "Love letters",
+      "crescent": "Crescent",
+      "lantern": "Lantern",
+      "eid": "Eid",
+      "night": "Ramadan night",
+      "statuette": "Statuette",
+      "redcarpet": "Red carpet",
+      "premiere": "Premiere",
+      "director": "Director"
+    },
+    "muertos": "Day of the Dead",
+    "newyear": "New Year",
+    "valentine": "Valentine's Day",
+    "ramadan": "Ramadan & Eid",
+    "awards": "Awards season"
+  },
+  "templates": {
+    "title": "Profile templates",
+    "rowSub": "12 ready-made profiles: banner, colours, layout and blocks.",
+    "intro": "Pick one and your profile takes its banner, colours, layout and blocks. Your photo, name and shows stay yours, and you can change any part afterwards.",
+    "applyTitle": "Use {{name}}?",
+    "applyBody": "It replaces your banner, theme colours, layout and blocks. You can change any of them afterwards.",
+    "apply": "Use it",
+    "failed": "Couldn't apply the template",
+    "layout": {
+      "classic": "Classic layout",
+      "cards": "Cards layout",
+      "poster": "Poster layout"
+    },
+    "name": {
+      "midnight": "Midnight",
+      "sunset": "Sunset",
+      "neon": "Neon",
+      "forest": "Forest",
+      "ocean": "Ocean",
+      "cinema": "Cinema",
+      "noir": "Noir",
+      "gold": "Gold",
+      "pastel": "Pastel",
+      "retro": "Retro",
+      "halloween": "Halloween",
+      "holiday": "Christmas"
+    },
+    "fromTitles": "From your shows & films",
+    "made": "Made templates",
+    "fromTitlesLoading": "Making templates from your shows…",
+    "persona": {
+      "binger": {
+        "name": "The Binger",
+        "why": "Leads with what you're watching now and your longest binge."
+      },
+      "filmBuff": {
+        "name": "The Film Buff",
+        "why": "Leads with your favourite films and your highest rated."
+      },
+      "explorer": {
+        "name": "The Explorer",
+        "why": "Leads with your top genre and favourite shows."
+      },
+      "nostalgic": {
+        "name": "The Nostalgic",
+        "why": "Leads with your watch history and how long you've tracked."
+      },
+      "completionist": {
+        "name": "The Completionist",
+        "why": "Leads with your stats and the shows you've finished."
+      },
+      "critic": {
+        "name": "The Critic",
+        "why": "Leads with your highest rated and how it felt."
+      },
+      "curator": {
+        "name": "The Curator",
+        "why": "Leads with your lists and favourites. No numbers up top."
+      },
+      "devotee": {
+        "name": "The Devotee",
+        "why": "Leads with your favourite shows and your longest binge."
+      },
+      "feeler": {
+        "name": "The Feeler",
+        "why": "Leads with how your shows made you feel."
+      },
+      "newcomer": {
+        "name": "The Newcomer",
+        "why": "Leads with what you're watching now. Nothing that needs years of history."
+      },
+      "spooky": {
+        "name": "The Spooky One",
+        "why": "Leads with your favourite shows, in Halloween colours, with the season's look on your picture."
+      },
+      "festive": {
+        "name": "The Festive One",
+        "why": "Leads with your favourite films, in Christmas colours, with the season's look on your picture."
+      }
+    },
+    "seasonal": "Seasonal"
+  },
+  "blockOptions": {
+    "look": {
+      "classic": "Style: row",
+      "cards": "Style: grid",
+      "poster": "Style: compact"
+    },
+    "size": {
+      "1x1": "Size: small",
+      "2x1": "Size: wide",
+      "2x2": "Size: large"
+    },
+    "replace": "Replace with another block",
+    "remove": "Remove"
+  },
+  "seasonIcon": {
+    "title": "A {{season}} icon",
+    "body": "OpenTV has a {{season}} icon for the season. Put it on your home screen? You can change it any time in Settings → Appearance.",
+    "use": "Use it",
+    "keep": "Keep mine"
+  },
+  "publishHold": {
+    "title": "Your profile has more than this phone",
+    "body": "Your public profile shows more shows and films than this phone has, so it isn't updated from here yet. Restore your backup, or import the export file from your other phone. If you really started over, use this phone's library instead.",
+    "restore": "Restore a backup",
+    "import": "Import a file",
+    "useThis": "Use this phone's library"
+  },
+  "selfHostSync": {
+    "dest": "Your community server",
+    "destSub": "The server you pointed OpenTV at. Free — your server is yours to fill.",
+    "refused": "Your server refused the upload: it says this account needs Plus there. A server started as in SELF-HOSTING.md allows everyone; otherwise grant Plus to the account on the server."
+  },
+  "publishOtherDevice": {
+    "title": "Your profile updates from your other phone",
+    "body": "Both phones keep their own library. Turn on sync with OpenTV Plus to have the same library on both, or make this phone your main one.",
+    "seePlus": "See OpenTV Plus",
+    "makeMain": "Make this phone main",
+    "notNow": "Not now"
+  },
+  "moving": {
+    "title": "Moving from another phone?",
+    "settingsSub": "Bring your library over from an old iPhone or Android",
+    "which": "Which phone did you have?",
+    "iphone": "iPhone",
+    "android": "Android",
+    "crossFromIphone": "iCloud only restores to another iPhone, so the copy your old iPhone kept can't land here. Two ways across:",
+    "crossFromAndroid": "A Google Drive backup only restores to another Android, so the copy your old phone kept can't land here. Two ways across:",
+    "free": "Free",
+    "plus": "Plus",
+    "icloud": {
+      "title": "Your iCloud copy",
+      "looking": "Looking in this iCloud…",
+      "found": "There's an OpenTV backup in this iCloud. One tap and it's back.",
+      "none": "No OpenTV backup in this iCloud. If the old iPhone had iCloud Drive on, sign this one in to the same Apple account and turn on iCloud Drive ({{steps}}), then come back here.",
+      "button": "Restore from iCloud"
+    },
+    "drive": {
+      "title": "Your Google Drive copy",
+      "body": "If the old phone had “{{row}}” switched on, sign in to the same Google account here and the copy comes back. Signing in to Google is not joining the community.",
+      "button": "Restore from Google Drive"
+    },
+    "file": {
+      "title": "The export file",
+      "step1": "On the old phone, in OpenTV: {{settings}} → {{tab}} → {{backup}} → {{export}}.",
+      "step2": "Send the file to yourself — email, Telegram, WhatsApp, Drive, anything that carries a file — and open it on this phone.",
+      "step3": "Import it here. It merges: nothing already on this phone is removed.",
+      "button": "Import the file"
+    },
+    "server": {
+      "title": "OpenTV Backup",
+      "body": "If you had OpenTV Plus with OpenTV Backup on, sign in with the same account and your library comes straight back — on any phone.",
+      "button": "Restore a backup"
+    },
+    "fresh": {
+      "title": "No backup?",
+      "body": "Then there is nothing to bring over. Start fresh — and this time keep a copy: {{settings}} → {{tab}} → {{backup}}.",
+      "button": "Start fresh"
+    }
+  },
+  "serverTemplates": {
+    "section": "From OpenTV",
+    "new": "New"
+  },
+  "devices": {
+    "title": "Your devices",
+    "entrySub": "The phones and tablets that sync with this account.",
+    "offSub": "Sync is off on this phone. Open to turn it back on.",
+    "intro": "Every phone or tablet that syncs with this account. Remove one you no longer have and it stops sending and receiving what you watch — the library on it stays as it is.",
+    "thisPhone": "This phone",
+    "unnamed": "Unnamed device",
+    "lastSeen": "Last seen {{date}}",
+    "removeA11y": "Remove {{name}}",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "It stops syncing with this account. Nothing on it is deleted, and it can rejoin by turning sync back on there.",
+    "empty": "No device has synced with this account yet.",
+    "limitNote": {
+      "one": "{{count}} device can sync with one account.",
+      "other": "Up to {{count}} devices can sync with one account."
+    },
+    "offTitle": "Sync is off on this phone",
+    "offRemoved": "This phone was removed from the account’s devices. Turn sync back on to add it again.",
+    "offLimit": "The account already has its full set of devices. Remove one you no longer use, and sync comes back on here.",
+    "turnOn": "Turn sync back on",
+    "removedTitle": "This phone was removed",
+    "removedBody": "It was removed from your account’s devices, so it has stopped syncing. Your library here is untouched. You can turn sync back on from Your devices.",
+    "limitTitle": "Too many devices",
+    "limitBody": "Your account already syncs on its full set of devices, so this one has stopped. Remove one you no longer use in Your devices, then turn sync back on.",
+    "olderHint": "On an older OpenTV — its name appears once it updates"
+  },
+  "sideload": {
+    "plusTitle": "OpenTV Plus is available in the Google Play version",
+    "plusBody": "This copy was installed from GitHub, where Google Play billing doesn’t exist. To subscribe, export your library first (Settings → Your data → Export my data), then install OpenTV from Google Play and import it there. The two versions can’t update each other.",
+    "updateBody": "This version of OpenTV is no longer supported. Download the new one from GitHub Releases to keep tracking — your library is untouched.",
+    "updateCta": "GET IT ON GITHUB"
+  },
+  "yearlyGoal": {
+    "title": "Yearly goal",
+    "settingsSub": "Films and episodes to beat this year",
+    "switch": "Yearly goal",
+    "switchSub": "Pick a number for the year and watch it fill up. Counted on your phone, from what you mark watched.",
+    "films": "Films",
+    "episodes": "Episodes",
+    "none": "None",
+    "block": "{{year}} goal",
+    "blockShort": "Goal",
+    "blockEmpty": "Set a goal for {{year}}",
+    "progress": "{{done}} of {{target}}",
+    "ahead": {
+      "one": "{{count}} ahead",
+      "other": "{{count}} ahead"
+    },
+    "behind": {
+      "one": "{{count}} behind",
+      "other": "{{count}} behind"
+    },
+    "onTrack": "On track",
+    "reached": "Done ✅",
+    "startsSoon": "Starts in January",
+    "nudge": "Nudge me when I'm behind",
+    "nudgeSub": "At most once a week, and never when you're ahead.",
+    "nudgeTitle": "Your {{year}} goal",
+    "nudgeFilms": {
+      "one": "You're {{count}} film behind. Tonight?",
+      "other": "You're {{count}} films behind. Tonight?"
+    },
+    "nudgeEpisodes": {
+      "one": "You're {{count}} episode behind. Tonight?",
+      "other": "You're {{count}} episodes behind. Tonight?"
+    },
+    "onProfile": "Show on my profile",
+    "onProfileSub": "Numbers only — never what you watched.",
+    "shareFilms": {
+      "one": "Goal: {{count}} film",
+      "other": "Goal: {{count}} films"
+    },
+    "shareEpisodes": {
+      "one": "Goal: {{count}} episode",
+      "other": "Goal: {{count}} episodes"
+    },
+    "shareDone": "{{count}} done",
+    "note": "Counted from what you mark watched in {{year}}. Nothing leaves your phone.",
+    "bannerTitle": "Set your {{year}} goal",
+    "bannerBody": "How many films and episodes this year? It fills up as you watch.",
+    "saved": "✓ Saved — no button needed",
+    "countedFilms": "Films in {{year}}",
+    "countedShows": "Shows in {{year}}",
+    "pastTitle": "Past years"
+  },
+  "serializd": {
+    "from": "Your data from serializd.com as a JSON file. Serializd has no export button yet — until it does, move your history to Trakt and import that export instead."
+  },
+  "puzzle": {
+    "title": "Guess the title",
+    "blockName": "Daily puzzle",
+    "number": "#{{n}}",
+    "cardSub": "One title a day, from your library. Six tries.",
+    "cardProgress": "Try {{n}} of {{max}} — keep going",
+    "cardWon": "Solved in {{score}}",
+    "cardLost": "Not today. A new one tomorrow.",
+    "fromLibrary": "From your library",
+    "classic": "A classic",
+    "clueYear": "First aired in {{year}}",
+    "clueGenre": "Genre: {{genre}}",
+    "clueNetwork": "On {{network}}",
+    "clueCharacter": "A famous character: {{name}}",
+    "clueLocked": "Unlocks after a miss",
+    "clueUnknown": "Nothing known here — the picture will have to do",
+    "answerPlaceholder": "Which show or film is this?",
+    "noMatch": "Nothing by that name — try another spelling",
+    "skip": "Skip this try",
+    "wonTitle": {
+      "one": "Got it on the first try!",
+      "other": "Got it in {{count}} tries"
+    },
+    "lostTitle": "Not this time",
+    "itWas": "It was {{show}}",
+    "memory": {
+      "one": "You watched it in {{year}} — {{count}} episode",
+      "other": "You watched it in {{year}} — {{count}} episodes"
+    },
+    "openShow": "Open the show",
+    "addToWatchlist": "Add to watchlist",
+    "added": "On your watchlist",
+    "share": "Share",
+    "tomorrow": "A new title tomorrow",
+    "pictureOffline": "The picture needs a connection the first time. The clues below still work.",
+    "noPuzzle": "Nothing to guess yet — watch an episode or a film first.",
+    "blockPlayed": {
+      "one": "{{count}} played this month",
+      "other": "{{count}} played this month"
+    },
+    "settings": {
+      "title": "Daily puzzle",
+      "game": "Daily puzzle",
+      "gameSub": "A show or a film a day to guess from a blurred picture. Off hides it everywhere and keeps your history.",
+      "remindAt": "Remind at"
+    },
+    "tryOf": "Try {{n}} of {{total}}"
+  },
+  "a11y": {
+    "back": "Back",
+    "close": "Close",
+    "more": "More",
+    "inbox": "Inbox",
+    "watched": "Watched",
+    "inLibrary": "In your library",
+    "show": "TV show",
+    "movie": "Movie",
+    "showAsGrid": "Show as grid",
+    "showAsList": "Show as list",
+    "seasonEpisode": "Season {{season}}, episode {{episode}}",
+    "episodesLeft": {
+      "one": "{{count}} episode left",
+      "other": "{{count}} episodes left"
+    },
+    "openShow": "Open the show",
+    "poster": "{{title}}",
+    "posterNotStarted": "{{title}}, not started",
+    "posterFinished": "{{title}}, finished",
+    "posterProgress": "{{title}}, {{percent}}% watched",
+    "posterWatching": "{{title}}, watching",
+    "posterUpToDate": "{{title}}, up to date",
+    "posterStopped": "{{title}}, stopped",
+    "seeAllHint": "Opens the whole section",
+    "earlier": "Earlier",
+    "later": "Later",
+    "dayWatched": {
+      "one": "{{date}}, {{count}} watched",
+      "other": "{{date}}, {{count}} watched"
+    },
+    "website": "Website",
+    "removeWidget": "Remove this widget",
+    "editWidget": "Edit this widget",
+    "oneFewer": "One fewer",
+    "oneMore": "One more",
+    "sharedList": "Shared list",
+    "pinned": "Pinned",
+    "stars": {
+      "one": "{{count}} star",
+      "other": "{{count}} stars"
+    },
+    "addToLibrary": "Add to library",
+    "removeFromLibrary": "Remove from library",
+    "backToNext": "Back to the next episode",
+    "markAll": "Mark or unmark every episode",
+    "rewatches": {
+      "one": "{{count}} rewatch",
+      "other": "{{count}} rewatches"
+    },
+    "airsInDays": {
+      "one": "airs in {{count}} day",
+      "other": "airs in {{count}} days"
+    },
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "bestEpisode": "Best episode",
+    "worstEpisode": "Worst episode",
+    "favourite": "Favourite",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "colour": "Colour {{n}}",
+    "attachImage": "Attach a picture",
+    "like": "Like",
+    "clearSearch": "Clear search",
+    "picture": "Picture {{n}}",
+    "newTopic": "New topic",
+    "season": "Season {{n}}",
+    "episode": "Episode {{n}}",
+    "looksRight": "Looks right",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "matchSame": "Same show: {{title}}",
+    "matchNot": "Not this one: {{title}}",
+    "roomPersonActions": "Report or block",
+    "roomReaction": "{{handle}}, {{feeling}}, {{time}}",
+    "roomReact": "React: {{feeling}}",
+    "roomMore": {
+      "one": "and {{count}} more",
+      "other": "and {{count}} more"
+    },
+    "tabOf": "{{label}}, tab, {{n}} of {{total}}",
+    "opensMarkAs": "Opens the Mark as… options",
+    "tvdbScore": "TheTVDB score, {{percent}}%",
+    "tvdbRating": "TheTVDB rating, {{score}} out of {{max}}",
+    "tvdbUnrated": "No TheTVDB rating yet",
+    "airDay": "Air day, {{day}}",
+    "runtime": {
+      "one": "Runtime, {{count}} minute",
+      "other": "Runtime, {{count}} minutes"
+    },
+    "ofWatched": "{{n}} of {{total}} watched",
+    "aired": "Aired {{date}}",
+    "released": "Released {{date}}",
+    "watchedBy": {
+      "one": "Watched by {{n}} person",
+      "other": "Watched by {{n}} people"
+    },
+    "iconOrange": "Orange",
+    "iconPurple": "Purple",
+    "iconTeal": "Teal",
+    "iconHalloween": "Halloween",
+    "iconChristmas": "Christmas",
+    "puzzleRight": "right",
+    "puzzleWrong": "wrong",
+    "puzzleSkipped": "skipped",
+    "puzzleTries": "{{n}} of {{total}} tries"
+  },
+  "simkl": {
+    "title": "Simkl",
+    "entrySub": "Bring in what you watched on Simkl — or in Nuvio, which sends its history there",
+    "intro": "OpenTV can read the episodes you've marked watched on Simkl, including everything Nuvio sends there, and tick them off here.",
+    "rules": "It only ever reads, and only episodes of shows you already track. Your phone stays the source of truth — nothing here is ever sent to Simkl.",
+    "connect": "Connect Simkl",
+    "open": "Open simkl.com/pin",
+    "unavailable": "Simkl isn't available in this version of OpenTV yet.",
+    "failedTitle": "Couldn't reach Simkl",
+    "failedBody": "Check your connection and try again.",
+    "disconnectTitle": "Disconnect Simkl?",
+    "matchesTitle": "Check these matches",
+    "matchesHint": "Simkl only knows these by name. Is each one the show you track? Nothing is added until you say so.",
+    "matchSame": "Same show",
+    "matchNot": "Not this one",
+    "matchLine": {
+      "one": "Your show: {{name}} · {{count}} episode",
+      "other": "Your show: {{name}} · {{count}} episodes"
+    },
+    "pendingNote": {
+      "one": "{{count}} show needs a quick check on the Simkl page.",
+      "other": "{{count}} shows need a quick check on the Simkl page."
+    },
+    "credit": "Data from Simkl · simkl.com"
+  },
+  "nuvio": {
+    "title": "Nuvio",
+    "entrySub": "Bring in the episodes you watched in Nuvio",
+    "intro": "Sign in with your Nuvio account and OpenTV can tick off the episodes you've watched in Nuvio.",
+    "rules": "It only ever reads, and only episodes of shows you already track. Nothing is ever sent to Nuvio.",
+    "account": "Account",
+    "email": "Nuvio email",
+    "password": "Password",
+    "passwordHint": "Your password goes to Nuvio once, to sign in, and isn't kept.",
+    "connect": "Sign in to Nuvio",
+    "connecting": "Signing in…",
+    "needLogin": "Enter your Nuvio email and password.",
+    "failedTitle": "Couldn't sign in to Nuvio",
+    "failedBody": "Check your email and password and try again.",
+    "syncFailed": "Couldn't read your Nuvio history this time. Nothing was changed. Try again later — or connect Simkl, which Nuvio also sends your history to.",
+    "profileTitle": "Which profile is yours?",
+    "disconnectTitle": "Disconnect Nuvio?"
+  },
+  "halfStars": {
+    "label": "Your rating",
+    "value": "{{value}} out of {{max}} stars",
+    "unrated": "Not rated",
+    "hint": "Slide across the stars for half stars"
+  },
+  "feed": {
+    "rated": "rated {{title}}",
+    "felt": "reacted to {{title}}",
+    "commented": "commented on {{title}}",
+    "replied": "replied about {{title}}",
+    "picked": "picked a favourite character in {{title}}",
+    "locked": "Watch it to see",
+    "lockedA11y": "Hidden until you watch it",
+    "photo": "Photo",
+    "joinTitle": "Your friends' reactions",
+    "joinCaption": "Join the community to see what the people you follow rate, feel and say — and never anything you haven't watched yet.",
+    "noFollowsTitle": "Follow people to see what they think",
+    "noFollowsCaption": "Their ratings, feelings and comments show up here, newest first.",
+    "unfollow": "Unfollow",
+    "optOut": "Show my activity to followers",
+    "optOutSub": "Your ratings, feelings, comments and favourite characters appear in the Activity of people who follow you."
+  },
+  "room": {
+    "pill": {
+      "one": "Live room · {{count}} watching",
+      "other": "Live room · {{count}} watching"
+    },
+    "pillFirst": "Live room · Be the first",
+    "watching": {
+      "one": "{{count}} watching",
+      "other": "{{count}} watching"
+    },
+    "connecting": "Joining the room…",
+    "empty": "No reactions yet. Tap a face to be the first.",
+    "closedTitle": "The room closed",
+    "closedBody": "A live room is open for two days from the day an episode airs. The episode's comments are always open.",
+    "toComments": "Go to the comments",
+    "unavailable": "Live rooms aren't available on this community server.",
+    "unwatched": "Mark this episode watched to enter its live room — that way nobody walks into spoilers.",
+    "failed": "Couldn't open the live room. Try again later.",
+    "needsPlus": "Live rooms come with OpenTV Plus.",
+    "seePlus": "See OpenTV Plus",
+    "report": "Report @{{handle}}",
+    "block": "Block @{{handle}}",
+    "joinPrivacy": "Being in a live room shows your handle and picture to the others in it, and nothing is kept after the night."
+  },
+  "together": {
+    "title": "Watching with friends",
+    "markBoth": "Mark it for both of us",
+    "markBothSub": "When everyone here turns this on, opening the app marks the episodes whoever is furthest ahead has watched.",
+    "markBothWaiting": "On for you. It starts once everyone else turns it on too.",
+    "markBothOn": "On for everyone. Episodes the one furthest ahead has watched are marked in your shows too.",
+    "notStarted": "Not started",
+    "ahead": {
+      "one": "{{name}} is {{count}} episode ahead",
+      "other": "{{name}} is {{count}} episodes ahead"
+    },
+    "behind": {
+      "one": "You're {{count}} episode ahead of {{name}}",
+      "other": "You're {{count}} episodes ahead of {{name}}"
+    },
+    "level": "You and {{name}} are on the same episode",
+    "labels": "{{name}} is on {{theirs}}, you're on {{mine}}",
+    "addToMyShows": "Add to my shows",
+    "cantRead": "Can't read your progress in this show on this phone.",
+    "privacy": "If you turn on \"Show which episode I'm on\" in a shared list, the people in it see the furthest episode you've watched of each show in it — nothing else. It's off until you turn it on.",
+    "profileMembers": {
+      "one": "{{count}} member",
+      "other": "{{count}} members"
+    },
+    "profileSwitchSub": "Visitors never see who you are watching with."
+  },
+  "sharedLists": {
+    "inviteTitle": "Invite someone first",
+    "inviteBody": "Send them the code. Joining is free.",
+    "inviteAction": "Invite a friend",
+    "invite": "Invite",
+    "sectionTitle": "Shared with friends",
+    "badge": {
+      "one": "Shared · {{count}} person",
+      "other": "Shared · {{count}} people"
+    },
+    "explain": "Films and shows with friends. See who's seen what, and, if you like, who's ahead.",
+    "joinLink": "Got a code? Join one"
+  },
+  "ratingBreakdown": {
+    "title": "Community ratings",
+    "averageLabel": "Community rating {{value}} out of {{max}}",
+    "averageHint": "Shows how everyone rated it",
+    "row": {
+      "one": "{{value}} star, {{percent}}%",
+      "other": "{{value}} stars, {{percent}}%"
+    },
+    "mine": "your rating",
+    "short": "Community"
+  },
+  "puzzleTitles": {
+    "kindShow": "Series",
+    "kindFilm": "Film",
+    "released": "Released in {{year}}",
+    "director": "Directed by {{name}}",
+    "runtime": {
+      "one": "{{count}} min",
+      "other": "{{count}} min"
+    },
+    "actor": "Starring {{name}}",
+    "openFilm": "Open the film",
+    "memoryFilm": "You watched it in {{year}}"
+  },
+  "puzzleStreak": {
+    "start": "🧩 Day 1 — come back tomorrow to keep your streak",
+    "days": {
+      "one": "🧩 {{count}}-day puzzle streak",
+      "other": "🧩 {{count}}-day puzzle streak"
+    },
+    "bannerNew": "Today's puzzle is ready — guess the title",
+    "bannerKeep": {
+      "one": "Today's puzzle is ready — keep your {{count}}-day streak",
+      "other": "Today's puzzle is ready — keep your {{count}}-day streak"
+    },
+    "freezesLeft": "❄️ Streak freezes left this month: {{n}}",
+    "repair": "Repair my streak",
+    "repairSub": "Missed a day? Plus brings your streak back, once a month, within two days.",
+    "repaired": "Streak repaired",
+    "broken": "Your puzzle streak broke"
+  },
+  "puzzleIntro": {
+    "howOne": "One title a day, picked from what you've watched.",
+    "howTries": "Six tries. Every miss unlocks a clue.",
+    "howSafe": "It can't spoil anything: only titles you've already seen.",
+    "streak": "Show my puzzle streak on my profile",
+    "streakSub": "Free for everyone. Only you see the streak.",
+    "remind": "Remind me each day",
+    "start": "Start playing"
+  },
+  "activityIntro": {
+    "banner": "New: Activity — see what the people you follow rate and feel",
+    "title": "Activity",
+    "howFriends": "Your friends' stars, feelings and comments, newest first.",
+    "howLocked": "Episodes you haven't watched stay locked, so nothing is spoiled.",
+    "howYours": "Your own ratings and feelings can show up for your followers too.",
+    "share": "Show my ratings and feelings to people who follow me",
+    "see": "See Activity",
+    "done": "Done"
+  },
+  "puzzlePolish": {
+    "played": "Played",
+    "win": "Win %",
+    "avg": "Avg. tries",
+    "statsA11y": "Played {{played}}, won {{win}}%, average tries {{avg}}",
+    "archive": "Archive",
+    "archiveTitle": "Puzzle archive",
+    "archiveSub": "Every past puzzle since your first. Today's is always free; replaying a past day is part of Plus.",
+    "archiveEmpty": "Past puzzles collect here, starting the day after your first one.",
+    "notPlayed": "Not played",
+    "solvedIn": "Solved in {{score}}",
+    "missed": "Missed",
+    "kept": "Kept · result not saved",
+    "frozen": "Frozen ❄️ · streak kept",
+    "makeup": "Make-up day ❄️ · play it, it counts",
+    "archiveNote": "From the archive. It doesn't count towards your stats.",
+    "needsPlus": "Needs Plus",
+    "shareTitle": "Share your result",
+    "shareImage": "Share as image",
+    "shareText": "Share as text",
+    "notifyTitle": "Today's puzzle is waiting",
+    "notifyBody": "You haven't played today's puzzle yet.",
+    "rowSub": "Guess the title, reminder, archive",
+    "remind": "Daily reminder",
+    "remindSub": "Once a day at this hour, only if you haven't played yet.",
+    "public": "Puzzle on your public profile",
+    "publicSub": "Days, colours and stats only, never which title.",
+    "offerTitle": "Want a reminder for each day's new puzzle?",
+    "offerBody": "One notification a day at {{time}}, only if you haven't played yet."
+  },
+  "puzzleFair": {
+    "close": "Right series, wrong part!",
+    "closeA11y": "right series",
+    "inLibrary": "In your library",
+    "beatMe": "Can you beat me?",
+    "playFree": "Play free in OpenTV"
+  },
+  "plotLanguage": {
+    "title": "Plot language",
+    "app": "App language",
+    "english": "English",
+    "hint": "Show and film synopses. Titles stay as they are, and English is used when there is no translation."
+  },
+  "showEnums": {
+    "status": {
+      "returning": "Returning",
+      "ended": "Ended",
+      "canceled": "Canceled",
+      "upcoming": "Upcoming",
+      "inproduction": "In production",
+      "postproduction": "Post-production",
+      "planned": "Planned",
+      "pilot": "Pilot",
+      "announced": "Announced",
+      "released": "Released",
+      "rumored": "Rumored"
+    },
+    "genre": {
+      "action": "Action",
+      "adventure": "Adventure",
+      "actionadventure": "Action & Adventure",
+      "animation": "Animation",
+      "anime": "Anime",
+      "children": "Children",
+      "kids": "Kids",
+      "comedy": "Comedy",
+      "crime": "Crime",
+      "documentary": "Documentary",
+      "drama": "Drama",
+      "family": "Family",
+      "fantasy": "Fantasy",
+      "scififantasy": "Sci-Fi & Fantasy",
+      "sciencefiction": "Science Fiction",
+      "food": "Food",
+      "gameshow": "Game Show",
+      "homeandgarden": "Home and Garden",
+      "horror": "Horror",
+      "indie": "Indie",
+      "martialarts": "Martial Arts",
+      "miniseries": "Mini-Series",
+      "musical": "Musical",
+      "music": "Music",
+      "mystery": "Mystery",
+      "news": "News",
+      "podcast": "Podcast",
+      "reality": "Reality",
+      "romance": "Romance",
+      "soap": "Soap",
+      "sport": "Sport",
+      "suspense": "Suspense",
+      "thriller": "Thriller",
+      "talkshow": "Talk Show",
+      "talk": "Talk",
+      "travel": "Travel",
+      "war": "War",
+      "warpolitics": "War & Politics",
+      "western": "Western",
+      "history": "History",
+      "tvmovie": "TV Movie",
+      "awardsshow": "Awards Show",
+      "short": "Short"
+    }
+  },
+  "widgets": {
+    "inDays": {
+      "one": "in {{count}} day",
+      "other": "in {{count}} days"
+    },
+    "nothingUpcoming": "Nothing announced yet",
+    "upNext": "Up next",
+    "movies": "Movies",
+    "moviesToWatch": "Movies to watch",
+    "caughtUp": "All caught up 🎉",
+    "watchlistEmpty": "Watchlist is empty",
+    "watching": "Watching",
+    "emptyHint": "Open OpenTV to fill this in",
+    "watched": {
+      "one": "{{count}} watched",
+      "other": "{{count}} watched"
+    }
+  },
+  "marathonTier": {
+    "label": "{{count}} in {{hours}}h"
+  },
+  "watchListSort": {
+    "recent": "Recent",
+    "releaseDate": "Release date",
+    "releaseDateNewest": "Release date, newest first",
+    "mostBehind": "Most behind",
+    "random": "Random",
+    "a11y": "Sort the watch list. Now: {{sort}}",
+    "reset": "Reset the sort to Recent",
+    "resetShort": "Reset"
+  },
+  "watchKind": {
+    "flatrate": "Subscription",
+    "free": "Free",
+    "ads": "With ads",
+    "rent": "Rent",
+    "buy": "Buy"
+  },
+  "offers": {
+    "firstDays": {
+      "one": "For the first day, then {{full}}",
+      "other": "For the first {{count}} days, then {{full}}"
+    },
+    "firstWeeks": {
+      "one": "For the first week, then {{full}}",
+      "other": "For the first {{count}} weeks, then {{full}}"
+    },
+    "firstMonths": {
+      "one": "For the first month, then {{full}}",
+      "other": "For the first {{count}} months, then {{full}}"
+    },
+    "firstYears": {
+      "one": "For the first year, then {{full}}",
+      "other": "For the first {{count}} years, then {{full}}"
+    },
+    "special": {
+      "title": "A special offer for you",
+      "endsIn": "Ends in {{time}}"
+    }
+  },
+  "cloudSync": {
+    "section": "Sync between your devices",
+    "intro": "Free. Your changes travel through your own cloud, never through OpenTV's server. Choose the same one on each device.",
+    "icloud": "Sync through iCloud",
+    "icloudSub": "Your iPhone and iPad, through your own iCloud. Changes usually arrive within a minute or two; iCloud decides exactly when.",
+    "drive": "Sync through Google Drive",
+    "driveSub": "Any device, iPhone and Android alike, through a hidden folder in your own Google Drive. Changes arrive within about a minute while OpenTV is open on both. Turns on the Google Drive backup too.",
+    "serverWins": "OpenTV sync is on, so your devices sync through it instead. Turn it off under OpenTV Cloud to use your own cloud.",
+    "lastSynced": "Last synced",
+    "otherDevices": "Other devices",
+    "failing": "Sync is not getting through"
+  },
+  "privateNotes": {
+    "title": "My note",
+    "add": "Add a private note",
+    "private": "Only on this phone. Never shared or published."
+  },
+  "compareFollowing": {
+    "title": "Compare",
+    "explain": "You next to each person you follow, from what their profile shares. Taste match counts the shows and films you both have against all the ones either of you has.",
+    "you": "You",
+    "time": "Time watched",
+    "episodes": "Episodes",
+    "films": "Films",
+    "showsInCommon": "Shows in common",
+    "filmsInCommon": "Films in common",
+    "percent": "{{pct}}%",
+    "match": "Taste match {{pct}}",
+    "nothingPublished": "Nothing on their profile to compare yet",
+    "noneFollowed": "You don't follow anyone yet.",
+    "findPeople": "Find people",
+    "failed": "Couldn't load the people you follow. Check your connection and try again.",
+    "joinTitle": "Comparing needs the community",
+    "joinBody": "It uses what the people you follow share on their profiles, so you need to join first. Nothing is sent until you do.",
+    "joinCta": "Join",
+    "a11yLine": "{{label}}: you {{mine}}, {{name}} {{theirs}}"
+  },
+  "smartReminders": {
+    "title": "Smart reminders",
+    "rowSub": "An hour after it airs, weekends only, or when the whole season is out",
+    "intro": "Choose when episode reminders arrive. Anything you leave alone keeps your usual reminder time.",
+    "delay": "When",
+    "delaySub": "Shows with no air time use your reminder time",
+    "delayUsual": "My reminder time",
+    "delayOnAir": "When it airs",
+    "delayHour": "An hour after",
+    "delayThreeHours": "Three hours after",
+    "delayNextMorning": "Next morning",
+    "weekends": "Weekends only",
+    "weekendsSub": "The week's episodes arrive together on Saturday",
+    "wholeSeason": "When the whole season is out",
+    "wholeSeasonSub": "One reminder when the last episode of a season airs, for bingeing",
+    "quietNote": "Nothing arrives between 23:00 and 08:00. Anything due then waits for the morning.",
+    "followGlobal": "Use my usual settings",
+    "followGlobalSub": "Turn off to choose for this show alone",
+    "forShow": "Reminders for this show",
+    "forShowPlus": "Reminders for this show (Plus)",
+    "lapsedTitle": "Smart reminders are part of Plus",
+    "lapsedBody": "Your choices are kept. Until Plus is back, reminders arrive at your usual time.",
+    "seasonOutTitle": "{{show}}: the whole season is out",
+    "seasonOutBody": "Every episode of season {{season}} has aired. Time to binge.",
+    "episodesBody": {
+      "one": "{{count}} new episode is waiting",
+      "other": "{{count}} new episodes are waiting"
+    }
+  },
+  "myServices": {
+    "title": "My streaming services",
+    "rowSub": "Hear when something on your watchlist arrives on one",
+    "intro": "Pick the services you pay for. About once a day your phone checks your watchlist and the shows you haven't started, and tells you when one arrives on your services. None of this leaves your phone.",
+    "alerts": "Tell me when it's on my services",
+    "alertsSub": "One notification per title and service, never twice",
+    "pickTitle": {
+      "one": "{{count}} service picked",
+      "other": "{{count}} services picked"
+    },
+    "none": "Couldn't load the list. Check your connection and try again.",
+    "arrivedTitle": "Now on {{service}}",
+    "arrivedBody": "{{title}} is now on {{service}}",
+    "filterTitle": "Streaming",
+    "filterChip": "On my services",
+    "channel": "Streaming arrivals",
+    "lapsedTitle": "My services are part of Plus",
+    "lapsedBody": "Your services are kept. Until Plus is back, there are no arrival alerts and no filter."
+  },
+  "puzzleHistory": {
+    "started": "🧩 Streak started {{date}}",
+    "longest": {
+      "one": "🧩 Longest puzzle streak: {{count}} day",
+      "other": "🧩 Longest puzzle streak: {{count}} days"
+    },
+    "hoursLeft": {
+      "one": "🧩 {{count}}h left — play before midnight",
+      "other": "🧩 {{count}}h left — play before midnight"
+    },
+    "blockSince": "🧩 since {{date}} · best {{best}}",
+    "title": "Your history",
+    "firstDay": "First played {{date}}",
+    "locked": "Titles from more than a week ago are part of Plus."
+  },
+  "puzzleReminders": {
+    "readyTitle": "Today's puzzle is ready",
+    "readyBody": "A new title to guess, six tries.",
+    "lastChanceTitle": "Last chance for today's puzzle",
+    "lastChanceBody": "It ends at midnight, and you haven't played yet.",
+    "sub": "Each day at this hour, and a last call at {{last}} if you haven't played yet.",
+    "offerBody": "A notification each day at {{time}}, and a last call at {{last}} if you haven't played yet."
+  },
+  "rewatchTotal": {
+    "including": "Including rewatches: {{n}}"
+  },
+  "wrappedYear": {
+    "bannerTitle": "Your {{year}} is ready",
+    "bannerBody": "Your year in a few cards, free to make and share",
+    "notifyTitle": "Your {{year}} is ready",
+    "notifyBody": "Your year of shows and films, in a few cards. Tap to open it."
+  },
+  "importSources": {
+    "sofatime": "Your export from Sofa Time's settings: a ZIP file with JSON files inside.",
+    "bingers": "Your export from Bingers' settings: a ZIP file with four CSV files inside."
+  },
+  "everything": {
+    "title": "Everything I watch",
+    "searchPlaceholder": "Search shows and movies",
+    "chipAll": "All",
+    "chipAnime": "Anime",
+    "noMatches": "Nothing matches “{{query}}”.",
+    "empty": "Nothing here yet.",
+    "shows": {
+      "one": "{{count}} show",
+      "other": "{{count}} shows"
+    },
+    "movies": {
+      "one": "{{count}} movie",
+      "other": "{{count}} movies"
+    },
+    "groupProfile": "Your page",
+    "groupShelves": "Shelves",
+    "groupStats": "Stats",
+    "groupActivity": "Activity",
+    "groupPhotos": "Photos & text"
+  },
+  "freeMonth": {
+    "cardTitle": "Sign in and get a month of Plus free",
+    "cardBody": "Sign in with Apple, Google or email and every Plus feature is yours for 30 days, Cloud Backup included.",
+    "cardNoRenew": "No payment and no trial to cancel: nothing renews, the month simply ends. An account stays optional, and OpenTV works fully without one.",
+    "cardCta": "Sign in",
+    "cardNo": "No thanks",
+    "grantedTitle": "A month of Plus is yours",
+    "grantedUntil": "Every Plus feature is on until {{date}}. No payment, and nothing renews: it simply ends.",
+    "grantedNoDate": "Every Plus feature is on until 1 January. No payment, and nothing renews: it simply ends.",
+    "heardTitle": "Where did you hear about OpenTV?",
+    "heardOptional": "Optional. It tells us what works.",
+    "heard": {
+      "reddit": "Reddit",
+      "store": "App Store or Play search",
+      "friend": "A friend",
+      "creator": "A creator",
+      "other": "Other"
+    },
+    "done": "Done",
+    "reminderTitle": "Your free month ends in 5 days",
+    "reminderBody": "Keep Plus with the annual plan, the lowest price per month. Or do nothing: OpenTV stays free.",
+    "paywallTitle": "You have Plus, free",
+    "paywallUntil": "Until {{date}}. Nothing renews by itself: to keep Plus after that, choose a plan below.",
+    "paywallNoDate": "Nothing renews by itself: to keep Plus afterwards, choose a plan below."
+  },
+  "wrappedFinal": {
+    "soFar": "{{year}} so far",
+    "soFarTag": "so far",
+    "bannerTitle": "Your {{year}} is complete",
+    "bannerBody": "The whole year, December included. Free to make and share",
+    "notifyTitle": "Your {{year}} is complete",
+    "notifyBody": "Every show and film of the year, Christmas included. Tap to open it."
+  },
+  "freeMonthOptIn": {
+    "cardTitle": "Black Friday: Plus free until 1 January",
+    "cardBody": "No card, and nothing renews. Every Plus feature until 1 January, Cloud Backup included, then it simply ends.",
+    "cardAccount": "It needs an account: sign in with Apple, Google or email. Everything else in OpenTV works without one.",
+    "cardCta": "Try it free",
+    "claimFailed": "Could not reach OpenTV. Your free month will be claimed the next time you open the app.",
+    "endsTodayTitle": "Your free month ends today",
+    "endedTitle": "Your free month has ended",
+    "endedUsed": "During your month you used",
+    "endedIncludes": "Plus includes",
+    "endedSafe": "All your data is still here. Nothing was deleted, and tracking stays free.",
+    "endedAnnual": "Annual plan, {{price}} a year",
+    "endedMonthly": "Monthly plan, {{price}} a month",
+    "soonTitle": "Black Friday: a free month of Plus",
+    "soonBody": "Say yes now, and every Plus feature is yours from 1 December to 1 January, Cloud Backup included. No card, and nothing renews.",
+    "soonCta": "Count me in",
+    "countedTitle": "You're in",
+    "countedBody": "Your free month of Plus starts on 1 December and runs until 1 January. No card, and nothing renews.",
+    "soonPlusTitle": "Black Friday: a free month on top of your Plus",
+    "soonPlusBody": "Say yes now and we add a month on top of your Plus on 1 December. No card, and nothing changes on your plan.",
+    "countedPlusBody": "A free month goes on top of your Plus on 1 December. No card, and nothing renews.",
+    "openPlusTitle": "A free month on top of your Plus",
+    "openPlusBody": "No card, and your plan stays as it is: your next renewal simply moves a month later.",
+    "storeAddedTitle": "A month has been added",
+    "storeAddedBody": "Your Plus now renews a month later. Nothing else changes.",
+    "signInLedeSoon": "Sign in to save your free month of Plus. It runs from 1 December to 1 January. No card, nothing renews.",
+    "signInLede": "Sign in to start your free month of Plus. No card, nothing renews.",
+    "pushOpen": "Black Friday at OpenTV: a free month of Plus, 1 December to 1 January. No card, nothing renews. Tap to say yes.",
+    "pushLast": "From today, Plus is free until 1 January. Tap to take your month: no card, nothing to cancel."
+  },
+  "everythingSection": {
+    "profileSwitchSub": "Your own profile only, never published."
+  },
+  "everythingFilters": {
+    "typeTitle": "Type",
+    "result": {
+      "one": "{{n}} of {{count}} title",
+      "other": "{{n}} of {{count}} titles"
+    }
+  },
+  "aiConnect": {
+    "title": "Claude & ChatGPT",
+    "rowSub": "Ask them about what you’ve watched.",
+    "intro": "Connect OpenTV to Claude or ChatGPT and ask about what you’ve watched in your own words — what you rated highest last year, or which show you finished fastest.",
+    "plusBody": "Claude & ChatGPT is part of OpenTV Plus.",
+    "getPlus": "See OpenTV Plus",
+    "signInBody": "Sign in first. The connection belongs to your OpenTV account.",
+    "signIn": "Sign in",
+    "backupBody": "Claude and ChatGPT read your OpenTV Backup, so it has to be on first.",
+    "turnOnBackup": "Turn on OpenTV Backup",
+    "consent": "Claude or ChatGPT will be able to read your OpenTV Backup — what you watched and when, ratings, lists and comments — when you ask them about it. They can also make changes you approve each time: mark episodes and films watched, rate them, add to your watchlist. Changes reach this phone through Sync. Your private notes are never included. What you ask goes to Anthropic or OpenAI. Remove the connection here at any time.",
+    "agree": "I understand, continue",
+    "step1": "1. Add OpenTV as a connector",
+    "step1Body": "Copy this address. Both work on their free plans.",
+    "step1Claude": "In the Claude app or at claude.ai: “Settings” → “Connectors” → “Add custom connector”. Name it OpenTV, paste the address, then “Add” → “Connect”. The free plan allows one custom connector.",
+    "step1ChatGPT": "Add it once on the website, chatgpt.com, on a computer or in your phone’s browser: “Plugins” → “Add” → “Add custom MCP server”. Name it OpenTV, paste the address as the “Server URL”, set “Authentication” to “OAuth”, tick “I understand” and add it. After that it works in the ChatGPT app too.",
+    "fullGuide": "Full guide",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "step2": "2. Enter a code",
+    "step2Body": "When the page asks for a code, get one here and type it in.",
+    "getCode": "Get a code",
+    "newCode": "Get a new code",
+    "copyCode": "Copy code",
+    "expiresIn": "Expires in {{time}}",
+    "codeOnce": "Each code works once. To connect again, get a new one.",
+    "expired": "This code has expired.",
+    "connected": "Connected",
+    "addedOn": "Added {{date}}",
+    "removeTitle": "Remove {{name}}?",
+    "removeBody": "{{name}} will no longer be able to read your OpenTV Backup. You can connect it again later.",
+    "removeA11y": "Remove {{name}}",
+    "errPlus": "The server doesn’t see OpenTV Plus on this account yet. If you’ve just subscribed, try again in a minute.",
+    "errNoBackup": "There’s no OpenTV Backup on the server yet. Open Backup, tap Back up now, then get a code.",
+    "errNotConfigured": "This server doesn’t offer Claude & ChatGPT."
+  },
+  "unmark": {
+    "title": "Unmark this episode?",
+    "plain": "It goes back to not watched.",
+    "losesOne": "Your rating, feeling and favorite character for it will be removed too.",
+    "losesMany": "Your ratings, feelings and favorite characters for these episodes will be removed too.",
+    "button": "Unmark",
+    "toastOne": "Unmarked S{{season}}E{{episode}}",
+    "toastMany": {
+      "one": "Unmarked {{count}} episode",
+      "other": "Unmarked {{count}} episodes"
+    },
+    "undo": "Undo"
+  },
+  "suggestions": {
+    "title": "Suggested from your library",
+    "because": "Because you watched {{name}}",
+    "sub": "Picked on your phone from the shows you've watched.",
+    "setting": "Suggestions from my library",
+    "settingSub": "Picked on your phone from the shows you've watched. Nothing is sent anywhere."
+  },
+  "hiddenGenres": {
+    "title": "Genres to hide",
+    "lede": "Discover never suggests these. Your library and search stay exactly as they are.",
+    "rowSub": "Never suggested in Discover"
+  }
+}

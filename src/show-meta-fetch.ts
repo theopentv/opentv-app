@@ -23,6 +23,7 @@ import {
   watchOptions,
   namelessListShow,
   airedSinceFetch,
+  tmdbTranslationFor,
   type WatchKind,
 } from '@/pure';
 
@@ -1111,11 +1112,11 @@ async function fetchTmdbGapFields(tvdbId: number, tmdbIdHint?: number | null): P
     // TheTVDB has no Arabic for Shadow and Bone, TMDB does (11 Nov). The list,
     // not `language=`, so the title is not translated with it.
     const plotCode = plotTmdbCode();
-    const d = await tmdb<TmdbShow & { translations?: { translations?: { iso_639_1?: string; data?: { overview?: string } }[] } }>(
+    const d = await tmdb<TmdbShow & { translations?: { translations?: { iso_639_1?: string; iso_3166_1?: string; data?: { overview?: string } }[] } }>(
       `/tv/${tmdbId}?append_to_response=similar,watch/providers${plotCode ? ',translations' : ''}`,
     );
     const localPlot = plotCode
-      ? firstPlot(d.translations?.translations?.find((x) => x.iso_639_1 === plotCode.slice(0, 2).toLowerCase())?.data?.overview)
+      ? firstPlot(tmdbTranslationFor(d.translations?.translations, plotCode)?.data?.overview)
       : null;
 
     return {
