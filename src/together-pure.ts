@@ -9,6 +9,8 @@
  * means "not started", and is a real answer rather than a missing one.
  */
 
+import type { SharedListRow, SharedRef } from '@/community-shared-lists';
+
 export type Position = { season: number; episode: number };
 
 /** "S2E4", or null for not started — the caller says "Not started" in its own language. */
@@ -123,24 +125,48 @@ export function resolveTogetherShow(
   return { kind: 'unreadable' };
 }
 
+/** One show this phone tracks in one shared list: what gets a cursor sent. */
+export type TrackedEntry = { listId: string; tvdbId: number; itemId?: string; members: number; owned: boolean };
+
 /**
- * The together I already OWN for this show, if any — so "Watch together" on a
- * show opens that one instead of starting a duplicate (22 Oct). Several
- * togethers stay allowed, one per show. `sameShow` answers for a re-keyed id
- * (the row carries the key it was started with). Rows are the index the
- * server sends, which holds only live (undeleted) lists.
+ * WHICH SHOWS SEND A CURSOR (2.4.3): every TheTVDB item of every shared list
+ * whose index row says I turned "Show which episode I'm on" ON. Nothing for a
+ * list I have not opted in to, and never a film — a film has no position.
+ *
+ * A row WITHOUT `refs` is an older server, which knows no opt-in: only its
+ * togethers published (as a 2.4.2 phone does), by the one show the index
+ * names and no item id, so the detail is read on the next publish.
  */
-export function ownedTogetherFor<R extends { id: string; kind?: string; is_owner: boolean; show?: { target_key: string } | null }>(
+export function trackedEntries(
+  rows: readonly Pick<SharedListRow, 'id' | 'kind' | 'show' | 'refs' | 'members' | 'is_owner' | 'tracking'>[],
+): TrackedEntry[] {
+  return rows.flatMap((r) => {
+    const meta = { members: r.members, owned: r.is_owner };
+    if (!r.refs) {
+      const key = Number(r.show?.target_key);
+      return r.kind === 'together' && r.show && key > 0 ? [{ listId: r.id, tvdbId: key, ...meta }] : [];
+    }
+    if (r.tracking !== true) return [];
+    return r.refs.flatMap((ref) => {
+      const key = Number(ref.key);
+      return ref.source === 'tvdb' && Number.isFinite(key) && key > 0 ? [{ listId: r.id, tvdbId: key, itemId: ref.id, ...meta }] : [];
+    });
+  });
+}
+
+/**
+ * The shared lists holding one title, for the "In your shared lists" band. A
+ * show by TheTVDB id through `sameShow` (which follows a re-key, as the strip
+ * and the publisher do); a film by name, which is what `add-to-list` sends.
+ */
+export function listsContaining<R extends { refs?: readonly SharedRef[] }>(
   rows: readonly R[],
-  sameShow: (key: number) => boolean,
-): R | null {
-  // Owned OR joined (22 Oct): being in a friend's together for this show is
-  // also "already watching it together" — opening that beats starting a
-  // second, separate one for the same show.
-  return (
-    rows.find((r) => r.kind === 'together' && r.is_owner && r.show != null && sameShow(Number(r.show.target_key))) ??
-    rows.find((r) => r.kind === 'together' && r.show != null && sameShow(Number(r.show.target_key))) ??
-    null
+  title: { kind: 'show'; sameShow: (key: number) => boolean } | { kind: 'film'; name: string },
+): R[] {
+  return rows.filter((r) =>
+    (r.refs ?? []).some((ref) =>
+      title.kind === 'film' ? ref.source === 'movie' && ref.key === title.name : ref.source === 'tvdb' && title.sameShow(Number(ref.key)),
+    ),
   );
 }
 
@@ -153,12 +179,29 @@ export type TogetherCard = { listId: string; tvdbId: number; title: string | nul
  */
 export function togetherCards(
   entries: readonly { listId: string; tvdbId: number; title?: string | null; poster?: string | null; members?: number }[],
-  details: Readonly<Record<string, { members: readonly unknown[]; items: readonly { title: string | null; poster: string | null }[] } | undefined>>,
+  details: Readonly<
+    Record<
+      string,
+      { members: readonly unknown[]; items: readonly { target_source?: string; target_key?: string; title: string | null; poster: string | null }[] } | undefined
+    >
+  >,
   max = 3,
 ): TogetherCard[] {
-  return entries.slice(0, max).map((e) => {
+  // ONE CARD PER SHOW (2.4.3): the same show in two lists I track is one row,
+  // the first — and so is published once.
+  const seen = new Set<number>();
+  const unique = entries.filter((e) => {
+    if (seen.has(e.tvdbId)) return false;
+    seen.add(e.tvdbId);
+    return true;
+  });
+  return unique.slice(0, max).map((e) => {
     const d = details[e.listId];
-    const item = d?.items[0];
+    // The card's own show: a list may hold several (2.4.1), and films (2.4.3),
+    // whose key is a name — "1917" is a film, never TheTVDB id 1917.
+    const shows = d?.items.filter((i) => i.target_source == null || i.target_source === 'tvdb') ?? [];
+    const item =
+      shows.find((i) => i.target_source === 'tvdb' && Number(i.target_key) === e.tvdbId) ?? (shows.length === 1 ? shows[0] : undefined);
     return {
       listId: e.listId,
       tvdbId: e.tvdbId,
@@ -213,4 +256,65 @@ export function catchUpEpisodes(
     for (let episode = season === mine?.season ? mine.episode + 1 : 1; episode <= last; episode++) out.push({ season, episode });
   }
   return out;
+}
+
+type TrackingDetail = {
+  kind?: 'list' | 'together';
+  members: readonly { id: string; is_me: boolean; tracking?: boolean | null }[];
+};
+
+/**
+ * Whether I share my episode in this list (2.4.3): my own member row says so.
+ * A server too old to send `tracking` knew no opt-in: there, a together was
+ * the consent (what a 2.4.2 phone did) and an ordinary list never tracked.
+ */
+export function tracksIn(d: TrackingDetail): boolean {
+  const me = d.members.find((m) => m.is_me);
+  return me?.tracking === undefined ? d.kind === 'together' : me.tracking === true;
+}
+
+/** The OTHER members who share their episode here — who the race is against. Same fallback as `tracksIn`. */
+export function trackingOthers<M extends TrackingDetail['members'][number]>(d: { kind?: 'list' | 'together'; members: readonly M[] }): M[] {
+  return d.members.filter((m) => !m.is_me && (m.tracking === undefined ? d.kind === 'together' : m.tracking === true));
+}
+
+export type MemberLabel = { kind: 'position'; position: Position | null } | { kind: 'count'; done: number; total: number } | { kind: 'none' };
+
+/**
+ * What a face on the shared list screen says (2.4.3, spec §2).
+ *
+ * - The list is ONE SHOW: that member's episode — only when we BOTH share
+ *   ours; never "Not started" for somebody who has not opted in.
+ * - It holds films: "done of total" over the films, counted here from the
+ *   ticks (the server's `watched` counts show ticks too). While I do not
+ *   track, shows are ticked like films, so they count as well.
+ * - Otherwise nothing.
+ */
+export function memberLabel(
+  items: readonly { target_source: string; watched_by: readonly string[]; positions?: readonly { member_id: string; season: number; episode: number }[] }[],
+  member: { id: string; tracking?: boolean | null },
+  iTrack: boolean,
+  /** The list's kind: on a server too old to send `tracking`, a together means on (`trackingOthers`). */
+  kind?: 'list' | 'together',
+): MemberLabel {
+  if (items.length === 1 && items[0].target_source === 'tvdb') {
+    const theyTrack = member.tracking === undefined ? kind === 'together' : member.tracking === true;
+    if (!iTrack || !theyTrack) return { kind: 'none' };
+    const p = items[0].positions?.find((x) => x.member_id === member.id);
+    return { kind: 'position', position: p ? { season: p.season, episode: p.episode } : null };
+  }
+  if (!items.some((i) => i.target_source !== 'tvdb')) return { kind: 'none' };
+  const counted = iTrack ? items.filter((i) => i.target_source !== 'tvdb') : items;
+  return { kind: 'count', done: counted.filter((i) => i.watched_by.includes(member.id)).length, total: counted.length };
+}
+
+/**
+ * Whether starting another shared list would be Plus, AS FAR AS THIS PHONE CAN
+ * TELL — for the "· Plus" label only, never as a gate. The server counts the
+ * lists a person STARTED (`created_by`), so a list handed to me when its
+ * starter left does not use my free one. `started` says so; a server too old
+ * to send it leaves `is_owner`, the nearest thing. The caller adds `!isPlus`.
+ */
+export function startedAny(rows: readonly { is_owner: boolean; started?: boolean }[]): boolean {
+  return rows.some((r) => r.started ?? r.is_owner);
 }

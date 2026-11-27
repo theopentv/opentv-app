@@ -48,6 +48,184 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.7 — planned (27 Nov 2026, plan only; build on Mahmood's "start")
+
+**About 20 more languages.** The app has ten (en, ar, fr, it, es, pt-BR, pt-PT, de, tr, pl).
+**Dutch first**: appletips.nl's article (27 Nov) and beeldnet.nl both list OpenTV, and
+appletips named "not in Dutch" as the gap; Wesley was told it is "on the list for a coming
+update", so tell him when it ships. Proposed set, to confirm before starting:
+nl, ja, ko, zh-Hant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th, hi, ca.
+- `zh-Hans` waits for the China storefront decision (ChatGPT must be hidden there first;
+  see the 21 Nov rejection), so it is not in this set.
+- `he` is the second RTL locale after Arabic: check the mirrored layout, not just the strings.
+- Each one is written as that language, not a word swap: plural categories from CLDR
+  (ru/uk/cs/pl-style few/many; ja/ko/zh/th/vi/id have only `other`), Info.plist
+  `CFBundleLocalizations`, the What's New entry, TheTVDB language codes in `tvdbLangOf`,
+  `npm run i18n:types` after every file, and the store listings in both stores.
+
+**Accessibility fixes from Sophie (Numérique Autrement, VoiceOver, 27 Nov).** She was told
+these are noted for the next version, so tell her when it ships:
+- **Reminder-time button**: VoiceOver gives no idea what it does or how to change it. Make it
+  a list of choices (or at least an accessibilityHint explaining it) instead of a bare value.
+- **Create / Save hidden by the keyboard** when making a list: the button sits under the
+  keyboard, so it cannot be found. Keep it above the keyboard (or in the header).
+- **Remove button inside a list** is read before the show and without its name. Label it
+  "Remove <show title>" and put it after the title in the reading order.
+
+## 2.4.6 — built 27 Nov 2026 (iOS 128), branch `2.4.6` (branch `2.4.6`)
+
+- **European Portuguese (pt-PT), the tenth language** — asked by NETthings.pt, whose review of the app listed "Brazilian Portuguese only" as its one weakness. Written as Portugal's Portuguese (tu, ecrã, telemóvel, ficheiro, Definições), not a word swap of pt-BR. A phone set to pt-PT, or any non-Brazilian Portuguese region (pt-AO, pt-MZ…), now gets it instead of English; pt-BR is unchanged and bare `pt` still reads English. Synopses, names and biographies ask TheTVDB for `por` (Portugal) first and `pt` (Brazil) before English; dates and numbers use pt-PT.
+- **VoiceOver users were locked out by the What's New sheet** (Sophie, Numérique Autrement, 26 Nov, on 2.4.4). The backdrop and the card were Pressables nested inside each other, and an accessible Pressable is one leaf to VoiceOver: ✕, the rows and "Got it" could not be reached, so a blind user could not get past the sheet into the app. The backdrop is now a hidden sibling, the card a plain View marked modal, every control a labelled button, and the two-finger Z closes it. The other modals already used that pattern; this one did not.
+- **Back and close, checked screen by screen for VoiceOver** (same tester, "the button that goes back is not clearly announced"). Every drawn back/✕ was already a labelled button and every native back reads "Back"; two real gaps were left. Review movies opened as a native sheet with no close at all, so a screen reader had no way out: it now has the same labelled Close as every other sheet. The Tonight row's ✕ sat inside the row's own button, where VoiceOver cannot reach it: the row now names itself and offers Close as an action, like the profile banners.
+
+Three things Salman (Arabic, Letterboxd import from before 2.4.5) reported.
+
+- **Changing a film's watch date did nothing.** The film page sent Mark as… the
+  title it shows ("الشريط"), and every Mark as… write looks the film up by its stored
+  name. It now sends the stored name, and so does the local Comments archive. The
+  film writes (watched, date, rewatch, stars, where watched) now change exactly one
+  row: a name that is also another film's original title no longer moves both.
+- **Films an older import matched wrongly stayed wrong.** "The Sniper" (2009) had the
+  Hong Kong film, "Banana" (2009) the 2010 one: their poster, cast and names, so
+  searching "موز" found the real film as not in the library. Importing the SAME
+  Letterboxd file again now corrects them, when the new answer is certain (the
+  Letterboxd page names the film, or exactly one film has that title and year).
+  Watches, stars and notes stay; nothing is added twice; a film picked by hand in the
+  app or with Fix match is never changed. Fix match itself now forgets the old film's
+  TheTVDB id, names, runtime and release date, which it used to keep.
+- **Some cast members on a film page could not be tapped.** Only performers TheTVDB
+  listed for the film opened a page. Every named tile now opens one: a tap asks
+  TheTVDB for exactly that name, opens the person when there is one, and says politely
+  when there is not (all nine languages). Answers are kept for the session.
+
+## 2.4.5 — submitted 25 Nov 2026 (iOS 127), branch `2.4.5`
+
+- **Arabic films that share a title with a better-known film got the wrong film.**
+  Reported by a podcaster from Oman, 24 Nov, after a Letterboxd import. Three causes:
+  - "The Sniper" (2009): TMDB has a Hong Kong film and the Arabic one, both 2009, and
+    the import always took the one with more votes. Now, when two films share the title
+    and the year, the import reads the film's Letterboxd page (it names the TMDB id) and
+    takes that one. With no Letterboxd link (or no answer), the most-voted film is
+    taken only when it clearly dominates (20+ votes and ten times the next one);
+    otherwise the film is imported unmatched for Fix match instead of guessed.
+  - "Banana" (2009): a 2010 "Banana" was accepted as "a year either side" before the
+    search for 2009 itself was ever made. An exact year now always beats a year off.
+  - Search: "الشريط" showed the Kuwaiti "Negative" (2017) but opened the American one,
+    because the library's "Negative" (2017) was found by name and year although its
+    TMDB id was different. A different TMDB id is now a different film. Search also
+    keeps two same-titled films apart when their ids differ.
+- **"You've watched 2 of 4" on an actor's page.** A small card with a thin bar counts the
+  films you've watched and the shows you've started among their credits. Hidden when it
+  would say 0.
+- **Google Play warning fixed.** The app no longer claims to need a portrait screen
+  (`android.hardware.screen.portrait` is now optional), so no devices are filtered out.
+- **Your Plex / Jellyfin library on show pages.** A show you hold on a connected server
+  says "In your library · 8 of 10 episodes · Plex" under Where to watch; tap to open it there.
+- **A small server icon in search** next to films and shows your server holds. Matched by
+  TMDB / TheTVDB id, never by title; nothing happens if you never connected a server.
+- **A film's cast now opens the actor's page.** Tapping someone in a film's Cast did nothing;
+  only show pages linked to people. Tiles are matched to TheTVDB's performer by name and
+  open the same page (with "You've watched X of Y"); someone TheTVDB doesn't list stays a
+  plain tile. Asked by the same podcaster (Letterboxd's actor pages).
+- **Every credit on an actor's page opens.** Films were listed but could not be tapped
+  (only shows could); a film now opens its page by its TheTVDB id, as search does.
+- **Refresh show info** in a show's ⋯ menu: re-downloads just that show's episodes and art,
+  instead of Settings → Refresh all metadata. Keeps what you have if the fetch fails.
+
+## 2.4.4 — the next update (planned 22 Nov 2026; code done 23 Nov, branch `2.4.4`)
+
+- **ChatGPT hidden in China, then China back on the App Store.** On 21 Nov Apple rejected
+  2.4.3 (125) under Guideline 5. The store description names ChatGPT, which China bans.
+  China mainland was removed from Availability and the same build was resubmitted.
+  To return:
+  - The app reads the storefront country (StoreKit `Storefront.countryCode`, or
+    RevenueCat's). When it is `CHN`, it hides the "Claude & ChatGPT" setting and every
+    ChatGPT string.
+  - Store metadata is per language, not per country. The China storefront falls back
+    to English, which names ChatGPT, so it also needs a zh-Hans listing without
+    ChatGPT.
+  - The Review Notes say the feature is off in China.
+  - Then tick China mainland again.
+- **DONE (23 Nov, code): the Settings row is hidden on the China storefront.** RevenueCat's
+  `getStorefront()` is stored in meta `storefront` at launch; `assistantsBlocked()` (pure.ts)
+  hides "Claude & ChatGPT" for `CHN`/`CN`. Unknown storefront → shown. STILL TO DO in App
+  Store Connect: zh-Hans listing without ChatGPT, Review Notes, re-tick China mainland.
+- **DONE (23 Nov): `airedSinceFetch()` (pure.ts) in `showMetaIsStale`** — stale when an
+  episode aired after `fetchedAt`, or the newest season is a lone untitled placeholder
+  more than 2 days old. The Shows tab's stale pass picks it up. Tests: `release-244.test.ts`.
+- **New episodes that drop all at once show up sooner.** Reported on Discord on 21 Nov:
+  Campus Diaries S2 showed 1 of 10 episodes.
+  - TheTVDB and TMDB both had all 10, aired 18 Nov. The phone had cached the show while
+    S2 was a single nameless placeholder.
+  - Running shows only refetch after 7 days (`STALE_RUNNING_MS`).
+  - Fix: a show is also stale when an episode's air date has passed since `fetchedAt`,
+    or when the newest season looks like a placeholder (one untitled episode).
+  - Maybe: a per-show refresh. Today the only manual path is Settings → Advanced →
+    Refresh all metadata, which refetches everything.
+
+- **DONE (23 Nov, code): "In your library · Plex ›" on film and episode pages.** Asked by
+  @josephprather58 (Plus, 23 Nov, support chat). `my-library.ts` reads every film (TMDB
+  id), show (TheTVDB id) and episode from the connected Plex servers and Jellyfin, once a
+  day after the launch sync (forced by the Sync button), into `library_items` (no _dirty
+  trigger: a cache, not user data). A source is only replaced when its read finished.
+  Disconnect clears it. Tap opens app.plex.tv or the Jellyfin web client. NOT YET: search
+  badge, show-page count. Device test with a real Plex + Jellyfin pending — unverified:
+  `includeGuids=1` on `/library/all`.
+- **DONE (24 Nov): the Plus screen names Claude & ChatGPT** ("Ask Claude or ChatGPT about what
+  you watched", nine languages, `plus.benefit.assistants`). The Settings row shipped in 2.3.0 but
+  the paywall never listed it. Hidden on the China storefront with the row (`assistantsBlocked`).
+- **Device-tested 24 Nov on Mahmood's iPhone (dev build + Metro):** list from somebody's Lists opens
+  on top ✅; Campus Diaries S2 shows 10/10 ✅; Claude & ChatGPT row still shown outside China ✅.
+- **DONE (23 Nov): a list opened from somebody's Lists now opens on top.** `user-lists`
+  was a modal and `list/[id]` a card (since 2.0.1), so on iOS the list opened UNDER the
+  Lists sheet. `user-lists` is now a card like its siblings. Device test pending.
+
+## 2.4.3 — shared lists gain tracking ("Watching together" folded in), branch `shared-tracking` (16 Nov 2026)
+
+2.4.3 never shipped, so this rides in it (no version bump). Spec:
+`docs/superpowers/specs/2026-11-16-shared-lists-tracking-design.md`; plan beside it.
+Needs the backend `2.4.4` branch deployed with migration 0076 **before** this app ships
+(it also works against the old server: no `refs` → the 2.4.2 together-only path).
+
+- **One feature.** Every shared list holds films and shows. Films: ticks and "N of M".
+  Shows, for members who turn on **"Show which episode I'm on"** (off by default, asked
+  once per list, the answer kept on the server): each one's furthest episode, who's
+  ahead, and "Mark it for both of us" among the opted-in. Nothing is sent for a list
+  you have not opted in to; turning it off deletes your positions there.
+- **Add to shared list** from a show's or film's ⋯ (`/add-to-list?shared=1`): one or
+  more of your shared lists, or New shared list with the title in it. "Watch together"
+  is gone from the ⋯ and from Lists.
+- **In your shared lists**: a band on the show and film About tabs, in the franchise
+  card (`components/poster-band.tsx`, which the franchise band now uses too).
+- Show-page strip: one row per shared list where you and somebody else share your
+  episode, named after the list. Profile block "Watching with friends", same rule.
+- Lists is the only home: every shared list under Shared with friends; `/together`
+  redirects to Lists (`?join=1` → the join box); Profile ⋯ "Join a shared list".
+- The shared list screen: one layout; the one-time opt-in card and the switch; the
+  owner can rename (a former together arrives named after its show, " +N" for more).
+- One limit (server): your first shared list is free across both old kinds, up to 5
+  people (20 with Plus); no per-show limit.
+- What's New: a 2.4.3 row after Black Friday. Copy in all nine languages.
+
+## Later — studio and director pages (idea, 25 Nov 2026, not scheduled)
+
+- **A studio page, like the actor page.** Found by accident on 25 Nov: after
+  Wolfwalkers, the only way to learn that Song of the Sea is the same studio was to
+  ask. A film page shows its studio ("Cartoon Saloon"); tapping it opens every film
+  from that studio, with "You've watched 1 of 6" like the actor card. Same idea for
+  the director (Tomm Moore). Check what TheTVDB's movie record carries for
+  companies and directors before choosing a source (the person page already uses
+  TheTVDB people ids). Not before Mahmood says when.
+- **Director, writer and producer on a film's and a show's About** (asked by Salman,
+  25 Nov: "the actor idea works for the whole crew, I follow directors and
+  producers"). A line under Cast: "Director: Tomm Moore · Writer: … · Producer: …",
+  each name opening the same person page with "You've watched X of Y". Small: TheTVDB
+  already sends the crew with each film and show (every person carries a type), the
+  person page already works for anyone, so it is a filter, one row on two pages and
+  the role names in nine languages. To decide: what the person page shows next to a
+  credit for someone who both acts and directs (e.g. Clint Eastwood), "Director" or
+  the character. Planned for the next update; build only on Mahmood's "start".
+
 ## Later — close the backend, publish `opentv-core` (decided 6 Nov 2026, not started)
 
 Mahmood: the full server should not stay public ("anyone can take it and make his own
@@ -72,7 +250,9 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   gitleaks: no secrets (only the public Firebase and Nuvio publishable keys).
 - Size: 4–6 days.
 
-## Next update after 2.4.0 — queued, not started (build on Mahmood's go)
+## 2.4.1 — BUILT 12 Nov on branch `2.4.1` (both repos); server DEPLOYED 12 Nov (Worker 37232f8d, migration 0074; D1 bookmark before it: `000036a3-00000012-00005121-24f35ad4ae0e24b431aa2878da5ef3fe`)
+
+All items below are built and committed unless marked. Website (privacy line + `/@*` redirect) edited, NOT deployed. Rating prompt: once per 120 days (522ac3e9).
 
 - **A private profile hides its comments too** (Mahmood, 12 Nov). Today `is_private`
   hides only the profile (library, stats, lists: `maySeeDetail` in
@@ -87,6 +267,73 @@ repo `opentv-core` (AGPL) holds what self-hosting needs. Do it later, on his go.
   - the friends feed already respects follows, so it needs no change;
   - the toggle's subtitle in Settings must say comments are included (all locales);
   - privacy page (`docs/privacy.html`) wording.
+- **PULLED FROM 2.4.1 (13 Nov, Mahmood on TestFlight 119):** the rail looked out of place in the Feed (not TV Time) and TMDB `similar` gave poor picks (Avatar: Seven Havens → KO One, a Thai drama, a Chinese anime). Next time: a "FOR YOU" section in Discover in the app's section style, from TMDB `recommendations`, not `similar`. The pure module (`library-suggestions.ts`) and `suggestionSeedFacts` stay for that. Also 13 Nov: the Feed appears all at once (no progressive cards; puzzle card read on first render).
+- **Suggestions from your library, worked out on the phone** (Mahmood, 12 Nov; try it and
+  judge on a device before keeping it). A member asked whether "recommended for you"
+  uses tracking data; today nothing is personal. Never server-side (no collaborative
+  filtering: it would need everyone's history on the server).
+  - Seeds: 5–10 library shows (recently watched, rated 4–5, finished), rotated daily,
+    stable within a day. Candidates: each seed's TMDB `meta.similar` (already cached,
+    no new requests), ranked by how many seeds name them, minus anything in the library.
+    Show the top ~10. Shows only at first (`similar` exists only for shows).
+  - Where: one horizontal rail in Explore → Feed, under the Guess-the-show card, above
+    the trending cards. Works offline. Title "Because you watched X" when one seed
+    dominates, otherwise "Suggested from your library". Hidden when there are too few
+    seeds/candidates (never an empty rail).
+  - Computed once and cached, not on every render (the CommentsList lesson).
+  - Settings switch "Suggestions from my library", ON by default, subtitle "Picked on your
+    phone from the shows you've watched. Nothing is sent anywhere." All locales.
+  - No "Not interested" per title in v1; add only if asked.
+- **Discover's "match scores" wording is wrong.** `explore.discoverCaption` says "with
+  match scores", but the yellow % on each card is TMDB's public rating
+  (`discover-more.tsx`), the same for everyone. It reads as personal and may be why the
+  member asked. Reword to e.g. "Browse this week's trending shows and movies, with their
+  TMDB rating." in all locales. Maybe give the near-empty Discover tab some content too.
+- **BUG: a big blank band under the header on iOS before 26, still in 2.4.0** (u/AnonP_Alt,
+  iPhone X, 12 Nov, screenshots: Lists, Shows → all shows grid, "and on other screens").
+  2.4.0 only painted the bar (`NavHeader` headerStyle for iOS < 26); the gap is a second
+  thing. Lead: `Screen` (`ui.tsx`) pads `headerHeight` on every iOS because iOS 26 draws
+  glass OVER the content, but on 16–18 the bar is opaque and the page already starts below
+  it (the same reason Android got 0 on 31 Oct). So iOS < 26 likely gets the header height
+  twice; the Lists screenshot shows content clipped at the band's bottom edge, which fits.
+  Fix: treat iOS < 26 like Android there. VERIFY FIRST: no iOS < 26 simulator runtime is
+  installed (only 26.5, 27.0, 27.1); download iOS 18 in Xcode → Settings → Components.
+- **The floating FILTERS button disappears on dark posters** (u/AnonP_Alt, 12 Nov: "it must
+  be clear and separate from the background whatever the picture"). A dark pill over the
+  poster grid (`shows.tsx`, `all-shows.tsx`, `everything.tsx`). Give it an outline/shadow
+  that holds on any poster, in both themes.
+- **Empty Watch List: the margin around the grey card** (u/AnonP_Alt, 12 Nov, Movies → Watch
+  List: "the margin around the middle area is still the same"). The 9 Nov fix put the empty
+  state on the page background, but `EmptyState`'s 12 pt margin still frames a grey card
+  inside the page. Decide with Mahmood: drop the card (illustration on the page itself) or
+  run it edge to edge. Check Shows → Watch List empty too (he asked).
+
+- **BUILT (12 Nov): a Watching together holds several shows** (u/Possibility-Wooden on
+  r/iPhoneduoapp: "we have a number of shows we watch together"; Mahmood). One invite and
+  one "Mark it for both of us" for all of them, instead of one together per show.
+  - "Add a show" inside a together (shows from your library only). Each show is a row with
+    everybody's episode and the ahead/behind line; long-press to remove (never the last).
+  - Free: as many shows as people in it, up to 5 (the old "one free each", under one
+    invite). Past that the OWNER's Plus; a member is told whose. Nothing locks on a lapse.
+  - The owner leaving a list or together others are in hands it to the longest-standing
+    member instead of deleting it for everyone ("Leave", saying who keeps it).
+  - Server (backend `2.4.1`, NOT DEPLOYED): POST/DELETE items on a together, hand-over on
+    DELETE, migration 0074 `created_by` (the free cap counts the starter, so a hand-over
+    neither refunds them nor spends the heir's). Phone: `community-together.ts` keeps one
+    entry per show, catch-up and publishing per show. 9 locales.
+  - Old phones keep working: they file a several-show together under its first show.
+  - Tested: 29-case end-to-end run against a local Worker (all pass; one bug found and fixed:
+    a show already in it at the cap answered `plus_required`). NOT yet seen on a device.
+- **Ranked share pictures** (Mahmood, 12 Nov; seen in Movie Paradise's "Best Egyptian
+  Miniseries" image: a 5×5 poster grid, a number badge under each, the link at the foot).
+  - A **"Numbers" switch** on the "Share shows and films" picture: 1, 2, 3… on each poster,
+    in the order picked.
+  - **"Share as picture" on any list.** It takes the list's title and its own order as is
+    (the order the owner dragged IS the ranking); nothing to pick again.
+  - The foot of every share picture carries the OT logo and **theopentv.com/@username**
+    (only when "show my username" is on). That page ALREADY EXISTS: the Worker serves it
+    (`backend/src/routes/web.ts`, route `theopentv.com/@*`), private profiles show only
+    their name.
 
 ## 2.5.0 — the website (planned 6 Nov 2026, not started; build on Mahmood's go)
 
@@ -98,6 +345,15 @@ for web, one more Sync device, no watch tables on the server.
   Plan 2 (the screens) is written after the spikes report.
 - Execution: subagent per task + reviewer (recommended), branch `2.5.0-web` in both repos.
 - Open source like the app and the backend: the website is the same public code.
+- **Public profile page `theopentv.com/@username`** — ALREADY LIVE (found 12 Nov: the Worker
+  serves it from `routes/web.ts`; favourites, lists, Simple view, private = name only).
+  What is left of this item is checking it against the points below. (Mahmood, 12 Nov). Not part of the
+  Plus app: free and open to anyone, no account and no app needed, so a person who sees
+  a share picture on Reddit/Instagram can open the link. Read only, the same as opening
+  that profile in the app (shelves, favourites, lists, stats), drawn from what the member
+  already publishes, through the same profile template so the two cannot drift. A private
+  profile has no page. A "Get OpenTV" button. Ticking, adding and editing stay in the
+  Plus website (your own library, through Sync). Viewing is free, editing is Plus.
 
 ## 2.4.0 — the next update (planned 6 Nov 2026, not started; the website moves to after it)
 

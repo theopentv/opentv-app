@@ -178,7 +178,7 @@ export default function CommentsScreen() {
   // full-width container, so it must track the capped list's trailing edge,
   // not the raw screen's, or it drifts away from the content it edits on iPad.
   // On a phone (W <= CONTENT_MAX_WIDTH) this reduces to exactly 18, as today.
-  const { title } = useLocalSearchParams<{ title?: string }>();
+  const { title, label } = useLocalSearchParams<{ title?: string; label?: string }>();
   /*
    * Scoped to ONE title, and not a member. Both halves matter: the unscoped
    * archive cannot know which show a new comment is about, and a member has
@@ -585,7 +585,7 @@ export default function CommentsScreen() {
           somebody else's comments are `user-comments.tsx`, which has no replies
           to reveal and so needs no switch. */}
       <NavHeader
-        title={title ?? t('comments.title')}
+        title={label ?? title ?? t('comments.title')}
         // A native item so iOS can move it into the iPhone Duo's strip. Filled
         // while replies are included, so the state is visible at a glance
         // rather than needing a label to explain it.

@@ -115,8 +115,8 @@ export const WIDGETS: Record<string, WidgetSpec> = {
   /** The daily puzzle's month of squares (10 Oct). Any size: a month is five
    *  or six rows of seven whatever the box, so the cells simply scale. */
   puzzle: { spans: ['1x1', '2x1', '2x2'], span: '2x1', sized: true },
-  /** Watching together (22 Oct): up to three togethers, a row each. Placed by
-   *  itself once there is one (`withTogetherBlock`); hidden by the owner's
+  /** Watching with friends (22 Oct; shared lists since 2.4.3): up to three
+   *  shows, a row each. Placed by itself once there is one (`withTogetherBlock`); hidden by the owner's
    *  switch in Edit profile. Visitors get show titles and member counts only —
    *  the other members are other people, and their names never publish. */
   together: { spans: ['2x1', '2x2'], span: '2x1', sized: true, single: true },
@@ -735,8 +735,9 @@ export function withPuzzleBlock(items: readonly Placed[]): Placed[] {
 }
 
 /**
- * WATCHING TOGETHER PLACES ITSELF (22 Oct). Anybody in a together — started
- * (Plus) or joined (free) — gets the block without arranging anything: right
+ * WATCHING WITH FRIENDS PLACES ITSELF (22 Oct; shared lists since 2.4.3).
+ * Anybody with a show in a shared list where they and another member both
+ * share their episode gets the block without arranging anything: right
  * after Stats, or after the puzzle when that sits right after Stats; on a page
  * without Stats, just before Lists, or at the end of the blocks. A together
  * block already on the page is left where it is, and one the owner REMOVED

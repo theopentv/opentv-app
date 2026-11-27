@@ -31,6 +31,12 @@ import {
   sortWatchList,
   pollKeys,
   pickTmdbMovieResult,
+  pickTmdbSeriesResult,
+  splitEpisodeTitle,
+  findEpisodeByTitle,
+  pickTmdbMovieResultLoose,
+  sameTitleLoose,
+  searchableTitle,
   validWatchListSort,
   type WatchListEntry,
   secondaryAccent,
@@ -38,6 +44,7 @@ import {
   pickBiography,
   personLife,
   personCredits,
+  personWatchedProgress,
   airCountdown,
   wrappedToOffer,
   collagePosters,
@@ -127,7 +134,6 @@ import {
   sameTmdbGroups,
   mergeEnrichment,
   inviteCodeFrom,
-  splitShared,
   mergeSearchFallback,
   publicCutIndex,
   mergeTvdbRowIds,
@@ -4165,15 +4171,6 @@ describe('inviteCodeFrom', () => {
   });
 });
 
-describe('splitShared', () => {
-  it('puts togethers in their own group, keeping order, and a kindless row is a list', () => {
-    const rows = [{ id: 'a', kind: 'list' as const }, { id: 'b', kind: 'together' as const }, { id: 'c' }, { id: 'd', kind: 'together' as const }];
-    const { lists, togethers } = splitShared(rows);
-    expect(lists.map((r) => r.id)).toEqual(['a', 'c']);
-    expect(togethers.map((r) => r.id)).toEqual(['b', 'd']);
-  });
-});
-
 describe('groupInbox', () => {
   const ev = (kind: string, subject: string | null, at: string, actor: string | null) => ({
     kind,
@@ -4284,5 +4281,75 @@ describe('rankSearchByPopularity', () => {
     const tmdb = [row('Show A', '2015', 90), row('Show C', '2019', 50)];
     // The pre-2.4.0 interleave: a TheTVDB row still leads, not sunk below TMDB.
     expect(rankSearchByPopularity(tvdb, tmdb).map((r) => r.title)).toEqual(['مسلسل أ', 'Show A', 'مسلسل ب', 'Show C']);
+  });
+});
+
+describe('Letterboxd titles (2.4.1, Henrike 13 Nov)', () => {
+  const film = (title: string, release_date: string, vote_count = 10) => ({ id: 1, title, original_title: title, release_date, vote_count });
+  it('matches a film Letterboxd names without its subtitle, by the year', () => {
+    const results = [film('Glass Onion: A Knives Out Mystery', '2022-11-23', 9000), film('Glass Onion Story', '2022-01-01', 2)];
+    expect(pickTmdbMovieResult(results, 'Glass Onion', '2022')?.title).toBe('Glass Onion: A Knives Out Mystery');
+  });
+  it('never on the name alone, or another year', () => {
+    const results = [film('Glass Onion: A Knives Out Mystery', '2022-11-23')];
+    expect(pickTmdbMovieResult(results, 'Glass Onion', null)).toBeNull();
+    expect(pickTmdbMovieResult(results, 'Glass Onion', '2019')).toBeNull();
+  });
+  it('finds the series a Letterboxd row really is: exact name, exact start year', () => {
+    const shows = [
+      { name: 'Crash Course in Romance', original_name: '일타 스캔들', first_air_date: '2023-01-14' },
+      { name: 'Crash Course', first_air_date: '2023-02-01' },
+    ];
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2023')?.first_air_date).toBe('2023-01-14');
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in Romance', '2022')).toBeNull();
+    expect(pickTmdbSeriesResult(shows, 'Crash Course in', '2023')).toBeNull();
+  });
+});
+
+describe('a Letterboxd episode row (2.4.1)', () => {
+  it('splits the series from the episode at the first colon', () => {
+    expect(splitEpisodeTitle('Black Mirror: USS Callister')).toEqual({ show: 'Black Mirror', episode: 'USS Callister' });
+    expect(splitEpisodeTitle('Glass Onion')).toBeNull();
+  });
+  it('finds the regular-season episode by title before a special of the same name', () => {
+    const eps = [
+      { seasonNumber: 0, number: 1, name: 'Nosedive' },
+      { seasonNumber: 3, number: 1, name: 'Nosedive' },
+      { seasonNumber: 4, number: 1, name: 'USS Callister' },
+    ];
+    expect(findEpisodeByTitle(eps, 'nosedive')).toMatchObject({ seasonNumber: 3, number: 1 });
+    expect(findEpisodeByTitle(eps, 'USS Callister!')).toMatchObject({ seasonNumber: 4 });
+    expect(findEpisodeByTitle(eps, 'Hang the DJ')).toBeNull();
+    expect(findEpisodeByTitle([{ seasonNumber: 0, number: 2, name: 'A Journey to the Highlands' }], 'A Journey to the Highlands')).toMatchObject({ seasonNumber: 0 });
+  });
+
+  it('matches festival-year films loosely, straightens quotes, compares alternative titles forgivingly', () => {
+    const f = (title: string, release_date: string, vote_count = 10) => ({ id: 1, title, original_title: title, release_date, vote_count });
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2003-06-13')], 'Prozac Nation', '2001')?.title).toBe('Prozac Nation');
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2008-01-01')], 'Prozac Nation', '2001')).toBeNull();
+    expect(pickTmdbMovieResultLoose([f('Prozac Nation', '2003-06-13')], 'Prozac Nation', null)).toBeNull();
+    expect(searchableTitle('Amy’s Demon')).toBe("Amy's Demon");
+    expect(sameTitleLoose('Nausicaa of the Valley of the Wind', 'Nausicaä of the Valley of the Wind')).toBe(true);
+    expect(sameTitleLoose('Drunken Master III', 'Drunken Master II')).toBe(false);
+    expect(sameTitleLoose('Drunken Master  II', 'Drunken Master II')).toBe(true);
+    expect(pickTmdbMovieResultLoose([f('Drunken Master III', '1994-07-02')], 'Drunken Master II', '1994')).toBeNull();
+    expect(sameTitleLoose('Violet & Daisy', 'Violet and Daisy')).toBe(true);
+    expect(sameTitleLoose('Life', 'Wild')).toBe(false);
+  });
+});
+
+describe('personWatchedProgress', () => {
+  const c = (kind: 'movie' | 'series', id: number) => ({ kind, id, name: 'x', role: null, image: null, year: null });
+  const credits = [c('movie', 1), c('movie', 2), c('series', 1), c('series', 3)];
+  it('matches by id and kind, not by number alone', () => {
+    // movie id 1 watched, but series id 1 is a different thing
+    expect(personWatchedProgress(credits, new Set([1]), new Set([3]))).toEqual({ watched: 2, total: 4, percent: 50 });
+  });
+  it('is null when nothing is watched or there are no credits', () => {
+    expect(personWatchedProgress(credits, new Set(), new Set())).toBeNull();
+    expect(personWatchedProgress([], new Set([1]), new Set([1]))).toBeNull();
+  });
+  it('rounds the percentage', () => {
+    expect(personWatchedProgress(credits.slice(0, 3), new Set([1]), new Set())?.percent).toBe(33);
   });
 });

@@ -40,10 +40,12 @@ import { runtimeLabel } from '@/duration';
 import { tapSelection } from '@/haptics';
 import type { CastMeta } from '@/metadata';
 import { movieMeta, type MovieMeta, type MovieProvider } from '@/movie-metadata';
+import { PosterBand, SharedListsBand } from '@/components/poster-band';
+import { InMyLibrary } from '@/components/in-my-library';
 import { franchiseRows, nextUp, progress, type Row } from '@/franchise';
 import { cachedFranchise, fetchFranchise, type Franchise } from '@/franchise-fetch';
 import { useMovieTvdbRevision } from '@/movie-tvdb-match';
-import { characterFace, characterPercents, emotionNames, emotionPercents, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type WatchKind } from '@/pure';
+import { castNameKey, castPersonIdsByName, characterFace, characterPercents, emotionNames, emotionPercents, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type WatchKind } from '@/pure';
 import { useJoined } from '@/community-session';
 import {
   clearCharacterVote,
@@ -324,6 +326,8 @@ export default function MovieScreen() {
   // keeps reading `mm.cast` and `c.photo`: that row is about the PERFORMERS and
   // prints their names.
   const pollCast = useMemo(() => mergeCastForPoll<CastMeta>(tvdbCast, mm?.cast), [tvdbCast, mm?.cast]);
+  // Which cast tiles can open the actor's page: TheTVDB's ids, by name (2.4.5).
+  const castPersonIds = useMemo(() => castPersonIdsByName(tvdbCast), [tvdbCast]);
   // A CHOSEN BACKDROP WINS, because the metadata behind it is refreshed on a
   // schedule and the choice is not.
   //
@@ -639,6 +643,16 @@ export default function MovieScreen() {
         text: t('media.actions.addToList'),
         onPress: () => router.push(`/add-to-list?type=movie&name=${encodeURIComponent(ensureInDb())}`),
       },
+      // ADD TO SHARED LIST (2.4.3): the same picker, its shared lists only. Joined members only.
+      ...(joined
+        ? [
+            {
+              icon: 'people-outline' as const,
+              text: t('shared.addToSharedMenu'),
+              onPress: () => router.push(`/add-to-list?type=movie&name=${encodeURIComponent(ensureInDb())}&shared=1`),
+            },
+          ]
+        : []),
       {
         icon: 'share-outline',
         text: t('media.actions.share'),
@@ -755,7 +769,10 @@ export default function MovieScreen() {
       return;
     }
     // same as episodes: the check on a watched movie opens Mark as…
-    router.push(`/mark-as?movie=${encodeURIComponent(title)}`);
+    // THE ROW KEY, NOT THE TITLE (2.4.6): every Mark as… write matches
+    // `name`/`originalName`, and `title` is the display name — "الشريط" for a
+    // row stored under its imported title — so a changed date matched nothing.
+    router.push(`/mark-as?movie=${encodeURIComponent(currentDbName())}`);
   };
 
   // votes require the movie to be watched first, like the real app
@@ -923,7 +940,9 @@ export default function MovieScreen() {
       );
       return;
     }
-    router.push(`/comments?title=${encodeURIComponent(title)}`);
+    // Filtered and written by the row key (the archive's entity), labelled
+    // with the title the reader can read.
+    router.push(`/comments?title=${encodeURIComponent(currentDbName())}&label=${encodeURIComponent(title)}`);
   };
   const openComments = () => {
     if (watched) {
@@ -941,6 +960,23 @@ export default function MovieScreen() {
       },
       { text: t('common.cancel'), style: 'cancel' },
     ]);
+  };
+
+  // Which cast tile is asking TheTVDB for its performer — see the Cast row.
+  const [lookingUp, setLookingUp] = useState<number | null>(null);
+  const openPersonByName = async (personName: string, i: number) => {
+    setLookingUp(i);
+    let id: number | null = null;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { tvdbPersonByName } = require('@/tvdb') as typeof import('@/tvdb');
+      id = await tvdbPersonByName(personName);
+    } catch {
+      // offline or no key: the same answer as "not found", which is honest enough
+    }
+    setLookingUp(null);
+    if (id) router.push(`/person/${id}?name=${encodeURIComponent(personName)}`);
+    else Alert.alert(personName, t('movie.personNotFound'));
   };
 
   const rating5 = mm?.rating ? mm.rating / 2 : null;
@@ -1092,56 +1128,41 @@ export default function MovieScreen() {
               <>
                 {franRows.length >= 2 && (
                   <>
-                    <View style={styles.rowBetween}>
-                      <Text style={styles.h2}>{fran?.name || t('franchise.title')}</Text>
-                      <Text style={styles.caption2}>
-                        {t('franchise.progress', progress(franRows))}
-                      </Text>
-                    </View>
-                    <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false}
-                      contentContainerStyle={{ gap: 10, paddingHorizontal: space.lg, paddingTop: 10, paddingBottom: 4 }}>
-                      {franRows.map((r) => (
-                        <Pressable
-                          key={r.tmdbId}
-                          style={{ width: 92 }}
-                          accessibilityRole="button"
-                          accessibilityLabel={[r.title, r.unreleased ? t('franchise.soon') : r.release.slice(0, 4), r.watched ? t('a11y.watched') : null]
-                            .filter(Boolean)
-                            .join(', ')}
-                          onPress={() => {
+                    <PosterBand
+                      title={fran?.name || t('franchise.title')}
+                      caption={t('franchise.progress', progress(franRows))}
+                      cards={franRows.map((r) => {
+                        const year = r.unreleased ? t('franchise.soon') : r.release.slice(0, 4);
+                        return {
+                          key: String(r.tmdbId),
+                          title: r.title,
+                          poster: r.poster ?? null,
+                          sub: year,
+                          tick: r.watched,
+                          a11y: [r.title, year, r.watched ? t('a11y.watched') : null].filter(Boolean).join(', '),
+                          onPress: () => {
                             tapSelection();
                             /* A film the library never held opens as a preview by
                                its TMDB id, the way a search result does. The id
                                also keeps a held film from resolving by name alone. */
                             router.push(movieRoute(r.libraryName ?? r.title, { tmdbId: r.tmdbId, poster: r.poster, year: r.release }) as never);
-                          }}>
-                          <View>
-                            {r.poster ? (
-                              <Image source={{ uri: r.poster }} style={styles.franPoster} contentFit="cover" />
-                            ) : (
-                              <View style={[styles.franPoster, { borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.14)' }]} />
-                            )}
-                            {r.watched && (
-                              <View style={styles.franTick}>
-                                <Ionicons name="checkmark" size={13} color="#0B0B0D" />
-                              </View>
-                            )}
-                          </View>
-                          <Text style={styles.franName} numberOfLines={2}>{r.title}</Text>
-                          <Text style={styles.franYear}>
-                            {r.unreleased ? t('franchise.soon') : r.release.slice(0, 4)}
+                          },
+                        };
+                      })}
+                      footer={
+                        nextUp(franRows) && (
+                          <Text style={[styles.caption2, { paddingHorizontal: space.lg, paddingTop: 6 }]}>
+                            {t('franchise.nextUp', { name: nextUp(franRows)!.title })}
                           </Text>
-                        </Pressable>
-                      ))}
-                    </ScrollView>
-                    {nextUp(franRows) && (
-                      <Text style={[styles.caption2, { paddingHorizontal: space.lg, paddingTop: 6 }]}>
-                        {t('franchise.nextUp', { name: nextUp(franRows)!.title })}
-                      </Text>
-                    )}
+                        )
+                      }
+                    />
                     <View style={styles.divider} />
                   </>
                 )}
+
+                {/* IN YOUR SHARED LISTS (2.4.3): after the franchise, before where to watch. */}
+                <SharedListsBand title={{ kind: 'film', name: dbMovie?.name ?? name ?? '' }} divider={<View style={styles.divider} />} />
 
                 <View style={styles.rowBetween}>
                   <Text style={styles.h2} accessibilityRole="header">{t('media.whereToWatch')}</Text>
@@ -1159,6 +1180,7 @@ export default function MovieScreen() {
                 ) : (
                   <Text style={[styles.body, { paddingHorizontal: space.lg, marginTop: 2 }]}>{t('media.providersUnavailable')}</Text>
                 )}
+                <InMyLibrary film={tmdbId} style={[styles.body, { paddingHorizontal: space.lg, marginTop: 2 }]} kindStyle={styles.providerKind} />
 
                 {/* Private, on this phone only — see components/note-row.tsx.
                     Keyed by the library name when there is a row, else the
@@ -1251,9 +1273,25 @@ export default function MovieScreen() {
                     <View style={styles.divider} />
                     <Text style={[styles.h2, { paddingHorizontal: space.lg, marginBottom: 12 }]} accessibilityRole="header">{t('media.castTitle')}</Text>
                     <ScrollView keyboardShouldPersistTaps="handled" horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, paddingHorizontal: space.lg }}>
-                      {mm.cast.map((c, i) => (
+                      {mm.cast.map((c, i) => {
+                        // TheTVDB's id when the film's own cast named the performer;
+                        // otherwise a tap asks TheTVDB by name (2.4.6) — Arabic films
+                        // often have no TheTVDB cast to map from. A tile with no name
+                        // has nothing to ask about and stays plain.
+                        const pid = ('personId' in c ? (c.personId as number | null | undefined) : null) ?? castPersonIds.get(castNameKey(c.name));
+                        const canOpen = !!pid || !!c.name;
+                        return (
                         // one stop per actor, "Margot Robbie, Barbie", as on the show screen
-                        <View key={`${c.name}-${i}`} style={{ width: 96 }} accessible accessibilityLabel={[c.name, c.character].filter(Boolean).join(', ')}>
+                        <Pressable
+                          key={`${c.name}-${i}`}
+                          style={{ width: 96, opacity: lookingUp === i ? 0.5 : 1 }}
+                          disabled={!canOpen || lookingUp != null}
+                          accessibilityRole={canOpen ? 'button' : undefined}
+                          accessibilityLabel={[c.name, c.character].filter(Boolean).join(', ')}
+                          onPress={() => {
+                            if (pid) router.push(`/person/${pid}?name=${encodeURIComponent(c.name ?? '')}`);
+                            else if (c.name) void openPersonByName(c.name, i);
+                          }}>
                           <View style={styles.charCard}>
                             {c.photo ? (
                               <Image source={{ uri: c.photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
@@ -1267,8 +1305,9 @@ export default function MovieScreen() {
                           <Text style={styles.charName} numberOfLines={1}>
                             {(c.character ?? '').toUpperCase()}
                           </Text>
-                        </View>
-                      ))}
+                        </Pressable>
+                        );
+                      })}
                     </ScrollView>
                   </>
                 )}
@@ -1475,20 +1514,6 @@ export default function MovieScreen() {
 
 const styles = StyleSheet.create({
   addedNote: { color: colors.faint, fontSize: 12.5, paddingHorizontal: space.lg, marginTop: -6, marginBottom: 6 },
-  franPoster: { width: 92, height: 138, borderRadius: 8, backgroundColor: colors.panel },
-  franTick: {
-    position: 'absolute',
-    right: 5,
-    top: 5,
-    width: 21,
-    height: 21,
-    borderRadius: 11,
-    backgroundColor: colors.green,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  franName: { color: colors.text, fontSize: 11.5, fontWeight: '700', marginTop: 5 },
-  franYear: { color: colors.faint, fontSize: 10.5, marginTop: 1 },
   fixMatch: {
     flexDirection: 'row',
     alignItems: 'center',

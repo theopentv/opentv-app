@@ -257,6 +257,64 @@ db.execSync(`
 `);
 
 /**
+ * IN MY LIBRARY (2.4.4): what the user's own Plex / Jellyfin holds, keyed
+ * `m:<tmdbId>` for films and `s:<tvdbId>` for shows, `eps` mapping
+ * `season-episode` to the server's item id. A cache rebuilt from the server,
+ * never user data — so no _dirty trigger, and a lost row costs one refresh.
+ */
+db.execSync(`
+  CREATE TABLE IF NOT EXISTS library_items (
+    key    TEXT NOT NULL,
+    source TEXT NOT NULL,
+    item   TEXT NOT NULL,
+    eps    TEXT,
+    PRIMARY KEY (key, source)
+  );
+`);
+
+export type LibraryRow = { key: string; source: string; item: string; eps: Record<string, string> | null };
+
+/** Swap one source's whole index in one transaction. */
+export function replaceLibrary(source: string, rows: readonly LibraryRow[]): void {
+  db.withTransactionSync(() => {
+    db.runSync('DELETE FROM library_items WHERE source = ?', [source]);
+    for (const r of rows) {
+      db.runSync('INSERT OR REPLACE INTO library_items (key, source, item, eps) VALUES (?, ?, ?, ?)', [
+        r.key,
+        r.source,
+        r.item,
+        r.eps ? JSON.stringify(r.eps) : null,
+      ]);
+    }
+  });
+}
+
+/** Every source holding this key (a film can be on Plex AND Jellyfin). */
+export function libraryRows(key: string): LibraryRow[] {
+  return db
+    .getAllSync<{ key: string; source: string; item: string; eps: string | null }>(
+      'SELECT key, source, item, eps FROM library_items WHERE key = ?',
+      [key],
+    )
+    .map((r) => ({ ...r, eps: r.eps ? (JSON.parse(r.eps) as Record<string, string>) : null }));
+}
+
+/** Which of these keys any server holds — one query for a whole results list. */
+export function libraryKeys(keys: readonly string[]): Set<string> {
+  if (!keys.length) return new Set();
+  return new Set(
+    db
+      .getAllSync<{ key: string }>(`SELECT DISTINCT key FROM library_items WHERE key IN (${keys.map(() => '?').join(',')})`, [...keys])
+      .map((r) => r.key),
+  );
+}
+
+/** Drop a disconnected source's rows (`plex:` prefix covers every server). */
+export function clearLibrary(sourcePrefix: string): void {
+  db.runSync('DELETE FROM library_items WHERE source LIKE ?', [`${sourcePrefix}%`]);
+}
+
+/**
  * THE ECHO GUARD, and the reason it is a module variable rather than a column.
  *
  * Applying another device's op calls the very functions that queue ops. Left
@@ -2815,6 +2873,28 @@ export function getRecentShows(): { tvdbId: number; name: string; posterUrl: str
   );
 }
 
+/**
+ * What "Suggested from your library" seeds from (2.4.1): every show with a
+ * watch, with the three facts `pickSeeds` ranks on. Plus the TMDB ids the
+ * library already holds, so nothing in it is suggested back.
+ */
+export function suggestionSeedFacts(): {
+  facts: { tvdbId: number; name: string; last: string; favorited: boolean; finished: boolean }[];
+  libraryTmdb: Set<number>;
+} {
+  const rows = db.getAllSync<{ tvdbId: number; name: string; last: string; favorited: number; finished: number }>(
+    `SELECT s.tvdbId, s.name, MAX(w.watchedAt) AS last, s.favorited, s.finished
+       FROM shows s JOIN watches w ON w.showId = s.tvdbId
+      WHERE s.archived = 0
+      GROUP BY s.tvdbId`,
+  );
+  const tmdb = db.getAllSync<{ tmdbId: number }>('SELECT tmdbId FROM shows WHERE tmdbId IS NOT NULL');
+  return {
+    facts: rows.map((r) => ({ ...r, favorited: r.favorited === 1, finished: r.finished === 1 })),
+    libraryTmdb: new Set(tmdb.map((r) => r.tmdbId)),
+  };
+}
+
 export function getRecentMovies(): { name: string; poster: string | null; title: string; watchedOn: string }[] {
   return db
     .getAllSync<{ name: string; poster: string | null; altTitles: string | null; watchedOn: string }>(
@@ -3108,12 +3188,27 @@ export function getMovieForRoute(
   return resolveMovieRow({ tmdbId, tvdbId, name, year }, getMovies());
 }
 
+/**
+ * THE ONE ROW A NAME MEANS (2.4.6). `name` is the primary key, but every film
+ * write also accepted `originalName`, so "Negative" could update the row keyed
+ * "Negative" AND a second film whose original title is "Negative". An exact
+ * key wins; an original title is only the fallback. Unknown → the name itself,
+ * which then matches nothing, as before.
+ */
+function movieKey(name: string): string {
+  return (
+    db.getFirstSync<{ name: string }>(
+      'SELECT name FROM movies WHERE name = ? OR originalName = ? ORDER BY name = ? DESC LIMIT 1',
+      [name, name, name],
+    )?.name ?? name
+  );
+}
+
 export function setMovieWatched(name: string, watched: boolean): void {
-  db.runSync('UPDATE movies SET watchedAt = ?, rewatchCount = CASE WHEN ? THEN rewatchCount ELSE NULL END WHERE name = ? OR originalName = ?', [
+  db.runSync('UPDATE movies SET watchedAt = ?, rewatchCount = CASE WHEN ? THEN rewatchCount ELSE NULL END WHERE name = ?', [
     watched ? new Date().toISOString() : null,
     watched ? 1 : 0,
-    name,
-    name,
+    movieKey(name),
   ]);
   queueOp({ t: 'movieWatch', name, on: watched });
 }
@@ -3159,7 +3254,7 @@ export function deleteMovie(name: string): void {
  * otherwise store a 7 as seven of its five stars.
  */
 export function setMovieStars(name: string, ten: number): void {
-  db.runSync('UPDATE movies SET stars = ? WHERE name = ? OR originalName = ?', [ten, name, name]);
+  db.runSync('UPDATE movies SET stars = ? WHERE name = ?', [ten, movieKey(name)]);
   queueOp({ t: 'movieStars', name, ten, stars: wholeStars(ten) });
 }
 
@@ -3172,22 +3267,22 @@ export function setMovieStars(name: string, ten: number): void {
  * second by all of them.
  */
 export function clearMovieStars(name: string): void {
-  db.runSync('UPDATE movies SET stars = NULL WHERE name = ? OR originalName = ?', [name, name]);
+  db.runSync('UPDATE movies SET stars = NULL WHERE name = ?', [movieKey(name)]);
   queueOp({ t: 'movieStars', name, ten: null, stars: null });
 }
 
 /** "+1 Rewatched" for a movie. */
 export function addMovieRewatch(name: string): void {
   db.runSync(
-    'UPDATE movies SET rewatchCount = COALESCE(rewatchCount, 0) + 1, lastRewatchAt = ? WHERE name = ? OR originalName = ?',
-    [new Date().toISOString(), name, name],
+    'UPDATE movies SET rewatchCount = COALESCE(rewatchCount, 0) + 1, lastRewatchAt = ? WHERE name = ?',
+    [new Date().toISOString(), movieKey(name)],
   );
   queueOp({ t: 'movieRewatch', name });
 }
 
 /** "Where did you watch?" — persisted per movie, like the real app. */
 export function setMovieWatchedOn(name: string, watchedOn: string | null): void {
-  db.runSync('UPDATE movies SET watchedOn = ? WHERE name = ? OR originalName = ?', [watchedOn, name, name]);
+  db.runSync('UPDATE movies SET watchedOn = ? WHERE name = ?', [watchedOn, movieKey(name)]);
 }
 
 /** "Where did you watch?" per episode — persisted, imported from TV Time. */
@@ -3342,31 +3437,60 @@ export function getCharacterVoteStats(): { total: number; shows: number; top: { 
   return { total: row?.total ?? 0, shows: row?.shows ?? 0, top };
 }
 
-/** Manually link a movie to a database entry — the Fix match flow. Works for
- * unmatched imports and for correcting a wrong automatic match. */
-export function setMovieMatch(name: string, tmdbId: number, poster: string | null, year: string | null): void {
-  // COALESCE, not a plain assignment: a TMDB entry with no artwork would
-  // otherwise erase the poster the movie already had — usually a good one
-  // TheTVDB supplied — leaving a blank tile as the reward for matching.
+/**
+ * POINT A FILM ROW AT A TMDB FILM, and when that is a DIFFERENT film, forget
+ * everything learned from the old one (2.4.6). Fix match used to change only
+ * the id: the other film's TheTVDB id (its cast, its detail), its names (the
+ * title on screen and what search finds it by), its runtime and release date
+ * all stayed, so a corrected "Banana" went on reading and searching as the
+ * 2010 one. The launch backfills refill each from the new id.
+ *
+ * The poster: kept when the row had no real id (often a good TheTVDB one);
+ * replaced when it belonged to the other film. Watches, ratings and notes are
+ * keyed by name and are never touched.
+ */
+export function relinkMovie(name: string, tmdbId: number, poster: string | null, year: string | null): void {
+  const key = movieKey(name);
+  const cur = db.getFirstSync<{ tmdbId: number | null }>('SELECT tmdbId FROM movies WHERE name = ?', [key]);
+  if (!cur) return;
+  const otherFilm = (cur.tmdbId ?? 0) > 0 && cur.tmdbId !== tmdbId;
   db.runSync(
-    'UPDATE movies SET tmdbId = ?, poster = COALESCE(?, poster), year = COALESCE(?, year) WHERE name = ? OR originalName = ?',
-    [tmdbId, poster, year, name, name],
+    `UPDATE movies SET tmdbId = ?, poster = ${otherFilm ? '?' : 'COALESCE(?, poster)'}, year = COALESCE(?, year) WHERE name = ?`,
+    [tmdbId, poster, year, key],
   );
-  db.runSync('DELETE FROM meta WHERE key = ?', [`tvdbMovieMiss:${name}`]);
+  if (otherFilm) {
+    db.runSync(
+      'UPDATE movies SET altTitles = NULL, tvdbId = NULL, tvdbTried = 0, matchGuessed = 0, runtime = NULL, releaseDate = NULL WHERE name = ?',
+      [key],
+    );
+  }
+  db.runSync('DELETE FROM meta WHERE key IN (?, ?)', [`tvdbMovieMiss:${key}`, `tvdbMovieMiss:${name}`]);
+}
+
+/** Manually link a movie to a database entry — the Fix match flow. Works for
+ * unmatched imports and for correcting a wrong automatic match. Remembered, so
+ * a later re-import never second-guesses the user's own pick. */
+export function setMovieMatch(name: string, tmdbId: number, poster: string | null, year: string | null): void {
+  relinkMovie(name, tmdbId, poster, year);
+  setMeta(`movieFixed:${movieKey(name)}`, '1');
 }
 
 /** A hand-picked TheTVDB match from Fix-match: force the poster (+ year), no
  *  tmdbId. Unlike setMoviePoster this overrides an existing (wrong) poster. */
-export function setMovieMatchTvdb(name: string, poster: string | null, year: string | null): void {
+export function setMovieMatchTvdb(name: string, poster: string | null, year: string | null, tvdbId?: number | null): void {
+  const key = movieKey(name);
   // tmdbId = 0 marks "matched via TheTVDB" (same sentinel shows use) — TheTVDB
   // has no TMDB id, but without SOMETHING non-null here the movie still counts
   // as unmatched everywhere (the import "fixed" check keys on tmdbId != null).
   // 0 is falsy, so the movie page's `if (!tmdbId)` fetch guards skip cleanly.
+  // The picked TheTVDB id replaces whatever the old match left (2.4.6), and
+  // the old film's names go with it.
   db.runSync(
-    'UPDATE movies SET tmdbId = 0, poster = COALESCE(?, poster), year = COALESCE(?, year) WHERE name = ? OR originalName = ?',
-    [poster, year, name, name],
+    `UPDATE movies SET tmdbId = 0, poster = COALESCE(?, poster), year = COALESCE(?, year)${tvdbId ? ', tvdbId = ?, altTitles = NULL' : ''} WHERE name = ?`,
+    tvdbId ? [poster, year, tvdbId, key] : [poster, year, key],
   );
-  db.runSync('DELETE FROM meta WHERE key = ?', [`tvdbMovieMiss:${name}`]);
+  db.runSync('DELETE FROM meta WHERE key IN (?, ?)', [`tvdbMovieMiss:${key}`, `tvdbMovieMiss:${name}`]);
+  setMeta(`movieFixed:${key}`, '1');
 }
 
 /** Watched/watchlist movies with no poster yet — the TheTVDB fallback fills these. */
@@ -3533,6 +3657,16 @@ export function markShowNameTried(tvdbId: number): void {
 
 export function getShowsMissingPoster(): { tvdbId: number }[] {
   return db.getAllSync<{ tvdbId: number }>("SELECT tvdbId FROM shows WHERE posterUrl IS NULL OR posterUrl = ''");
+}
+
+/** Ids of watched films (TheTVDB) and started shows, for the actor page's
+ *  "You've watched X of Y". */
+export function getWatchedLibraryIds(): { movies: Set<number>; shows: Set<number> } {
+  const ids = (sql: string) => new Set(db.getAllSync<{ id: number }>(sql).map((r) => r.id));
+  return {
+    movies: ids('SELECT tvdbId AS id FROM movies WHERE watchedAt IS NOT NULL AND tvdbId IS NOT NULL'),
+    shows: ids('SELECT tvdbId AS id FROM shows WHERE episodesSeen > 0'),
+  };
 }
 
 /** Every tracked show's tvdbId, most-likely-to-be-opened first (followed +
@@ -4228,16 +4362,11 @@ export function setEpisodeWatchDate(
 
 /** The same correction for a film. `movies.watchedAt` is a full ISO string. */
 export function setMovieWatchDate(name: string, day: string): void {
-  const row = db.getFirstSync<{ watchedAt: string | null }>(
-    'SELECT watchedAt FROM movies WHERE name = ? OR originalName = ?',
-    [name, name],
-  );
+  const key = movieKey(name);
+  const row = db.getFirstSync<{ watchedAt: string | null }>('SELECT watchedAt FROM movies WHERE name = ?', [key]);
   if (!row) return;
   const time = (row.watchedAt ?? '').slice(11, 19) || '12:00:00';
-  db.runSync(
-    'UPDATE movies SET watchedAt = ? WHERE name = ? OR originalName = ?',
-    [`${day}T${time}`, name, name],
-  );
+  db.runSync('UPDATE movies SET watchedAt = ? WHERE name = ?', [`${day}T${time}`, key]);
 }
 
 /* ────────────────────────────────────────────────────────────────────────────

@@ -81,6 +81,10 @@ export type ApiErrorCode =
   // person trying to join — `forbidden` would read to them as "you are not
   // welcome", which is the wrong sentence entirely.
   | 'list_full'
+  // A position for a shared list where the caller has not turned on "Show
+  // which episode I'm on" (2.4.3). The phone never sends one; if it does, it
+  // stops sending for that list rather than retrying.
+  | 'tracking_off'
   // Signed in, but the email behind the account is unconfirmed. Its own code
   // because it is the one failure with a SCREEN to send somebody to.
   | 'email_unverified'
@@ -128,6 +132,7 @@ const SERVER_CODES: readonly string[] = [
   // reached" to somebody the server had just answered. Found 29 Sep.
   'plus_required',
   'list_full',
+  'tracking_off',
   'email_unverified',
   'no_account',
   'use_provider',

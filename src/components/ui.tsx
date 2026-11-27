@@ -98,6 +98,16 @@ export function useIsDuo(): boolean {
   return Platform.OS === 'ios' && !Platform.isPad && Math.min(width, height) >= 460;
 }
 
+/**
+ * Whether the native header is drawn OVER the page. iOS 26+ only: there
+ * react-native-screens lays every screen out under the bar (glass), so the page
+ * clears it itself. Below 26 an opaque bar keeps the page below it
+ * (`edgesForExtendedLayout` without the top edge, RNSScreenStackHeaderConfig),
+ * like Android's — clearing it again was the blank band on iOS 16–18
+ * (u/AnonP_Alt, iPhone X, 12 Nov).
+ */
+const HEADER_OVER_PAGE = Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) >= 26;
+
 /** Black full-height screen with a safe top inset. */
 export function Screen({ children }: { children: ReactNode }) {
   // Under a native header (NavHeader) the content starts below the header;
@@ -121,10 +131,10 @@ export function Screen({ children }: { children: ReactNode }) {
       style={{
         flex: 1,
         backgroundColor: colors.bg,
-        // ANDROID'S HEADER IS OPAQUE: the page already starts below it, and
-        // padding for it again left a blank band on every page (reported by
-        // Henrike, 31 Oct). iOS draws glass over the content, so it must clear it.
-        paddingTop: headerHeight ? (Platform.OS === 'android' ? 0 : headerHeight) : topInset,
+        // AN OPAQUE HEADER ALREADY HAS THE PAGE BELOW IT: Android (Henrike,
+        // 31 Oct) and iOS before 26 (AnonP_Alt, 12 Nov) left a blank band when
+        // it was cleared twice. Only iOS 26's glass sits over the content.
+        paddingTop: headerHeight ? (HEADER_OVER_PAGE ? headerHeight : 0) : topInset,
         paddingLeft: sheet ? 0 : left,
         paddingRight: sheet ? 0 : right,
       }}>
@@ -293,7 +303,7 @@ export function NavHeader({
         // every NavHeader screen had a white band with a white, invisible back
         // arrow on it). iOS 26+ keeps its glass header and draws no background; iOS
         // 16-18 paints a solid bar, white unless told (2.4.0).
-        ...(Platform.OS === 'android' || (Platform.OS === 'ios' && parseInt(String(Platform.Version), 10) < 26) ? { headerStyle: { backgroundColor: colors.bg } } : {}),
+        ...(!HEADER_OVER_PAGE ? { headerStyle: { backgroundColor: colors.bg } } : {}),
         headerBackButtonDisplayMode: 'minimal',
         // Long-pressing back lists the screens behind by title, and the tab
         // container's is its route name, "(tabs)". One step back is all we need.
@@ -1035,11 +1045,12 @@ const s = StyleSheet.create({
   menuSub: { color: colors.faint, fontSize: 12.5, marginTop: 1 },
   menuValue: { color: colors.blue, fontSize: 14.5, fontWeight: '500' },
 
+  // ON THE PAGE ITSELF, no card (u/AnonP_Alt, 12 Nov): a grey card inset by a
+  // margin read as a box floating in the middle of an empty screen, and on a
+  // grey page its edges vanished altogether. The page's own colour, whatever
+  // it is, cannot clash with it.
   empty: {
     flex: 1,
-    margin: space.md,
-    borderRadius: radius.card,
-    backgroundColor: colors.panel,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 14,

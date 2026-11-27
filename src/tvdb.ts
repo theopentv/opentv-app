@@ -11,7 +11,7 @@
  */
 import { getMeta, setMeta } from '@/db';
 import { plotTvdbCodes } from '@/i18n';
-import { artworkUrl, firstPlot, pickMovieMatch, rankByQuery, tvdbHitName } from '@/pure';
+import { artworkUrl, firstPlot, pickMovieMatch, pickTvdbPerson, rankByQuery, tvdbHitName } from '@/pure';
 import { THETVDB_API_KEY } from '@/tvdb-key';
 import { isNetworkError, netGuard, netReachable, netUnreachable } from '@/net-circuit';
 
@@ -414,7 +414,7 @@ export type TvdbMovieDetail = {
    *  split as `CastMeta` in metadata.ts, and for the same two consumers. An old
    *  film is exactly where taking only the headshot showed most: the actor as
    *  they look now, decades after the part. */
-  cast: { name: string | null; character: string | null; photo: string | null; charPhoto: string | null }[];
+  cast: { name: string | null; character: string | null; photo: string | null; charPhoto: string | null; personId?: number | null }[];
   /** ms epoch of the fetch that produced this — drives cache staleness. */
   fetchedAt: number;
   /** TheTVDB code the plot was asked for — see `ShowMeta.plotLang`. */
@@ -448,7 +448,9 @@ export async function tvdbMovieDetail(id: number, force = false): Promise<TvdbMo
         // under an animated favourite and a present-day face under an old one.
         // Absent (not null) is the tell — a character with genuinely no art is
         // stored as null and must not refetch for ever.
-        const missingCharPhoto = (parsed.cast ?? []).some((c) => !('charPhoto' in c));
+        // `personId` the same way (2.4.5): without it a film's cast cannot open
+        // the actor's page, so a cast cached before it existed is fetched once.
+        const missingCharPhoto = (parsed.cast ?? []).some((c) => !('charPhoto' in c) || !('personId' in c));
         // A plot cached in another language than the one now wanted (Settings
         // → Plot language, or the app's own) — absent is English, so an
         // English reader's cache stays valid.
@@ -483,6 +485,7 @@ export async function tvdbMovieDetail(id: number, force = false): Promise<TvdbMo
         character: c.name ?? null,
         photo: artworkUrl(c.personImgURL),
         charPhoto: artworkUrl(c.image),
+        personId: c.peopleId ?? null,
       })),
       fetchedAt: Date.now(),
     };
@@ -591,6 +594,23 @@ export async function tvdbPerson(id: number): Promise<TvdbPerson | null> {
   }
 }
 
+/**
+ * A performer's TheTVDB id by name, for a cast tile the film's own TheTVDB cast
+ * did not name (2.4.6) — see `pickTvdbPerson`. Kept for the session, misses
+ * too, so tapping again costs nothing; a failed request is not kept.
+ */
+const personByName = new Map<string, Promise<number | null>>();
+export function tvdbPersonByName(name: string): Promise<number | null> {
+  const hit = personByName.get(name);
+  if (hit) return hit;
+  const ask = get<{ tvdb_id?: string; name?: string; aliases?: string[]; translations?: Record<string, string> }[]>(
+    `/search?query=${encodeURIComponent(name)}&type=people&limit=20`,
+  ).then((r) => pickTvdbPerson(r ?? [], name));
+  personByName.set(name, ask);
+  ask.catch(() => personByName.delete(name));
+  return ask;
+}
+
 /** One character record, by id — `/characters/{id}`. */
 export type TvdbCharacterRecord = {
   id: number;
@@ -660,6 +680,36 @@ export type TvdbSeriesExtended = TvdbSeries & {
  * characters (name + actor + both images), unlike TMDB which returns voice
  * actors for anime, so this replaces the TVmaze/AniList workarounds.
  */
+/**
+ * THE PAGE THEY DELETED AND MADE AGAIN (2.4.3, Loverank 15 Nov). TheTVDB
+ * sometimes deletes a series and re-creates it under a new id (Heartbeats:
+ * Pyaar aur Armaan, 457321 -> 482376), and TMDB goes on pointing at the old
+ * one, so the show never updates and Fix match lands on the dead id again.
+ * The IMDb id survives the move, and `/search/remoteid` finds the new page.
+ *
+ * The id itself while TheTVDB still has it, or when the question could not be
+ * asked (offline: never guess); the new id when it answers 404 and the IMDb id
+ * leads to a series; null when it is gone with nothing in its place. The IMDb
+ * id is only fetched after a 404, so a living show costs one request.
+ */
+export async function liveTvdbSeriesId(id: number, imdb: () => Promise<string | null | undefined>): Promise<number | null> {
+  try {
+    await get(`/series/${id}`);
+    return id;
+  } catch (e) {
+    if (!(e instanceof TvdbHttpError) || e.status !== 404) return id;
+  }
+  try {
+    const imdbId = await imdb();
+    if (!imdbId) return null;
+    const hits = await get<{ series?: { id?: number } }[]>(`/search/remoteid/${encodeURIComponent(imdbId)}`);
+    const next = (hits ?? []).find((h) => (h.series?.id ?? 0) > 0)?.series?.id;
+    return next && next !== id ? next : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function tvdbSeriesExtended(id: number, withTranslations = false): Promise<TvdbSeriesExtended | null> {
   try {
     return await get<TvdbSeriesExtended>(`/series/${id}/extended?short=false${withTranslations ? '&meta=translations' : ''}`);

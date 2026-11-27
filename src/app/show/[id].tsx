@@ -30,7 +30,8 @@ import { CheckCircle, closeItem, ContentColumn, moreMenuItem, TopTabs, pageDrag,
 import seed from '@/seed';
 import db, { getShowRatings, getInterest, setInterest as saveInterest, addShow, deleteShow, getMeta, showWatchCount, trackedShowIds, getSeasonEpisodes, getSeasons, getWatchedSet, markWatchedMany, setFollowing, setShowArchived, setShowFavorited, setShowFinished, type EpisodeWatch } from '@/db';
 import { confirmUnmark } from '@/unmark';
-import { tapSelection } from '@/haptics';
+import { tapLight, tapSelection } from '@/haptics';
+import { InMyLibrary } from '@/components/in-my-library';
 import { markWatchedWithPrompt } from '@/mark';
 import { showTvdbIdForTmdb } from '@/catalog';
 import { absoluteEpisode, episodeMeta, onShowMetaChange, seasonTotal, showMeta, tvdbIdForTmdb, type EpisodeMeta, type ShowMeta, type SimilarMeta, orderedEpisodes } from '@/metadata';
@@ -46,8 +47,7 @@ import { currentLook } from '@/season';
 import { isPlus, plusUiVisible, requirePlus } from '@/plus';
 import { currentLocale, fmtDecimal, genreText, statusText, t } from '@/i18n';
 import { useRemoteChange } from '@/device-sync';
-import { communityErrorText } from '@/community-error-text';
-import { startTogether, startsPlus } from '@/community-together';
+import { SharedListsBand } from '@/components/poster-band';
 import { TogetherStrip } from '@/components/together-strip';
 import { intlTag } from '@/locale-resolve';
 
@@ -233,6 +233,28 @@ export default function ShowScreen() {
   // The one "something changed, re-read" the episode rows are handed. Stable,
   // so a memoised row is not redrawn just because its parent was.
   const bump = useCallback(() => setTick((t) => t + 1), []);
+  // ⋯ → Refresh show info: this show only (Settings has the all-shows one)
+  const [refreshing, setRefreshing] = useState(false);
+  const refreshShow = () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    const before = showMeta(tvdbId)?.fetchedAt;
+    // fetchShowMeta never rejects; a failed pull hands back the cached copy
+    fetchShowMeta(tvdbId, tmdbId ? Number(tmdbId) : null, true)
+      .then((m) => {
+        // Said out loud: the menu closes at once, and a refresh that changes
+        // nothing visible otherwise looks like a tap that did nothing.
+        if (m && m.fetchedAt !== before) {
+          tapLight();
+          Alert.alert(t('show.actions.refreshed'));
+        } else Alert.alert(t('show.actions.refreshFailed'));
+      })
+      .catch(() => Alert.alert(t('show.actions.refreshFailed')))
+      .finally(() => {
+        setRefreshing(false);
+        setTick((t) => t + 1);
+      });
+  };
   /* An episode ticked on the other device must appear here without leaving
      and coming back — see `onRemoteChange`. Same `setTick` every in-screen
      action already uses, so nothing new has to be kept in step. */
@@ -786,30 +808,22 @@ export default function ShowScreen() {
         text: t('media.actions.addToList'),
         onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}`),
       },
-      // WATCHING TOGETHER (2.0.0): the first one free (2.4.0), Plus past
-      // it, free to join — offered to every member; the server counts.
+      // WATCH TOGETHER (back, 16 Nov) and ADD TO SHARED LIST (2.4.3). Both
+      // open the shared-lists picker; Watch together also turns my "Show
+      // which episode I'm on" on in the list picked — that is the consent.
+      // Adding never changes it. Adding is never Plus; only creating past
+      // the free one can be. Joined members only.
       ...(joined
         ? [
             {
+              icon: 'tv-outline' as const,
+              text: t('shared.watchMenu'),
+              onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}&together=1`),
+            },
+            {
               icon: 'people-outline' as const,
-              text: startsPlus() ? t('together.startPlus') : t('together.start'),
-              // ASK FIRST (22 Oct): start one, or join the friend's
-              // code — so two people never end up in two separate
-              // togethers for the same show. Already in one for this
-              // show (owned or joined): startTogether just opens it.
-              onPress: () => {
-                const go = () =>
-                  void startTogether({ tvdbId: show.tvdbId, title: show.name, poster: meta?.poster ?? null })
-                    .then((r) => {
-                      if (r) router.push(`/shared/${encodeURIComponent(r.id)}`);
-                    })
-                    .catch((e: unknown) => Alert.alert(t('together.title'), communityErrorText(e)));
-                Alert.alert(t('together.title'), t('together.askBody'), [
-                  { text: startsPlus() ? t('together.askStartPlus') : t('together.askStart'), onPress: go },
-                  { text: t('together.haveCode'), onPress: () => router.push('/together?join=1') },
-                  { text: t('common.cancel'), style: 'cancel' },
-                ]);
-              },
+              text: t('shared.addToSharedMenu'),
+              onPress: () => router.push(`/add-to-list?type=show&id=${show.tvdbId}&shared=1`),
             },
           ]
         : []),
@@ -834,6 +848,12 @@ export default function ShowScreen() {
       },
       // the banner only appears while unmatched; re-matching an
       // already-matched show belongs here, not in a standing bar
+      {
+        icon: 'refresh-outline',
+        text: refreshing ? t('show.actions.refreshing') : t('show.actions.refresh'),
+        disabled: refreshing,
+        onPress: refreshShow,
+      },
       {
         icon: 'link-outline',
         text: t('media.actions.changeMatch'),
@@ -1041,6 +1061,8 @@ export default function ShowScreen() {
           onMomentumScrollEnd={(e) => { pageDrag.onMomentumScrollEnd(); onContentScrollSettled(e); }}
           scrollEventThrottle={16}
           bounces>
+          {/* IN YOUR SHARED LISTS (2.4.3): first on the About tab, before where to watch. */}
+          <SharedListsBand title={{ kind: 'show', tvdbId: show.tvdbId }} divider={<View style={styles.divider} />} />
           <View style={styles.rowBetween}>
             <Text style={styles.h2} accessibilityRole="header">{t('media.whereToWatch')}</Text>
           </View>
@@ -1063,6 +1085,12 @@ export default function ShowScreen() {
             ))}
             {!meta?.providers?.length && <Text style={styles.caption2}>{t('show.providersUnavailable')}</Text>}
           </View>
+          <InMyLibrary
+            show={show.tvdbId}
+            seasons={meta?.seasons}
+            style={{ color: colors.text, fontSize: 15, marginTop: 10 }}
+            kindStyle={styles.caption2}
+          />
 
           {/* interests poll, like the real app (kept on-device) */}
           <View style={styles.divider} />

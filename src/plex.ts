@@ -27,7 +27,7 @@ const PLEX_TV = 'https://plex.tv/api/v2';
 /** Sent on every call. Plex uses these to name the device in a user's account
  *  settings, which is where somebody goes to revoke this — so they are honest
  *  rather than decorative. */
-function headers(clientId: string, token?: string): Record<string, string> {
+export function headers(clientId: string, token?: string): Record<string, string> {
   return {
     Accept: 'application/json',
     'Content-Type': 'application/json',
@@ -108,7 +108,7 @@ export async function pollForPin(clientId: string, pin: PlexPin): Promise<PinRes
   }
 }
 
-export type PlexServer = { name: string; uri: string; token: string };
+export type PlexServer = { name: string; uri: string; token: string; id?: string };
 
 /**
  * The user's servers, and a URI for each that actually answers.
@@ -124,6 +124,7 @@ export type PlexServer = { name: string; uri: string; token: string };
 export async function findServers(clientId: string, token: string): Promise<{ servers: PlexServer[]; seen: number }> {
   let list: {
     name?: string;
+    clientIdentifier?: string;
     provides?: string;
     accessToken?: string;
     connections?: { uri?: string; local?: boolean; relay?: boolean }[];
@@ -158,7 +159,7 @@ export async function findServers(clientId: string, token: string): Promise<{ se
     const serverToken = r.accessToken ?? token;
     for (const c of conns) {
       if (await reachable(c.uri, clientId, serverToken)) {
-        out.push({ name: r.name ?? 'Plex', uri: c.uri, token: serverToken });
+        out.push({ name: r.name ?? 'Plex', uri: c.uri, token: serverToken, id: r.clientIdentifier });
         break;
       }
     }

@@ -26,13 +26,14 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { getWatchedLibraryIds } from '@/db';
 import { NavHeader, Screen } from '@/components/ui';
 import { currentLocale, t } from '@/i18n';
-import { artworkUrl, personCredits, personLife, pickBiography, type PersonCredit } from '@/pure';
+import { artworkUrl, movieRoute, personCredits, personLife, personWatchedProgress, pickBiography, type PersonCredit } from '@/pure';
 import { colors, radius, space } from '@/theme';
 import { tvdbPerson, type TvdbPerson } from '@/tvdb';
 
@@ -64,6 +65,10 @@ export default function PersonScreen() {
   const bio = pickBiography(person?.biographies ?? [], currentLocale());
   const life = personLife(person ?? {});
   const credits = personCredits(person?.characters ?? []);
+  // Read on focus into state, never during render (React Compiler memoises it).
+  const [owned, setOwned] = useState(getWatchedLibraryIds);
+  useFocusEffect(useCallback(() => setOwned(getWatchedLibraryIds()), []));
+  const progress = personWatchedProgress(credits, owned.movies, owned.shows);
 
   return (
     <Screen>
@@ -106,6 +111,17 @@ export default function PersonScreen() {
                 </View>
               ) : null}
 
+              {progress ? (
+                <View style={styles.progress}>
+                  <Text style={styles.progressText}>
+                    {t('person.watchedOf', { watched: progress.watched, total: progress.total })} · {progress.percent}%
+                  </Text>
+                  <View style={styles.track}>
+                    <View style={[styles.fill, { width: `${progress.percent}%` }]} />
+                  </View>
+                </View>
+              ) : null}
+
               {credits.length > 0 ? (
                 <View style={[styles.section, { marginBottom: 10 }]}>
                   <Text style={styles.h2}>{t('person.knownFor', { count: credits.length })}</Text>
@@ -125,15 +141,23 @@ export default function PersonScreen() {
   );
 }
 
-/** One credit. Series open in the app; films have no TheTVDB-keyed screen to
- *  open, so they are listed and not pressable rather than pressable and dead. */
+/** One credit, and every one opens (2.4.5). Films used to be listed and not
+ *  pressable, on the belief that no film screen took a TheTVDB id; the film
+ *  page does (`tvdbId`, the same way a TheTVDB search result opens it), and a
+ *  list you cannot tap was the first thing a tester asked about. */
 function CreditRow({ credit }: { credit: PersonCredit }) {
-  const openable = credit.kind === 'series';
+  const openable = credit.id > 0;
   return (
     <Pressable accessibilityRole="button"
       style={styles.row}
       disabled={!openable}
-      onPress={() => router.push(`/show/${credit.id}`)}>
+      onPress={() =>
+        router.push(
+          (credit.kind === 'series'
+            ? `/show/${credit.id}`
+            : movieRoute(credit.name, { tvdbId: credit.id, poster: artworkUrl(credit.image), year: credit.year })) as never,
+        )
+      }>
       <View style={styles.thumb}>
         {credit.image ? (
           <Image source={{ uri: artworkUrl(credit.image) ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
@@ -152,7 +176,7 @@ function CreditRow({ credit }: { credit: PersonCredit }) {
         ) : null}
       </View>
       {credit.year ? <Text style={styles.rowYear}>{credit.year}</Text> : null}
-      {/* films are not openable, but keep the chevron's 16pt so the years align */}
+      {/* a credit without an id keeps the chevron's 16pt so the years align */}
       {openable ? <Ionicons name="chevron-forward" size={16} color={colors.faint} /> : <View style={{ width: 16 }} />}
     </Pressable>
   );
@@ -177,6 +201,18 @@ const styles = StyleSheet.create({
   section: { paddingHorizontal: space.lg, marginTop: 24, gap: 10 },
   h2: { color: colors.text, fontSize: 16, fontWeight: '800' },
   body: { color: colors.dim, fontSize: 14.5, lineHeight: 21 },
+  progress: {
+    marginHorizontal: space.lg,
+    marginTop: 20,
+    backgroundColor: colors.card,
+    borderRadius: radius.card,
+    padding: 14,
+    gap: 10,
+  },
+  progressText: { color: colors.text, fontSize: 14, fontWeight: '700' },
+  track: { height: 4, borderRadius: 2, backgroundColor: colors.panel, overflow: 'hidden' },
+  // starts at the leading edge, so Arabic fills from the right on its own
+  fill: { height: 4, borderRadius: 2, backgroundColor: colors.green },
   row: {
     flexDirection: 'row',
     alignItems: 'center',

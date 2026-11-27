@@ -126,7 +126,7 @@
     },
     "feedNeedsInternetTitle": "El feed necesita internet",
     "feedNeedsInternetCaption": "Las series y películas de tendencia se cargan desde la red. Tu propia biblioteca funciona sin conexión como siempre.",
-    "discoverCaption": "Explora series y películas con puntuaciones de coincidencia.",
+    "discoverCaption": "Explora las series y películas en tendencia esta semana, con su valoración en TMDB.",
     "openDiscover": "Abrir Descubrir",
     "sortBy": "ORDENAR POR",
     "popular": "Popular",
@@ -258,7 +258,7 @@
     "createList": "Crear lista",
     "kindJustMe": "Solo yo",
     "kindWithFriends": "Con amigos",
-    "kindHint": "Una lista compartida es una lista a la que otros pueden añadir. Cualquiera a quien des el código se une."
+    "kindHint": "Una lista compartida es una lista a la que otros pueden añadir. Cualquiera a quien des el código se une, y quien quiera comparte en qué episodio de cada serie va."
   },
   "listAddRemove": {
     "searchPlaceholder": "Busca tus series y películas",
@@ -384,7 +384,8 @@
     "reorderItems": "Reordenar elementos",
     "delete": "Eliminar",
     "deleteListTitle": "Eliminar lista",
-    "deleteConfirmBody": "¿Eliminar \"{{name}}\"? Esto no se puede deshacer."
+    "deleteConfirmBody": "¿Eliminar \"{{name}}\"? Esto no se puede deshacer.",
+    "sharePicture": "Compartir como imagen"
   },
   "following": {
     "followersTitle": "Seguidores",
@@ -572,7 +573,7 @@
       "exportDataSub": "ZIP con formato TV Time — podrás volver a importarlo cuando quieras",
       "privacySection": "Privacidad",
       "privateProfile": "Hacer el perfil privado",
-      "privateProfileSub": "Los nuevos seguidores tienen que pedirlo y tú decides. Solo tus seguidores ven tu perfil.",
+      "privateProfileSub": "Los nuevos seguidores tienen que pedirlo primero, y tú decides. Solo tus seguidores ven tu perfil y tus comentarios.",
       "privateFailedTitle": "No se pudo cambiar eso",
       "logOut": "Cerrar sesión",
       "logOutNote": "Al cerrar sesión tu biblioteca se queda a salvo en este dispositivo — desde la pantalla de bienvenida podrás volver a entrar.",
@@ -666,7 +667,9 @@
       "duoFullWidth": "Ancho completo al abrir",
       "duoFullWidthSub": "Usa toda la pantalla con el iPhone Duo abierto, en lugar de dos paneles.",
       "simpleView": "Vista sencilla",
-      "simpleViewSub": "Solo cuántas series, episodios y películas. Oculta el tiempo visto, el mapa de días, el Wrapped, los recuerdos y el objetivo anual."
+      "simpleViewSub": "Solo cuántas series, episodios y películas. Oculta el tiempo visto, el mapa de días, el Wrapped, los recuerdos y el objetivo anual.",
+      "offers": "Novedades y ofertas",
+      "offersSub": "De vez en cuando, una notificación sobre una oferta como el Black Friday. Solo unas pocas al año."
     },
     "data": {
       "icloudSection": "Copia de seguridad en iCloud",
@@ -858,6 +861,19 @@
       "pace": "{{pace}} películas/semana",
       "basedOnRecent": "según las películas que viste en los últimos dos meses",
       "catchUpTitle": "Cuándo te pondrás al día con tus películas"
+    },
+    "topRated": {
+      "title": "Tus mejores valoraciones",
+      "episodes": "Episodios",
+      "shows": "Series",
+      "movies": "Películas",
+      "allTime": "Siempre",
+      "empty": "Aún no hay valoraciones en este periodo.",
+      "starsA11y": "{{stars}} estrellas",
+      "ratedEpisodes": {
+        "one": "{{count}} episodio valorado",
+        "other": "{{count}} episodios valorados"
+      }
     }
   },
   "media": {
@@ -911,7 +927,12 @@
       "other": "Otro",
       "unofficial": "No oficial"
     },
-    "addedOn": "Añadido el {{date}}"
+    "addedOn": "Añadido el {{date}}",
+    "inMyLibrary": "En tu biblioteca",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} de {{count}} episodio",
+      "other": "{{have}} de {{count}} episodios"
+    }
   },
   "movie": {
     "genericLabel": "Película",
@@ -937,6 +958,7 @@
     "matchToDatabase": "Corregir coincidencia",
     "removeConfirmBody": "Esto elimina la película y sus valoraciones de este dispositivo. Volver a importar tu export NO la recuperará.",
     "requireWatchedTitle": "¿Has visto esta película?",
+    "personNotFound": "Todavía no encontramos una página para esta persona.",
     "requireWatchedBody": "Para registrar tu voto, la película debe marcarse como vista.",
     "markAsWatched": "Marcar como vista",
     "spoilersTitle": "¡Cuidado con los spoilers!",
@@ -963,7 +985,11 @@
       "stopWatching": "Dejar de ver",
       "markNotFinished": "Marcar como no terminado",
       "markFinished": "Marcar como terminado",
-      "customizePosterBackdrop": "Personalizar póster y fondo"
+      "customizePosterBackdrop": "Personalizar póster y fondo",
+      "refresh": "Actualizar info de la serie",
+      "refreshing": "Actualizando…",
+      "refreshed": "Información de la serie actualizada",
+      "refreshFailed": "No se pudo actualizar. Conservas todo lo que tenías."
     },
     "removeConfirmBody": "Esto elimina la serie y todo su historial, valoraciones y votos de este dispositivo. Volver a importar tu export NO la recuperará.",
     "fixMatchTitle": "No pudimos identificar esta serie",
@@ -1252,7 +1278,17 @@
       "shows": "Series",
       "movies": "Películas"
     },
-    "trendingThisWeek": "Tendencias esta semana"
+    "trendingThisWeek": "Tendencias esta semana",
+    "filtered": "Tus filtros",
+    "noMatches": "Todavía nada coincide con estos filtros.",
+    "filters": {
+      "genre": "Género",
+      "years": "Años",
+      "country": "País",
+      "language": "Idioma",
+      "older": "Antes de 1980",
+      "clear": "Borrar"
+    }
   },
   "profile": {
     "notifOffBody": "iOS está bloqueando las notificaciones de OpenTV. Puedes volver a activarlas en Ajustes — los avisos siguen funcionando completamente en este dispositivo.",
@@ -1950,7 +1986,7 @@
       "lists": "Listas y favoritos publicados sin límite",
       "badge": "Una insignia de apoyo en tu perfil",
       "profile": "Crea tu perfil con bloques que colocas tú",
-      "shared": "Crea listas compartidas: unirse siempre es gratis",
+      "shared": "Crea más listas compartidas: unirse siempre es gratis",
       "filters": "Filtros avanzados y ajustes guardados",
       "heatmap": "Tu mapa de calor y tu cronología",
       "pictures": "Imágenes y GIF en tus comentarios",
@@ -1958,6 +1994,7 @@
       "backup": "Copia de seguridad automática de tu biblioteca en OpenTV",
       "sync": "Tu biblioteca sincronizada en todos tus dispositivos",
       "calendar": "Tus series en su propio calendario",
+      "assistants": "Pregunta a Claude o ChatGPT sobre lo que has visto",
       "streak": "3 congelaciones al mes para la racha del acertijo, y una reparación"
     },
     "monthly": "Mensual",
@@ -2345,6 +2382,7 @@
       "one": "{{count}} papel",
       "other": "{{count}} papeles"
     },
+    "watchedOf": "Has visto {{watched}} de {{total}}",
     "noCredits": "TheTVDB todavía no le atribuye ningún papel.",
     "unavailable": "No se pudo cargar a esta persona. Comprueba tu conexión e inténtalo de nuevo."
   },
@@ -2427,8 +2465,8 @@
     "startOne": "Crear una lista compartida",
     "createAction": "Crear",
     "namePlaceholder": "Los domingos por la noche",
-    "newBlurb": "Una lista que construyes con alguien. Los dos añadís, y cada uno marca lo que ha visto.",
-    "newFootnote": "Quien invites entra gratis — no necesita OpenTV Plus.",
+    "newBlurb": "Una lista que construyes con tus amigos: películas y series. Cada uno marca lo que ha visto, y quien lo active comparte en qué episodio va.",
+    "newFootnote": "Tu primera lista compartida es gratis, hasta 5 personas. Quien invites entra gratis.",
     "plusSoon": "Las listas compartidas más allá de la primera llegan con OpenTV Plus.",
     "emptyTitle": "Nada compartido todavía",
     "emptyBody": "Empieza una lista con alguien, o pega un código que te hayan enviado.",
@@ -2441,7 +2479,7 @@
     "joinFailedTitle": "No se pudo entrar",
     "joinNoList": "No hay ninguna lista con ese código. Revísalo e inténtalo de nuevo.",
     "inviteLabel": "Código de invitación",
-    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV. Código: {{code}}",
+    "inviteMessage": "Únete a mi lista compartida «{{name}}» en OpenTV: podemos marcar lo que hemos visto. Código: {{code}}",
     "you": "Tú",
     "memberProgress": "{{done}} de {{total}}",
     "addedBy": "Añadido por {{who}}",
@@ -2480,7 +2518,26 @@
     "titleCount": {
       "one": "{{count}} título",
       "other": "{{count}} títulos"
-    }
+    },
+    "handOverBody": "Saldrás y {{name}} pasará a ser quien la lleva. Se queda para los demás, con su progreso.",
+    "addToSharedMenu": "Añadir a una lista compartida",
+    "addToSharedTitle": "Añadir a una lista compartida",
+    "newShared": "Nueva lista compartida",
+    "newSharedPlus": "Nueva lista compartida · Plus",
+    "inLists": "En tus listas compartidas",
+    "joinMenu": "Unirse a una lista compartida",
+    "rename": "Cambiar nombre",
+    "trackTitle": "Mostrar en qué episodio voy",
+    "trackBody": "Las personas de esta lista verán el episodio más avanzado que has visto de cada serie que contiene. Nada más. Puedes desactivarlo cuando quieras.",
+    "trackOn": "Activar",
+    "trackNotNow": "Ahora no",
+    "trackSub": "Solo lo ven las personas de esta lista. Al desactivarlo se borra.",
+    "trackNobodyElse": "Nadie más aquí comparte su episodio todavía",
+    "watchMenu": "Ver juntos",
+    "watchTitle": "Ver juntos",
+    "watchCreate": "Crear una lista compartida para ella",
+    "watchCreatePlus": "Crear una lista compartida para ella · Plus",
+    "watchHint": "En esa lista compartirás en qué episodio vas."
   },
   "editLinks": {
     "note": "Hasta {{count}} enlaces. Elige un servicio y pega tu página.",
@@ -2812,7 +2869,8 @@
     "tabMovies": "Películas",
     "emptyMixed": "Añade primero una serie o una película y compártelas aquí.",
     "search": "Busca en tu biblioteca",
-    "titleField": "Título de la tarjeta"
+    "titleField": "Título de la tarjeta",
+    "showNumbers": "Números"
   },
   "commsuni": {
     "byline": "Comentarios de CommsUni.tv",
@@ -2909,6 +2967,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "¿Usas Plex o Jellyfin? Las películas y episodios que tienes allí ahora dicen “En tu biblioteca”, a un toque",
+      "episodes": "Las temporadas que se estrenan de golpe muestran todos sus episodios antes",
+      "fixes": "Arreglos: una lista abierta desde el perfil de alguien se abre encima"
+    },
     "v240": {
       "together": "Ver juntos: el primero es gratis, y «Marcarlo para los dos» marca los episodios en los dos móviles",
       "share": "Compartir series y películas: una imagen de toda tu biblioteca, con tu propio título",
@@ -2973,6 +3036,32 @@
       "puzzle": "Reto diario: un aviso cuando está listo y un último aviso a las 22:00, aunque no abras la app",
       "classic": "¿Prefieres la barra de pestañas plana de antes de iOS 26? Ajustes → Barra de pestañas clásica",
       "fixes": "Corregido: la importación de TV Time vuelve a encontrar tus series. ¿Importaste desde el 23 de octubre? Vuelve a importar. Además: la app abre en la pestaña que elegiste, las temporadas largas abren más rápido y aparecen los pósteres que faltaban"
+    },
+    "v241": {
+      "together": "Ver juntos ahora admite varias series: “Añadir una serie” las reúne todas bajo una sola invitación",
+      "suggestions": "“Sugerencias de tu biblioteca” en Explorar: elegidas en tu teléfono a partir de las series que has visto",
+      "share": "“Compartir como imagen” en cualquier lista, en su orden, con “Números” en los pósteres",
+      "private": "Un perfil privado ahora también oculta tus comentarios, salvo a los seguidores que aceptaste",
+      "fixes": "Correcciones: las series de Letterboxd entran como series, Descubrir se abre directamente y ya no hay franja vacía bajo la barra superior en iPhone antiguos"
+    },
+    "v242": {
+      "imports": "Las importaciones encuentran más películas: títulos cortos como «Life», años de festival y películas conocidas por otro nombre, como Nausicaä"
+    },
+    "v243": {
+      "blackFriday": "Black Friday: un mes gratis de Plus, del 1 de diciembre al 1 de enero. Toca para apuntarte",
+      "offers": "Elige en Notificaciones si OpenTV puede avisarte de ofertas",
+      "sharedTracking": "Ver juntos ahora forma parte de las listas compartidas: elige una lista desde el ⋯ de una serie, o activa «Mostrar en qué episodio voy» en una, para ver quién va por delante"
+    },
+    "v245": {
+      "films": "Las películas con el mismo título ya se distinguen: las películas locales se importan y abren correctamente",
+      "actors": "Toca a cualquiera del reparto de una película: su página muestra cuánto has visto de su obra",
+      "library": "“En tu biblioteca” ahora en las series y en la búsqueda, y ⋯ → Actualizar información actualiza una sola serie"
+    },
+    "v246": {
+      "portuguese": "OpenTV ya habla también portugués de Portugal",
+      "films": "Cambiar la fecha en que viste una película vuelve a funcionar, y reimportar tu archivo de Letterboxd corrige las películas emparejadas con el título equivocado",
+      "actors": "Cualquier actor del reparto de una película abre ahora su página",
+      "voiceover": "Mejor con VoiceOver: todos los botones de esta ventana y de Revisar películas son accesibles"
     }
   },
   "pickShows": {
@@ -3580,19 +3669,11 @@
     "joinPrivacy": "Estar en una sala en directo muestra tu nombre de usuario y tu foto a quienes están en ella, y no se guarda nada después de esa noche."
   },
   "together": {
-    "title": "Ver juntos",
-    "start": "Ver juntos",
-    "startPlus": "Ver juntos · Plus",
-    "pickStart": "Ver una serie juntos",
-    "pickStartPlus": "Ver una serie juntos · Plus",
+    "title": "Viendo con amigos",
     "markBoth": "Marcarlo para los dos",
     "markBothSub": "Cuando todos aquí lo activan, al abrir la app se marcan los episodios que ha visto quien va más adelantado.",
     "markBothWaiting": "Activado para ti. Empieza cuando los demás también lo activen.",
     "markBothOn": "Activado para todos. Los episodios que ha visto quien va más adelantado también se marcan en tus series.",
-    "plusSoon": "Ver más de una serie juntos llega con OpenTV Plus.",
-    "emptyBlurb": "Sigue una serie con amigos — cada uno ve en qué episodio va el otro.",
-    "inviteMessage": "Veamos {{show}} juntos en OpenTV — cada uno verá en qué episodio va el otro. Código: {{code}}",
-    "inviteBody": "Envía el código a quien ve la serie contigo. Se une gratis y ve en qué episodio vas.",
     "notStarted": "Sin empezar",
     "ahead": {
       "one": "{{name}} va {{count}} episodio por delante",
@@ -3604,24 +3685,18 @@
     },
     "level": "{{name}} y tú vais por el mismo episodio",
     "labels": "{{name}} va por {{theirs}}, tú vas por {{mine}}",
-    "alone": "Aún no hay nadie más — invita a quien ve la serie contigo.",
-    "rowWith": "Viendo juntos con {{names}}",
     "addToMyShows": "Añadir a mis series",
     "cantRead": "No se puede leer tu progreso en esta serie en este teléfono.",
-    "privacy": "Si ves una serie junto con alguien, el episodio más avanzado que has visto de esa serie se comparte con las personas que invitas — nada más.",
+    "privacy": "Si activas «Mostrar en qué episodio voy» en una lista compartida, sus miembros ven el episodio más avanzado que has visto de cada serie de la lista — nada más. Está desactivado hasta que lo actives.",
     "profileMembers": {
       "one": "{{count}} miembro",
       "other": "{{count}} miembros"
     },
-    "profileSwitchSub": "Quien visite tu perfil nunca ve con quién lo ves.",
-    "askBody": "Empieza una e invita a un amigo, o únete con el código que te envió un amigo.",
-    "haveCode": "Unirme a un amigo",
-    "askStart": "Empezar e invitar amigos",
-    "askStartPlus": "Empezar e invitar amigos · Plus"
+    "profileSwitchSub": "Quien visite tu perfil nunca ve con quién lo ves."
   },
   "sharedLists": {
     "inviteTitle": "Primero invita a alguien",
-    "inviteBody": "Una lista compartida lo es de verdad cuando alguien más está dentro. Envíale el código — unirse es gratis.",
+    "inviteBody": "Envíales el código. Unirse es gratis.",
     "inviteAction": "Invitar a un amigo",
     "invite": "Invitar",
     "sectionTitle": "Compartidas con amigos",
@@ -3629,9 +3704,8 @@
       "one": "Compartida · {{count}} persona",
       "other": "Compartida · {{count}} personas"
     },
-    "explain": "Crea una lista con alguien. Los dos añadís títulos y cada uno marca los suyos.",
-    "joinLink": "¿Tienes un código? Únete a una lista",
-    "togetherLink": "Ver una serie juntos ›"
+    "explain": "Películas y series con amigos. Mira quién ha visto qué y, si queréis, quién va por delante.",
+    "joinLink": "¿Tienes un código? Únete a una lista"
   },
   "ratingBreakdown": {
     "title": "Valoraciones de la comunidad",
@@ -4006,7 +4080,7 @@
     "cardNo": "No, gracias",
     "grantedTitle": "Un mes de Plus es tuyo",
     "grantedUntil": "Todas las funciones de Plus están activas hasta el {{date}}. Sin pago, y nada se renueva: simplemente termina.",
-    "grantedNoDate": "Todas las funciones de Plus están activas durante 30 días. Sin pago, y nada se renueva: simplemente termina.",
+    "grantedNoDate": "Todas las funciones de Plus están activas hasta el 1 de enero. Sin pagos y sin renovaciones: simplemente termina.",
     "heardTitle": "¿Dónde conociste OpenTV?",
     "heardOptional": "Opcional. Nos dice qué funciona.",
     "heard": {
@@ -4032,8 +4106,8 @@
     "notifyBody": "Todas las series y películas del año, Navidad incluida. Toca para abrirlo."
   },
   "freeMonthOptIn": {
-    "cardTitle": "Prueba Plus gratis durante un mes",
-    "cardBody": "Sin tarjeta y sin renovaciones. Todas las funciones de Plus durante 30 días, Copia en la nube incluida, y luego el mes simplemente termina.",
+    "cardTitle": "Black Friday: Plus gratis hasta el 1 de enero",
+    "cardBody": "Sin tarjeta y sin renovaciones. Todas las funciones de Plus hasta el 1 de enero, copia en la nube incluida, y luego simplemente termina.",
     "cardAccount": "Necesita una cuenta: inicia sesión con Apple, Google o correo. Todo lo demás de OpenTV funciona sin ella.",
     "cardCta": "Probar gratis",
     "claimFailed": "No se pudo conectar con OpenTV. Tu mes gratis se activará la próxima vez que abras la app.",
@@ -4044,20 +4118,22 @@
     "endedSafe": "Todos tus datos siguen aquí. No se ha borrado nada, y el seguimiento sigue siendo gratis.",
     "endedAnnual": "Plan anual, {{price}} al año",
     "endedMonthly": "Plan mensual, {{price}} al mes",
-    "soonTitle": "Un mes gratis de Plus, desde el 1 de diciembre",
-    "soonBody": "Apúntate ahora y tu mes empezará la primera vez que abras OpenTV a partir del 1 de diciembre. Sin tarjeta y sin renovaciones. Todas las funciones de Plus durante 30 días, copia en la nube incluida.",
+    "soonTitle": "Black Friday: un mes gratis de Plus",
+    "soonBody": "Apúntate ahora y todas las funciones de Plus serán tuyas del 1 de diciembre al 1 de enero, copia en la nube incluida. Sin tarjeta y sin renovaciones.",
     "soonCta": "Apúntame",
     "countedTitle": "Ya estás dentro",
-    "countedBody": "Tu mes gratis de Plus empezará la primera vez que abras OpenTV a partir del 1 de diciembre.",
-    "soonPlusTitle": "Tu mes gratis ya viene",
-    "soonPlusBody": "El 1 de diciembre añadimos un mes gratis a tu Plus. Sin tarjeta, y tu plan no cambia.",
-    "countedPlusBody": "El 1 de diciembre se añade un mes gratis a tu Plus.",
+    "countedBody": "Tu mes gratis de Plus empieza el 1 de diciembre y dura hasta el 1 de enero. Sin tarjeta y sin renovaciones.",
+    "soonPlusTitle": "Black Friday: un mes gratis además de tu Plus",
+    "soonPlusBody": "Apúntate ahora y el 1 de diciembre añadimos un mes a tu Plus. Sin tarjeta, y tu plan no cambia.",
+    "countedPlusBody": "El 1 de diciembre se añade un mes gratis a tu Plus. Sin tarjeta y sin renovaciones.",
     "openPlusTitle": "Un mes gratis sobre tu Plus",
     "openPlusBody": "Sin tarjeta y tu plan no cambia: tu próxima renovación simplemente se retrasa un mes.",
     "storeAddedTitle": "Se ha añadido un mes",
     "storeAddedBody": "Tu Plus ahora se renueva un mes más tarde. Nada más cambia.",
-    "signInLedeSoon": "Inicia sesión para reservar tu mes gratis de Plus. Empieza el 1 de diciembre. Sin tarjeta y sin renovaciones.",
-    "signInLede": "Inicia sesión para empezar tu mes de Plus gratis. Sin tarjeta, no se renueva."
+    "signInLedeSoon": "Inicia sesión para guardar tu mes gratis de Plus. Dura del 1 de diciembre al 1 de enero. Sin tarjeta y sin renovaciones.",
+    "signInLede": "Inicia sesión para empezar tu mes de Plus gratis. Sin tarjeta, no se renueva.",
+    "pushOpen": "Black Friday en OpenTV: un mes gratis de Plus, del 1 de diciembre al 1 de enero. Sin tarjeta y sin renovaciones. Toca para apuntarte.",
+    "pushLast": "Desde hoy, Plus es gratis hasta el 1 de enero. Toca para conseguir tu mes: sin tarjeta y sin nada que cancelar."
   },
   "everythingSection": {
     "profileSwitchSub": "Solo en tu propio perfil, nunca se publica."
@@ -4117,5 +4193,17 @@
       "other": "{{count}} episodios desmarcados"
     },
     "undo": "Deshacer"
+  },
+  "suggestions": {
+    "title": "Sugerencias de tu biblioteca",
+    "because": "Porque viste {{name}}",
+    "sub": "Elegidas en tu teléfono a partir de las series que has visto.",
+    "setting": "Sugerencias de mi biblioteca",
+    "settingSub": "Se eligen en tu teléfono a partir de las series que has visto. No se envía nada a ningún sitio."
+  },
+  "hiddenGenres": {
+    "title": "Géneros ocultos",
+    "lede": "Descubrir nunca sugiere estos géneros. Tu biblioteca y la búsqueda se quedan tal cual.",
+    "rowSub": "Nunca sugeridos en Descubrir"
   }
 }

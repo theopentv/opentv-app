@@ -178,3 +178,12 @@ describe('locale files', () => {
     }
   });
 });
+
+/** pt-PT is written from pt-BR, so the two must carry the same keys as en. */
+describe('pt-PT', () => {
+  it('has exactly the keys of en and pt-BR', () => {
+    const pt = leaves(load('pt-PT')).sort();
+    expect(pt).toEqual(leaves(load('en')).sort());
+    expect(pt).toEqual(leaves(load('pt-BR')).sort());
+  });
+});

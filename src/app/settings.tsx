@@ -10,7 +10,7 @@ import { communityErrorText } from '@/community-error-text';
 import { fetchFollowRequests, fetchProfile, pushHiddenSections, pushPrivate, republishWidgets } from '@/community-profiles';
 import { pushDevPlus } from '@/community-plus-dev';
 import { appLinks } from '@/links';
-import { HIDDEN_SECTIONS_KEY, HIDE_UNSEEN_KEY, SIMPLE_VIEW_KEY, isSafeLinkUrl, parseHiddenSections, PRIVATE_PROFILE_KEY, sectionHidden, withSectionHidden } from '@/pure';
+import { STOREFRONT_KEY, assistantsBlocked, HIDDEN_SECTIONS_KEY, HIDE_UNSEEN_KEY, SIMPLE_VIEW_KEY, isSafeLinkUrl, parseHiddenSections, PRIVATE_PROFILE_KEY, sectionHidden, withSectionHidden } from '@/pure';
 import { backupNow, icloudSupported } from '@/backup';
 import { crashReportsOn, setCrashReports } from '@/crash';
 import { calendarSupported, calendarSyncOn } from '@/calendar-sync';
@@ -609,6 +609,13 @@ export default function SettingsScreen() {
               sub={t('settings.app.notificationsRowSub')}
               onPress={() => router.push('/notifications')}
             />
+            {/* GENRES TO HIDE (2.4.4): what Discover never suggests. */}
+            <MenuRow
+              trackId="settings.app.hiddenGenresRow"
+              title={t('hiddenGenres.title')}
+              sub={t('hiddenGenres.rowSub')}
+              onPress={() => router.push('/hidden-genres')}
+            />
             {/* MY STREAMING SERVICES (2.0.0, PLUS): "tell me when it's on my
                 services", and the library filter that goes with it. Next to
                 Notifications because hearing about an arrival is the point. */}
@@ -838,7 +845,7 @@ export default function SettingsScreen() {
                 OpenTV Backup and nothing else, so the row lives with the copy
                 it depends on. The screen itself explains each missing piece
                 (Plus, account, backup) rather than this row refusing. */}
-            {plusUi && (
+            {plusUi && !assistantsBlocked(getMeta(STOREFRONT_KEY)) && (
               <MenuRow
                 trackId="aiConnect.row"
                 title={t('aiConnect.title')}

@@ -34,6 +34,46 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // TV Time re-import line is the one thing those people most need to read.
   // No free-month row: the offer is switched on from the dashboard and shows
   // itself on the Profile when it is open (Mahmood, 28 Oct).
+  // 2.4.3 leads with Black Friday and repeats 2.4.2's rows for anybody skipping it.
+  // 2.4.4 repeats Black Friday: 2.4.3 sat in review, so many come straight here.
+  '2.4.6': [
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
+    { icon: '🇵🇹', tint: '#78BE3D', key: 'whatsNew.v246.portuguese' },
+    { icon: '🎬', tint: '#3E8BFF', key: 'whatsNew.v246.films' },
+    { icon: '👤', tint: '#A970FF', key: 'whatsNew.v246.actors' },
+    { icon: '♿', tint: '#E5A00D', key: 'whatsNew.v246.voiceover' },
+  ],
+  '2.4.5': [
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
+    { icon: '🎬', tint: '#3E8BFF', key: 'whatsNew.v245.films' },
+    { icon: '👤', tint: '#A970FF', key: 'whatsNew.v245.actors' },
+    { icon: '📚', tint: '#E5A00D', key: 'whatsNew.v245.library' },
+  ],
+  '2.4.4': [
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
+    { icon: '📚', tint: '#E5A00D', key: 'whatsNew.v244.library' },
+    { icon: '📺', tint: '#3E8BFF', key: 'whatsNew.v244.episodes' },
+    { icon: '🛠️', tint: '#78BE3D', key: 'whatsNew.v244.fixes' },
+  ],
+  '2.4.3': [
+    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v243.blackFriday', to: '/paywall' },
+    { icon: '🔔', tint: '#3E8BFF', key: 'whatsNew.v243.offers', to: '/notifications' },
+    { icon: '📥', tint: '#78BE3D', key: 'whatsNew.v242.imports', to: '/import' },
+    { icon: '👥', tint: '#9B7BFF', key: 'whatsNew.v241.together', to: '/together' },
+  ],
+  // 2.4.2 repeats 2.4.1's rows: anybody coming from 2.4.0 has not seen them.
+  '2.4.2': [
+    { icon: '📥', tint: '#78BE3D', key: 'whatsNew.v242.imports', to: '/import' },
+    { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v241.together', to: '/together' },
+    { icon: '🔢', tint: '#3E8BFF', key: 'whatsNew.v241.share', to: '/lists' },
+    { icon: '🔒', tint: '#E5484D', key: 'whatsNew.v241.private' },
+  ],
+  '2.4.1': [
+    { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v241.together', to: '/together' },
+    { icon: '🔢', tint: '#3E8BFF', key: 'whatsNew.v241.share', to: '/lists' },
+    { icon: '🔒', tint: '#E5484D', key: 'whatsNew.v241.private' },
+    { icon: '🛠️', tint: '#78BE3D', key: 'whatsNew.v241.fixes' },
+  ],
   '2.4.0': [
     { icon: '👥', tint: ACCENTS.yellow, key: 'whatsNew.v240.together', to: '/together' },
     { icon: '🖼️', tint: '#9B7BFF', key: 'whatsNew.v240.share', to: '/share-favorites?source=library' },
@@ -143,45 +183,69 @@ export function WhatsNew() {
 
   return (
     <Modal transparent animationType="fade" onRequestClose={close}>
-      <Pressable style={s.backdrop} onPress={close}>
-        {/* A Pressable that does nothing, so a tap on the card is not a tap on the backdrop. */}
-        <Pressable style={s.card} onPress={() => {}}>
-          <Pressable style={s.x} hitSlop={12} onPress={close} accessibilityLabel={t('whatsNew.close')}>
-            <Text style={s.xText}>✕</Text>
+      {/*
+       * NOTHING WRAPS THE CARD (27 Nov 2026). The backdrop and the card used to
+       * be Pressables nested inside each other, and an accessible Pressable is
+       * a single leaf to VoiceOver: the whole sheet read as one element, so ✕,
+       * the rows and "Got it" could not be reached. A blind tester (Sophie,
+       * Numérique Autrement) was locked out of the app behind this sheet on
+       * 2.4.4. Now the backdrop is a SIBLING behind the card and hidden from
+       * VoiceOver, the card is a plain View marked modal, every control is a
+       * labelled button, and the two-finger "Z" (escape) closes it.
+       */}
+      <View style={s.backdrop} accessibilityViewIsModal onAccessibilityEscape={close}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={close} accessible={false} importantForAccessibility="no" />
+        <View style={s.card}>
+          <Pressable style={s.x} hitSlop={12} onPress={close} accessibilityRole="button" accessibilityLabel={t('whatsNew.close')}>
+            <Text style={s.xText} importantForAccessibility="no" accessibilityElementsHidden>✕</Text>
           </Pressable>
           <View style={s.head}>
-            <Image source={require('@/assets/images/icon.png')} style={s.logo} />
+            <Image source={require('@/assets/images/icon.png')} style={s.logo} accessible={false} />
             <View style={s.pill}>
               <Text style={s.pillText}>{version()}</Text>
             </View>
           </View>
-          <Text style={s.title}>{t('whatsNew.title')}</Text>
+          <Text style={s.title} accessibilityRole="header">{t('whatsNew.title')}</Text>
           {/* Scrolls when the rows are taller than the screen; the button stays below. */}
           <ScrollView style={s.scroll} contentContainerStyle={s.list} persistentScrollbar>
-            {notes.map((n) => (
+            {notes.map((n) =>
               // Brand colours, not the theme's: this is OpenTV saying hello.
-              <Pressable
-                key={n.key}
-                disabled={!n.to}
-                accessibilityRole={n.to ? 'button' : undefined}
-                onPress={() => {
-                  close();
-                  if (n.to) router.push(n.to);
-                }}
-                style={[s.row, { backgroundColor: n.tint + '1F', borderColor: n.tint + '40' }]}>
-                <View style={[s.iconWrap, { backgroundColor: n.tint + '33' }]}>
-                  <Text style={s.icon}>{n.icon}</Text>
+              // A row that goes nowhere is plain text to VoiceOver, not a dead button.
+              n.to ? (
+                <Pressable
+                  key={n.key}
+                  accessibilityRole="button"
+                  accessibilityLabel={t(n.key)}
+                  onPress={() => {
+                    close();
+                    router.push(n.to!);
+                  }}
+                  style={[s.row, { backgroundColor: n.tint + '1F', borderColor: n.tint + '40' }]}>
+                  <View style={[s.iconWrap, { backgroundColor: n.tint + '33' }]}>
+                    <Text style={s.icon}>{n.icon}</Text>
+                  </View>
+                  <Text style={s.text}>{t(n.key)}</Text>
+                  <Text style={s.chev}>›</Text>
+                </Pressable>
+              ) : (
+                <View
+                  key={n.key}
+                  accessible
+                  accessibilityLabel={t(n.key)}
+                  style={[s.row, { backgroundColor: n.tint + '1F', borderColor: n.tint + '40' }]}>
+                  <View style={[s.iconWrap, { backgroundColor: n.tint + '33' }]}>
+                    <Text style={s.icon}>{n.icon}</Text>
+                  </View>
+                  <Text style={s.text}>{t(n.key)}</Text>
                 </View>
-                <Text style={s.text}>{t(n.key)}</Text>
-                {n.to ? <Text style={s.chev}>›</Text> : null}
-              </Pressable>
-            ))}
+              ),
+            )}
           </ScrollView>
-          <Pressable style={s.done} onPress={close}>
+          <Pressable style={s.done} onPress={close} accessibilityRole="button" accessibilityLabel={t('whatsNew.done')}>
             <Text style={s.doneText}>{t('whatsNew.done')}</Text>
           </Pressable>
-        </Pressable>
-      </Pressable>
+        </View>
+      </View>
     </Modal>
   );
 }

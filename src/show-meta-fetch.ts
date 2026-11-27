@@ -22,6 +22,7 @@ import {
   validWatchRegion,
   watchOptions,
   namelessListShow,
+  airedSinceFetch,
   type WatchKind,
 } from '@/pure';
 
@@ -757,6 +758,7 @@ export function showMetaIsStale(m: ShowMeta): boolean {
   // reader who actually wants another language pays one refetch per show —
   // through this same background pass, with the old text on screen meanwhile.
   if (wrongPlotLang(m)) return true;
+  if (airedSinceFetch(m.episodes ?? {}, m.fetchedAt ?? 0, Date.now())) return true;
   const ended = m.status === 'Ended' || m.status === 'Canceled';
   return Date.now() - (m.fetchedAt ?? 0) > (ended ? STALE_ENDED_MS : STALE_RUNNING_MS);
 }
@@ -1153,6 +1155,23 @@ const TMDB_GAP_KEYS: (keyof ShowMeta)[] = ['rating', 'votes', 'similar', 'provid
  * structure over a good cached copy — that would put watch rows back on the
  * wrong episodes. See fetchTmdbFallbackStructure for the degraded path.
  */
+/** The new TheTVDB id of a show whose page was deleted and re-created, found
+ *  through its IMDb id on TMDB; null while the old page lives or nothing replaced it. */
+async function movedTvdbId(tvdbId: number, tmdbId: number | null): Promise<number | null> {
+  // Remembered: a page that moved does not move back, and it saves the 404 every time.
+  const known = Number(getMeta(`tvdbMoved:${tvdbId}`));
+  if (known > 0) return known;
+  if (!tmdbId) return null;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const t = require('@/tvdb') as typeof import('@/tvdb');
+  const live = await t.liveTvdbSeriesId(tvdbId, async () =>
+    (await tmdb<{ imdb_id?: string | null }>(`/tv/${tmdbId}/external_ids`).catch(() => null))?.imdb_id,
+  );
+  if (!live || live === tvdbId) return null;
+  setMeta(`tvdbMoved:${tvdbId}`, String(live));
+  return live;
+}
+
 async function doFetch(tvdbId: number, tmdbIdHint?: number | null): Promise<ShowMeta | null> {
   try {
     // BOTH SOURCES AT ONCE. They are independent — TMDB is found by the tvdbId
@@ -1161,7 +1180,16 @@ async function doFetch(tvdbId: number, tmdbIdHint?: number | null): Promise<Show
     // TMDB's /find and /tv. `fetchTmdbGapFields` never rejects, so starting it
     // early cannot leave an unhandled rejection behind.
     const gapsP = fetchTmdbGapFields(tvdbId, tmdbIdHint);
-    const tvdbRecord = await fetchTvdbStructure(tvdbId);
+    let tvdbRecord = await fetchTvdbStructure(tvdbId);
+    if (!tvdbRecord) {
+      // DELETED AND MADE AGAIN UPSTREAM (Loverank, 15 Nov): read the same show
+      // from its new page, and keep it under the id the library already uses.
+      // No re-keying here: a background pass moving rows while a screen or an
+      // import still holds the old id could split the show again. Fix match
+      // is where the library row moves, on purpose.
+      const moved = await movedTvdbId(tvdbId, tmdbIdHint ?? (await gapsP)?.tmdbId ?? null);
+      if (moved) tvdbRecord = await fetchTvdbStructure(moved);
+    }
 
     // TheTVDB unreachable (revoked key, offline, unknown id) — degrade to a
     // read-only TMDB render rather than corrupting stored numbering

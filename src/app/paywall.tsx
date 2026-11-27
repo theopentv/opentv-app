@@ -23,6 +23,7 @@ import type { PurchasesPackage } from 'react-native-purchases';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/text';
+import { FreeMonthCard } from '@/components/free-month-card';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { track } from '@/analytics';
@@ -34,6 +35,7 @@ import { formatCount, intlTag } from '@/locale-resolve';
 import { formatCountdown, offerSecondsLeft, planOffer, type ShownOffer } from '@/offers';
 import { FREE_PUBLISHED_FAVOURITES, FREE_PUBLISHED_LISTS, onlyGrantedPlus, setPlusEntitled, usePlus } from '@/plus';
 import { getMeta } from '@/db';
+import { assistantsBlocked, STOREFRONT_KEY } from '@/pure';
 import { FREE_MONTH_UNTIL_KEY } from '@/free-month';
 import {
   annualSaving,
@@ -76,6 +78,9 @@ const BENEFITS = [
   { icon: 'cloud-upload-outline', key: 'plus.benefit.backup' },
   { icon: 'sync-outline', key: 'plus.benefit.sync' },
   { icon: 'calendar-outline', key: 'plus.benefit.calendar' },
+  // 2.4.4: the Settings row existed since 2.3.0 but this screen never said so.
+  // Dropped on the China storefront, like the row itself (see assistantsBlocked).
+  { icon: 'sparkles-outline', key: 'plus.benefit.assistants' },
   { icon: 'stats-chart-outline', key: 'plus.benefit.stats' },
   { icon: 'flame-outline', key: 'plus.benefit.heatmap' },
   { icon: 'funnel-outline', key: 'plus.benefit.filters' },
@@ -130,7 +135,9 @@ const COMPARE: { key: Parameters<typeof t>[0]; free: string | null | true; plus:
    * THE NUMBER IS THE POINT, not a tick. Starting a shared list past the first
    * is the paid act; JOINING one is free at every tier, for ever. A row reading
    * "—/✓" would say the opposite of the design and put people off inviting the
-   * friends the feature exists for.
+   * friends the feature exists for. Since 2.4.3 it is the WHOLE rule: one free
+   * shared list across both old kinds (films, shows and tracking, up to 5
+   * people), more with Plus; no per-show limit any more.
    */
   { key: 'plus.compare.shared', free: '1', plus: '∞' },
   { key: 'plus.compare.pictures', free: null, plus: true },
@@ -432,8 +439,14 @@ export default function PaywallScreen() {
             <Text style={styles.sub}>{t('plus.tagline')}</Text>
           )}
 
+          {/* BLACK FRIDAY (2.4.3): the free month, here too. The Profile card was
+              the only door, so somebody who closed it or never opened the
+              Profile could not find it; the card hides itself when it has
+              nothing to offer (already taken, a server that is not ours). */}
+          <FreeMonthCard from="paywall" style={styles.freeMonth} />
+
           <View style={styles.benefits}>
-            {BENEFITS.map((b) =>
+            {BENEFITS.filter((b) => !('key' in b && b.key === 'plus.benefit.assistants' && assistantsBlocked(getMeta(STOREFRONT_KEY)))).map((b) =>
               'divider' in b ? (
                 <Text key={b.divider} style={styles.benefitHeading}>
                   {t(b.divider)}
@@ -693,6 +706,7 @@ const styles = StyleSheet.create({
   },
 
   plans: { gap: 10, marginTop: 8 },
+  freeMonth: { marginTop: space.lg },
   plan: {
     flexDirection: 'row',
     alignItems: 'center',

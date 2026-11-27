@@ -12,11 +12,12 @@
  * each person has got — which is the small, friendly pressure that makes a
  * shared list a plan instead of an archive.
  *
- * A TOGETHER IS THIS SCREEN WITH THREE DIFFERENCES (2.0.0): the header is the
- * show rather than a list name, each face carries an episode ("S2E4") instead
- * of a count, and there is no grid, no tick and no "add" — the one show is the
- * header and the position is the tick. Invites, leave, rotate and report are
- * the shared list's own, which is the point: one family, not two features.
+ * ONE LAYOUT FOR EVERY LIST (2.4.3: "Watching together" folded in). Films
+ * carry ticks. Shows carry ticks too — until I turn on "Show which episode
+ * I'm on" for this list: then a show's answer is where each of us is, not
+ * whether we have seen it, so its tile drops the tick for the one line about
+ * who is ahead among the members who share theirs. Nobody's episode is shown
+ * to me unless I share mine (the server does not even send it).
  *
  * TICKING SOMETHING OFF IS NOT MARKING IT WATCHED. It says "I have seen this
  * one, in this list, for these people" and reaches nothing else: not the
@@ -26,17 +27,28 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Share, StyleSheet, Switch, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, FlatList, Pressable, RefreshControl, Share, StyleSheet, Switch, View } from 'react-native';
 import { Text } from '@/components/text';
 
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
+import { PromptModal } from '@/components/prompt-modal';
 import { TitlePicker } from '@/components/title-picker';
-import { MenuRow, NavHeader, PillButton, Screen, moreMenuItem, useScreenWidth } from '@/components/ui';
+import { MenuRow, NavHeader, PillButton, Screen, ScreenOptions, moreMenuItem, useScreenWidth } from '@/components/ui';
 import { track } from '@/analytics';
 import { communityErrorText } from '@/community-error-text';
-import { forgetTogether, noteTogetherDetail, setTogetherMarkTogether, togetherShowState } from '@/community-together';
+import {
+  cachedTogether,
+  forgetTogether,
+  noteSharedRenamed,
+  noteTogetherDetail,
+  onTogetherChange,
+  setTogetherMarkTogether,
+  setTracking,
+  togetherShowState,
+} from '@/community-together';
 import { MemberDot, MembersStrip, memberName } from '@/components/shared-members';
-import { positionText, togetherMembers, togetherSummaryText } from '@/components/together-strip';
+import { positionText, togetherSummaryText } from '@/components/together-strip';
+import { memberLabel, tracksIn } from '@/together-pure';
 import { addShow, listAddChoices } from '@/db';
 import { a11yAction } from '@/a11y';
 import { Poster, posterSpeech } from '@/components/poster';
@@ -46,6 +58,7 @@ import {
   fetchSharedList,
   leaveOrDeleteSharedList,
   removeSharedItem,
+  renameSharedList,
   rotateSharedInvite,
   setSharedItemWatched,
   type SharedItem,
@@ -58,6 +71,15 @@ import { getHandle } from '@/community-session';
 import { withLink } from '@/share-link';
 import { oneAtATime } from '@/one-at-a-time';
 
+/**
+ * WHILE PICKING, BACK MEANS "STOP PICKING" (16 Nov). The picker replaces the
+ * page in place, so the native ‹ and the swipe used to leave the whole list:
+ * two different exits beside the ✕, one of them a step too far. Picking hides
+ * the ‹ and the swipe; the ✕ (and Android's back) closes the picker.
+ */
+const PICKING_OPTIONS = { headerBackVisible: false, gestureEnabled: false };
+const PAGE_OPTIONS = { headerBackVisible: true, gestureEnabled: true };
+
 export default function SharedListScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [list, setList] = useState<SharedListDetail | null>(null);
@@ -65,10 +87,13 @@ export default function SharedListScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [menu, setMenu] = useState<SharedItem | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  /** The together's show on this phone — set here, in the callback, never read in render. */
-  const [showState, setShowState] = useState<'local' | 'absent' | 'unreadable'>('local');
+  /** Each show in the list on this phone, by item — set in the callback, never read in render. */
+  const [showStates, setShowStates] = useState<Record<string, 'local' | 'absent' | 'unreadable'>>({});
   /** The "Mark it for both of us" switch while its request is out. */
   const [marking, setMarking] = useState(false);
+  /** "Show which episode I'm on" while its request is out. */
+  const [trackingBusy, setTrackingBusy] = useState(false);
+  const [renaming, setRenaming] = useState(false);
   /*
    * ADDING FROM THE LIST ITSELF, as well as from a title's own page.
    *
@@ -77,6 +102,14 @@ export default function SharedListScreen() {
    * a list with no way to add to it reads as a list somebody else fills in.
    */
   const [picking, setPicking] = useState(false);
+  useEffect(() => {
+    if (!picking) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setPicking(false);
+      return true;
+    });
+    return () => sub.remove();
+  }, [picking]);
   const [adding, setAdding] = useState(false);
   /** Remove-mode, the same two-state toggle `/lists/[id]` uses. Never a drag:
    *  a shared list has no single owner to decide its order. */
@@ -114,12 +147,11 @@ export default function SharedListScreen() {
       const d = await fetchSharedList(String(id));
       setList(d);
       setError(null);
-      if (d.kind === 'together') {
-        // The show page's strip reads this cache; every open refreshes it.
-        noteTogetherDetail(d);
-        const key = Number(d.items[0]?.target_key);
-        if (Number.isFinite(key)) setShowState(togetherShowState(key));
-      }
+      // The show page's strip reads this cache; every open refreshes it.
+      noteTogetherDetail(d);
+      setShowStates(
+        Object.fromEntries(d.items.filter((i) => i.target_source === 'tvdb').map((i) => [i.id, togetherShowState(Number(i.target_key))])),
+      );
     } catch (e) {
       setError(communityErrorText(e));
     }
@@ -130,6 +162,48 @@ export default function SharedListScreen() {
       void load();
     }, [load]),
   );
+
+  /*
+   * FOLLOW THE CACHE (13 Nov). A catch-up marks my episodes and my new
+   * position goes up a moment later; the cached detail moves with it, but
+   * this screen held the copy it fetched, so it said "You: Not started" until
+   * it was opened again.
+   */
+  useEffect(
+    () =>
+      onTogetherChange(() => {
+        const c = cachedTogether(String(id));
+        if (!c) return;
+        // Only what the cache is the fresher source of — positions, the
+        // switch, who tracks — so an optimistic tick here is never undone.
+        setList((l) =>
+          l && l.id === c.id
+            ? {
+                ...l,
+                mark_together: c.mark_together,
+                members: l.members.map((m) => ({ ...m, tracking: c.members.find((x) => x.id === m.id)?.tracking ?? m.tracking })),
+                items: l.items.map((i) => ({ ...i, positions: c.items.find((x) => x.id === i.id)?.positions ?? i.positions })),
+              }
+            : l,
+        );
+      }),
+    [id],
+  );
+
+  /** "Show which episode I'm on": the server answer, then this screen re-read with what it now may see. */
+  const changeTracking = async (on: boolean, from: 'prompt' | 'switch') => {
+    if (trackingBusy) return;
+    setTrackingBusy(true);
+    try {
+      await setTracking(String(id), on, from);
+      tapSelection();
+      await load();
+    } catch (e) {
+      Alert.alert(t('shared.title'), communityErrorText(e));
+    } finally {
+      setTrackingBusy(false);
+    }
+  };
 
   const toggleMarkTogether = async (on: boolean) => {
     if (marking) return;
@@ -146,11 +220,10 @@ export default function SharedListScreen() {
   };
 
   const me = useMemo(() => list?.members.find((m) => m.is_me) ?? null, [list]);
-  const together = list?.kind === 'together';
-  // Shape only, once per open: that a together was looked at, never which.
+  // Shape only, once per open: that a shared list was looked at, never which.
   useEffect(() => {
-    if (together) track('together_open');
-  }, [together]);
+    track('shared_open');
+  }, []);
 
   const toggleWatched = async (item: SharedItem) => {
     if (!me || busy) return;
@@ -191,26 +264,22 @@ export default function SharedListScreen() {
 
   const shareInvite = async () => {
     if (!list?.invite_code) return;
-    const message = together
-      ? t('together.inviteMessage', { show: list.items[0]?.title ?? list.name, code: list.invite_code })
-      : t('shared.inviteMessage', { name: list.name, code: list.invite_code });
-    // A together's link is a JOIN page (theopentv.com/together/<code>): it
-    // opens the app on the code, or the store for a friend without it. `from`
-    // only names who sent it on that page.
+    const message = t('shared.inviteMessage', { name: list.name, code: list.invite_code });
+    // The link is a JOIN page (theopentv.com/together/<code>) for every shared
+    // list (2.4.3): it opens the app on the code, or the store for a friend
+    // without it. The path word is never read by anyone. `from` only names
+    // who sent it on that page.
     const handle = getHandle();
-    const path = together
-      ? `/together/${list.invite_code}${handle ? `?from=${encodeURIComponent(handle)}` : ''}`
-      : undefined;
+    const path = `/together/${list.invite_code}${handle ? `?from=${encodeURIComponent(handle)}` : ''}`;
     await Share.share({ message: withLink(message, path) });
   };
 
-  const addToMyShows = () => {
-    const item = list?.items[0];
+  const addToMyShows = (item: SharedItem | undefined) => {
     const key = Number(item?.target_key);
     if (!item || !Number.isFinite(key)) return;
     addShow(key, item.title ?? '', item.poster);
     tapLight();
-    setShowState(togetherShowState(key));
+    setShowStates((s) => ({ ...s, [item.id]: togetherShowState(key) }));
   };
 
   const itemActions = (item: SharedItem): SheetAction[] => {
@@ -219,6 +288,13 @@ export default function SharedListScreen() {
     const out: SheetAction[] = [
       { text: t('shared.open'), icon: 'open-outline', onPress: () => { setMenu(null); openItem(item); } },
     ];
+    // A show I follow the race in: start tracking it here, or say why its progress can't be read.
+    if (member && item.target_source === 'tvdb' && iTrack) {
+      if (showStates[item.id] === 'absent')
+        out.push({ text: t('together.addToMyShows'), icon: 'add-circle-outline', onPress: () => addToMyShows(item) });
+      else if (showStates[item.id] === 'unreadable')
+        out.push({ text: t('together.cantRead'), icon: 'alert-circle-outline', disabled: true, onPress: () => {} });
+    }
     if (canRemove) {
       out.push({
         text: t('shared.remove'),
@@ -239,10 +315,16 @@ export default function SharedListScreen() {
   };
 
   const confirmLeave = () => {
-    const owner = list?.is_owner === true;
+    /*
+     * THE OWNER LEAVING A LIST OTHERS ARE IN HANDS IT ON (2.4.1): the server
+     * passes it to whoever has been in it longest, so it is a leave, not a
+     * delete, and the sheet says who keeps it.
+     */
+    const heir = list?.is_owner ? list.members.find((m) => !m.is_me) : undefined;
+    const owner = list?.is_owner === true && heir == null;
     Alert.alert(
       owner ? t('shared.deleteTitle') : t('shared.leaveTitle'),
-      owner ? t('shared.deleteBody') : t('shared.leaveBody'),
+      owner ? t('shared.deleteBody') : heir ? t('shared.handOverBody', { name: memberName(heir) }) : t('shared.leaveBody'),
       [
         { text: t('common.cancel'), style: 'cancel' },
         {
@@ -252,10 +334,7 @@ export default function SharedListScreen() {
             try {
               await leaveOrDeleteSharedList(String(id));
               forgetTogether(String(id));
-              // A together lands on its own screen, wherever it was opened
-              // from (22 Oct); dismissTo pops back to it, or replaces.
-              if (together) router.dismissTo('/together');
-              else router.back();
+              router.back();
             } catch (e) {
               Alert.alert(t('shared.title'), communityErrorText(e));
             }
@@ -309,6 +388,11 @@ export default function SharedListScreen() {
    * unchanged.
    */
   const member = list.is_member !== false;
+  /** Whether I share my episode here — and so see everybody else's who does. */
+  const iTrack = member && tracksIn(list);
+  const hasShow = list.items.some((i) => i.target_source === 'tvdb');
+  /** My answer: null = never asked (the one-time card), undefined = a server too old to ask. */
+  const myTracking = me?.tracking;
 
   /** The ⋯ menu: everything about the LIST rather than a title inside it. */
   const listActions = (): SheetAction[] => [
@@ -318,9 +402,12 @@ export default function SharedListScreen() {
           { text: t('shared.newCode'), icon: 'refresh-outline' as const, onPress: () => void rotate() },
         ]
       : []),
+    // The owner names it: a former together arrives named after its show (2.4.3).
+    ...(list?.is_owner ? [{ text: t('shared.rename'), icon: 'create-outline' as const, onPress: () => setRenaming(true) }] : []),
     {
-      text: list?.is_owner ? t('shared.deleteList') : t('shared.leaveList'),
-      icon: (list?.is_owner ? 'trash-outline' : 'exit-outline') as SheetAction['icon'],
+      // An owner with others in it hands it on, so for them it is a leave too (2.4.1).
+      text: list?.is_owner && list.members.length < 2 ? t('shared.deleteList') : t('shared.leaveList'),
+      icon: (list?.is_owner && list.members.length < 2 ? 'trash-outline' : 'exit-outline') as SheetAction['icon'],
       destructive: true,
       onPress: confirmLeave,
     },
@@ -333,8 +420,6 @@ export default function SharedListScreen() {
    * code is only ever sent to the owner, so only the owner sees the card.
    */
   const inviteFirst = member && list.invite_code != null && list.members.length < 2;
-  const item0 = list.items[0] ?? null;
-  const total = list.items.length;
 
   /** Who added it, by name — the reason anybody opens a shared list on a Tuesday. */
   const addedByText = (i: SharedItem): string => {
@@ -345,33 +430,14 @@ export default function SharedListScreen() {
 
   const header = (
     <View style={{ paddingHorizontal: space.lg, gap: 14, paddingBottom: 14 }}>
-      {together && item0 ? (
-        /* The show IS the header: its poster and name, not a list name. */
-        <Pressable
-          style={styles.showHead}
-          accessibilityRole="button"
-          accessibilityLabel={`${t('together.title')}, ${item0.title ?? list.name}`}
-          onPress={() => openItem(item0)}>
-          <View style={{ width: 70 }}>
-            <Poster name={item0.title ?? list.name} uri={item0.poster} />
-          </View>
-          <View style={{ flex: 1, gap: 4 }}>
-            <Text style={styles.kicker}>{t('together.title')}</Text>
-            <Text style={styles.bigTitle} numberOfLines={2}>
-              {item0.title ?? list.name}
-            </Text>
-          </View>
-        </Pressable>
-      ) : (
-        <Text accessibilityRole="header" style={styles.bigTitle}>
-          {list.name}
-        </Text>
-      )}
+      <Text accessibilityRole="header" style={styles.bigTitle}>
+        {list.name}
+      </Text>
 
       {inviteFirst ? (
         <View style={styles.inviteCard}>
           <Text style={styles.inviteTitle}>{t('sharedLists.inviteTitle')}</Text>
-          <Text style={styles.inviteBody}>{together ? t('together.inviteBody') : t('sharedLists.inviteBody')}</Text>
+          <Text style={styles.inviteBody}>{t('sharedLists.inviteBody')}</Text>
           <Text style={styles.code} accessibilityLabel={`${t('shared.inviteLabel')}: ${list.invite_code?.split('').join(' ')}`}>
             {list.invite_code}
           </Text>
@@ -379,32 +445,60 @@ export default function SharedListScreen() {
         </View>
       ) : null}
 
+      {/* "SHOW WHICH EPISODE I'M ON" (2.4.3, D9), asked ONCE: answered on the
+          server, so "Not now" is remembered on every device. Only where there is
+          a show, and only when this server knows the question (undefined = old). */}
+      {member && hasShow && myTracking === null && (
+        <View style={styles.inviteCard}>
+          <Text style={styles.inviteTitle}>{t('shared.trackTitle')}</Text>
+          <Text style={styles.inviteBody}>{t('shared.trackBody')}</Text>
+          <View style={styles.trackButtons}>
+            <PillButton label={t('shared.trackOn')} onPress={() => void changeTracking(true, 'prompt')} />
+            <Pressable accessibilityRole="button" hitSlop={8} disabled={trackingBusy} onPress={() => void changeTracking(false, 'prompt')}>
+              <Text style={styles.link}>{t('shared.trackNotNow')}</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
+
       {/* WHO IS HERE, with names and how far each has got. The owner's "+" at
           the end keeps inviting one tap away once the card above is gone. */}
       <MembersStrip
-        rows={
-          together
-            ? togetherMembers(list).map((r) => ({ member: r.member, label: member ? positionText(r.position) : '' }))
-            : list.members.map((m) => ({
-                member: m,
-                label: member ? t('shared.memberProgress', { done: m.watched, total }) : '',
-              }))
-        }
+        rows={list.members.map((m) => {
+          const l = member ? memberLabel(list.items, m, iTrack, list.kind) : ({ kind: 'none' } as const);
+          return {
+            member: m,
+            label:
+              l.kind === 'position'
+                ? positionText(l.position)
+                : l.kind === 'count'
+                  ? t('shared.memberProgress', { done: l.done, total: l.total })
+                  : '',
+          };
+        })}
         onInvite={!inviteFirst && list.invite_code != null ? () => void oneAtATime('share', shareInvite) : undefined}
       />
 
-      {together && member && (
+      {member && hasShow && myTracking !== undefined && (
         <View style={{ gap: 10 }}>
-          <Text style={styles.summary}>{togetherSummaryText(list)}</Text>
-          {showState === 'unreadable' && <Text style={styles.dim}>{t('together.cantRead')}</Text>}
-          {/* The invitee who does not track the show yet: one tap, and their
-              ticks start moving their face. Until then they are "Not started". */}
-          {showState === 'absent' && <PillButton label={t('together.addToMyShows')} onPress={addToMyShows} trackId="together_add_show" />}
+          {/* The way to turn it on later, or off any time. Off asks nothing:
+              it is immediate, and the server forgets my positions here. */}
+          <MenuRow
+            title={t('shared.trackTitle')}
+            sub={t('shared.trackSub')}
+            right={
+              <Switch
+                value={myTracking === true}
+                disabled={trackingBusy}
+                onValueChange={(on) => void changeTracking(on, 'switch')}
+                trackColor={{ true: colors.green }}
+              />
+            }
+          />
           {/* "MARK IT FOR BOTH OF US" (2.4.0): one phone does the ticking for
-              everybody, but only once EVERYBODY has said yes — it writes into
-              their libraries. Absent from an older server: no switch, since
-              it could not be kept. Free at every tier. */}
-          {list.mark_together != null && (
+              everybody who shares their episode, but only once ALL of them have
+              said yes — it writes into their libraries. Free at every tier. */}
+          {iTrack && list.mark_together != null && (
             <MenuRow
               title={t('together.markBoth')}
               sub={
@@ -427,7 +521,7 @@ export default function SharedListScreen() {
         </View>
       )}
 
-      {!together && member && (
+      {member && (
         <PillButton
           label={t('listDetail.addShowsMovies')}
           // Second to the invite while nobody else is here.
@@ -454,9 +548,16 @@ export default function SharedListScreen() {
           list's own menu (the invite code, a new code, and the way out) is a
           native ⋯ menu now rather than a sheet: each one is about the LIST
           rather than about a title in it. */}
+      <ScreenOptions options={picking ? PICKING_OPTIONS : PAGE_OPTIONS} />
       <NavHeader
+        // PICKING TAKES THE HEADER (13 Nov): its title and a ✓ to close, in the
+        // bar itself. An overlay drawing its own title row put it under the
+        // native back and ⋯ buttons.
+        title={picking ? t('shared.addTitle') : undefined}
         items={
-          !member
+          picking
+            ? [{ type: 'button', label: t('a11y.close'), icon: { type: 'sfSymbol', name: 'xmark' }, onPress: () => setPicking(false) }]
+            : !member
             ? undefined
             : editing
               ? [
@@ -465,8 +566,7 @@ export default function SharedListScreen() {
                   { type: 'button', label: t('a11y.more'), icon: { type: 'sfSymbol', name: 'ellipsis' }, disabled: true, onPress: () => {} },
                 ]
               : [
-                  // A together holds one show; there is nothing to edit out of it.
-                  ...(!together && list.items.length > 0
+                  ...(list.items.length > 0
                     ? [{ type: 'button' as const, label: t('profile.edit'), icon: { type: 'sfSymbol' as const, name: 'pencil' as const }, onPress: () => setEditing(true) }]
                     : []),
                   moreMenuItem(listActions()),
@@ -476,9 +576,21 @@ export default function SharedListScreen() {
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
+      {/* The picker IN PLACE OF the page, not over it: it starts where the
+          page does, under whatever header this phone draws. */}
+      {picking ? (
+        <View style={{ flex: 1 }}>
+          {adding && <ActivityIndicator color={colors.dim} style={{ paddingBottom: 8 }} />}
+          <TitlePicker
+            items={choices}
+            empty={t('shared.addEmpty')}
+            onPick={(c) => void addChoice(c.key, c.name, c.poster ?? null)}
+          />
+        </View>
+      ) : (
       <FlatList
         key={cols}
-        data={together ? [] : list.items}
+        data={list.items}
         keyExtractor={(i) => i.id}
         numColumns={cols}
         columnWrapperStyle={{ gap: 3 }}
@@ -496,22 +608,26 @@ export default function SharedListScreen() {
           />
         }
         ListEmptyComponent={
-          together ? undefined : (
-            <View style={styles.empty}>
-              <Text style={styles.emptyTitle}>{t('shared.noItemsTitle')}</Text>
-              <Text style={styles.blurb}>{t('shared.noItemsBody')}</Text>
-            </View>
-          )
+          <View style={styles.empty}>
+            <Text style={styles.emptyTitle}>{t('shared.noItemsTitle')}</Text>
+            <Text style={styles.blurb}>{t('shared.noItemsBody')}</Text>
+          </View>
         }
         ListFooterComponent={
-          !together && list.items.length > 0 ? (
+          list.items.length > 0 ? (
             <Text style={styles.note}>{t('listDetail.itemsCountFull', { count: list.items.length })}</Text>
           ) : undefined
         }
         renderItem={({ item }) => {
-          const ticked = me != null && item.watched_by.includes(me.id);
+          /*
+           * A SHOW WHILE I SHARE MY EPISODE: no tick, no "seen it" — where we
+           * are is the answer, in one line (E7). Otherwise a tile like a film's.
+           */
+          const raced = iTrack && item.target_source === 'tvdb';
+          const summary = raced ? togetherSummaryText(list, item) : null;
+          const ticked = !raced && me != null && item.watched_by.includes(me.id);
           // Everybody who has seen it, not only you — yours is the tick.
-          const seers = list.members.filter((m) => item.watched_by.includes(m.id));
+          const seers = raced ? [] : list.members.filter((m) => item.watched_by.includes(m.id));
           const added = addedByText(item);
           return (
             <Pressable
@@ -520,6 +636,7 @@ export default function SharedListScreen() {
               accessibilityRole="button"
               accessibilityLabel={[
                 posterSpeech(item.title ?? ''),
+                summary,
                 added,
                 seers.length > 0 ? t('shared.seenByCount', { count: seers.length }) : null,
                 ticked ? t('a11y.watched') : null,
@@ -549,7 +666,7 @@ export default function SharedListScreen() {
                   </View>
                 )}
 
-                {member && (
+                {member && !raced && (
                   <Pressable accessibilityRole="checkbox" accessibilityLabel={t('a11y.watched')} accessibilityState={{ checked: ticked }}
                     style={[styles.gridTick, ticked && styles.gridTickOn]}
                     hitSlop={6}
@@ -565,6 +682,11 @@ export default function SharedListScreen() {
                   </Pressable>
                 )}
               </View>
+              {summary != null && (
+                <Text style={styles.tileSummary} numberOfLines={2}>
+                  {summary}
+                </Text>
+              )}
               <Text style={styles.addedBy} numberOfLines={1}>
                 {added}
               </Text>
@@ -572,12 +694,31 @@ export default function SharedListScreen() {
           );
         }}
       />
+      )}
 
       <ActionSheet
         visible={menu != null}
         title={menu?.title ?? ''}
         actions={menu ? itemActions(menu) : []}
         onClose={() => setMenu(null)}
+      />
+      <PromptModal
+        visible={renaming}
+        title={t('shared.rename')}
+        initial={list.name}
+        onCancel={() => setRenaming(false)}
+        onSubmit={(v) => {
+          const name = v.trim();
+          if (!name) return false;
+          setRenaming(false);
+          renameSharedList(String(id), name)
+            .then(() => {
+              noteSharedRenamed(String(id), name);
+              return load();
+            })
+            .catch((e: unknown) => Alert.alert(t('shared.title'), communityErrorText(e)));
+          return true;
+        }}
       />
       {/*
         THE SAME PICKER THE ARTWORK AND GIF FLOWS USE. A third searchable list
@@ -589,32 +730,15 @@ export default function SharedListScreen() {
         modal, and anything pushed on top of one renders underneath it. That is
         the same trap the widget preview hit, twice.
       */}
-      {picking && (
-        <View style={styles.pickerVeil}>
-          <View style={styles.pickerHead}>
-            <Text style={styles.pickerTitle}>{t('shared.addTitle')}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.close')} hitSlop={12} onPress={() => setPicking(false)}>
-              <Ionicons name="close" size={24} color={colors.text} />
-            </Pressable>
-          </View>
-          {adding && <ActivityIndicator color={colors.dim} style={{ paddingBottom: 8 }} />}
-          <TitlePicker
-            items={choices}
-            empty={t('shared.addEmpty')}
-            onPick={(c) => void addChoice(c.key, c.name, c.poster ?? null)}
-          />
-        </View>
-      )}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   bigTitle: { color: colors.text, fontSize: 24, fontWeight: '800' },
-  kicker: { color: colors.yellow, fontSize: 11.5, fontWeight: '800', letterSpacing: ls(0.8), textTransform: 'uppercase' },
-  showHead: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  summary: { color: colors.text, fontSize: 15, fontWeight: '600' },
-  dim: { color: colors.faint, fontSize: 12.5 },
+  link: { color: colors.blue, fontSize: 14, fontWeight: '600' },
+  trackButtons: { flexDirection: 'row', alignItems: 'center', gap: 18, marginTop: 4 },
+  tileSummary: { color: colors.dim, fontSize: 11.5, marginTop: 4, lineHeight: 15 },
   hint: { color: colors.dim, fontSize: 12, fontWeight: '700', letterSpacing: ls(1) },
   note: { color: colors.faint, fontSize: 12.5, textAlign: 'center', marginTop: 14 },
   inviteCard: { backgroundColor: colors.card, borderRadius: radius.card, padding: 16, gap: 8, alignItems: 'center' },
@@ -650,23 +774,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  pickerVeil: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: colors.bg,
-    paddingTop: 54,
-  },
-  pickerHead: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: space.lg,
-    paddingBottom: 10,
-  },
-  pickerTitle: { color: colors.text, fontSize: 18, fontWeight: '800' },
   centre: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: space.lg },
   error: { color: colors.danger, fontSize: 13.5, textAlign: 'center' },
   blurb: { color: colors.dim, fontSize: 14, lineHeight: 20, textAlign: 'center' },

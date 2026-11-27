@@ -36,21 +36,23 @@ import { t } from '@/i18n';
 import { isPlus } from '@/plus';
 import { colors, radius, space } from '@/theme';
 
-export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; style?: StyleProp<ViewStyle> }) {
-  const [shown, setShown] = useState(freeMonthInviteShown);
-  const [counted, setCounted] = useState(freeMonthCounted);
+export function FreeMonthCard({ from, style }: { from: 'import' | 'profile' | 'paywall'; style?: StyleProp<ViewStyle> }) {
+  // The Plus page offers it even after a "No thanks" elsewhere, and has no "No thanks" of its own.
+  const onPlusPage = from === 'paywall';
+  const [shown, setShown] = useState(() => freeMonthInviteShown({ onPlusPage }));
+  const [counted, setCounted] = useState(() => freeMonthCounted({ onPlusPage }));
   const [soon, setSoon] = useState(() => freeMonthIsSoon(Date.now()));
   const [plus, setPlus] = useState(isPlus);
   const [signedIn, setSignedIn] = useState(hasAccount);
   const [busy, setBusy] = useState(false);
   useFocusEffect(
     useCallback(() => {
-      setShown(freeMonthInviteShown());
-      setCounted(freeMonthCounted());
+      setShown(freeMonthInviteShown({ onPlusPage }));
+      setCounted(freeMonthCounted({ onPlusPage }));
       setSoon(freeMonthIsSoon(Date.now()));
       setPlus(isPlus());
       setSignedIn(hasAccount());
-    }, []),
+    }, [onPlusPage]),
   );
   if (!shown && !counted) return null;
 
@@ -60,14 +62,17 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
     setBusy(true);
     await acceptFreeMonth(from);
     setBusy(false);
-    setShown(freeMonthInviteShown());
-    setCounted(freeMonthCounted());
+    setShown(freeMonthInviteShown({ onPlusPage }));
+    setCounted(freeMonthCounted({ onPlusPage }));
     // Signed in and still pending: the claim could not reach the server. It is
     // made at the next launch anyway; say so rather than a button that did nothing.
-    if (signedIn && !soon && freeMonthPending()) Alert.alert(t('freeMonthOptIn.claimFailed'));
+    if (signedIn && !soon && freeMonthPending() && !freeMonthCounted({ onPlusPage })) Alert.alert(t('freeMonthOptIn.claimFailed'));
   };
   // Somebody on Plus hears that it goes on top, not that Plus is on offer.
-  const title = counted ? 'countedTitle' : plus ? (soon ? 'soonPlusTitle' : 'openPlusTitle') : soon ? 'soonTitle' : 'cardTitle';
+  // AFTER A YES THE CARD STILL SAYS WHAT IT IS (15 Nov): the offer's own title
+  // and words, with "You're in" where the button was. A bare "You're in"
+  // left somebody who came back later not knowing what they had said yes to.
+  const title = plus ? (soon || counted ? 'soonPlusTitle' : 'openPlusTitle') : soon || counted ? 'soonTitle' : 'cardTitle';
   const body = counted
     ? plus
       ? 'countedPlusBody'
@@ -86,7 +91,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
         <Text style={s.title} accessibilityRole="header">
           {t(`freeMonthOptIn.${title}`)}
         </Text>
-        {counted && (
+        {counted && !onPlusPage && (
           <Pressable
             hitSlop={12}
             accessibilityRole="button"
@@ -101,6 +106,12 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
       </View>
       <Text style={s.body}>{t(`freeMonthOptIn.${body}`)}</Text>
       {!signedIn && <Text style={s.small}>{t('freeMonthOptIn.cardAccount')}</Text>}
+      {counted && (
+        <View style={s.inRow}>
+          <Ionicons name="checkmark-circle" size={18} color={colors.green} />
+          <Text style={s.inText}>{t('freeMonthOptIn.countedTitle')}</Text>
+        </View>
+      )}
       {!counted && (
         <Pressable accessibilityRole="button" style={s.cta} disabled={busy} onPress={() => void accept()}>
           {busy ? (
@@ -110,7 +121,7 @@ export function FreeMonthCard({ from, style }: { from: 'import' | 'profile'; sty
           )}
         </Pressable>
       )}
-      {!counted && (
+      {!counted && !onPlusPage && (
         <Pressable
           accessibilityRole="button"
           hitSlop={8}
@@ -147,5 +158,7 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   ctaText: { color: colors.onYellow, fontSize: 15, fontWeight: '700' },
+  inRow: { flexDirection: 'row', alignItems: 'center', gap: space.xs, marginTop: space.xs },
+  inText: { color: colors.green, fontSize: 15, fontWeight: '700' },
   no: { color: colors.dim, fontSize: 14, fontWeight: '600', textAlign: 'center', paddingVertical: space.xs },
 });

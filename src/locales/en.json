@@ -126,7 +126,7 @@
     },
     "feedNeedsInternetTitle": "The feed needs internet",
     "feedNeedsInternetCaption": "Trending shows and movies load from the network. Your own library works offline as always.",
-    "discoverCaption": "Browse shows and movies with match scores.",
+    "discoverCaption": "Browse this week's trending shows and movies, with their TMDB rating.",
     "openDiscover": "Open Discover",
     "sortBy": "SORT BY",
     "popular": "Popular",
@@ -258,7 +258,7 @@
     "createList": "Create list",
     "kindJustMe": "Just me",
     "kindWithFriends": "With friends",
-    "kindHint": "A shared list is one other people can add to. Anyone you give the code to joins it."
+    "kindHint": "A shared list is one other people can add to. Anyone you give the code to joins it, and anyone who wants can share which episode of each show they're on."
   },
   "listAddRemove": {
     "searchPlaceholder": "Search your shows and movies",
@@ -384,7 +384,8 @@
     "reorderItems": "Reorder items",
     "delete": "Delete",
     "deleteListTitle": "Delete list",
-    "deleteConfirmBody": "Delete \"{{name}}\"? This can't be undone."
+    "deleteConfirmBody": "Delete \"{{name}}\"? This can't be undone.",
+    "sharePicture": "Share as picture"
   },
   "following": {
     "followersTitle": "Followers",
@@ -572,7 +573,7 @@
       "exportDataSub": "TV Time-format ZIP — import it back anytime",
       "privacySection": "Privacy",
       "privateProfile": "Set profile to private",
-      "privateProfileSub": "New followers have to ask first, and you decide. Only followers see your profile.",
+      "privateProfileSub": "New followers have to ask first, and you decide. Only followers see your profile and your comments.",
       "privateFailedTitle": "Couldn't change that",
       "logOut": "Log out",
       "logOutNote": "Logging out keeps your library on this device — the welcome screen lets you back in.",
@@ -666,7 +667,9 @@
       "duoFullWidth": "Full width when open",
       "duoFullWidthSub": "Use the whole screen when iPhone Duo is open, instead of two panes.",
       "simpleView": "Simple view",
-      "simpleViewSub": "Just how many shows, episodes and films. Hides watch time, the heatmap, Wrapped, memories and the yearly goal."
+      "simpleViewSub": "Just how many shows, episodes and films. Hides watch time, the heatmap, Wrapped, memories and the yearly goal.",
+      "offers": "News and offers",
+      "offersSub": "Now and then, a notification about an offer like Black Friday. Only a few a year."
     },
     "data": {
       "icloudSection": "iCloud backup",
@@ -858,6 +861,19 @@
       "pace": "{{pace}} movies/week",
       "basedOnRecent": "based on movies you watched in the last two months",
       "catchUpTitle": "When will you catch up on your movies"
+    },
+    "topRated": {
+      "title": "Your top ratings",
+      "episodes": "Episodes",
+      "shows": "Shows",
+      "movies": "Films",
+      "allTime": "All time",
+      "empty": "Nothing rated in this period yet.",
+      "starsA11y": "{{stars}} stars",
+      "ratedEpisodes": {
+        "one": "{{count}} rated episode",
+        "other": "{{count}} rated episodes"
+      }
     }
   },
   "media": {
@@ -911,7 +927,12 @@
       "other": "Other",
       "unofficial": "Unofficial"
     },
-    "addedOn": "Added {{date}}"
+    "addedOn": "Added {{date}}",
+    "inMyLibrary": "In your library",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} of {{count}} episode",
+      "other": "{{have}} of {{count}} episodes"
+    }
   },
   "movie": {
     "genericLabel": "Movie",
@@ -937,6 +958,7 @@
     "matchToDatabase": "Fix match",
     "removeConfirmBody": "This deletes the movie and its ratings from this device. Re-importing your export will NOT bring it back.",
     "requireWatchedTitle": "Watched this movie?",
+    "personNotFound": "We couldn't find a page for this person yet.",
     "requireWatchedBody": "To log your vote, the movie needs to be marked as watched.",
     "markAsWatched": "Mark as watched",
     "spoilersTitle": "Spoilers ahead!",
@@ -963,7 +985,11 @@
       "stopWatching": "Stop watching",
       "markNotFinished": "Mark as not finished",
       "markFinished": "Mark as finished",
-      "customizePosterBackdrop": "Customize poster & backdrop"
+      "customizePosterBackdrop": "Customize poster & backdrop",
+      "refresh": "Refresh show info",
+      "refreshing": "Refreshing…",
+      "refreshed": "Show info updated",
+      "refreshFailed": "Couldn't refresh. You still have everything you had."
     },
     "removeConfirmBody": "This deletes the show and all its watch history, ratings and votes from this device. Re-importing your export will NOT bring it back.",
     "fixMatchTitle": "We couldn't identify this show",
@@ -1252,7 +1278,17 @@
       "shows": "Shows",
       "movies": "Movies"
     },
-    "trendingThisWeek": "Trending this week"
+    "trendingThisWeek": "Trending this week",
+    "filtered": "Your filters",
+    "noMatches": "Nothing matches these filters yet.",
+    "filters": {
+      "genre": "Genre",
+      "years": "Years",
+      "country": "Country",
+      "language": "Language",
+      "older": "Before 1980",
+      "clear": "Clear"
+    }
   },
   "profile": {
     "notifOffBody": "iOS is blocking notifications for OpenTV. You can turn them back on in Settings — reminders still work entirely on this device.",
@@ -1950,7 +1986,7 @@
       "lists": "Unlimited published lists and favourites",
       "badge": "A supporter badge on your profile",
       "profile": "Build your profile out of blocks you arrange",
-      "shared": "Start shared lists — joining is always free",
+      "shared": "Start more shared lists — joining is always free",
       "filters": "Advanced filters and saved presets",
       "heatmap": "Your heatmap and timeline",
       "pictures": "Pictures and GIFs on your comments",
@@ -1958,6 +1994,7 @@
       "backup": "Back up your library to OpenTV, automatically",
       "sync": "Your library in sync on every device",
       "calendar": "Your shows in a calendar of their own",
+      "assistants": "Ask Claude or ChatGPT about what you watched",
       "streak": "3 puzzle streak freezes a month, and a streak repair"
     },
     "monthly": "Monthly",
@@ -2345,6 +2382,7 @@
       "one": "{{count}} credit",
       "other": "{{count}} credits"
     },
+    "watchedOf": "You've watched {{watched}} of {{total}}",
     "noCredits": "TheTVDB lists nothing for them yet.",
     "unavailable": "Couldn't load this person. Check your connection and try again."
   },
@@ -2427,8 +2465,8 @@
     "startOne": "Start a shared list",
     "createAction": "Create",
     "namePlaceholder": "Sunday nights",
-    "newBlurb": "A list you and a friend build together. You both add to it, and you can each tick things off as you watch them.",
-    "newFootnote": "Anyone you invite can join for free — they don't need OpenTV Plus.",
+    "newBlurb": "A list you and your friends build together: films and shows. You each tick off what you've seen, and anyone who turns it on shares which episode they're on.",
+    "newFootnote": "Your first shared list is free, up to 5 people. Anyone you invite joins free.",
     "plusSoon": "Shared lists beyond your first one are coming with OpenTV Plus.",
     "emptyTitle": "Nothing shared yet",
     "emptyBody": "Start a list with a friend, or paste a code somebody sent you.",
@@ -2441,7 +2479,7 @@
     "joinFailedTitle": "Couldn't join",
     "joinNoList": "No list with that code. Check it and try again.",
     "inviteLabel": "Invite code",
-    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV. Code: {{code}}",
+    "inviteMessage": "Join my shared list \"{{name}}\" on OpenTV — we can tick off what we've seen. Code: {{code}}",
     "you": "You",
     "memberProgress": "{{done}} of {{total}}",
     "addedBy": "Added by {{who}}",
@@ -2480,7 +2518,26 @@
     "titleCount": {
       "one": "{{count}} title",
       "other": "{{count}} titles"
-    }
+    },
+    "handOverBody": "You'll leave and {{name}} becomes its owner. It stays for everyone else, with their progress.",
+    "addToSharedMenu": "Add to shared list",
+    "addToSharedTitle": "Add to shared list",
+    "newShared": "New shared list",
+    "newSharedPlus": "New shared list · Plus",
+    "inLists": "In your shared lists",
+    "joinMenu": "Join a shared list",
+    "rename": "Rename",
+    "trackTitle": "Show which episode I'm on",
+    "trackBody": "The people in this list will see the furthest episode you've watched of each show in it. Nothing else. Turn it off any time.",
+    "trackOn": "Turn on",
+    "trackNotNow": "Not now",
+    "trackSub": "Only the people in this list see it. Turning it off removes it.",
+    "trackNobodyElse": "Nobody else here shares their episode yet",
+    "watchMenu": "Watch together",
+    "watchTitle": "Watch together",
+    "watchCreate": "Create a shared list for it",
+    "watchCreatePlus": "Create a shared list for it · Plus",
+    "watchHint": "You'll share which episode you're on in that list."
   },
   "editLinks": {
     "note": "Up to {{count}} links. Pick a service, paste your page.",
@@ -2812,7 +2869,8 @@
     "tabMovies": "Films",
     "emptyMixed": "Add a show or a film first, then share them here.",
     "search": "Search your library",
-    "titleField": "Card title"
+    "titleField": "Card title",
+    "showNumbers": "Numbers"
   },
   "commsuni": {
     "byline": "Comments by CommsUni.tv",
@@ -2909,6 +2967,11 @@
     "overlayAuto": "Auto"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Using Plex or Jellyfin? Films and episodes you have there now say “In your library”, one tap to open them",
+      "episodes": "Seasons that drop all at once now show every episode sooner",
+      "fixes": "Fixes: a list opened from somebody's profile opens on top"
+    },
     "v240": {
       "together": "Watching together: your first one is free, and \"Mark it for both of us\" ticks the episodes on both phones",
       "share": "Share shows and films: one picture from your whole library, with your own title",
@@ -2973,6 +3036,32 @@
       "puzzle": "Daily puzzle: a reminder when it's ready and a last call at 22:00, even if you don't open the app",
       "classic": "Prefer the flat tab bar from before iOS 26? Settings → Classic tab bar",
       "fixes": "Fixed: a TV Time import finds your shows again. Imported one since 23 October? Import it again. Also: the app opens on the tab you chose, long seasons open faster, and missing posters fill in"
+    },
+    "v241": {
+      "together": "Watching together holds several shows now: “Add a show” puts them all under one invite",
+      "suggestions": "“Suggested from your library” on Explore: picked on your phone from the shows you've watched",
+      "share": "“Share as picture” on any list, in its own order, with “Numbers” on the posters",
+      "private": "A private profile now hides your comments too, except from the followers you accepted",
+      "fixes": "Fixes: Letterboxd series come in as shows, Discover opens straight away, no empty band under the top bar on older iPhones"
+    },
+    "v242": {
+      "imports": "Imports find more of your films: short titles like “Life”, festival years, and films known by another name, like Nausicaä"
+    },
+    "v243": {
+      "blackFriday": "Black Friday: a free month of Plus, 1 December to 1 January. Tap to say yes",
+      "offers": "Choose whether OpenTV may tell you about offers, in Notifications",
+      "sharedTracking": "Watch together is part of shared lists now: pick a list from a show's ⋯, or turn on \"Show which episode I'm on\" in one, to see who's ahead"
+    },
+    "v245": {
+      "films": "Films that share a title are told apart now, so local films import and open as the right film",
+      "actors": "Tap anyone in a film’s cast: their page shows how much of their work you’ve watched",
+      "library": "“In your library” now on show pages and in search, and ⋯ → Refresh show info updates one show"
+    },
+    "v246": {
+      "portuguese": "OpenTV now speaks European Portuguese too",
+      "films": "Changing a film’s watch date works again, and importing your Letterboxd file again fixes films matched to the wrong title",
+      "actors": "Every actor in a film’s cast now opens their page",
+      "voiceover": "Better with VoiceOver: every button in this window and in Review movies can be reached"
     }
   },
   "pickShows": {
@@ -3580,19 +3669,11 @@
     "joinPrivacy": "Being in a live room shows your handle and picture to the others in it, and nothing is kept after the night."
   },
   "together": {
-    "title": "Watching together",
-    "start": "Watch together",
-    "startPlus": "Watch together · Plus",
-    "pickStart": "Watch a show together",
-    "pickStartPlus": "Watch a show together · Plus",
+    "title": "Watching with friends",
     "markBoth": "Mark it for both of us",
     "markBothSub": "When everyone here turns this on, opening the app marks the episodes whoever is furthest ahead has watched.",
     "markBothWaiting": "On for you. It starts once everyone else turns it on too.",
     "markBothOn": "On for everyone. Episodes the one furthest ahead has watched are marked in your shows too.",
-    "plusSoon": "Watching more than one show together is coming with OpenTV Plus.",
-    "emptyBlurb": "Follow a show with friends — each of you sees which episode the other is on.",
-    "inviteMessage": "Let's watch {{show}} together on OpenTV — we'll each see which episode the other is on. Code: {{code}}",
-    "inviteBody": "Send the code to whoever you are watching with. They join for free and see which episode you are on.",
     "notStarted": "Not started",
     "ahead": {
       "one": "{{name}} is {{count}} episode ahead",
@@ -3604,24 +3685,18 @@
     },
     "level": "You and {{name}} are on the same episode",
     "labels": "{{name}} is on {{theirs}}, you're on {{mine}}",
-    "alone": "Nobody else yet — invite whoever you are watching with.",
-    "rowWith": "Watching together with {{names}}",
     "addToMyShows": "Add to my shows",
     "cantRead": "Can't read your progress in this show on this phone.",
-    "privacy": "If you watch a show together with someone, the furthest episode you have watched of that show is shared with the people you invite — nothing else.",
+    "privacy": "If you turn on \"Show which episode I'm on\" in a shared list, the people in it see the furthest episode you've watched of each show in it — nothing else. It's off until you turn it on.",
     "profileMembers": {
       "one": "{{count}} member",
       "other": "{{count}} members"
     },
-    "profileSwitchSub": "Visitors never see who you are watching with.",
-    "askBody": "Start one and invite a friend, or join with the code a friend sent you.",
-    "haveCode": "Join a friend's",
-    "askStart": "Start and invite friends",
-    "askStartPlus": "Start and invite friends · Plus"
+    "profileSwitchSub": "Visitors never see who you are watching with."
   },
   "sharedLists": {
     "inviteTitle": "Invite someone first",
-    "inviteBody": "A shared list is shared once somebody else is in it. Send them the code — joining is free.",
+    "inviteBody": "Send them the code. Joining is free.",
     "inviteAction": "Invite a friend",
     "invite": "Invite",
     "sectionTitle": "Shared with friends",
@@ -3629,9 +3704,8 @@
       "one": "Shared · {{count}} person",
       "other": "Shared · {{count}} people"
     },
-    "explain": "Build a list with someone. You both add to it, you each tick it off.",
-    "joinLink": "Got a code? Join one",
-    "togetherLink": "Watch a show together ›"
+    "explain": "Films and shows with friends. See who's seen what, and, if you like, who's ahead.",
+    "joinLink": "Got a code? Join one"
   },
   "ratingBreakdown": {
     "title": "Community ratings",
@@ -4006,7 +4080,7 @@
     "cardNo": "No thanks",
     "grantedTitle": "A month of Plus is yours",
     "grantedUntil": "Every Plus feature is on until {{date}}. No payment, and nothing renews: it simply ends.",
-    "grantedNoDate": "Every Plus feature is on for 30 days. No payment, and nothing renews: it simply ends.",
+    "grantedNoDate": "Every Plus feature is on until 1 January. No payment, and nothing renews: it simply ends.",
     "heardTitle": "Where did you hear about OpenTV?",
     "heardOptional": "Optional. It tells us what works.",
     "heard": {
@@ -4032,8 +4106,8 @@
     "notifyBody": "Every show and film of the year, Christmas included. Tap to open it."
   },
   "freeMonthOptIn": {
-    "cardTitle": "Try Plus free for a month",
-    "cardBody": "No card, and nothing renews. Every Plus feature for 30 days, Cloud Backup included, then it simply ends.",
+    "cardTitle": "Black Friday: Plus free until 1 January",
+    "cardBody": "No card, and nothing renews. Every Plus feature until 1 January, Cloud Backup included, then it simply ends.",
     "cardAccount": "It needs an account: sign in with Apple, Google or email. Everything else in OpenTV works without one.",
     "cardCta": "Try it free",
     "claimFailed": "Could not reach OpenTV. Your free month will be claimed the next time you open the app.",
@@ -4044,20 +4118,22 @@
     "endedSafe": "All your data is still here. Nothing was deleted, and tracking stays free.",
     "endedAnnual": "Annual plan, {{price}} a year",
     "endedMonthly": "Monthly plan, {{price}} a month",
-    "soonTitle": "A free month of Plus, from 1 December",
-    "soonBody": "Say yes now and your month starts the first time you open OpenTV from 1 December. No card, and nothing renews. Every Plus feature for 30 days, Cloud Backup included.",
+    "soonTitle": "Black Friday: a free month of Plus",
+    "soonBody": "Say yes now, and every Plus feature is yours from 1 December to 1 January, Cloud Backup included. No card, and nothing renews.",
     "soonCta": "Count me in",
     "countedTitle": "You're in",
-    "countedBody": "Your free month of Plus starts the first time you open OpenTV from 1 December.",
-    "soonPlusTitle": "Your free month is coming",
-    "soonPlusBody": "On 1 December we add a free month on top of your Plus. No card, and nothing changes on your plan.",
-    "countedPlusBody": "A free month goes on top of your Plus on 1 December.",
+    "countedBody": "Your free month of Plus starts on 1 December and runs until 1 January. No card, and nothing renews.",
+    "soonPlusTitle": "Black Friday: a free month on top of your Plus",
+    "soonPlusBody": "Say yes now and we add a month on top of your Plus on 1 December. No card, and nothing changes on your plan.",
+    "countedPlusBody": "A free month goes on top of your Plus on 1 December. No card, and nothing renews.",
     "openPlusTitle": "A free month on top of your Plus",
     "openPlusBody": "No card, and your plan stays as it is: your next renewal simply moves a month later.",
     "storeAddedTitle": "A month has been added",
     "storeAddedBody": "Your Plus now renews a month later. Nothing else changes.",
-    "signInLedeSoon": "Sign in to save your free month of Plus. It starts on 1 December. No card, nothing renews.",
-    "signInLede": "Sign in to start your free month of Plus. No card, nothing renews."
+    "signInLedeSoon": "Sign in to save your free month of Plus. It runs from 1 December to 1 January. No card, nothing renews.",
+    "signInLede": "Sign in to start your free month of Plus. No card, nothing renews.",
+    "pushOpen": "Black Friday at OpenTV: a free month of Plus, 1 December to 1 January. No card, nothing renews. Tap to say yes.",
+    "pushLast": "From today, Plus is free until 1 January. Tap to take your month: no card, nothing to cancel."
   },
   "everythingSection": {
     "profileSwitchSub": "Your own profile only, never published."
@@ -4117,5 +4193,17 @@
       "other": "Unmarked {{count}} episodes"
     },
     "undo": "Undo"
+  },
+  "suggestions": {
+    "title": "Suggested from your library",
+    "because": "Because you watched {{name}}",
+    "sub": "Picked on your phone from the shows you've watched.",
+    "setting": "Suggestions from my library",
+    "settingSub": "Picked on your phone from the shows you've watched. Nothing is sent anywhere."
+  },
+  "hiddenGenres": {
+    "title": "Genres to hide",
+    "lede": "Discover never suggests these. Your library and search stay exactly as they are.",
+    "rowSub": "Never suggested in Discover"
   }
 }

@@ -1,3 +1,4 @@
+import { netClose } from '@/net-circuit';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -8,11 +9,22 @@ import { NavHeader, Screen } from '@/components/ui';
 import { ensureShowTracked, remapShowId, setMovieMatch, setMovieMatchTvdb, setShowName, setShowPoster } from '@/db';
 import { tapLight, tapSelection } from '@/haptics';
 import { restoreWatchesFromExport } from '@/importer';
+import { backfillMovieTvdbIds } from '@/movie-tvdb-match';
 import { linkShowToMovie, linkShowToSeries } from '@/show-meta-fetch';
 import { tmdb } from '@/tmdb';
-import { tvdbSearchMovies } from '@/tvdb';
+import { liveTvdbSeriesId, tvdbSearchMovies } from '@/tvdb';
 import { colors, radius, space, ls } from '@/theme';
 import { t } from '@/i18n';
+
+/** A re-matched film's names and TheTVDB id now, not at the next launch (2.4.6). */
+function refillFilmFacts(): void {
+  void (async () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { fillAltTitles } = require('@/alt-titles') as typeof import('@/alt-titles');
+    await fillAltTitles();
+    await backfillMovieTvdbIds();
+  })().catch(() => {});
+}
 
 type Result = {
   id: number;
@@ -59,6 +71,11 @@ export default function FixMatchScreen() {
 
   const search = async (q: string) => {
     if (!q.trim()) return;
+    // A SEARCH SOMEBODY ASKED FOR GETS A REAL TRY (2.4.1). An import that lost
+    // TMDB for a moment leaves the network breaker open, and for its cooldown
+    // every request failed at once: "Suchen" straight after an import showed
+    // nothing at all (Henrike, 13 Nov). The breaker is for background batches.
+    netClose();
     const mine = ++seq.current;
     setBusy(true);
     const term = encodeURIComponent(q.trim());
@@ -145,7 +162,8 @@ export default function FixMatchScreen() {
   const applyMatch = async (r: Result) => {
     if (r.source === 'tvdb') {
       // TheTVDB pick (movies only for now): save its poster + year, no tmdbId
-      setMovieMatchTvdb(name, r.tvdbImage ?? null, r.tvdbYear ?? null);
+      setMovieMatchTvdb(name, r.tvdbImage ?? null, r.tvdbYear ?? null, r.id);
+      refillFilmFacts();
       tapLight();
       router.back();
       return;
@@ -160,8 +178,11 @@ export default function FixMatchScreen() {
         // show instead of offering "Add show" and spawning a duplicate. This is
         // one quick request (or none), so it's fine to await before opening.
         if (r.media === 'tv') {
-          const ext = await tmdb<{ tvdb_id?: number }>(`/tv/${r.id}/external_ids`).catch(() => null);
-          if (ext?.tvdb_id && ext.tvdb_id !== canonical) canonical = remapShowId(canonical, ext.tvdb_id);
+          const ext = await tmdb<{ tvdb_id?: number; imdb_id?: string | null }>(`/tv/${r.id}/external_ids`).catch(() => null);
+          // TMDB may still name a TheTVDB page that was deleted and made again
+          // (Loverank, 15 Nov): matching onto it again fixed nothing.
+          const current = ext?.tvdb_id ? ((await liveTvdbSeriesId(ext.tvdb_id, async () => ext.imdb_id)) ?? ext.tvdb_id) : null;
+          if (current && current !== canonical) canonical = remapShowId(canonical, current);
         }
         // a TV movie is a one-episode season (/movie); a series pulls its
         // seasons. Both are now abort-guarded end to end, so we await the match
@@ -197,6 +218,7 @@ export default function FixMatchScreen() {
         r.poster_path ? `https://image.tmdb.org/t/p/w342${r.poster_path}` : null,
         yearOf(r) || null,
       );
+      refillFilmFacts();
     }
     tapLight();
     router.back();

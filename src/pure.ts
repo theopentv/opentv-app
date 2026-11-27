@@ -147,17 +147,18 @@ export function pickMovieMatch<T extends MovieCandidate>(
 export type TmdbMovieResult = { id: number; title?: string; original_title?: string; poster_path?: string; release_date?: string; vote_count?: number };
 
 /**
- * The importer's TMDB pick for a film known by NAME (and maybe a year).
+ * Every confident TMDB candidate for a film known by NAME (and maybe a year).
  *
  * Same title or original title once case, accents, Arabic diacritics/letter
- * variants and punctuation are ignored; the most-voted wins. A wrong match is
- * worse than none: unmatched films still import bare and get reported.
+ * variants and punctuation are ignored, most-voted first.
  *
- * WITH A YEAR, ONLY THAT YEAR (±1: a festival premiere and a release can
- * straddle New Year). "Hope" (2026) must never become the better-known "Hope"
- * (2013) because it shares the title — its id is what the film page opens.
+ * WITH A YEAR, THAT YEAR FIRST, then ±1 only when nothing has that year (a
+ * festival premiere and a release can straddle New Year). "Hope" (2026) must
+ * never become the better-known "Hope" (2013), and the Arabic "Banana" (2009)
+ * must not become the 2010 "Banana" just because that one is on page one
+ * (Oman, 24 Nov). `sameYear` says which tier the hits came from.
  */
-export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+export function tmdbMovieCandidates<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): { hits: T[]; sameYear: boolean } {
   const norm = (s: string) =>
     s
       .toLowerCase()
@@ -169,10 +170,133 @@ export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly
       .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
   const want = norm(name);
-  let exact = results.filter((x) => norm(x.title || '') === want || norm(x.original_title || '') === want);
+  // One film can come back from both the plain and the dated search.
+  const unique = results.filter((x, i) => results.findIndex((r) => r.id === x.id) === i);
+  const sorted = (xs: T[]) => [...xs].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0));
+  const exact = unique.filter((x) => norm(x.title || '') === want || norm(x.original_title || '') === want);
   const y = Number((year ?? '').slice(0, 4));
-  if (y > 1800) exact = exact.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1);
-  return [...exact].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
+  if (!(y > 1800)) return { hits: sorted(exact), sameYear: false };
+  const yearOf = (x: T) => Number((x.release_date || '').slice(0, 4));
+  const same = exact.filter((x) => yearOf(x) === y);
+  if (same.length) return { hits: sorted(same), sameYear: true };
+  const near = exact.filter((x) => Math.abs(yearOf(x) - y) === 1);
+  if (near.length) return { hits: sorted(near), sameYear: false };
+  /*
+   * THE TITLE WITHOUT ITS SUBTITLE (2.4.1). Letterboxd writes "Glass Onion";
+   * TMDB's title is "Glass Onion: A Knives Out Mystery". Only with the year,
+   * and only the SAME year: the name alone is how a different film gets the
+   * poster.
+   */
+  const sub = unique.filter(
+    (x) => yearOf(x) === y && norm(x.title || '').startsWith(`${want} `) && /[:\-–(]/.test((x.title || '').slice(name.trim().length, name.trim().length + 3)),
+  );
+  return { hits: sorted(sub), sameYear: sub.length > 0 };
+}
+
+/**
+ * The importer's TMDB pick: the one candidate above, or null. A wrong match is
+ * worse than none: unmatched films still import bare and get reported.
+ *
+ * WITH A YEAR, TWO CANDIDATES IS NO ANSWER (2.4.5). "The Sniper" (2009) is a
+ * Hong Kong film with 80 votes and an Omani-reported Arabic one with 2; the
+ * most-voted always won. No year known: the most-voted, as before.
+ */
+export function pickTmdbMovieResult<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+  const { hits } = tmdbMovieCandidates(results, name, year);
+  if (hits.length > 1 && Number((year ?? '').slice(0, 4)) > 1800) return null;
+  return hits[0] ?? null;
+}
+
+/**
+ * The tie's most-voted film when it DOMINATES: 20+ votes and ten times the
+ * runner-up's (0 counts as 1), else null (2.4.5). A TV Time "Venom" (2018)
+ * beside a 3-vote short is still Venom; two films of 2 votes are a guess.
+ */
+export function dominantTmdbMovie<T extends TmdbMovieResult>(hits: readonly T[]): T | null {
+  const [top, next] = [...hits].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0));
+  if (!top) return null;
+  const v = top.vote_count ?? 0;
+  return !next || (v >= 20 && v >= 10 * Math.max(1, next.vote_count ?? 0)) ? top : null;
+}
+
+/** The TMDB id on a Letterboxd film page (`data-tmdb-id="17082"`), or null. */
+export function letterboxdTmdbId(html: string): number | null {
+  const id = Number((/data-tmdb-id="(\d+)"/.exec(html) ?? [])[1]);
+  return id > 0 ? id : null;
+}
+
+/** A diary entry's page (letterboxd.com/<user>/film/<slug>/) → the film's own page. */
+export function letterboxdFilmUrl(url: string): string | null {
+  const slug = (/letterboxd\.com\/(?:[^/]+\/)?film\/([^/?#]+)/.exec(url) ?? [])[1];
+  return slug ? `https://letterboxd.com/film/${slug}/` : null;
+}
+
+/** "Black Mirror: Nosedive" → { show: 'Black Mirror', episode: 'Nosedive' }; null without a colon (2.4.1). */
+export function splitEpisodeTitle(name: string): { show: string; episode: string } | null {
+  const i = name.indexOf(': ');
+  if (i <= 0) return null;
+  const show = name.slice(0, i).trim();
+  const episode = name.slice(i + 2).trim();
+  return show && episode ? { show, episode } : null;
+}
+
+/** The episode titled exactly so (case and punctuation aside): a regular one first, else a special; or null. */
+export function findEpisodeByTitle<T extends { seasonNumber: number; number: number; name: string | null }>(eps: readonly T[], title: string): T | null {
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const want = norm(title);
+  const hit = (e: T) => e.name != null && norm(e.name) === want;
+  // A regular episode first; a special only when nothing regular has the name
+  // ("Downton Abbey: A Journey to the Highlands" is a Christmas special).
+  return eps.find((e) => e.seasonNumber > 0 && hit(e)) ?? eps.find((e) => e.seasonNumber === 0 && hit(e)) ?? null;
+}
+
+/** A title as TMDB's search wants it: curly quotes straightened ("Amy’s Demon" finds nothing). */
+export function searchableTitle(name: string): string {
+  return name.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').trim();
+}
+
+/**
+ * The same title, forgivingly: case, accents, punctuation and "&"/"and"
+ * aside. NOT doubled letters: that made "Drunken Master II" equal "III".
+ */
+export function sameTitleLoose(a: string, b: string): boolean {
+  const n = (s: string) =>
+    s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^\p{L}\p{N}]+/gu, '');
+  const x = n(a);
+  return x.length > 0 && x === n(b);
+}
+
+/**
+ * The exact title up to three years away, when nothing within one matched
+ * (2.4.1): Letterboxd dates a film by its festival year, TMDB by its release
+ * ("Prozac Nation" 2001 / 2003). Most-voted first. Never on the title alone.
+ */
+export function pickTmdbMovieResultLoose<T extends TmdbMovieResult>(results: readonly T[], name: string, year: string | null | undefined): T | null {
+  const y = Number((year ?? '').slice(0, 4));
+  if (!(y > 1800)) return null;
+  const want = searchableTitle(name);
+  const ok = results.filter(
+    (x) =>
+      (sameTitleLoose(x.title || '', want) || sameTitleLoose(x.original_title || '', want)) &&
+      Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 3,
+  );
+  return [...ok].sort((a, b) => (b.vote_count ?? 0) - (a.vote_count ?? 0))[0] ?? null;
+}
+
+/** A TMDB series with exactly this name that started in exactly this year — or null (2.4.1). */
+export function pickTmdbSeriesResult<T extends { name?: string; original_name?: string; first_air_date?: string }>(
+  results: readonly T[],
+  name: string,
+  year: string,
+): T | null {
+  const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const want = norm(searchableTitle(name));
+  const y = year.slice(0, 4);
+  return (
+    results.find(
+      (x) => (x.first_air_date || '').slice(0, 4) === y && (norm(x.name || '') === want || norm(x.original_name || '') === want),
+    ) ?? null
+  );
 }
 
 /** Human-readable list of the CSVs found inside a ZIP — for the "imported 0"
@@ -1676,12 +1800,15 @@ export function resolveMovieRow<T extends MovieLibraryEntry>(candidate: MovieIde
   // movies no TMDB id, so for two films sharing a title BOTH candidates fall
   // to the name compare, and tapping "Amado" (2011) opened "Amado" (2022)
   // simply because that row was found first.
-  return rows.find((r) => movieIdentityMatches({ tmdbId: null, name: candidate.name, year: candidate.year }, r)) ?? null;
+  // And the ids come along too (2.4.5): a row holding a DIFFERENT real TMDB id
+  // is a different film. Search's Kuwaiti "Negative" (2017, 1007551) opened the
+  // library's American "Negative" (2017, 452410) on name and year alone.
+  return rows.find((r) => movieIdentityMatches(candidate, r)) ?? null;
 }
 
 // ---- search catalogue merge -------------------------------------------------
 
-type SearchHit = { kind: 'tv' | 'movie'; title: string; sub: string };
+type SearchHit = { kind: 'tv' | 'movie'; title: string; sub: string; tmdbId?: number | null };
 
 /**
  * The four-digit year embedded in a catalog row's `sub` line ("2026",
@@ -1695,6 +1822,16 @@ function searchHitYear(sub: string): string {
 
 function searchDedupeKey(h: SearchHit): string {
   return `${h.kind}:${h.title.trim().toLowerCase()}:${searchHitYear(h.sub)}`;
+}
+
+/**
+ * The same title and year is the same film UNLESS both rows name a TMDB id and
+ * the ids differ (2.4.5): TheTVDB's "Negative" (2017) must not swallow TMDB's
+ * Kuwaiti "Negative" (2017), a different film. Without an id on both sides,
+ * title and year are all there is, or every film would be listed twice.
+ */
+function sameSearchHit(a: SearchHit, b: SearchHit): boolean {
+  return searchDedupeKey(a) === searchDedupeKey(b) && !(a.tmdbId && b.tmdbId && a.tmdbId !== b.tmdbId);
 }
 
 /**
@@ -1723,15 +1860,11 @@ export function mergeSearchFallback<T extends SearchHit>(primary: readonly T[], 
   // wrong one: a row with no TheTVDB id, so search showed it twice beside the
   // library copy and never marked it as added (11 Nov). A supplement row is
   // only ever for what TheTVDB does not have.
-  const primaryKeys = new Set(primary.map(searchDedupeKey));
-  const seen = new Set<string>();
   const out: T[] = [];
   for (let i = 0; i < Math.max(primary.length, supplement.length); i++) {
     for (const [row, isPrimary] of [[primary[i], true], [supplement[i], false]] as const) {
       if (!row) continue;
-      const key = searchDedupeKey(row);
-      if (seen.has(key) || (!isPrimary && primaryKeys.has(key))) continue;
-      seen.add(key);
+      if (out.some((o) => sameSearchHit(o, row)) || (!isPrimary && primary.some((p) => sameSearchHit(p, row)))) continue;
       out.push(row);
     }
   }
@@ -1757,10 +1890,8 @@ export function rankSearchByPopularity<T extends SearchHit & { popularity?: numb
   supplement: readonly T[],
   query = '',
 ): T[] {
-  const pop = new Map<string, number>();
-  for (const r of supplement) if (r.popularity != null) pop.set(searchDedupeKey(r), r.popularity);
   const merged = mergeSearchFallback(
-    primary.map((r) => ({ ...r, popularity: r.popularity ?? pop.get(searchDedupeKey(r)) })),
+    primary.map((r) => ({ ...r, popularity: r.popularity ?? supplement.find((s) => s.popularity != null && sameSearchHit(r, s))?.popularity })),
     supplement,
   );
   const slots = merged.flatMap((r, i) => (r.popularity != null ? [i] : []));
@@ -3282,6 +3413,51 @@ function castKey(c: PollCastEntry): string | null {
 }
 
 /**
+ * TheTVDB performer ids by name, so a film's TMDB cast can open the actor's
+ * page (2.4.5). The person page reads TheTVDB, and TMDB's cast carries only
+ * TMDB ids, so the bridge is the performer's name as both catalogues spell
+ * it. A name TheTVDB never listed stays untappable rather than a guess.
+ */
+export function castPersonIdsByName(tvdbCast: readonly { name?: string | null; personId?: number | null }[] | null | undefined): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const c of tvdbCast ?? []) {
+    const k = castNameKey(c.name);
+    if (k && c.personId && !out.has(k)) out.set(k, c.personId);
+  }
+  return out;
+}
+
+/**
+ * The TheTVDB person a cast name means, from a people search: the one hit whose
+ * name, alias or translation is that name exactly (`castNameKey`). Two such
+ * people is no answer — the wrong actor's page is worse than none (2.4.6).
+ */
+export function pickTvdbPerson(
+  hits: readonly { tvdb_id?: string | number; name?: string; aliases?: string[]; translations?: Record<string, string> }[],
+  name: string | null | undefined,
+): number | null {
+  const want = castNameKey(name);
+  if (!want) return null;
+  const ids = new Set<number>();
+  for (const h of hits) {
+    const names = [h.name, ...(h.aliases ?? []), ...Object.values(h.translations ?? {})];
+    const id = Number(h.tvdb_id);
+    if (id > 0 && names.some((n) => castNameKey(n) === want)) ids.add(id);
+  }
+  return ids.size === 1 ? [...ids][0] : null;
+}
+
+/** The key `castPersonIdsByName` files a performer under: case, accents and punctuation aside. */
+export function castNameKey(name: string | null | undefined): string {
+  return (name ?? '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
+}
+
+/**
  * The cast the "Who was your favourite?" poll draws — both catalogues, merged
  * per person rather than one chosen wholesale.
  *
@@ -3828,6 +4004,8 @@ export const COMMUNITY_META_KEYS = [
   'communityTogetherSent',
   'communityTogetherDetails',
   'communityTogetherIndexAt',
+  // Every shared list's index row (2.4.3): the band and the tracking engine read it.
+  'communitySharedIndex',
   // Which lead "mark it for both of us" last followed (2.4.0).
   'communityTogetherCaught',
 ] as const;
@@ -3966,6 +4144,8 @@ export const COMMUNITY_SIGN_OUT_META_KEYS = [
   'communityTogetherSent',
   'communityTogetherDetails',
   'communityTogetherIndexAt',
+  // Every shared list's index row (2.4.3): the band and the tracking engine read it.
+  'communitySharedIndex',
   // Which lead "mark it for both of us" last followed (2.4.0).
   'communityTogetherCaught',
 ] as const;
@@ -6642,11 +6822,17 @@ export const TVDB_LANG: Record<string, string> = {
 };
 
 /** A sibling translation that beats English when ours is missing. */
-const TVDB_NEAR: Record<string, string> = { pt: 'por' };
+const TVDB_NEAR: Record<string, string> = { pt: 'por', por: 'pt' };
+
+/** TheTVDB's code for one of our locales. pt-PT is the one regional tag that
+ *  needs its own: `por` (Portugal), where pt-BR reads `pt` (Brazil). */
+export function tvdbLangOf(locale: string): string | undefined {
+  return locale === 'pt-PT' ? 'por' : TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+}
 
 /** TheTVDB codes to try for this locale, best first, always ending in `eng`. */
 export function tvdbLangChain(locale: string): string[] {
-  const code = TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+  const code = tvdbLangOf(locale);
   if (!code || code === 'eng') return ['eng'];
   const near = TVDB_NEAR[code];
   return near ? [code, near, 'eng'] : [code, 'eng'];
@@ -6802,6 +6988,26 @@ export function personCredits(list: readonly RawCredit[]): PersonCredit[] {
     });
   }
   return out.sort((a, b) => (b.year ?? '0').localeCompare(a.year ?? '0'));
+}
+
+/**
+ * "You've watched 2 of 4" on an actor's page.
+ *
+ * Matched by id, never by title: films by TheTVDB movie id (the id the
+ * credits carry), series by TheTVDB series id. A film counts when it is
+ * watched; a series counts once at least one episode is seen -- "started" is
+ * what the actor's page can honestly claim. Null when there is nothing to
+ * say (no credits, or none seen), so the card never shows "0 of N".
+ */
+export function personWatchedProgress(
+  credits: readonly PersonCredit[],
+  watchedMovieTvdbIds: ReadonlySet<number>,
+  startedShowIds: ReadonlySet<number>,
+): { watched: number; total: number; percent: number } | null {
+  const total = credits.length;
+  const watched = credits.filter((c) => (c.kind === 'movie' ? watchedMovieTvdbIds : startedShowIds).has(c.id)).length;
+  if (total === 0 || watched === 0) return null;
+  return { watched, total, percent: Math.round((watched / total) * 100) };
 }
 
 // ── where to watch ───────────────────────────────────────────────────────────
@@ -7387,15 +7593,6 @@ export function inviteCodeFrom(pasted: string): string {
     return !/[A-Z0-9]/.test(before) && !/[A-Z0-9]/.test(after);
   });
   return boundaried[boundaried.length - 1] ?? text;
-}
-
-/**
- * The "Shared with friends" shelf, split by kind (22 Oct): a together listed
- * under "Shared lists" read as if it were a list. A row with no `kind` (older
- * server) is a list, which is all an older server had.
- */
-export function splitShared<T extends { kind?: 'list' | 'together' }>(rows: T[]): { lists: T[]; togethers: T[] } {
-  return { lists: rows.filter((r) => r.kind !== 'together'), togethers: rows.filter((r) => r.kind === 'together') };
 }
 
 /**
@@ -8498,7 +8695,7 @@ export function smootherstep(t: number): number {
  * keeps (`backend/src/push.ts`), so a push can point only at screens that
  * exist and never at anything else.
  */
-export const MESSAGE_ROUTES = ['/cloud-backup', '/paywall', '/join', '/settings', '/sign-in?next=/cloud-backup', '/support'] as const;
+export const MESSAGE_ROUTES = ['/cloud-backup', '/paywall', '/join', '/settings', '/sign-in?next=/cloud-backup', '/support', '/profile'] as const;
 
 
 /**
@@ -9016,4 +9213,122 @@ export function oneTickPerRow(
     if (row && owner.get(row) === key) ticked.add(key);
   }
   return ticked;
+}
+
+/**
+ * NEW EPISODES SINCE THE LAST FETCH (2.4.4). A running show only refetched every
+ * seven days, so a season that drops whole — Campus Diaries S2, 21 Nov: cached
+ * while S2 was one untitled placeholder, all ten aired 18 Nov — sat at "1 of 10"
+ * for up to a week. Stale when an episode's air date has passed since the fetch
+ * (one refetch per air date, after which fetchedAt is newer than it), or when the
+ * newest season is a lone untitled placeholder and the copy is two days old.
+ */
+export function airedSinceFetch(
+  episodes: Record<string, { title: string | null; air: string | null } | undefined>,
+  fetchedAt: number,
+  now: number,
+): boolean {
+  let newest = -1;
+  const bySeason = new Map<number, { title: string | null }[]>();
+  for (const [key, e] of Object.entries(episodes)) {
+    if (!e) continue;
+    const t = e.air ? Date.parse(e.air) : NaN;
+    if (t > fetchedAt && t <= now) return true;
+    const s = Number(key.split('-')[0]);
+    if (!(s > 0)) continue;
+    newest = Math.max(newest, s);
+    bySeason.set(s, [...(bySeason.get(s) ?? []), e]);
+  }
+  const last = bySeason.get(newest);
+  const placeholder = !!last && last.length === 1 && !last[0].title;
+  return placeholder && now - fetchedAt > 2 * 24 * 3600 * 1000;
+}
+
+/** meta key: the store country RevenueCat reports (`CHN` on iOS, `CN` elsewhere). */
+export const STOREFRONT_KEY = 'storefront';
+
+/**
+ * CLAUDE & CHATGPT ARE HIDDEN IN CHINA (2.4.4). Apple rejected 2.4.3 under
+ * Guideline 5 because China bans ChatGPT, so China mainland was taken off the
+ * store. With the Settings row gone for that storefront it can go back on.
+ * Unknown storefront (offline first launch, sideload) → shown, as before.
+ */
+export function assistantsBlocked(storefront: string | null | undefined): boolean {
+  return /^(CHN|CN)$/i.test(storefront ?? '');
+}
+
+/**
+ * IN MY LIBRARY (2.4.4) — the pure half of `my-library.ts`.
+ *
+ * `guidNumber` reads one agent's id out of a Plex `Guid` list (`tmdb://603`,
+ * `tvdb://121361?lang=en`) or a Jellyfin `ProviderIds` map. Ids only, never a
+ * title: a film shown as "in your library" that isn't is worse than no badge.
+ */
+export function guidNumber(
+  ids: { id?: string }[] | Record<string, string | undefined> | undefined,
+  agent: 'tmdb' | 'tvdb',
+): number | null {
+  const raw = Array.isArray(ids)
+    ? ids.map((g) => new RegExp(`^${agent}://(\\d+)`).exec(g.id ?? '')?.[1]).find(Boolean)
+    : Object.entries(ids ?? {}).find(([k]) => k.toLowerCase() === agent)?.[1];
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+export type LibraryIndexRow = { key: string; source: string; item: string; eps: Record<string, string> | null };
+
+/** Films, shows and episodes as read from one server → index rows. Episodes of
+ *  a show with no TheTVDB id are dropped with it. */
+export function libraryIndex(
+  source: string,
+  films: { item: string; tmdb: number | null }[],
+  shows: { item: string; tvdb: number | null }[],
+  episodes: { show: string; season: number; episode: number; item: string }[],
+): LibraryIndexRow[] {
+  const out: LibraryIndexRow[] = [];
+  for (const f of films) if (f.tmdb) out.push({ key: `m:${f.tmdb}`, source, item: f.item, eps: null });
+  const byShow = new Map<string, Record<string, string>>();
+  for (const e of episodes) {
+    const eps = byShow.get(e.show) ?? {};
+    eps[`${e.season}-${e.episode}`] = e.item;
+    byShow.set(e.show, eps);
+  }
+  for (const s of shows) if (s.tvdb) out.push({ key: `s:${s.tvdb}`, source, item: s.item, eps: byShow.get(s.item) ?? {} });
+  return out;
+}
+
+/** Where "Open" goes. Plex: its web app, which hands off to the Plex app when
+ *  installed. Jellyfin: the user's own server's web client. */
+export function libraryOpenUrl(source: string, item: string, jellyfinServer: string | null): string | null {
+  if (source.startsWith('plex:')) {
+    const machine = source.slice(5);
+    return `https://app.plex.tv/desktop/#!/server/${machine}/details?key=${encodeURIComponent(`/library/metadata/${item}`)}`;
+  }
+  if (source === 'jellyfin' && jellyfinServer) return `${jellyfinServer}/web/#/details?id=${encodeURIComponent(item)}`;
+  return null;
+}
+
+/** `library_items` key for a search/detail row: films by TMDB id, shows by
+ *  TheTVDB id. Never the title — a missing id means no badge, not a guess. */
+export function libraryKeyFor(kind: 'show' | 'movie', tmdbId: number | null, tvdbId: number | null): string | null {
+  if (kind === 'movie') return tmdbId ? `m:${tmdbId}` : null;
+  return tvdbId ? `s:${tvdbId}` : null;
+}
+
+/** How many of the episodes a show page knows (numbered seasons, not Specials)
+ *  the server holds. `have` only counts episodes inside the known range. */
+export function libraryEpisodeCount(
+  eps: Record<string, string> | null | undefined,
+  seasons: Record<string, { count?: number } | undefined> | undefined,
+): { have: number; total: number } {
+  let have = 0;
+  let total = 0;
+  for (const [sn, sv] of Object.entries(seasons ?? {})) {
+    const s = Number(sn);
+    if (s < 1) continue;
+    const n = sv?.count ?? 0;
+    total += n;
+    for (let e = 1; e <= n; e++) if (eps?.[`${s}-${e}`]) have++;
+  }
+  return { have, total };
 }

@@ -15,6 +15,7 @@ import db, {
   deleteShow,
   getMeta,
   getMovie,
+  libraryKeys,
   libraryMatch,
   setMovieFavorite,
   setShowFavorited,
@@ -26,7 +27,7 @@ import { useJoined } from '@/community-session';
 import { tapLight } from '@/haptics';
 import { alertNotOnTvdb } from '@/not-on-tvdb';
 import { avatarUri } from '@/community-comments';
-import { displayTitle, movieRoute, movieYear, oneTickPerRow, recentShowNeedsResolve, type SearchHistoryEntry } from '@/pure';
+import { displayTitle, libraryKeyFor, movieRoute, movieYear, oneTickPerRow, recentShowNeedsResolve, type SearchHistoryEntry } from '@/pure';
 import { colors, space, ls } from '@/theme';
 import { a11yAction } from '@/a11y';
 import { currentLocale, t } from '@/i18n';
@@ -164,6 +165,13 @@ export default function SearchScreen() {
     return { libSet, seenSet };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [results, libTick]);
+
+  /** Rows a connected Plex / Jellyfin holds: one query for the whole list, and
+   *  an empty index (nobody connected) answers without touching a row. */
+  const onServer = useMemo(
+    () => libraryKeys(results.flatMap((r) => libraryKeyFor(r.kind, r.tmdbId, r.tvdbId) ?? [])),
+    [results],
+  );
 
   /** Which of the rows on screen are already favourited. Same tick, same read. */
   const favSet = useMemo(() => {
@@ -595,6 +603,12 @@ export default function SearchScreen() {
                   <Text style={styles.sub}>
                     {item.kind === 'show' ? t('search.kindSeries') : t('search.kindMovie')}
                     {item.year ? ` · ${item.year}` : ''}
+                    {onServer.has(libraryKeyFor(item.kind, item.tmdbId, item.tvdbId) ?? '') ? (
+                      <Text accessibilityLabel={t('media.inMyLibrary')}>
+                        {'  '}
+                        <Ionicons name="server-outline" size={12} color={colors.faint} />
+                      </Text>
+                    ) : null}
                   </Text>
                 </View>
                 {inLib ? (

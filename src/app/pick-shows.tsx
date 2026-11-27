@@ -28,7 +28,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { addMovieToWatchlist, addShow, markWatchedMany, setMovieWatched } from '@/db';
 import { tapLight, tapSelection } from '@/haptics';
 import { currentLocale, t } from '@/i18n';
-import { TVDB_LANG, artworkUrl, gridGeometry, tvdbLangChain } from '@/pure';
+import { artworkUrl, gridGeometry, tvdbLangChain, tvdbLangOf } from '@/pure';
 import { leaveOnboarding } from '@/session-store';
 import { useScreenWidth } from '@/components/ui';
 import { colors, space, ls } from '@/theme';
@@ -136,7 +136,7 @@ function PickGrid({ kind, onSkip, onContinue }: { kind: 'tv' | 'movie'; onSkip: 
     if (q.length < 2) return;
     let live = true;
     const timer = setTimeout(() => {
-      const lang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+      const lang = tvdbLangOf(currentLocale()) ?? 'eng';
       void (film ? tvdbSearchMovies(q, lang) : tvdbSearch(q, lang)).then((hits) => {
         if (live) setFound(hits.map((h) => ({ tvdbId: h.tvdbId, name: h.name, poster: h.image, year: h.year })));
       });

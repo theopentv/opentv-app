@@ -12,7 +12,7 @@ export const FREE_MONTH_REMIND_DAYS_BEFORE = 5;
  * that never signed in. 'claimed' outlives a sign-out on purpose: the account
  * that had its month is the likeliest one to sign in here again.
  */
-export type FreeMonthServerState = '' | 'open' | 'closed' | 'claimed';
+export type FreeMonthServerState = '' | 'open' | 'closed' | 'claimed' | 'ended';
 
 /**
  * THE MONTH OPENS ON 1 DECEMBER 2026 (the Christmas campaign). The dashboard's
@@ -22,6 +22,30 @@ export type FreeMonthServerState = '' | 'open' | 'closed' | 'claimed';
 export const FREE_MONTH_OPENS = new Date(2026, 11, 1).getTime();
 
 export const freeMonthIsSoon = (nowMs: number): boolean => nowMs < FREE_MONTH_OPENS;
+
+/**
+ * THE CAMPAIGN IS OVER at the start of 1 January on this phone: no card
+ * anywhere after it. A phone with no account cannot hear the switch, and
+ * without this it would offer "Plus free until 1 January" for ever (review, 15 Nov).
+ */
+export const FREE_MONTH_OVER = new Date(2027, 0, 1).getTime();
+
+/** The two Black Friday reminders for a phone with no account: 10:00 on 27 Nov, and 20:00 on 1 Dec when it can be taken. */
+export const FREE_MONTH_PROMOS = [
+  { at: new Date(2026, 10, 27, 10).getTime(), key: 'pushOpen' },
+  // 20:00, not the morning: the switch goes on during 1 December in Baghdad,
+  // and a phone in New Zealand reaches 10:00 on the 1st while it is still 30
+  // November there. 20:00 anywhere is after the switch.
+  { at: new Date(2026, 11, 1, 20).getTime(), key: 'pushLast' },
+] as const;
+
+/**
+ * MAY THIS PHONE SHOW AN OFFER. Apple allows promotional notifications only
+ * after an explicit yes (guideline 4.5.4): on an iPhone only '1' counts. On
+ * Android "never answered" is yes; the switch in Notifications turns it off.
+ */
+export const offersAllowed = (stored: string | null, os: string): boolean =>
+  stored === '1' || (os === 'android' && (stored == null || stored === ''));
 
 /**
  * "Count me in" outlives a closed switch for a week past the date, so a switch
@@ -60,8 +84,10 @@ export function freeMonthInviteDue(s: {
   customServer: boolean;
   declined: boolean;
   soon?: boolean;
+  /** Past FREE_MONTH_OVER. */
+  over?: boolean;
 }): boolean {
-  if (!s.available || s.customServer || s.declined || s.server === 'claimed') return false;
+  if (!s.available || s.customServer || s.declined || s.server === 'claimed' || s.server === 'ended' || s.over) return false;
   if (s.soon) return true;
   // Open, on Plus: the month goes on top, which needs the account to find it on.
   if (s.plus && !s.signedIn) return false;

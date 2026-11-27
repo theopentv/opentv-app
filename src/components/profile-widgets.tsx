@@ -53,7 +53,7 @@ import { parsePublicPuzzle } from '@/puzzle';
 import { publishedPuzzleValue, puzzleBlockValue, puzzleEntryRoute, puzzleStreakOnProfile, streakInfo } from '@/puzzle-data';
 import { monthOf, todayISO } from '@/components/heatmap';
 import { cachedTogether, profileTogethers, togetherHiddenOnProfile } from '@/community-together';
-import { positionText, togetherSummaryText } from '@/components/together-strip';
+import { positionText, togetherItemFor, togetherSummaryText } from '@/components/together-strip';
 import { publishedTogether } from '@/together-pure';
 import { dominantEmotion, emotionColor, isSafeLinkUrl, parseProfileLinks, shiftMonth, type LinkService } from '@/pure';
 import { router } from 'expo-router';
@@ -370,10 +370,13 @@ export function renderWidget(
   }
 
   /*
-   * WATCHING TOGETHER (22 Oct). The owner's rows carry a poster and the status
-   * line the show page's strip says; a visitor's carry the show and how many
-   * are in it, because the other members are other people. Collapses with no
-   * together, and when the owner switched it off in Edit profile.
+   * WATCHING WITH FRIENDS (22 Oct as "Watching together"; from shared lists
+   * since 2.4.3). The owner's rows carry a poster and the status line the show
+   * page's strip says — only shows in lists where I and somebody else share
+   * our episode (`profileTogethers`). A visitor's carry the show and how many
+   * are in it, because the other members are other people. Collapses with
+   * none, and when the owner switched it off in Edit profile. The block id
+   * stays 'together': it is in saved layouts and published blocks.
    */
   if (id === 'together') {
     type Row = { key: string; title: string; poster: string | null; line: string; open?: () => void };
@@ -397,7 +400,8 @@ export function renderWidget(
           key: c.listId,
           title: c.title ?? '',
           poster: c.poster,
-          line: d ? togetherSummaryText(d) : positionText(furthestWatched(c.tvdbId)),
+          // The card's own show: a list may hold several, and films.
+          line: d ? togetherSummaryText(d, togetherItemFor(d, c.tvdbId)) : positionText(furthestWatched(c.tvdbId)),
           open: () => router.push(`/shared/${encodeURIComponent(c.listId)}`),
         };
       });
@@ -407,7 +411,7 @@ export function renderWidget(
       <WidgetBox
         label={t('together.title')}
         span={span}
-        onLabelPress={isVisitor || slots?.editing ? undefined : () => router.push('/together')}>
+        onLabelPress={isVisitor || slots?.editing ? undefined : () => router.push('/lists')}>
         <TogetherRows rows={rows} withPoster={!isVisitor} editing={!!slots?.editing} />
       </WidgetBox>
     );

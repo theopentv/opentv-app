@@ -15,7 +15,7 @@ import { getMeta, setMeta } from '@/db';
 import { runtimeLabel } from '@/duration';
 import { genreText, plotTvdbCodes } from '@/i18n';
 import { tvdbIdForTmdb } from '@/metadata';
-import { TVDB_LANG, artworkUrl, rankByQuery, rankSearchByPopularity, splitYearQuery, translatedOverview, tvdbHitName, tvdbNameRecord } from '@/pure';
+import { artworkUrl, rankByQuery, rankSearchByPopularity, splitYearQuery, translatedOverview, tvdbHitName, tvdbLangOf, tvdbNameRecord } from '@/pure';
 import { readyPrefix } from '@/feed-cache';
 import { pool, tmdb } from '@/tmdb';
 
@@ -67,7 +67,7 @@ async function tvdbFeed({ target, keep, onProgress }: FeedOptions): Promise<Cata
   const localPlots = plotLangs[0] !== 'eng';
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-  const nameLang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+  const nameLang = tvdbLangOf(currentLocale()) ?? 'eng';
 
   // interleave shows and films so the feed isn't all one kind up top
   const picks: { kind: 'tv' | 'movie'; raw: import('@/tvdb').TvdbTrendingItem }[] = [];
@@ -180,6 +180,7 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
     image_url?: string;
     genres?: string[];
     translations?: Record<string, string>;
+    remote_ids?: { id?: string; sourceName?: string }[];
   };
   let raw: Hit[];
   try {
@@ -189,7 +190,7 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
   }
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-  const lang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+  const lang = tvdbLangOf(currentLocale()) ?? 'eng';
   const out = rankByQuery(raw, query, (h) => tvdbHitName(h, lang))
     // /search also returns companies, people and lists — none are trackable
     .filter((h) => (h.type === 'series' || h.type === 'movie') && h.tvdb_id && h.name)
@@ -200,7 +201,9 @@ async function tvdbSearch(query: string): Promise<CatalogItem[] | null> {
         key: `${kind}-tvdb-${h.tvdb_id}`,
         kind,
         tvdbId: Number(h.tvdb_id),
-        tmdbId: null,
+        // A film's TMDB id when TheTVDB knows it: what lets search keep two
+        // same-titled, same-year films apart (2.4.5, "Negative" 2017).
+        tmdbId: kind === 'movie' ? Number(h.remote_ids?.find((r) => r.sourceName === 'TheMovieDB.com')?.id) || null : null,
         title: tvdbHitName(h, lang),
         backdrop: null,
         poster: artworkUrl(h.image_url),
@@ -330,7 +333,7 @@ export async function trendingByKind(): Promise<{ shows: CatalogItem[]; movies: 
       // those few — and only those — fetch their translated name.
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       const { currentLocale } = require('@/i18n') as typeof import('@/i18n');
-      const nameLang = TVDB_LANG[currentLocale().slice(0, 2)] ?? 'eng';
+      const nameLang = tvdbLangOf(currentLocale()) ?? 'eng';
       const foreign = [...shows, ...movies].filter((it) => FOREIGN_SCRIPT.test(it.title));
       await pool(
         foreign,
@@ -350,6 +353,60 @@ export async function trendingByKind(): Promise<{ shows: CatalogItem[]; movies: 
     tmdbTrendingList('movie').catch(() => []),
   ]);
   return { shows, movies };
+}
+
+type TmdbListRow = {
+  id: number;
+  name?: string;
+  title?: string;
+  backdrop_path?: string | null;
+  poster_path?: string | null;
+  overview?: string;
+  first_air_date?: string;
+  release_date?: string;
+  vote_average?: number;
+  genre_ids?: number[];
+};
+
+const tmdbRow = (kind: 'tv' | 'movie') => (r: TmdbListRow): CatalogItem => ({
+  key: `${kind}-tmdb-${r.id}`,
+  kind,
+  tvdbId: null,
+  tmdbId: r.id,
+  title: (kind === 'movie' ? r.title : r.name) ?? '',
+  backdrop: r.backdrop_path ? `${TMDB_IMG}/w1280${r.backdrop_path}` : null,
+  poster: r.poster_path ? `${TMDB_IMG}/w500${r.poster_path}` : null,
+  overview: r.overview ?? '',
+  sub: ((kind === 'movie' ? r.release_date : r.first_air_date) ?? '').slice(0, 4),
+  votes: Math.round((r.vote_average ?? 0) * 10),
+});
+
+/**
+ * DISCOVER, YOUR WAY (2.4.4). With filters: TMDB's /discover, which takes
+ * genre, years, country, language and the hidden genres in one request. With
+ * only hidden genres: this week's TMDB trending with those genres taken out,
+ * so the list is still "trending" and not merely "popular". Two pages, so a
+ * strict filter still fills the screen.
+ */
+export async function discoverList(
+  kind: 'tv' | 'movie',
+  filters: import('@/discover-filters').DiscoverFilters,
+  hidden: readonly import('@/discover-filters').GenreKey[],
+): Promise<CatalogItem[]> {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const f = require('@/discover-filters') as typeof import('@/discover-filters');
+  if (!f.hasFilters(filters)) {
+    const banned = f.hiddenIds(kind, hidden);
+    const d = await tmdb<{ results: TmdbListRow[] }>(`/trending/${kind}/week`);
+    return (d.results ?? []).filter((r) => f.passesHidden(r.genre_ids, banned)).map(tmdbRow(kind));
+  }
+  const path = f.discoverPath(kind, filters, hidden);
+  const pages = await Promise.all([1, 2].map((p) => tmdb<{ results: TmdbListRow[] }>(`${path}&page=${p}`).catch(() => ({ results: [] as TmdbListRow[] }))));
+  const seen = new Set<number>();
+  return pages
+    .flatMap((d) => d.results ?? [])
+    .filter((r) => (seen.has(r.id) ? false : (seen.add(r.id), true)))
+    .map(tmdbRow(kind));
 }
 
 async function tmdbTrendingList(kind: 'tv' | 'movie'): Promise<CatalogItem[]> {
@@ -464,8 +521,13 @@ export async function showTvdbIdForTmdb(tmdbId: number): Promise<number | null> 
   const cached = tvdbIdCache.get(tmdbId);
   if (cached !== undefined) return cached;
   try {
-    const ext = await tmdb<{ tvdb_id?: number }>(`/tv/${tmdbId}/external_ids`);
-    const id = ext.tvdb_id && ext.tvdb_id > 0 ? ext.tvdb_id : null;
+    const ext = await tmdb<{ tvdb_id?: number; imdb_id?: string | null }>(`/tv/${tmdbId}/external_ids`);
+    const named = ext.tvdb_id && ext.tvdb_id > 0 ? ext.tvdb_id : null;
+    // TMDB can name a TheTVDB page that was deleted and made again; adding the
+    // show under the dead id gave a show that never updates (15 Nov).
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const t = require('@/tvdb') as typeof import('@/tvdb');
+    const id = named ? ((await t.liveTvdbSeriesId(named, async () => ext.imdb_id)) ?? named) : null;
     tvdbIdCache.set(tmdbId, id);
     return id;
   } catch {

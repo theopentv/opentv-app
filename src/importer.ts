@@ -33,9 +33,9 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { importVerdict, isTitleOfFilm, pickTmdbMovieResult, type ImportDiagnosis } from '@/pure';
+import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
-import db, { dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
+import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 import { notesFromSidecar } from '@/notes-pure';
@@ -805,6 +805,25 @@ async function imdbTvLinks(refs: readonly ImdbTvRef[], onProgress: (p: Progress)
   return link;
 }
 
+/**
+ * The TMDB id a Letterboxd link points at, or null (2.4.5). A watched.csv link
+ * opens the film page, which carries `data-tmdb-id`; a diary link opens a log
+ * entry, which does not, so its film page is asked next. Short timeout, any
+ * failure is null: this only ever breaks a tie.
+ */
+async function letterboxdFilmTmdbId(uri: string): Promise<number | null> {
+  const get = (u: string) => fetch(u, { signal: AbortSignal.timeout(8000) });
+  try {
+    const page = await get(uri);
+    const id = letterboxdTmdbId(await page.text());
+    if (id) return id;
+    const film = letterboxdFilmUrl(page.url || uri);
+    return film ? letterboxdTmdbId(await (await get(film)).text()) : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The whole import pipeline from raw ZIP bytes — shared by the file picker
  * and the iCloud restore path. Merges when a real library already exists:
  * local rows always win, export rows only fill gaps, nothing is deleted. */
@@ -946,6 +965,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   let foreignComments: { entity: string; text: string; date: string }[] = [];
   let foreignNotes: NonNullable<ReturnType<typeof simklRows>['notes']> = { shows: [], movies: [] };
   let foreignMovieTmdb = new Map<string, number>();
+  let foreignMovieLetterboxd = new Map<string, string>();
   // Bingers alone brings these: emotions, favourite characters by name, lists.
   let foreignExtra: Pick<ForeignRows, 'episodeEmotions' | 'movieEmotions' | 'episodeCharacters' | 'movieCharacters' | 'listRows'> = {};
   if (v2all.length === 0 && showRows.length === 0 && detectForeignSource(Object.keys(files)) === 'letterboxd') {
@@ -957,6 +977,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     const mapped = letterboxdRows(parsed);
     v1 = mapped.movieRows;
     foreignMovieRatings = mapped.movieRatings;
+    foreignMovieLetterboxd = new Map((mapped.movieLetterboxd ?? []).map((x) => [x.name, x.uri]));
     source = 'letterboxd';
   }
 
@@ -1036,6 +1057,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       const mapped = letterboxdImportRows(parsed);
       v1 = [...v1, ...mapped.movieRows];
       foreignMovieRatings = [...foreignMovieRatings, ...mapped.movieRatings];
+      for (const x of mapped.movieLetterboxd ?? []) foreignMovieLetterboxd.set(x.name, x.uri);
       // The import shape is Letterboxd's own; IMDb wins a ZIP holding both.
       source = source ?? 'letterboxd';
     }
@@ -1775,8 +1797,28 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     }
   }
 
-  type Resolved = { poster: string | null; year: string | null; tmdbId: number | null };
+  /** `sure`: the file named the film, or exactly one film has that title and year —
+   *  confident enough to correct an older import's wrong id (2.4.6). */
+  type Resolved = { poster: string | null; year: string | null; tmdbId: number | null; sure?: boolean };
   const movieInfo = new Map<string, Resolved>();
+  /*
+   * A SERIES FILED AS A FILM (2.4.1). Letterboxd now lists series too — a
+   * Korean drama, a miniseries — and its export has one kind of row, so they
+   * arrived here as films no film database knows ("Crash Course in Romance",
+   * Henrike's friend, 13 Nov: 32 of 747). When the film search finds nothing
+   * and TMDB has a SERIES of exactly that name that started that year, it goes
+   * to the shows instead, by its TheTVDB id. Exact name and year only: a near
+   * miss stays a film to fix by hand rather than becoming the wrong show.
+   */
+  const seriesNotFilms = new Map<string, { tvdbId: number; name: string; poster: string | null }>();
+  /*
+   * ONE EPISODE FILED AS A FILM: Letterboxd's "Black Mirror: Nosedive". The
+   * part before the colon is the series, the rest that episode's title; when
+   * TheTVDB has an episode of exactly that name, it is marked watched on the
+   * day the file says (2.4.1).
+   */
+  const episodeNotFilms = new Map<string, { tvdbId: number; name: string; poster: string | null; season: number; episode: number }>();
+  const episodeMarks: [string, { tvdbId: number; season: number; episode: number }][] = [];
   await lookupWithRetry(
     movies,
     async (m) => {
@@ -1796,15 +1838,17 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
             poster: f.poster_path ? `https://image.tmdb.org/t/p/w342${f.poster_path}` : null,
             year: (f.release_date || '').slice(0, 4) || null,
             tmdbId: f.id,
+            sure: true,
           });
           return null;
         } catch {
           // falls through to the title search below
         }
       }
-      const res = await tmdb<{
-        results: { title?: string; original_title?: string; poster_path?: string; release_date?: string; id: number; vote_count?: number }[];
-      }>(`/search/movie?query=${encodeURIComponent(m.name)}`);
+      type MovieHit = { title?: string; original_title?: string; poster_path?: string; release_date?: string; id: number; vote_count?: number };
+      // A curly apostrophe finds nothing on TMDB ("Amy’s Demon"); a straight one does.
+      const query = encodeURIComponent(searchableTitle(m.name));
+      const res = await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}`);
       // Confident matches only (see `pickTmdbMovieResult`). THE YEAR THE
       // LIBRARY ALREADY KNOWS narrows them: a restore merges into rows the
       // phone already has — "Hope" (2026), picked in onboarding with its
@@ -1812,14 +1856,80 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       // TMDB id then opened as the film. No year known: the old rule.
       const knownYear =
         ex?.year ??
+        // The file's own year (Letterboxd, IMDb…): it was read and then never
+        // used, so "Glass Onion" (2022) could not tell itself apart (2.4.1).
+        m.year ??
         db.getFirstSync<{ year: string | null }>('SELECT year FROM movies WHERE name = ? OR originalName = ?', [m.name, m.name])?.year ??
         null;
-      const pick = pickTmdbMovieResult(res.results, m.name, knownYear);
+      const y = Number((knownYear ?? '').slice(0, 4));
+      /*
+       * AN EXACT YEAR BEATS ±1 (2.4.5, a podcaster in Oman, 24 Nov). The Arabic
+       * "Banana" (2009) is not on page one of a plain search; the 2010 "Banana"
+       * is, and ±1 took it. When the first page has nothing from that very
+       * year, the dated search is asked too and its same-year film wins.
+       */
+      let pool = res.results;
+      if (y > 1800 && !tmdbMovieCandidates(pool, m.name, knownYear).sameYear) {
+        try {
+          pool = [...(await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}&primary_release_year=${y}`)).results, ...pool];
+        } catch {
+          // the first page is all there is
+        }
+      }
+      let pick = pickTmdbMovieResult(pool, m.name, knownYear);
+      const sameYear = y > 1800 && tmdbMovieCandidates(pool, m.name, knownYear).sameYear;
+      let sure = !!pick && sameYear;
+      /*
+       * TWO FILMS, ONE TITLE, ONE YEAR: "The Sniper" (2009) from Hong Kong and
+       * the Arabic one. Letterboxd's own page says which (`data-tmdb-id`), so
+       * it is asked, once, for exactly these films and BEFORE the votes (80 to
+       * 2 would pick Hong Kong). No link or no answer: the most-voted only
+       * when it dominates (a TV Time "Venom" beside a short), else left
+       * unmatched for Fix match rather than guessed.
+       */
+      const tie = pick || !(y > 1800) ? [] : tmdbMovieCandidates(pool, m.name, knownYear).hits;
+      if (tie.length > 1) {
+        const uri = foreignMovieLetterboxd.get(m.name);
+        const id = uri ? await letterboxdFilmTmdbId(uri) : null;
+        const linked = tie.find((h) => h.id === id);
+        pick = linked ?? dominantTmdbMovie(tie);
+        if (!pick) return null;
+        sure = !!linked || sameYear;
+      }
+      /*
+       * TWO MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
+       * friend's Letterboxd file: 1,491 titles, 23 unmatched before these).
+       * A short common title ("Life", "Wild", "Good") is found by the dated
+       * search above; these come after it.
+       * - Letterboxd dates a film by its festival year ("Prozac Nation" 2001,
+       *   released 2003): the same title, a little further off (`pickTmdbMovieResultLoose`).
+       * - The file's title is not TMDB's ("Nausicaä of the Valley of the Wind" is
+       *   "Warriors of the Wind" there): checked against the alternative titles
+       *   of the candidates from that year.
+       */
+      if (!pick && y > 1800) {
+        try {
+          pick = pickTmdbMovieResultLoose(pool, m.name, knownYear);
+          if (!pick) {
+            const near = pool.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1).slice(0, 3);
+            for (const c of near) {
+              const alt = await tmdb<{ titles?: { title?: string }[] }>(`/movie/${c.id}/alternative_titles`);
+              if ((alt.titles ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
+                pick = c;
+                break;
+              }
+            }
+          }
+        } catch {
+          // left unmatched, fixable by hand
+        }
+      }
       if (pick) {
         movieInfo.set(m.name, {
           poster: pick.poster_path ? `https://image.tmdb.org/t/p/w342${pick.poster_path}` : null,
           year: (pick.release_date || '').slice(0, 4) || null,
           tmdbId: pick.id,
+          sure,
         });
       }
       // no confident TMDB match → TheTVDB (v4 covers movies), exact-name only so
@@ -1836,14 +1946,84 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           // TheTVDB unreachable / no key — falls through to name-only
         }
       }
+      if (!movieInfo.get(m.name) && m.year && /^\d{4}/.test(m.year)) {
+        try {
+          const tv = await tmdb<{ results: { id: number; name?: string; original_name?: string; first_air_date?: string; poster_path?: string | null }[] }>(
+            `/search/tv?query=${encodeURIComponent(searchableTitle(m.name))}&first_air_date_year=${m.year.slice(0, 4)}`,
+          );
+          let hit = pickTmdbSeriesResult(tv.results, m.name, m.year);
+          // A drama known by more than one English name ("Strong Woman Do
+          // Bong-Soon" is "Strong Girl Bong-soon" on TMDB): its alternative titles.
+          if (!hit) {
+            for (const c of tv.results.filter((x) => (x.first_air_date || '').slice(0, 4) === m.year!.slice(0, 4)).slice(0, 3)) {
+              const alt = await tmdb<{ results?: { title?: string }[] }>(`/tv/${c.id}/alternative_titles`);
+              if ((alt.results ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
+                hit = c;
+                break;
+              }
+            }
+          }
+          if (hit) {
+            const ids = await tmdb<{ tvdb_id?: number | null }>(`/tv/${hit.id}/external_ids`);
+            if (ids.tvdb_id && ids.tvdb_id > 0) {
+              seriesNotFilms.set(m.name, {
+                tvdbId: ids.tvdb_id,
+                name: hit.name || m.name,
+                poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : null,
+              });
+            }
+          }
+        } catch {
+          // stays an unmatched film, fixable by hand
+        }
+      }
+      const parts = splitEpisodeTitle(m.name);
+      if (!movieInfo.get(m.name) && !seriesNotFilms.has(m.name) && parts) {
+        try {
+          const tv = await tmdb<{ results: { id: number; name?: string; original_name?: string; first_air_date?: string; poster_path?: string | null }[] }>(
+            `/search/tv?query=${encodeURIComponent(parts.show)}`,
+          );
+          const want = parts.show.toLowerCase();
+          const hit = tv.results.find((r) => (r.name ?? '').toLowerCase() === want || (r.original_name ?? '').toLowerCase() === want);
+          const ids = hit ? await tmdb<{ tvdb_id?: number | null }>(`/tv/${hit.id}/external_ids`) : null;
+          if (hit && ids?.tvdb_id && ids.tvdb_id > 0) {
+            // eslint-disable-next-line @typescript-eslint/no-require-imports
+            const { tvdbEpisodes } = require('@/tvdb') as typeof import('@/tvdb');
+            const eps = (await tvdbEpisodes(ids.tvdb_id)) ?? [];
+            const ep = findEpisodeByTitle(eps, parts.episode);
+            if (ep) {
+              episodeNotFilms.set(m.name, {
+                tvdbId: ids.tvdb_id,
+                name: hit.name || parts.show,
+                poster: hit.poster_path ? `https://image.tmdb.org/t/p/w342${hit.poster_path}` : null,
+                season: ep.seasonNumber,
+                episode: ep.number,
+              });
+            }
+          }
+        } catch {
+          // stays an unmatched film, fixable by hand
+        }
+      }
       return null;
     },
-    (m) => !movieInfo.get(m.name),
+    (m) => !movieInfo.get(m.name) && !seriesNotFilms.has(m.name) && !episodeNotFilms.has(m.name),
     10,
     (done) => onProgress({ phase: 'Finding movie artwork…', done, total: movies.length }),
   );
   const unmatchedMovies = new Set<string>();
   for (const m of movies) {
+    if (episodeNotFilms.has(m.name)) {
+      notImported.push({ kind: 'movie', name: m.name, reason: 'An episode on Letterboxd — marked watched in its show', fixable: false });
+      continue;
+    }
+    const series = seriesNotFilms.get(m.name);
+    if (series) {
+      // Not a problem to fix: it is in the shows now. Said, so nobody hunts
+      // for a film that became a series.
+      notImported.push({ kind: 'movie', name: m.name, reason: 'A series on Letterboxd — added to your shows; mark the episodes you have seen', fixable: false });
+      continue;
+    }
     if (!movieInfo.get(m.name)) {
       unmatchedMovies.add(m.name);
       notImported.push({ kind: 'movie', name: m.name, reason: 'No confident match on TMDB or TheTVDB — artwork or year may be missing', fixable: true, matchIssue: true });
@@ -2161,16 +2341,48 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       db.runSync('INSERT OR REPLACE INTO meta (key, value) VALUES (?, ?)', [key, JSON.stringify({ ...prev, ...ids })]);
     }
     for (const m of movies) {
+      const series = seriesNotFilms.get(m.name);
+      if (series) {
+        ensureShowTracked(series.tvdbId, series.name, series.poster);
+        continue;
+      }
+      const ep = episodeNotFilms.get(m.name);
+      if (ep) {
+        ensureShowTracked(ep.tvdbId, ep.name, ep.poster);
+        if (m.watchedAt) episodeMarks.push([m.watchedAt.slice(0, 19).replace('T', ' '), ep]);
+        continue;
+      }
       const bucket = m.watchedAt ? 'moviesWatched' : 'watchlist';
       const info = movieInfo.get(m.name);
       if (merge) {
-        const cur = db.getFirstSync<{ watchedAt: string | null }>('SELECT watchedAt FROM movies WHERE name = ?', [m.name]);
+        const cur = db.getFirstSync<{ watchedAt: string | null; tmdbId: number | null; userAdded: number }>(
+          'SELECT watchedAt, tmdbId, userAdded FROM movies WHERE name = ?',
+          [m.name],
+        );
         if (cur) {
           existing[bucket]++;
           // the export saying "watched" adds information; the reverse would
           // erase a watch the user logged here — never do that
           if (m.watchedAt && !cur.watchedAt) db.runSync('UPDATE movies SET watchedAt = ? WHERE name = ?', [m.watchedAt, m.name]);
-          if (info) {
+          /*
+           * AN OLDER IMPORT'S WRONG FILM, CORRECTED (2.4.6). Before 2.4.5 the
+           * most-voted film of a title won: "The Sniper" (2009) became the Hong
+           * Kong one, "Banana" (2009) the 2010 one. COALESCE below keeps any id
+           * already there, so importing the same file again changed nothing.
+           * A confident new answer now replaces it — never a film picked in the
+           * app or by Fix match — and the row keeps its name, so its watches,
+           * stars and notes stay exactly where they are.
+           */
+          if (
+            info?.sure &&
+            info.tmdbId &&
+            (cur.tmdbId ?? 0) > 0 &&
+            cur.tmdbId !== info.tmdbId &&
+            !cur.userAdded &&
+            !getMeta(`movieFixed:${m.name}`)
+          ) {
+            relinkMovie(m.name, info.tmdbId, info.poster, null);
+          } else if (info) {
             db.runSync('UPDATE movies SET poster = COALESCE(poster, ?), year = COALESCE(year, ?), tmdbId = COALESCE(tmdbId, ?) WHERE name = ?', [
               info.poster,
               info.year,
@@ -2350,6 +2562,9 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     // freshly imported shows need metadata — let the offline pre-cache resume
     db.runSync("DELETE FROM meta WHERE key = 'metaCacheComplete'");
   });
+  // Marked after the transaction above: `markWatched` opens one of its own,
+  // and SQLite does not nest them.
+  for (const [day, ep] of episodeMarks) markWatched(ep.tvdbId, ep.season, ep.episode, day);
 
   for (const [name, n] of unknownRatingShows) {
     notImported.push({ kind: 'ratings', name, reason: `${n} episode vote${n === 1 ? '' : 's'} for a show that isn't in the export's library` });

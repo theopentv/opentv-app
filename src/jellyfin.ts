@@ -42,7 +42,7 @@ export function tvdbIdFromProviderIds(ids: Record<string, string | undefined> | 
 
 /** Jellyfin's own header: it names the device in the user's session list,
  *  which is where somebody goes to revoke this — so it is honest. */
-function auth(deviceId: string, token?: string): Record<string, string> {
+export function auth(deviceId: string, token?: string): Record<string, string> {
   const parts = [`Client="OpenTV"`, `Device="iOS"`, `DeviceId="${deviceId}"`, `Version="1.0"`];
   if (token) parts.push(`Token="${token}"`);
   return { Authorization: `MediaBrowser ${parts.join(', ')}`, 'Content-Type': 'application/json', Accept: 'application/json' };

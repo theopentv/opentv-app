@@ -24,16 +24,17 @@ import fr from '@/locales/fr.json';
 import it from '@/locales/it.json';
 import pl from '@/locales/pl.json';
 import ptBR from '@/locales/pt-BR.json';
+import ptPT from '@/locales/pt-PT.json';
 import tr from '@/locales/tr.json';
 
 const META_KEY = 'locale';
 
-const i18n = new I18n({ en, ar, it, es, 'pt-BR': ptBR, fr, de, tr, pl });
+const i18n = new I18n({ en, ar, it, es, 'pt-BR': ptBR, 'pt-PT': ptPT, fr, de, tr, pl });
 i18n.enableFallback = true;
 i18n.defaultLocale = 'en';
 
 // The default pluralizer only distinguishes one/other, which is enough for
-// en/it/es/pt-BR. Arabic legitimately needs all six CLDR categories (zero,
+// en/it/es/pt-BR/pt-PT (pt-PT puts 0 in "other", as CLDR does). Arabic legitimately needs all six CLDR categories (zero,
 // one, two, few, many, other) — without this, e.g. count = 3 would fall
 // through to whatever "other" form the JSON has, reading grammatically
 // wrong. See make-plural's `ar` rule for the exact category boundaries.

@@ -20,12 +20,11 @@ import { Text } from '@/components/text';
 
 import { NavHeader, Screen } from '@/components/ui';
 import { communityErrorText } from '@/community-error-text';
-import { inviteCodeFrom, splitShared } from '@/pure';
+import { inviteCodeFrom } from '@/pure';
 import { isJoined, useJoined } from '@/community-session';
 import { getMeta, setMeta } from '@/db';
 import { fetchSharedLists, joinSharedList, type SharedListRow } from '@/community-shared-lists';
-import { cachedTogether, noteTogetherIndex, noteTogetherJoined, publishPositions } from '@/community-together';
-import { memberName } from '@/components/shared-members';
+import { noteTogetherIndex, noteTogetherJoined, publishPositions } from '@/community-together';
 import { Poster } from '@/components/poster';
 import { tapLight } from '@/haptics';
 import { t } from '@/i18n';
@@ -64,10 +63,10 @@ export default function SharedListsScreen() {
     }
     try {
       const next = await fetchSharedLists();
-      // Every together in it, for the position publisher — no request of its own.
+      // Cached for the band and the position publisher — no request of its own.
       noteTogetherIndex(next);
-      // Togethers have their own screen (/together, 22 Oct); lists only here.
-      setRows(splitShared(next).lists);
+      // Every shared list, whatever kind an old phone started it as (2.4.3).
+      setRows(next);
       setError(null);
     } catch (e) {
       // A shared list that fails quietly looks like a list your friends never
@@ -91,15 +90,16 @@ export default function SharedListsScreen() {
     setJoining(true);
     try {
       const res = await joinSharedList(trimmed);
-      if (res.kind === 'together') noteTogetherJoined();
+      noteTogetherJoined();
       tapLight();
       setCode('');
       await load();
       // A JOINER'S OWN POSITION GOES UP BEFORE THE SCREEN OPENS. Opening first
       // showed somebody already on S1E2 as "Not started", with the other
       // member "ahead by one", until they left and came back (simulator,
-      // 14 Oct). `load()` has just told the publisher about this together.
-      if (res.kind === 'together') await publishPositions();
+      // 14 Oct). `load()` has just told the publisher about this list; it
+      // sends nothing unless I already share my episode there.
+      await publishPositions();
       router.push(`/shared/${res.id}`);
     } catch (e) {
       // A wrong code is `not_found`, which the shared mapping can't name for
@@ -176,27 +176,14 @@ export default function SharedListsScreen() {
             </View>
           }
           renderItem={({ item }) => {
-            /*
-             * ONE FAMILY, TWO KINDS. Both rows lead with artwork — the show's
-             * poster for a together, the newest poster for a list — and both
-             * say who is in it; a together says it in a sentence because it is
-             * about the people more than the titles.
-             */
-            const together = item.kind === 'together';
-            const title = together ? (item.show?.title ?? item.name) : item.name;
-            const poster = together ? (item.show?.poster ?? null) : (item.posters?.[0] ?? null);
-            const others = together
-              ? (cachedTogether(item.id)?.members ?? []).filter((m) => !m.is_me).map((m) => memberName(m))
-              : [];
-            const sub = together
-              ? others.length > 0
-                ? t('together.rowWith', { names: others.join(', ') })
-                : t('together.title')
-              : `${t('shared.memberCount', { count: item.members })} · ${t('shared.titleCount', { count: item.items })}`;
+            /* One row for every shared list (2.4.3): its newest poster, its name, who and how much. */
+            const title = item.name;
+            const poster = item.posters?.[0] ?? null;
+            const sub = `${t('shared.memberCount', { count: item.members })} · ${t('shared.titleCount', { count: item.items })}`;
             return (
               <Pressable accessibilityRole="button" accessibilityLabel={`${title}, ${sub}`} style={styles.row} onPress={() => router.push(`/shared/${item.id}`)}>
                 <View style={styles.rowArt}>
-                  {poster || together ? (
+                  {poster ? (
                     <Poster name={title} uri={poster} />
                   ) : (
                     <View style={styles.rowIcon}>
@@ -209,7 +196,7 @@ export default function SharedListsScreen() {
                     {title}
                   </Text>
                   <View style={styles.rowSubLine}>
-                    <Ionicons name={together ? 'tv' : 'people'} size={12} color={colors.yellow} />
+                    <Ionicons name="people" size={12} color={colors.yellow} />
                     <Text style={styles.rowSub} numberOfLines={1}>
                       {sub}
                     </Text>
@@ -235,6 +222,8 @@ export default function SharedListsScreen() {
                     placeholder={t('shared.codePlaceholder')}
                     accessibilityLabel={t('shared.codePlaceholder')}
                     placeholderTextColor={colors.faint}
+                    // `/shared?join=1` (Profile ⋯ → Join a shared list, old /together?join=1): straight to the box.
+                    autoFocus={joinParam === '1'}
                     autoCapitalize="characters"
                     autoCorrect={false}
                     style={styles.codeInput}

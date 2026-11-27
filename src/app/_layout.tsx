@@ -44,6 +44,7 @@ import { syncStremio } from '@/stremio-sync';
 import { syncSimkl } from '@/simkl-sync';
 import { syncNuvio } from '@/nuvio-sync';
 import { syncPlex } from '@/plex-sync';
+import { refreshMyLibrary } from '@/my-library';
 import { syncDevices } from '@/device-sync';
 import { UpdateGate } from '@/components/update-gate';
 
@@ -511,7 +512,7 @@ export default function RootLayout() {
           })
           .catch(() => {});
         await syncArchiveIfNeeded();
-        // Watching together: a no-op unless this account is in one (see the module).
+        // Shared-list tracking: a no-op unless this account shares its episode somewhere (see the module).
         startTogetherSync();
         void syncTogetherIfNeeded();
         /*
@@ -541,6 +542,9 @@ export default function RootLayout() {
     // app heads to the background — right before the home screen is visible
     void syncWidgets();
     void syncEpisodeNotifications(true); // launch: do the full pass once
+    // Black Friday 2026: the two reminders for a phone with no account.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    void (require('@/free-month') as typeof import('@/free-month')).syncFreeMonthPromos();
     /*
      * ON MY SERVICES (2.0.0, Plus): a minute after launch, well clear of the
      * first screen and the metadata pass, and nothing at all unless this is a
@@ -565,6 +569,8 @@ export default function RootLayout() {
     });
     // Jellyfin, the same way and for the same reasons.
     void syncJellyfin().catch(() => {});
+    // In My Library: what those two servers HOLD, once a day (my-library.ts).
+    void refreshMyLibrary();
     // Stremio too: one library request on launch, nothing at all if not connected.
     void syncStremio().catch(() => {});
     // Simkl: one `/sync/activities` request, and not even that within 15
@@ -791,6 +797,7 @@ export default function RootLayout() {
         />
         <Stack.Screen name="backup" />
         <Stack.Screen name="notifications" />
+        <Stack.Screen name="hidden-genres" />
         <Stack.Screen name="inbox" />
         <Stack.Screen name="sign-in" />
         {/* The free month, just granted (2.0.3): opened by `claimFreeMonth`
@@ -949,7 +956,8 @@ export default function RootLayout() {
         <Stack.Screen name="shared/index" />
         <Stack.Screen name="shared/[id]" />
         <Stack.Screen name="shared/create" />
-        {/* Watching together: its own screen, togethers only (22 Oct). */}
+        {/* Watching together became shared lists (2.4.3): kept as a redirect so
+            old What's New rows and links holding /together still land. */}
         <Stack.Screen name="together/index" />
         <Stack.Screen name="timeline" />
         <Stack.Screen name="wrapped" />
@@ -1036,7 +1044,15 @@ export default function RootLayout() {
         />
         <Stack.Screen
           name="user-lists"
-          options={{ presentation: 'modal', animation: 'slide_from_bottom', headerShown: true }}
+          options={{
+            headerShown: true,
+            // A card, not a modal: list/[id] is a card push, and a card pushed
+            // from a modal lands UNDER it on iOS — the list opened beneath.
+            presentation: 'card',
+            animation: 'slide_from_bottom',
+            gestureDirection: 'vertical',
+            fullScreenGestureEnabled: true,
+          }}
         />
         <Stack.Screen
           name="user-comments"

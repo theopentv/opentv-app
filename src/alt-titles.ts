@@ -25,7 +25,7 @@ import db, { getMeta, setMeta } from '@/db';
 import { currentLocale } from '@/i18n';
 import { pool, tmdb } from '@/tmdb';
 import { tvdbKeyFailed, tvdbMovieExtended } from '@/tvdb';
-import { type AltTitles, parseAltTitles, TVDB_LANG } from '@/pure';
+import { type AltTitles, parseAltTitles, tvdbLangOf } from '@/pure';
 
 /** The column holds a JSON object of names. `{}` means "asked, none". */
 type Row = { name: string; tmdbId: number | null; tvdbId: number | null };
@@ -126,7 +126,7 @@ async function tvdbNamesFor(tvdbId: number, locale: string): Promise<AltTitles> 
   const out: AltTitles = {};
   const en = nameIn('eng');
   if (en) out.en = en;
-  const code = TVDB_LANG[locale.slice(0, 2).toLowerCase()];
+  const code = tvdbLangOf(locale);
   const loc = code && code !== 'eng' ? nameIn(code) : undefined;
   if (loc) {
     out.loc = loc;

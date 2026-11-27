@@ -44,6 +44,7 @@ import { currentLocale, t } from '@/i18n';
 import { useRemoteChange } from '@/device-sync';
 import { ratingForTap, starsValue, wholeStars } from '@/star-rating';
 import { intlTag } from '@/locale-resolve';
+import { InMyLibrary } from '@/components/in-my-library';
 
 const STARS = ['media.stars.bad', 'media.stars.ok', 'media.stars.good', 'media.stars.super', 'media.stars.wow'] as const;
 /** Out of ten as the reader writes stars: 7 → "3.5", or "3,5" in French. */
@@ -1075,6 +1076,13 @@ function EpisodePage({
           ) : (
             <Text style={{ color: colors.text, fontSize: 15, marginTop: 10 }}>{t('media.providersUnavailable')}</Text>
           )}
+          <InMyLibrary
+            show={tvdbId}
+            season={season}
+            episode={ep}
+            style={{ color: colors.text, fontSize: 15, marginTop: 2 }}
+            kindStyle={{ color: colors.dim, fontSize: 12.5, fontWeight: '600' }}
+          />
 
           <View style={styles.hair} />
           <Text style={styles.h2} accessibilityRole="header">{t('episode.episodeInfoTitle')}</Text>

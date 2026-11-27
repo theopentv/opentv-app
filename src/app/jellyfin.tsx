@@ -20,6 +20,7 @@ import { MenuRow, NavHeader, PillButton, Screen } from '@/components/ui';
 import { tapLight } from '@/haptics';
 import { currentLocale, t } from '@/i18n';
 import { authenticate, normaliseServerUrl } from '@/jellyfin';
+import { refreshMyLibrary } from '@/my-library';
 import { disconnectJellyfin, getJellyfinSession, jellyfinDeviceId, jellyfinServer, jellyfinSyncedAt, setJellyfinSession, syncJellyfin } from '@/jellyfin-sync';
 import { colors, radius, space, ls } from '@/theme';
 import { intlTag } from '@/locale-resolve';
@@ -68,6 +69,7 @@ export default function JellyfinScreen() {
   const run = async () => {
     setBusy(true);
     const out = await syncJellyfin();
+    await refreshMyLibrary(true);
     setBusy(false);
     setLastSync(jellyfinSyncedAt());
     if (!out.ran) {

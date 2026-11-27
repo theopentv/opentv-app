@@ -1,4 +1,4 @@
-import { rateMomentAfterMark } from '@/rate-moment';
+import { askedRecently, rateMomentAfterMark } from '@/rate-moment';
 
 describe('rateMomentAfterMark', () => {
   const base = { owner: 'imported' as const, total: 4000, marks: 1, marksDone: false };
@@ -18,5 +18,19 @@ describe('rateMomentAfterMark', () => {
   });
   it('never the demo library', () => {
     expect(rateMomentAfterMark({ owner: 'seed', total: 900, marks: 50, marksDone: false })).toBeNull();
+  });
+});
+
+describe('askedRecently', () => {
+  const day = 86_400_000;
+  const now = Date.parse('2026-11-12T12:00:00Z');
+  it('never asked, or an unreadable stamp, is not recent', () => {
+    expect(askedRecently(null, now)).toBe(false);
+    expect(askedRecently('garbage', now)).toBe(false);
+  });
+  it('holds for 120 days, then lets the next ask through', () => {
+    expect(askedRecently(new Date(now - 7 * day).toISOString(), now)).toBe(true);
+    expect(askedRecently(new Date(now - 119 * day).toISOString(), now)).toBe(true);
+    expect(askedRecently(new Date(now - 120 * day).toISOString(), now)).toBe(false);
   });
 });

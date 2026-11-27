@@ -126,7 +126,7 @@
     },
     "feedNeedsInternetTitle": "Akış için internet gerekli",
     "feedNeedsInternetCaption": "Trend diziler ve filmler internetten yüklenir. Kendi kitaplığın her zamanki gibi çevrimdışı çalışır.",
-    "discoverCaption": "Dizilere ve filmlere uyum puanlarıyla göz at.",
+    "discoverCaption": "Bu hafta öne çıkan dizilere ve filmlere TMDB puanlarıyla göz at.",
     "openDiscover": "Keşfet'i aç",
     "sortBy": "SIRALA",
     "popular": "Popüler",
@@ -258,7 +258,7 @@
     "createList": "Liste oluştur",
     "kindJustMe": "Sadece ben",
     "kindWithFriends": "Arkadaşlarla",
-    "kindHint": "Ortak liste, başkalarının da ekleme yapabildiği listedir. Kodu verdiğin herkes katılabilir."
+    "kindHint": "Ortak liste, başkalarının da ekleme yapabildiği listedir. Kodu verdiğin herkes katılabilir; isteyen her dizide hangi bölümde olduğunu da paylaşabilir."
   },
   "listAddRemove": {
     "searchPlaceholder": "Dizilerinde ve filmlerinde ara",
@@ -384,7 +384,8 @@
     "reorderItems": "Öğeleri yeniden sırala",
     "delete": "Sil",
     "deleteListTitle": "Listeyi sil",
-    "deleteConfirmBody": "\"{{name}}\" silinsin mi? Bu geri alınamaz."
+    "deleteConfirmBody": "\"{{name}}\" silinsin mi? Bu geri alınamaz.",
+    "sharePicture": "Görsel olarak paylaş"
   },
   "following": {
     "followersTitle": "Takipçiler",
@@ -572,7 +573,7 @@
       "exportDataSub": "TV Time biçiminde ZIP — istediğin zaman geri içe aktarabilirsin",
       "privacySection": "Gizlilik",
       "privateProfile": "Profili gizli yap",
-      "privateProfileSub": "Yeni takipçiler önce istek gönderir, kararı sen verirsin. Profilini sadece takipçilerin görür.",
+      "privateProfileSub": "Yeni takipçiler önce istek gönderir, sen karar verirsin. Profilini ve yorumlarını yalnızca takipçilerin görür.",
       "privateFailedTitle": "Bu değiştirilemedi",
       "logOut": "Çıkış yap",
       "logOutNote": "Çıkış yapınca kitaplığın bu cihazda kalır — karşılama ekranından tekrar girebilirsin.",
@@ -666,7 +667,9 @@
       "duoFullWidth": "Açıkken tam genişlik",
       "duoFullWidthSub": "iPhone Duo açıkken iki bölme yerine tüm ekranı kullanır.",
       "simpleView": "Sade görünüm",
-      "simpleViewSub": "Sadece kaç dizi, bölüm ve film. İzleme süresini, gün haritasını, Wrapped'i, anıları ve yıllık hedefi gizler."
+      "simpleViewSub": "Sadece kaç dizi, bölüm ve film. İzleme süresini, gün haritasını, Wrapped'i, anıları ve yıllık hedefi gizler.",
+      "offers": "Haberler ve teklifler",
+      "offersSub": "Arada bir, Black Friday gibi bir teklif hakkında bildirim. Yılda yalnızca birkaç kez."
     },
     "data": {
       "icloudSection": "iCloud yedeği",
@@ -858,6 +861,19 @@
       "pace": "Haftada {{pace}} film",
       "basedOnRecent": "son iki ayda izlediğin filmlere göre",
       "catchUpTitle": "Filmlerine ne zaman yetişeceksin"
+    },
+    "topRated": {
+      "title": "En yüksek puanların",
+      "episodes": "Bölümler",
+      "shows": "Diziler",
+      "movies": "Filmler",
+      "allTime": "Tüm zamanlar",
+      "empty": "Bu dönemde henüz puan yok.",
+      "starsA11y": "{{stars}} yıldız",
+      "ratedEpisodes": {
+        "one": "{{count}} puanlanmış bölüm",
+        "other": "{{count}} puanlanmış bölüm"
+      }
     }
   },
   "media": {
@@ -911,7 +927,12 @@
       "other": "Diğer",
       "unofficial": "Resmi olmayan"
     },
-    "addedOn": "Eklendi: {{date}}"
+    "addedOn": "Eklendi: {{date}}",
+    "inMyLibrary": "Kitaplığında",
+    "inMyLibraryEpisodes": {
+      "one": "{{have}} / {{count}} bölüm",
+      "other": "{{have}} / {{count}} bölüm"
+    }
   },
   "movie": {
     "genericLabel": "Film",
@@ -937,6 +958,7 @@
     "matchToDatabase": "Eşleşmeyi düzelt",
     "removeConfirmBody": "Bu, filmi ve puanlarını bu cihazdan siler. Dışa aktardığın dosyayı yeniden içe aktarmak onu GERİ GETİRMEZ.",
     "requireWatchedTitle": "Bu filmi izledin mi?",
+    "personNotFound": "Bu kişi için henüz bir sayfa bulamadık.",
     "requireWatchedBody": "Oyunu kaydetmek için filmin izlendi olarak işaretlenmesi gerekiyor.",
     "markAsWatched": "İzlendi olarak işaretle",
     "spoilersTitle": "Spoiler uyarısı!",
@@ -963,7 +985,11 @@
       "stopWatching": "İzlemeyi bırak",
       "markNotFinished": "Bitmedi olarak işaretle",
       "markFinished": "Bitti olarak işaretle",
-      "customizePosterBackdrop": "Afişi ve arka planı özelleştir"
+      "customizePosterBackdrop": "Afişi ve arka planı özelleştir",
+      "refresh": "Dizi bilgilerini yenile",
+      "refreshing": "Yenileniyor…",
+      "refreshed": "Dizi bilgileri güncellendi",
+      "refreshFailed": "Yenilenemedi. Elindeki her şey olduğu gibi duruyor."
     },
     "removeConfirmBody": "Bu, diziyi ve tüm izleme geçmişini, puanlarını ve oylarını bu cihazdan siler. Dışa aktardığın dosyayı yeniden içe aktarmak onu GERİ GETİRMEZ.",
     "fixMatchTitle": "Bu diziyi tanımlayamadık",
@@ -1252,7 +1278,17 @@
       "shows": "Diziler",
       "movies": "Filmler"
     },
-    "trendingThisWeek": "Bu haftanın trendleri"
+    "trendingThisWeek": "Bu haftanın trendleri",
+    "filtered": "Filtrelerin",
+    "noMatches": "Bu filtrelere uyan bir şey yok henüz.",
+    "filters": {
+      "genre": "Tür",
+      "years": "Yıllar",
+      "country": "Ülke",
+      "language": "Dil",
+      "older": "1980 öncesi",
+      "clear": "Temizle"
+    }
   },
   "profile": {
     "notifOffBody": "iOS, OpenTV bildirimlerini engelliyor. Ayarlar'dan tekrar açabilirsin — hatırlatıcılar tamamen bu cihazda çalışmaya devam eder.",
@@ -1950,7 +1986,7 @@
       "lists": "Sınırsız yayınlanan liste ve favori",
       "badge": "Profilinde destekçi rozeti",
       "profile": "Profilini kendi dizdiğin bloklardan kur",
-      "shared": "Ortak liste başlat; katılmak her zaman ücretsiz",
+      "shared": "Daha fazla ortak liste başlat; katılmak her zaman ücretsiz",
       "filters": "Gelişmiş filtreler ve kayıtlı ön ayarlar",
       "heatmap": "Isı haritan ve zaman çizelgen",
       "pictures": "Yorumlarında resim ve GIF",
@@ -1958,6 +1994,7 @@
       "backup": "Kitaplığını otomatik olarak OpenTV'ye yedekle",
       "sync": "Kitaplığın tüm cihazlarında senkronize",
       "calendar": "Dizilerin kendi takviminde",
+      "assistants": "Claude veya ChatGPT'ye izlediklerini sor",
       "streak": "Bulmaca serisi için ayda 3 dondurma ve bir onarım"
     },
     "monthly": "Aylık",
@@ -2345,6 +2382,7 @@
       "one": "{{count}} yapım",
       "other": "{{count}} yapım"
     },
+    "watchedOf": "{{total}} yapımdan {{watched}} tanesini izledin",
     "noCredits": "TheTVDB'de bu kişi için henüz bir şey yok.",
     "unavailable": "Bu kişi yüklenemedi. Bağlantını kontrol edip tekrar dene."
   },
@@ -2427,8 +2465,8 @@
     "startOne": "Ortak liste başlat",
     "createAction": "Oluştur",
     "namePlaceholder": "Pazar akşamları",
-    "newBlurb": "Bir arkadaşınla birlikte oluşturduğun bir liste. İkiniz de ekleyebilir, izledikçe işaretleyebilirsiniz.",
-    "newFootnote": "Davet ettiğin herkes ücretsiz katılabilir; OpenTV Plus'a ihtiyaçları yok.",
+    "newBlurb": "Arkadaşlarınla birlikte oluşturduğun bir liste: filmler ve diziler. Herkes izlediğini işaretler; açan kişi hangi bölümde olduğunu da paylaşır.",
+    "newFootnote": "İlk ortak listen ücretsiz, 5 kişiye kadar. Davet ettiğin herkes ücretsiz katılır.",
     "plusSoon": "İlkinden sonraki ortak listeler OpenTV Plus ile geliyor.",
     "emptyTitle": "Henüz ortak bir şey yok",
     "emptyBody": "Bir arkadaşınla liste başlat ya da sana gönderilen bir kodu yapıştır.",
@@ -2441,7 +2479,7 @@
     "joinFailedTitle": "Katılınamadı",
     "joinNoList": "Bu koda sahip bir liste yok. Kontrol edip tekrar dene.",
     "inviteLabel": "Davet kodu",
-    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". Kod: {{code}}",
+    "inviteMessage": "OpenTV'deki ortak listeme katıl: \"{{name}}\". İzlediklerimizi işaretleyebiliriz. Kod: {{code}}",
     "you": "Sen",
     "memberProgress": "{{done}} / {{total}}",
     "addedBy": "Ekleyen: {{who}}",
@@ -2480,7 +2518,26 @@
     "titleCount": {
       "one": "{{count}} yapım",
       "other": "{{count}} yapım"
-    }
+    },
+    "handOverBody": "Ayrılacaksın ve {{name}} onu devralacak. Diğerleri için ilerlemeleriyle birlikte kalır.",
+    "addToSharedMenu": "Ortak listeye ekle",
+    "addToSharedTitle": "Ortak listeye ekle",
+    "newShared": "Yeni ortak liste",
+    "newSharedPlus": "Yeni ortak liste · Plus",
+    "inLists": "Ortak listelerinde",
+    "joinMenu": "Ortak listeye katıl",
+    "rename": "Yeniden adlandır",
+    "trackTitle": "Hangi bölümde olduğumu göster",
+    "trackBody": "Bu listedeki kişiler, listedeki her dizide izlediğin en ileri bölümü görür. Başka hiçbir şey görmez. İstediğin zaman kapatabilirsin.",
+    "trackOn": "Aç",
+    "trackNotNow": "Şimdi değil",
+    "trackSub": "Bunu yalnızca bu listedeki kişiler görür. Kapatırsan silinir.",
+    "trackNobodyElse": "Burada henüz başka kimse bölümünü paylaşmıyor",
+    "watchMenu": "Birlikte izle",
+    "watchTitle": "Birlikte izle",
+    "watchCreate": "Bunun için ortak liste oluştur",
+    "watchCreatePlus": "Bunun için ortak liste oluştur · Plus",
+    "watchHint": "O listede hangi bölümde olduğunu paylaşacaksın."
   },
   "editLinks": {
     "note": "En fazla {{count}} bağlantı. Bir servis seç, sayfanı yapıştır.",
@@ -2812,7 +2869,8 @@
     "tabMovies": "Filmler",
     "emptyMixed": "Önce bir dizi ya da film ekle, sonra burada paylaş.",
     "search": "Kütüphanende ara",
-    "titleField": "Kart başlığı"
+    "titleField": "Kart başlığı",
+    "showNumbers": "Numaralar"
   },
   "commsuni": {
     "byline": "Yorumlar CommsUni.tv'den",
@@ -2909,6 +2967,11 @@
     "overlayAuto": "Otomatik"
   },
   "whatsNew": {
+    "v244": {
+      "library": "Plex veya Jellyfin mi kullanıyorsun? Orada olan film ve bölümlerde artık “Kitaplığında” yazıyor, tek dokunuşla açılıyor",
+      "episodes": "Tek seferde yayınlanan sezonların tüm bölümleri artık daha hızlı görünüyor",
+      "fixes": "Düzeltmeler: birinin profilinden açılan liste artık en üstte açılıyor"
+    },
     "v240": {
       "together": "Birlikte izleme: İlki ücretsiz ve \"İkimiz için işaretle\" bölümleri iki telefonda da işaretliyor",
       "share": "Dizileri ve filmleri paylaş: tüm kitaplığından, kendi başlığınla tek görsel",
@@ -2973,6 +3036,32 @@
       "puzzle": "Günün bulmacası: hazır olduğunda bir hatırlatma ve 22:00'de son bir hatırlatma, uygulamayı açmasan bile",
       "classic": "iOS 26 öncesinin düz sekme çubuğunu mu tercih edersin? Ayarlar → Klasik sekme çubuğu",
       "fixes": "Düzeltildi: TV Time içe aktarımı dizilerini yeniden buluyor. 23 Ekim'den beri içe aktardıysan tekrar içe aktar. Ayrıca: uygulama seçtiğin sekmede açılıyor, uzun sezonlar daha hızlı açılıyor ve eksik afişler geliyor"
+    },
+    "v241": {
+      "together": "Birlikte izleme artık birden çok diziyi kapsıyor: “Dizi ekle” hepsini tek bir davet altında toplar",
+      "suggestions": "Keşfet’te “Kitaplığından öneriler”: izlediğin dizilerden telefonunda seçilir",
+      "share": "Her liste için “Görsel olarak paylaş”, kendi sırasıyla ve posterlerde “Numaralar” ile",
+      "private": "Gizli profil artık yorumlarını da gizliyor, kabul ettiğin takipçiler hariç",
+      "fixes": "Düzeltmeler: Letterboxd dizileri dizi olarak gelir, Keşfet doğrudan açılır, eski iPhone’larda üst çubuğun altındaki boşluk kalktı"
+    },
+    "v242": {
+      "imports": "İçe aktarma daha çok filmini bulur: “Life” gibi kısa adlar, festival yılları ve Nausicaä gibi başka adla bilinen filmler"
+    },
+    "v243": {
+      "blackFriday": "Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Katılmak için dokun",
+      "offers": "OpenTV'nin sana teklifleri bildirip bildiremeyeceğini Bildirimler'den seç",
+      "sharedTracking": "Birlikte izleme artık ortak listelerin parçası: bir dizinin ⋯ menüsünden bir liste seç ya da bir listede “Hangi bölümde olduğumu göster”i aç, kimin önde olduğunu gör"
+    },
+    "v245": {
+      "films": "Aynı adı taşıyan filmler artık ayırt ediliyor; yerel filmler doğru içe aktarılıp doğru açılıyor",
+      "actors": "Bir filmin oyuncu kadrosunda birine dokun: sayfası onun işlerinden ne kadarını izlediğini gösteriyor",
+      "library": "“Kütüphanende” artık dizi sayfalarında ve aramada; ⋯ → Dizi bilgilerini yenile tek bir diziyi günceller"
+    },
+    "v246": {
+      "portuguese": "OpenTV artık Avrupa Portekizcesi de konuşuyor",
+      "films": "Bir filmin izlenme tarihini değiştirmek yeniden çalışıyor ve Letterboxd dosyanı yeniden içe aktarmak yanlış başlıkla eşleşen filmleri düzeltiyor",
+      "actors": "Bir filmin oyuncu kadrosundaki herkes artık kendi sayfasını açıyor",
+      "voiceover": "VoiceOver ile daha iyi: bu penceredeki ve Filmleri gözden geçir'deki tüm düğmelere ulaşılabiliyor"
     }
   },
   "pickShows": {
@@ -3580,19 +3669,11 @@
     "joinPrivacy": "Canlı odadayken kullanıcı adın ve resmin odadaki diğerlerine görünür. Gece bitince hiçbir şey saklanmaz."
   },
   "together": {
-    "title": "Birlikte izleme",
-    "start": "Birlikte izle",
-    "startPlus": "Birlikte izle · Plus",
-    "pickStart": "Bir diziyi birlikte izle",
-    "pickStartPlus": "Bir diziyi birlikte izle · Plus",
+    "title": "Arkadaşlarla izleme",
     "markBoth": "İkimiz için işaretle",
     "markBothSub": "Buradaki herkes bunu açınca, uygulamayı açmak en öndekinin izlediği bölümleri işaretler.",
     "markBothWaiting": "Senin için açık. Diğer herkes de açınca başlar.",
     "markBothOn": "Herkes için açık. En öndekinin izlediği bölümler senin dizilerinde de işaretlenir.",
-    "plusSoon": "Birden fazla diziyi birlikte izlemek OpenTV Plus ile geliyor.",
-    "emptyBlurb": "Bir diziyi arkadaşlarınla takip et — her biriniz diğerinin hangi bölümde olduğunu görür.",
-    "inviteMessage": "OpenTV'de birlikte izleyelim: {{show}}. Birbirimizin hangi bölümde olduğunu görürüz. Kod: {{code}}",
-    "inviteBody": "Kodu birlikte izlediğin kişiye gönder. Ücretsiz katılır ve hangi bölümde olduğunu görür.",
     "notStarted": "Başlanmadı",
     "ahead": {
       "one": "{{name}} {{count}} bölüm önde",
@@ -3604,24 +3685,18 @@
     },
     "level": "{{name}} ile aynı bölümdesiniz",
     "labels": "{{name}}: {{theirs}} · Sen: {{mine}}",
-    "alone": "Henüz kimse yok. Birlikte izlediğin kişiyi davet et.",
-    "rowWith": "Birlikte izleniyor: {{names}}",
     "addToMyShows": "Dizilerime ekle",
     "cantRead": "Bu dizideki ilerlemen bu telefonda okunamıyor.",
-    "privacy": "Bir diziyi biriyle birlikte izlersen, o dizide izlediğin en ileri bölüm davet ettiğin kişilerle paylaşılır. Başka hiçbir şey paylaşılmaz.",
+    "privacy": "Bir ortak listede “Hangi bölümde olduğumu göster”i açarsan, listedekiler listedeki her dizide izlediğin en ileri bölümü görür. Başka hiçbir şey görmez. Sen açana kadar kapalıdır.",
     "profileMembers": {
       "one": "{{count}} kişi",
       "other": "{{count}} kişi"
     },
-    "profileSwitchSub": "Ziyaretçiler kiminle izlediğini asla görmez.",
-    "askBody": "Bir tane başlat ve bir arkadaşını davet et ya da arkadaşının gönderdiği kodla katıl.",
-    "haveCode": "Bir arkadaşa katıl",
-    "askStart": "Başlat ve arkadaşlarını davet et",
-    "askStartPlus": "Başlat ve arkadaşlarını davet et · Plus"
+    "profileSwitchSub": "Ziyaretçiler kiminle izlediğini asla görmez."
   },
   "sharedLists": {
     "inviteTitle": "Önce birini davet et",
-    "inviteBody": "Listede başka biri olunca paylaşılmış olur. Kodu gönder, katılmak ücretsiz.",
+    "inviteBody": "Kodu gönder. Katılmak ücretsiz.",
     "inviteAction": "Bir arkadaşını davet et",
     "invite": "Davet et",
     "sectionTitle": "Arkadaşlarla paylaşılan",
@@ -3629,9 +3704,8 @@
       "one": "Paylaşılan · {{count}} kişi",
       "other": "Paylaşılan · {{count}} kişi"
     },
-    "explain": "Biriyle bir liste oluştur. İkiniz de başlık eklersiniz, herkes kendi izlediğini işaretler.",
-    "joinLink": "Kodun mu var? Bir listeye katıl",
-    "togetherLink": "Bir diziyi birlikte izle ›"
+    "explain": "Arkadaşlarla filmler ve diziler. Kimin neyi izlediğini ve istersen kimin önde olduğunu gör.",
+    "joinLink": "Kodun mu var? Bir listeye katıl"
   },
   "ratingBreakdown": {
     "title": "Topluluk puanları",
@@ -4006,7 +4080,7 @@
     "cardNo": "Hayır, teşekkürler",
     "grantedTitle": "Bir ay Plus senin",
     "grantedUntil": "Tüm Plus özellikleri {{date}} tarihine kadar açık. Ödeme yok ve hiçbir şey yenilenmez: sadece biter.",
-    "grantedNoDate": "Tüm Plus özellikleri 30 gün boyunca açık. Ödeme yok ve hiçbir şey yenilenmez: sadece biter.",
+    "grantedNoDate": "Tüm Plus özellikleri 1 Ocak'a kadar açık. Ödeme yok, yenileme yok: kendiliğinden biter.",
     "heardTitle": "OpenTV'yi nereden duydun?",
     "heardOptional": "İsteğe bağlı. Neyin işe yaradığını bize söyler.",
     "heard": {
@@ -4032,8 +4106,8 @@
     "notifyBody": "Yılın tüm dizileri ve filmleri, yılbaşı dahil. Açmak için dokun."
   },
   "freeMonthOptIn": {
-    "cardTitle": "Plus'ı bir ay ücretsiz dene",
-    "cardBody": "Kart yok, hiçbir şey yenilenmez. 30 gün boyunca tüm Plus özellikleri, Bulut Yedekleme dahil, sonra ay kendiliğinden biter.",
+    "cardTitle": "Black Friday: 1 Ocak'a kadar ücretsiz Plus",
+    "cardBody": "Kart yok, yenileme yok. Bulut Yedekleme dahil tüm Plus özellikleri 1 Ocak'a kadar, sonra kendiliğinden biter.",
     "cardAccount": "Bir hesap gerekir: Apple, Google veya e-posta ile giriş yap. OpenTV'nin geri kalanı hesapsız da çalışır.",
     "cardCta": "Ücretsiz dene",
     "claimFailed": "OpenTV'ye ulaşılamadı. Ücretsiz ayın, uygulamayı bir sonraki açışında etkinleşecek.",
@@ -4044,20 +4118,22 @@
     "endedSafe": "Tüm verilerin hâlâ burada. Hiçbir şey silinmedi ve takip ücretsiz kalıyor.",
     "endedAnnual": "Yıllık plan, yılda {{price}}",
     "endedMonthly": "Aylık plan, ayda {{price}}",
-    "soonTitle": "1 Aralık'tan itibaren bir ay ücretsiz Plus",
-    "soonBody": "Şimdi katıl, ayın 1 Aralık'tan sonra OpenTV'yi ilk açtığında başlasın. Kart yok, yenileme yok. Bulut Yedekleme dahil tüm Plus özellikleri 30 gün boyunca.",
+    "soonTitle": "Black Friday: bir ay ücretsiz Plus",
+    "soonBody": "Şimdi katıl, Bulut Yedekleme dahil tüm Plus özellikleri 1 Aralık'tan 1 Ocak'a kadar senin. Kart yok, yenileme yok.",
     "soonCta": "Beni de ekle",
     "countedTitle": "Listedesin",
-    "countedBody": "Ücretsiz Plus ayın, 1 Aralık'tan sonra OpenTV'yi ilk açtığında başlar.",
-    "soonPlusTitle": "Ücretsiz ayın geliyor",
-    "soonPlusBody": "1 Aralık'ta Plus'ına bir ay ücretsiz ekliyoruz. Kart yok, planında hiçbir şey değişmiyor.",
-    "countedPlusBody": "1 Aralık'ta Plus'ına bir ay ücretsiz eklenecek.",
+    "countedBody": "Ücretsiz Plus ayın 1 Aralık'ta başlar ve 1 Ocak'a kadar sürer. Kart yok, yenileme yok.",
+    "soonPlusTitle": "Black Friday: Plus'ının üstüne bir ay ücretsiz",
+    "soonPlusBody": "Şimdi katıl, 1 Aralık'ta Plus'ının üstüne bir ay ekleyelim. Kart yok, planında hiçbir şey değişmez.",
+    "countedPlusBody": "1 Aralık'ta Plus'ına bir ay ücretsiz eklenecek. Kart yok, yenileme yok.",
     "openPlusTitle": "Plus'ına bir ay ücretsiz",
     "openPlusBody": "Kart yok, planın aynı kalıyor: bir sonraki yenilemen yalnızca bir ay sonraya kayıyor.",
     "storeAddedTitle": "Bir ay eklendi",
     "storeAddedBody": "Plus'ın artık bir ay sonra yenilenecek. Başka bir şey değişmiyor.",
-    "signInLedeSoon": "Ücretsiz Plus ayını ayırtmak için giriş yap. 1 Aralık'ta başlar. Kart yok, yenileme yok.",
-    "signInLede": "Ücretsiz Plus ayını başlatmak için giriş yap. Kart yok, yenilenmez."
+    "signInLedeSoon": "Ücretsiz Plus ayını ayırmak için giriş yap. 1 Aralık'tan 1 Ocak'a kadar sürer. Kart yok, yenileme yok.",
+    "signInLede": "Ücretsiz Plus ayını başlatmak için giriş yap. Kart yok, yenilenmez.",
+    "pushOpen": "OpenTV'de Black Friday: 1 Aralık'tan 1 Ocak'a kadar bir ay ücretsiz Plus. Kart yok, yenileme yok. Katılmak için dokun.",
+    "pushLast": "Bugünden itibaren Plus 1 Ocak'a kadar ücretsiz. Ayını almak için dokun: kart yok, iptal edilecek bir şey yok."
   },
   "everythingSection": {
     "profileSwitchSub": "Yalnızca kendi profilinde, asla yayınlanmaz."
@@ -4117,5 +4193,17 @@
       "other": "{{count}} bölümün işareti kaldırıldı"
     },
     "undo": "Geri al"
+  },
+  "suggestions": {
+    "title": "Kitaplığından öneriler",
+    "because": "{{name}} izlediğin için",
+    "sub": "İzlediğin dizilerden telefonunda seçildi.",
+    "setting": "Kitaplığımdan öneriler",
+    "settingSub": "İzlediğin dizilerden telefonunda seçilir. Hiçbir yere bir şey gönderilmez."
+  },
+  "hiddenGenres": {
+    "title": "Gizlenecek türler",
+    "lede": "Keşfet bu türleri asla önermez. Kütüphanen ve arama olduğu gibi kalır.",
+    "rowSub": "Keşfet'te asla önerilmez"
   }
 }
