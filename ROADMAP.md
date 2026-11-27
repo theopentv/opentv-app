@@ -1,13 +1,20 @@
 # OpenTV — Roadmap
 
-What is being built, what is not, and why. Updated 15 Nov 2026.
+What is being built, what is not, and why. Updated 28 Nov 2026.
 
 Shipped work lives in [CHANGELOG.md](CHANGELOG.md). This file is only about
 what is ahead.
 
-**Now:** 2.4.2, live on both stores: several shows in one Watching together,
-private comments for private profiles, lists shared as ranked pictures, and
-Letterboxd imports that find far more of your films and series.
+**Now:** 2.4.6, live on both stores. Since 2.4.2: shared lists that track
+films and shows together, your top ratings in Stats, Discover filters and genres
+to hide, your Plex or Jellyfin library on show and film pages, Letterboxd
+imports that fix wrongly matched films, every actor in a cast opening their
+page, European Portuguese as the tenth language, and a What's New window that
+works with VoiceOver.
+
+**From 1 December:** a free month of Plus for everyone, until 1 January. No
+card, nothing renews. Say yes in your Profile or on the Plus page. If you
+already pay for Plus, a month goes on top of your plan.
 
 ---
 
@@ -26,39 +33,26 @@ some obvious features are in [Not planned](#not-planned) rather than here.
 
 ---
 
-## 2.4.3 — next
+## 2.4.7 — next
 
-### Black Friday: a free month of Plus
-Every Plus feature, free for everyone from 1 December to 1 January. No card,
-and nothing renews: it simply ends. Say yes in your Profile or on the Plus
-page. If you already pay for Plus, a month goes on top of your plan.
+### About twenty more languages
+Dutch first, then languages such as Japanese, Korean, Russian, Ukrainian,
+Swedish, Danish, Norwegian, Finnish, Czech, Hungarian, Romanian, Greek, Hebrew,
+Indonesian, Vietnamese, Thai, Hindi and Catalan. Each one written as that
+language, not a word swap.
 
-### News and offers, your choice
-A switch in Notifications decides whether OpenTV may tell you about offers like
-this one. On an iPhone it is off until you turn it on.
-
-### A show whose database page was replaced
-TheTVDB sometimes deletes a show's page and makes a new one. The app kept
-pointing at the old page, so the show stopped updating. It now finds the new
-page by itself, with all your watches kept.
+### Better with VoiceOver
+- The reminder-time button says what it does and offers a list of choices.
+- Create and Save stay above the keyboard when you make a list.
+- In a list, the remove button names the show it removes and comes after it.
 
 ---
 
 ## After that
 
-### Your top ratings, in Stats
-The best of what you watched by your own stars: episodes, shows and films, for
-all time, this year or last year. Shows count from three rated episodes, so one
-great pilot does not outrank a whole season.
-
-### Discover your way
-Filters on Discover: genre, years, country of production and original
-language. "Korean drama from the 2020s" in two taps.
-
-### Genres to hide
-In Settings, the genres Discover should never suggest. Chosen once, for good,
-instead of swiping the same kind of card away every week. Your library and
-search are untouched.
+### Director, writer and studio pages
+The people and studios behind a film or a show, on its About tab, each opening
+a page of their work, like the actor page does today.
 
 ### OpenTV on the web, for Plus
 Your library in the browser: the same app, signed in with Google, Apple or
