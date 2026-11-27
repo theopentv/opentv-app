@@ -53,8 +53,15 @@ Play Console record rather than per-change.
 **About 20 more languages.** The app has ten (en, ar, fr, it, es, pt-BR, pt-PT, de, tr, pl).
 **Dutch first**: appletips.nl's article (27 Nov) and beeldnet.nl both list OpenTV, and
 appletips named "not in Dutch" as the gap; Wesley was told it is "on the list for a coming
-update", so tell him when it ships. Proposed set, to confirm before starting:
-nl, ja, ko, zh-Hant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th, hi, ca.
+update", so tell him when it ships; he said he will "take a closer look" then.
+**All twenty in one release (Mahmood, 28 Nov: "we will do it in the end, so why two
+updates"):** nl, ja, ko, zh-Hant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th,
+hi, ca. Thirty languages after it.
+- **Store pages for every new language, without App Store Connect or Play Console**:
+  fastlane is set up (28 Nov; files in `our_tv_time/store/`, outside every repo). Write
+  name, subtitle, description, keywords and What's New per locale there, then
+  `fastlane deliver` (Apple) and `fastlane supply` (Play). What's New comes from the same
+  `whatsNew.v247.*` strings the app shows. Nothing is submitted without Mahmood's word.
 - `zh-Hans` waits for the China storefront decision (ChatGPT must be hidden there first;
   see the 21 Nov rejection), so it is not in this set.
 - `he` is the second RTL locale after Arabic: check the mirrored layout, not just the strings.
