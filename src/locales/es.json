@@ -279,7 +279,8 @@
     "itemsCountFull": {
       "one": "{{count}} elemento · en tu orden",
       "other": "{{count}} elementos · en tu orden"
-    }
+    },
+    "removeNamed": "Quitar {{title}}"
   },
   "setupProfile": {
     "title": "¿Cómo deberíamos llamarte?",
@@ -669,7 +670,8 @@
       "simpleView": "Vista sencilla",
       "simpleViewSub": "Solo cuántas series, episodios y películas. Oculta el tiempo visto, el mapa de días, el Wrapped, los recuerdos y el objetivo anual.",
       "offers": "Novedades y ofertas",
-      "offersSub": "De vez en cuando, una notificación sobre una oferta como el Black Friday. Solo unas pocas al año."
+      "offersSub": "De vez en cuando, una notificación sobre una oferta como el Black Friday. Solo unas pocas al año.",
+      "reminderTimeHint": "Desliza hacia arriba o abajo para cambiar la hora"
     },
     "data": {
       "icloudSection": "Copia de seguridad en iCloud",
@@ -3062,6 +3064,10 @@
       "films": "Cambiar la fecha en que viste una película vuelve a funcionar, y reimportar tu archivo de Letterboxd corrige las películas emparejadas con el título equivocado",
       "actors": "Cualquier actor del reparto de una película abre ahora su página",
       "voiceover": "Mejor con VoiceOver: todos los botones de esta ventana y de Revisar películas son accesibles"
+    },
+    "v247": {
+      "languages": "OpenTV ya habla 30 idiomas: neerlandés, japonés, coreano, chino, ruso, ucraniano, sueco, danés, noruego, finés, checo, húngaro, rumano, griego, hebreo, indonesio, vietnamita, tailandés, hindi y catalán son nuevos",
+      "voiceover": "Mejor con VoiceOver: la hora del recordatorio, el botón Crear sobre el teclado y Quitar, que dice qué quita"
     }
   },
   "pickShows": {

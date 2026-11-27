@@ -279,7 +279,8 @@
     "itemsCountFull": {
       "one": "{{count}} öğe · senin sıranla",
       "other": "{{count}} öğe · senin sıranla"
-    }
+    },
+    "removeNamed": "{{title}} öğesini kaldır"
   },
   "setupProfile": {
     "title": "Sana ne diyelim?",
@@ -669,7 +670,8 @@
       "simpleView": "Sade görünüm",
       "simpleViewSub": "Sadece kaç dizi, bölüm ve film. İzleme süresini, gün haritasını, Wrapped'i, anıları ve yıllık hedefi gizler.",
       "offers": "Haberler ve teklifler",
-      "offersSub": "Arada bir, Black Friday gibi bir teklif hakkında bildirim. Yılda yalnızca birkaç kez."
+      "offersSub": "Arada bir, Black Friday gibi bir teklif hakkında bildirim. Yılda yalnızca birkaç kez.",
+      "reminderTimeHint": "Saati değiştirmek için yukarı veya aşağı kaydır"
     },
     "data": {
       "icloudSection": "iCloud yedeği",
@@ -3062,6 +3064,10 @@
       "films": "Bir filmin izlenme tarihini değiştirmek yeniden çalışıyor ve Letterboxd dosyanı yeniden içe aktarmak yanlış başlıkla eşleşen filmleri düzeltiyor",
       "actors": "Bir filmin oyuncu kadrosundaki herkes artık kendi sayfasını açıyor",
       "voiceover": "VoiceOver ile daha iyi: bu penceredeki ve Filmleri gözden geçir'deki tüm düğmelere ulaşılabiliyor"
+    },
+    "v247": {
+      "languages": "OpenTV artık 30 dil konuşuyor: Felemenkçe, Japonca, Korece, Çince, Rusça, Ukraynaca, İsveççe, Danca, Norveççe, Fince, Çekçe, Macarca, Rumence, Yunanca, İbranice, Endonezce, Vietnamca, Tayca, Hintçe ve Katalanca yeni",
+      "voiceover": "VoiceOver ile daha iyi: hatırlatma saati, klavyenin üstündeki Oluştur düğmesi ve neyi kaldırdığını söyleyen Kaldır"
     }
   },
   "pickShows": {

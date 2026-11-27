@@ -287,7 +287,8 @@
       "few": "{{count}} pozycje · w twojej kolejności",
       "many": "{{count}} pozycji · w twojej kolejności",
       "other": "{{count}} pozycji · w twojej kolejności"
-    }
+    },
+    "removeNamed": "Usuń {{title}}"
   },
   "setupProfile": {
     "title": "Jak mamy się do ciebie zwracać?",
@@ -687,7 +688,8 @@
       "simpleView": "Widok prosty",
       "simpleViewSub": "Tylko liczba seriali, odcinków i filmów. Ukrywa czas oglądania, mapę dni, Wrapped, wspomnienia i cel roczny.",
       "offers": "Nowości i oferty",
-      "offersSub": "Od czasu do czasu powiadomienie o ofercie, takiej jak Black Friday. Tylko kilka razy w roku."
+      "offersSub": "Od czasu do czasu powiadomienie o ofercie, takiej jak Black Friday. Tylko kilka razy w roku.",
+      "reminderTimeHint": "Przesuń w górę lub w dół, aby zmienić godzinę"
     },
     "data": {
       "icloudSection": "Kopia zapasowa iCloud",
@@ -3286,6 +3288,10 @@
       "films": "Zmiana daty obejrzenia filmu znowu działa, a ponowny import pliku z Letterboxd poprawia filmy dopasowane do złego tytułu",
       "actors": "Każdy aktor z obsady filmu otwiera teraz swoją stronę",
       "voiceover": "Lepiej z VoiceOver: wszystkie przyciski w tym oknie i w „Sprawdź filmy” są dostępne"
+    },
+    "v247": {
+      "languages": "OpenTV mówi teraz w 30 językach: nowe są niderlandzki, japoński, koreański, chiński, rosyjski, ukraiński, szwedzki, duński, norweski, fiński, czeski, węgierski, rumuński, grecki, hebrajski, indonezyjski, wietnamski, tajski, hindi i kataloński",
+      "voiceover": "Lepiej z VoiceOver: godzina przypomnienia, przycisk Utwórz nad klawiaturą i Usuń, który mówi, co usuwa"
     }
   },
   "pickShows": {

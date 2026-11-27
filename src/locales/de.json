@@ -279,7 +279,8 @@
     "itemsCountFull": {
       "one": "{{count}} Eintrag · in deiner Reihenfolge",
       "other": "{{count}} Einträge · in deiner Reihenfolge"
-    }
+    },
+    "removeNamed": "{{title}} entfernen"
   },
   "setupProfile": {
     "title": "Wie sollen wir dich nennen?",
@@ -669,7 +670,8 @@
       "simpleView": "Einfache Ansicht",
       "simpleViewSub": "Nur wie viele Serien, Folgen und Filme. Blendet Sehzeit, Tageskarte, Wrapped, Erinnerungen und das Jahresziel aus.",
       "offers": "Neuigkeiten und Angebote",
-      "offersSub": "Ab und zu eine Mitteilung zu einem Angebot wie Black Friday. Nur ein paar Mal im Jahr."
+      "offersSub": "Ab und zu eine Mitteilung zu einem Angebot wie Black Friday. Nur ein paar Mal im Jahr.",
+      "reminderTimeHint": "Zum Ändern der Uhrzeit nach oben oder unten wischen"
     },
     "data": {
       "icloudSection": "iCloud-Backup",
@@ -3062,6 +3064,10 @@
       "films": "Das Sehdatum eines Films lässt sich wieder ändern, und ein erneuter Letterboxd-Import korrigiert falsch zugeordnete Filme",
       "actors": "Jede Person aus der Besetzung eines Films öffnet jetzt ihre Seite",
       "voiceover": "Besser mit VoiceOver: Alle Tasten in diesem Fenster und bei „Filme prüfen“ sind erreichbar"
+    },
+    "v247": {
+      "languages": "OpenTV spricht jetzt 30 Sprachen: Niederländisch, Japanisch, Koreanisch, Chinesisch, Russisch, Ukrainisch, Schwedisch, Dänisch, Norwegisch, Finnisch, Tschechisch, Ungarisch, Rumänisch, Griechisch, Hebräisch, Indonesisch, Vietnamesisch, Thai, Hindi und Katalanisch sind neu",
+      "voiceover": "Besser mit VoiceOver: die Erinnerungszeit, die Schaltfläche Erstellen über der Tastatur und Entfernen, das sagt, was es entfernt"
     }
   },
   "pickShows": {
