@@ -48,6 +48,30 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.7 — planned (27 Nov 2026, plan only; build on Mahmood's "start")
+
+**About 20 more languages.** The app has ten (en, ar, fr, it, es, pt-BR, pt-PT, de, tr, pl).
+**Dutch first**: appletips.nl's article (27 Nov) and beeldnet.nl both list OpenTV, and
+appletips named "not in Dutch" as the gap; Wesley was told it is "on the list for a coming
+update", so tell him when it ships. Proposed set, to confirm before starting:
+nl, ja, ko, zh-Hant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th, hi, ca.
+- `zh-Hans` waits for the China storefront decision (ChatGPT must be hidden there first;
+  see the 21 Nov rejection), so it is not in this set.
+- `he` is the second RTL locale after Arabic: check the mirrored layout, not just the strings.
+- Each one is written as that language, not a word swap: plural categories from CLDR
+  (ru/uk/cs/pl-style few/many; ja/ko/zh/th/vi/id have only `other`), Info.plist
+  `CFBundleLocalizations`, the What's New entry, TheTVDB language codes in `tvdbLangOf`,
+  `npm run i18n:types` after every file, and the store listings in both stores.
+
+**Accessibility fixes from Sophie (Numérique Autrement, VoiceOver, 27 Nov).** She was told
+these are noted for the next version, so tell her when it ships:
+- **Reminder-time button**: VoiceOver gives no idea what it does or how to change it. Make it
+  a list of choices (or at least an accessibilityHint explaining it) instead of a bare value.
+- **Create / Save hidden by the keyboard** when making a list: the button sits under the
+  keyboard, so it cannot be found. Keep it above the keyboard (or in the header).
+- **Remove button inside a list** is read before the show and without its name. Label it
+  "Remove <show title>" and put it after the title in the reading order.
+
 ## 2.4.6 — built 27 Nov 2026 (iOS 128), branch `2.4.6` (branch `2.4.6`)
 
 - **European Portuguese (pt-PT), the tenth language** — asked by NETthings.pt, whose review of the app listed "Brazilian Portuguese only" as its one weakness. Written as Portugal's Portuguese (tu, ecrã, telemóvel, ficheiro, Definições), not a word swap of pt-BR. A phone set to pt-PT, or any non-Brazilian Portuguese region (pt-AO, pt-MZ…), now gets it instead of English; pt-BR is unchanged and bare `pt` still reads English. Synopses, names and biographies ask TheTVDB for `por` (Portugal) first and `pt` (Brazil) before English; dates and numbers use pt-PT.
