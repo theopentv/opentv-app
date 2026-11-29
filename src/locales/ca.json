@@ -4211,5 +4211,11 @@
     "title": "Gèneres per amagar",
     "lede": "Descobreix no els suggereix mai. La teva biblioteca i la cerca es queden exactament com estan.",
     "rowSub": "Mai suggerits a Descobreix"
+  },
+  "crew": {
+    "director": "Director",
+    "writer": "Guionista",
+    "producer": "Productor",
+    "films": "Pel·lícules ({{count}})"
   }
 }

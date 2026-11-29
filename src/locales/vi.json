@@ -4053,5 +4053,11 @@
     "title": "Thể loại cần ẩn",
     "lede": "Khám phá không bao giờ gợi ý những thể loại này. Thư viện và tìm kiếm của bạn vẫn giữ nguyên.",
     "rowSub": "Không bao giờ được gợi ý trong Khám phá"
+  },
+  "crew": {
+    "director": "Đạo diễn",
+    "writer": "Biên kịch",
+    "producer": "Nhà sản xuất",
+    "films": "Phim ({{count}})"
   }
 }

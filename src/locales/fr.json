@@ -4211,5 +4211,11 @@
     "title": "Genres à masquer",
     "lede": "Découvrir ne suggère jamais ces genres. Votre bibliothèque et la recherche restent exactement comme elles sont.",
     "rowSub": "Jamais suggérés dans Découvrir"
+  },
+  "crew": {
+    "director": "Réalisateur",
+    "writer": "Scénariste",
+    "producer": "Producteur",
+    "films": "Films ({{count}})"
   }
 }

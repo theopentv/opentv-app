@@ -4211,5 +4211,11 @@
     "title": "Gizlenecek türler",
     "lede": "Keşfet bu türleri asla önermez. Kütüphanen ve arama olduğu gibi kalır.",
     "rowSub": "Keşfet'te asla önerilmez"
+  },
+  "crew": {
+    "director": "Yönetmen",
+    "writer": "Senarist",
+    "producer": "Yapımcı",
+    "films": "Filmler ({{count}})"
   }
 }

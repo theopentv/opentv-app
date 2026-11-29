@@ -4211,5 +4211,11 @@
     "title": "Géneros ocultos",
     "lede": "O Descobrir nunca sugere estes géneros. A tua biblioteca e a pesquisa continuam exatamente como estão.",
     "rowSub": "Nunca sugeridos em Descobrir"
+  },
+  "crew": {
+    "director": "Realizador",
+    "writer": "Argumentista",
+    "producer": "Produtor",
+    "films": "Filmes ({{count}})"
   }
 }

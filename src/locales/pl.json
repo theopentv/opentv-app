@@ -4527,5 +4527,11 @@
     "title": "Ukryte gatunki",
     "lede": "Odkrywaj nigdy nie proponuje tych gatunków. Twoja biblioteka i wyszukiwanie zostają bez zmian.",
     "rowSub": "Nigdy nie proponowane w Odkrywaj"
+  },
+  "crew": {
+    "director": "Reżyser",
+    "writer": "Scenarzysta",
+    "producer": "Producent",
+    "films": "Filmy ({{count}})"
   }
 }

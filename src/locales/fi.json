@@ -4211,5 +4211,11 @@
     "title": "Piilotettavat genret",
     "lede": "Löydä ei koskaan ehdota näitä. Kirjastosi ja haku pysyvät täsmälleen ennallaan.",
     "rowSub": "Ei koskaan ehdoteta Löydässä"
+  },
+  "crew": {
+    "director": "Ohjaaja",
+    "writer": "Käsikirjoittaja",
+    "producer": "Tuottaja",
+    "films": "Elokuvat ({{count}})"
   }
 }

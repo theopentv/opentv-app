@@ -4369,5 +4369,11 @@
     "title": "Genuri de ascuns",
     "lede": "Descoperă nu le sugerează niciodată. Biblioteca și căutarea rămân exact cum sunt.",
     "rowSub": "Niciodată sugerate în Descoperă"
+  },
+  "crew": {
+    "director": "Regizor",
+    "writer": "Scenarist",
+    "producer": "Producător",
+    "films": "Filme ({{count}})"
   }
 }

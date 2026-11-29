@@ -3669,6 +3669,14 @@ export function getWatchedLibraryIds(): { movies: Set<number>; shows: Set<number
   };
 }
 
+/** Watched films by TMDB id, for the crew pages' "seen X of Y" (2.4.9): crew
+ *  comes from TMDB, so its films are matched on the TMDB id, not TheTVDB's. */
+export function getWatchedMovieTmdbIds(): Set<number> {
+  return new Set(
+    db.getAllSync<{ id: number }>('SELECT tmdbId AS id FROM movies WHERE watchedAt IS NOT NULL AND tmdbId IS NOT NULL').map((r) => r.id),
+  );
+}
+
 /** Every tracked show's tvdbId, most-likely-to-be-opened first (followed +
  *  not archived), so the offline pre-cache fills the important shows first. */
 export function getAllShowIds(): number[] {

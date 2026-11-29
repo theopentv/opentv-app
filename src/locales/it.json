@@ -4211,5 +4211,11 @@
     "title": "Generi da nascondere",
     "lede": "Scopri non suggerisce mai questi generi. La tua libreria e la ricerca restano esattamente come sono.",
     "rowSub": "Mai suggeriti in Scopri"
+  },
+  "crew": {
+    "director": "Regista",
+    "writer": "Sceneggiatore",
+    "producer": "Produttore",
+    "films": "Film ({{count}})"
   }
 }

@@ -7092,7 +7092,7 @@ const CREW_JOBS: Record<CrewRole, readonly string[]> = {
   producer: ['Producer'],
 };
 
-export type TmdbCrewMember = { id: number; name?: string | null; job?: string | null };
+export type TmdbCrewMember = { id?: number | null; name?: string | null; job?: string | null };
 export type CrewPerson = { id: number; name: string };
 
 /**
@@ -7107,11 +7107,12 @@ export function filmCrewRoles(crew: readonly TmdbCrewMember[]): { role: CrewRole
     const people: CrewPerson[] = [];
     const seen = new Set<number>();
     for (const c of crew) {
-      if (!(c.id > 0) || !c.job || !jobs.includes(c.job) || seen.has(c.id)) continue;
+      const id = c.id ?? 0;
+      if (!(id > 0) || !c.job || !jobs.includes(c.job) || seen.has(id)) continue;
       const name = (c.name ?? '').trim();
       if (!name) continue;
-      seen.add(c.id);
-      people.push({ id: c.id, name });
+      seen.add(id);
+      people.push({ id, name });
     }
     return { role, people };
   }).filter((r) => r.people.length > 0);

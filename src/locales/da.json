@@ -4211,5 +4211,11 @@
     "title": "Genrer, der skal skjules",
     "lede": "Opdag foreslår aldrig disse. Dit bibliotek og din søgning forbliver præcis, som de er.",
     "rowSub": "Aldrig foreslået i Opdag"
+  },
+  "crew": {
+    "director": "Instruktør",
+    "writer": "Manuskript",
+    "producer": "Producer",
+    "films": "Film ({{count}})"
   }
 }

@@ -4211,5 +4211,11 @@
     "title": "Sjangre å skjule",
     "lede": "Oppdag foreslår aldri disse. Biblioteket og søket ditt forblir akkurat som de er.",
     "rowSub": "Foreslås aldri i Oppdag"
+  },
+  "crew": {
+    "director": "Regissør",
+    "writer": "Manusforfatter",
+    "producer": "Produsent",
+    "films": "Filmer ({{count}})"
   }
 }

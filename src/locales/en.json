@@ -4211,5 +4211,11 @@
     "title": "Genres to hide",
     "lede": "Discover never suggests these. Your library and search stay exactly as they are.",
     "rowSub": "Never suggested in Discover"
+  },
+  "crew": {
+    "director": "Director",
+    "writer": "Writer",
+    "producer": "Producer",
+    "films": "Films ({{count}})"
   }
 }

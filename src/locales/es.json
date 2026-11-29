@@ -4211,5 +4211,11 @@
     "title": "Géneros ocultos",
     "lede": "Descubrir nunca sugiere estos géneros. Tu biblioteca y la búsqueda se quedan tal cual.",
     "rowSub": "Nunca sugeridos en Descubrir"
+  },
+  "crew": {
+    "director": "Director",
+    "writer": "Guionista",
+    "producer": "Productor",
+    "films": "Películas ({{count}})"
   }
 }

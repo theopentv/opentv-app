@@ -4211,5 +4211,11 @@
     "title": "Genres ausblenden",
     "lede": "Diese Genres schlägt Empfehlungen nie vor. Deine Bibliothek und die Suche bleiben genau, wie sie sind.",
     "rowSub": "Nie in Empfehlungen vorgeschlagen"
+  },
+  "crew": {
+    "director": "Regisseur",
+    "writer": "Drehbuch",
+    "producer": "Produzent",
+    "films": "Filme ({{count}})"
   }
 }

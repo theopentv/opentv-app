@@ -4211,5 +4211,11 @@
     "title": "Genrer att dölja",
     "lede": "Upptäck föreslår aldrig de här. Ditt bibliotek och din sökning förblir precis som de är.",
     "rowSub": "Föreslås aldrig i Upptäck"
+  },
+  "crew": {
+    "director": "Regissör",
+    "writer": "Manusförfattare",
+    "producer": "Producent",
+    "films": "Filmer ({{count}})"
   }
 }

@@ -950,6 +950,9 @@ export default function RootLayout() {
             show → actor → another show — and a stack of sheets would bury the
             show underneath. */}
         <Stack.Screen name="person/[id]" />
+        {/* A director/writer/producer and their films, on TMDB (2.4.9) — pushed
+            the same way the actor page is. */}
+        <Stack.Screen name="person/tmdb/[id]" />
         {/* Lists two people build together. Pushed, not modal: this is somewhere
             you come back to, and a sheet is for something you finish and
             dismiss. */}

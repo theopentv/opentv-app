@@ -45,7 +45,7 @@ import { InMyLibrary } from '@/components/in-my-library';
 import { franchiseRows, nextUp, progress, type Row } from '@/franchise';
 import { cachedFranchise, fetchFranchise, type Franchise } from '@/franchise-fetch';
 import { useMovieTvdbRevision } from '@/movie-tvdb-match';
-import { castNameKey, castPersonIdsByName, characterFace, characterPercents, emotionNames, emotionPercents, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type WatchKind } from '@/pure';
+import { castNameKey, castPersonIdsByName, characterFace, characterPercents, emotionNames, emotionPercents, filmCrewRoles, firstPlot, mergeCastForPoll, movieMatchState, movieRoute, movieYear, orderPollCast, pollLabel, starPercents, targetKey, providerLines, watchOptions, type CrewPerson, type CrewRole, type WatchKind } from '@/pure';
 import { useJoined } from '@/community-session';
 import {
   clearCharacterVote,
@@ -133,7 +133,7 @@ type FilmPage = {
   backdrop_path?: string;
   poster_path?: string;
   belongs_to_collection?: { id?: number } | null;
-  credits?: { cast?: { name?: string; character?: string; profile_path?: string }[] };
+  credits?: { cast?: { name?: string; character?: string; profile_path?: string }[]; crew?: { id?: number; name?: string; job?: string }[] };
   'watch/providers'?: { results?: Record<string, Partial<Record<WatchKind, { provider_name?: string; logo_path?: string | null }[]>>> };
   videos?: { results?: { site?: string; type?: string; key?: string; official?: boolean }[] };
 };
@@ -287,6 +287,9 @@ export default function MovieScreen() {
   // below (same fetch, same cache, no second request), which now runs whenever
   // there is a tvdbId rather than only when TMDB missed the film.
   const [tvdbCast, setTvdbCast] = useState<CastMeta[] | null>(null);
+  // Director/writer/producer from TMDB, kept apart from the cached metadata the
+  // way tvdbCast is — a lazy read of the same detail request (2.4.9).
+  const [crew, setCrew] = useState<{ role: CrewRole; people: CrewPerson[] }[]>([]);
   const [trailer, setTrailer] = useState<string | null>(null);
   /** The synopsis in the reader's language, when TMDB has one. Everything
    *  else in `mm` — the bundled metadata included — is English, and stays the
@@ -400,6 +403,7 @@ export default function MovieScreen() {
     void filmPage(tmdbId)
       .then((d) => {
         if (!live) return;
+        setCrew(filmCrewRoles(d.credits?.crew ?? []));
         if (!bundled)
           setRemote({
             runtime: d.runtime ?? null,
@@ -1268,6 +1272,25 @@ export default function MovieScreen() {
                   </>
                 )}
 
+                {crew.length > 0 && (
+                  <>
+                    <View style={styles.divider} />
+                    {crew.map(({ role, people }) => (
+                      <View key={role} style={styles.crewRow}>
+                        <Text style={styles.crewRole}>{t(`crew.${role}`)}</Text>
+                        <View style={styles.crewPeople}>
+                          {people.map((p, i) => (
+                            <Text key={p.id} accessibilityRole="button" style={styles.crewName} onPress={() => router.push(`/person/tmdb/${p.id}?role=${role}&name=${encodeURIComponent(p.name)}`)}>
+                              {p.name}
+                              {i < people.length - 1 ? ', ' : ''}
+                            </Text>
+                          ))}
+                        </View>
+                      </View>
+                    ))}
+                  </>
+                )}
+
                 {!!mm?.cast?.length && (
                   <>
                     <View style={styles.divider} />
@@ -1672,6 +1695,10 @@ const styles = StyleSheet.create({
   },
   castName: { color: colors.text, fontSize: 12.5, marginTop: 6 },
   charName: { color: colors.dim, fontSize: 10.5, fontWeight: '700', letterSpacing: ls(0.6), marginTop: 3 },
+  crewRow: { flexDirection: 'row', paddingHorizontal: space.lg, marginBottom: 12, gap: 10 },
+  crewRole: { color: colors.faint, fontSize: 13.5, fontWeight: '700', width: 92 },
+  crewPeople: { flex: 1, flexDirection: 'row', flexWrap: 'wrap' },
+  crewName: { color: colors.blue, fontSize: 14, lineHeight: 20 },
   /** The community's share, rendered only when there is one — no zeroes. */
   charPct: { color: colors.dim, fontSize: 9, fontWeight: '700', marginTop: 2 },
   trailerRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: space.lg },

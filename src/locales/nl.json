@@ -4211,5 +4211,11 @@
     "title": "Genres om te verbergen",
     "lede": "Ontdek stelt deze nooit voor. Je bibliotheek en zoeken blijven precies zoals ze zijn.",
     "rowSub": "Nooit voorgesteld in Ontdek"
+  },
+  "crew": {
+    "director": "Regisseur",
+    "writer": "Schrijver",
+    "producer": "Producent",
+    "films": "Films ({{count}})"
   }
 }

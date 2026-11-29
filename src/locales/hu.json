@@ -4211,5 +4211,11 @@
     "title": "Elrejtendő műfajok",
     "lede": "A Felfedezés soha nem javasolja ezeket. A könyvtárad és a keresés pontosan úgy marad, ahogy van.",
     "rowSub": "A Felfedezésben soha nem javasoljuk"
+  },
+  "crew": {
+    "director": "Rendező",
+    "writer": "Forgatókönyvíró",
+    "producer": "Producer",
+    "films": "Filmek ({{count}})"
   }
 }
