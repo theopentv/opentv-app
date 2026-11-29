@@ -23,7 +23,7 @@
  * headers rather than discovered on a user's phone.
  */
 
-import { EMOTION_NAMES } from '@/pure';
+import { disambiguatedMovieName, EMOTION_NAMES } from '@/pure';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 
 /** The GDPR-shaped rows the importer consumes. Strings throughout, as CSV. */
@@ -53,9 +53,11 @@ export type ForeignRows = {
    *  for that film instead of searching its title: Simkl names anime films in
    *  romaji ("Sen to Chihiro no Kamikakushi"), which no title search finds. */
   movieTmdb?: { name: string; tmdbId: number }[];
-  /** A film's Letterboxd link (boxd.it/…), whose page names its TMDB id: asked
-   *  only when two TMDB films share the title and year (2.4.5). */
-  movieLetterboxd?: { name: string; uri: string }[];
+  /** A film's Letterboxd link (boxd.it/…), whose page names its TMDB id: the
+   *  film's ground truth since 2.4.8 (only a same-title tie before). `title`
+   *  is the film's own title when `name` had to be told apart from a twin
+   *  ("Banana (2010)" beside "Banana"), so the search still asks for "Banana". */
+  movieLetterboxd?: { name: string; uri: string; title?: string }[];
   /** Episode emotions as the app's own index, `EMOTION_NAMES` order, keyed by
    *  show NAME like the ratings. Bingers only. */
   episodeEmotions?: { name: string; season: number; episode: number; emotion: number }[];
@@ -78,6 +80,92 @@ function stamp(day: string | undefined): string {
   return /^\d{4}-\d{2}-\d{2}$/.test(d) ? `${d} 12:00:00` : d;
 }
 
+/*
+ * ALREADY PARSED BY `parseCsv`, deliberately. A second CSV parser here would
+ * be a second thing to get quoting wrong, and film titles are full of commas
+ * — "The Good, the Bad and the Ugly" splits into three columns under any
+ * parser that merely cuts on commas. Headers are lowercased because
+ * Letterboxd writes "Watched Date" and this reads it as one key.
+ */
+const LBX_TABLES = ['diary', 'watched', 'watchlist', 'ratings'] as const;
+function lbxTable(files: Record<string, Record<string, string>[]>, name: string): Record<string, string>[] {
+  const key = Object.keys(files).find((k) => k.toLowerCase().endsWith(`${name}.csv`));
+  if (!key) return [];
+  return files[key].map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k.trim().toLowerCase(), (v ?? '').trim()])));
+}
+
+/*
+ * TWO FILMS, ONE NAME, IN ONE FILE (2.4.8, a Kuwaiti film critic, 28 Nov). He
+ * had seen both "Banana"s (2009 and 2010) and both 2009 "The Sniper"s, and
+ * `movies.name` is the primary key: each pair became one row, with one link
+ * and the later watch's year, so the search went to the other film every time
+ * ("two share a title with another film and were merged"). A name whose rows
+ * carry more than one year, or more than one film link (watched.csv and the
+ * watchlist have one link per FILM; the diary one per log entry), may be two
+ * films, and only those rows' links are worth resolving before the split.
+ */
+export function letterboxdTwinUris(files: Record<string, Record<string, string>[]>): string[] {
+  const years = new Map<string, Set<string>>();
+  const films = new Map<string, Set<string>>();
+  const uris = new Map<string, Set<string>>();
+  const add = (m: Map<string, Set<string>>, k: string, v: string | undefined) => {
+    if (v) m.set(k, (m.get(k) ?? new Set()).add(v));
+  };
+  for (const t of LBX_TABLES) {
+    for (const r of lbxTable(files, t)) {
+      if (!r.name) continue;
+      const k = r.name.toLowerCase();
+      add(years, k, r.year);
+      add(uris, k, r['letterboxd uri']);
+      if (t === 'watched' || t === 'watchlist') add(films, k, r['letterboxd uri']);
+    }
+  }
+  return [...uris].flatMap(([k, u]) => ((years.get(k)?.size ?? 0) > 1 || (films.get(k)?.size ?? 0) > 1 ? [...u] : []));
+}
+
+/*
+ * EACH ROW'S STORAGE NAME (2.4.8). A film is its TMDB id when its link was
+ * resolved (`idOf`), else its year; a row whose link did not answer joins the
+ * resolved film of its year. One film under a name: the name, untouched. Two
+ * or more: the first keeps it and the others take a year suffix, the way
+ * `readMovies` already tells TV Time's "Ghostbusters" apart. Offline that still
+ * splits by year, and two same-year films stay one row, as before.
+ */
+function letterboxdNamer(
+  tables: Record<string, Record<string, string>[]>,
+  idOf: (uri: string) => number | null,
+): (r: Record<string, string>) => string {
+  const all = Object.values(tables).flat().filter((r) => r.name);
+  const byName = new Map<string, Record<string, string>[]>();
+  for (const r of all) byName.set(r.name.toLowerCase(), [...(byName.get(r.name.toLowerCase()) ?? []), r]);
+  const taken = new Set(all.map((r) => r.name.toLowerCase()));
+  const named = new Map<Record<string, string>, string>();
+  for (const rs of byName.values()) {
+    const raw = (r: Record<string, string>) => {
+      const id = r['letterboxd uri'] ? idOf(r['letterboxd uri']) : null;
+      return id ? `t:${id}` : `y:${r.year ?? ''}`;
+    };
+    const idYear = new Map<string, string>();
+    for (const r of rs) if (raw(r).startsWith('t:') && !idYear.has(raw(r))) idYear.set(raw(r), r.year ?? '');
+    const ident = (r: Record<string, string>) => {
+      const k = raw(r);
+      return k.startsWith('t:') ? k : ([...idYear].find(([, y]) => y === (r.year ?? ''))?.[0] ?? k);
+    };
+    const order = [...new Set(rs.map(ident).filter((k) => k !== 'y:'))];
+    if (order.length < 2) continue;
+    const base = rs[0].name;
+    const nameOfKey = new Map<string, string>([[order[0], base]]);
+    for (const k of order.slice(1)) {
+      const alt = disambiguatedMovieName(base, rs.find((r) => ident(r) === k)?.year, taken);
+      taken.add(alt.toLowerCase());
+      nameOfKey.set(k, alt);
+    }
+    // no year and no link: the first film, rather than a third one
+    for (const r of rs) named.set(r, nameOfKey.get(ident(r)) ?? base);
+  }
+  return (r) => named.get(r) ?? r.name;
+}
+
 /**
  * LETTERBOXD — a plain CSV export, and the cheapest of the three by a distance:
  * no OAuth, no API key, no rate limit, no application to register. The user
@@ -92,23 +180,15 @@ function stamp(day: string | undefined): string {
  * separate dated entries. A tracker whose whole argument is that it remembers
  * the day should prefer the file with the days in it.
  */
-export function letterboxdRows(files: Record<string, Record<string, string>[]>): ForeignRows {
+export function letterboxdRows(
+  files: Record<string, Record<string, string>[]>,
+  idOf: (uri: string) => number | null = () => null,
+): ForeignRows {
   const rows: ForeignRows = { showRows: [], episodeRows: [], movieRows: [], movieRatings: [] };
-
-  /*
-   * ALREADY PARSED BY `parseCsv`, deliberately. A second CSV parser here would
-   * be a second thing to get quoting wrong, and film titles are full of commas
-   * — "The Good, the Bad and the Ugly" splits into three columns under any
-   * parser that merely cuts on commas. Headers are lowercased because
-   * Letterboxd writes "Watched Date" and this reads it as one key.
-   */
-  const table = (name: string): Record<string, string>[] => {
-    const key = Object.keys(files).find((k) => k.toLowerCase().endsWith(`${name}.csv`));
-    if (!key) return [];
-    return files[key].map((r) =>
-      Object.fromEntries(Object.entries(r).map(([k, v]) => [k.trim().toLowerCase(), (v ?? '').trim()])),
-    );
-  };
+  const tables = Object.fromEntries(LBX_TABLES.map((t) => [t, lbxTable(files, t)])) as Record<(typeof LBX_TABLES)[number], Record<string, string>[]>;
+  const table = (name: (typeof LBX_TABLES)[number]) => tables[name];
+  const nameOf = letterboxdNamer(tables, idOf);
+  const titles = new Map<string, string>();
 
   /*
    * THE DIARY FIRST, THEN WATCHED for anything the diary never mentioned.
@@ -123,8 +203,8 @@ export function letterboxdRows(files: Record<string, Record<string, string>[]>):
   const keyOf = (name: string, year: string) => `${name.toLowerCase()}|${year}`;
 
   for (const r of table('diary')) {
-    const name = r.name;
-    if (!name) continue;
+    if (!r.name) continue;
+    const name = nameOf(r);
     // ONLY A FIRST WATCH COUNTS AS SEEN (8 Oct). A film whose diary holds
     // nothing but a rewatch was marked seen here, so its watched.csv row was
     // skipped — and a rewatch with no watch under it imported as nothing: the
@@ -145,7 +225,7 @@ export function letterboxdRows(files: Record<string, Record<string, string>[]>):
   }
 
   for (const r of table('watched')) {
-    const name = r.name;
+    const name = r.name && nameOf(r);
     if (!name || seen.has(keyOf(name, r.year ?? ''))) continue;
     seen.add(keyOf(name, r.year ?? ''));
     rows.movieRows.push({
@@ -162,7 +242,7 @@ export function letterboxdRows(files: Record<string, Record<string, string>[]>):
     rows.movieRows.push({
       type: 'towatch',
       entity_type: 'movie',
-      movie_name: r.name,
+      movie_name: nameOf(r),
       movie_year: r.year ?? '',
       created_at: stamp(r.date),
     });
@@ -176,14 +256,19 @@ export function letterboxdRows(files: Record<string, Record<string, string>[]>):
   for (const r of table('ratings')) {
     const ten = ratingFromStars(Number(r.rating));
     if (!r.name || ten == null) continue;
-    rows.movieRatings.push({ name: r.name, ten });
+    rows.movieRatings.push({ name: nameOf(r), ten });
   }
 
   // watched.csv's link is the film itself; a diary link is a log entry, one
   // redirect further, so watched wins.
   const uris = new Map<string, string>();
-  for (const r of [...table('diary'), ...table('watchlist'), ...table('watched')]) if (r.name && r['letterboxd uri']) uris.set(r.name, r['letterboxd uri']);
-  if (uris.size) rows.movieLetterboxd = [...uris].map(([name, uri]) => ({ name, uri }));
+  for (const r of [...table('diary'), ...table('watchlist'), ...table('watched')]) {
+    if (!r.name || !r['letterboxd uri']) continue;
+    const name = nameOf(r);
+    uris.set(name, r['letterboxd uri']);
+    if (name !== r.name) titles.set(name, r.name);
+  }
+  if (uris.size) rows.movieLetterboxd = [...uris].map(([name, uri]) => (titles.has(name) ? { name, uri, title: titles.get(name) } : { name, uri }));
 
   return rows;
 }

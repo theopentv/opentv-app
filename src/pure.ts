@@ -123,7 +123,19 @@ export function pickMovieMatch<T extends MovieCandidate>(
   name: string,
   watchedYear: number | null,
 ): { hit: T; guessed: boolean } | null {
-  const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  // Unicode-aware: a-z0-9 alone stripped every Arabic/CJK letter, so a title
+  // like "موز والقناص" collapsed to "" and matched any other non-Latin title.
+  // Same folding as tmdbMovieCandidates (Arabic diacritics + letter variants).
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[̀-ًͯ-ٰ]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/[^\p{L}\p{N}]+/gu, '')
+      .trim();
   const target = norm(name);
   const exact = candidates.filter((c) => norm(c.name ?? '') === target);
   if (exact.length === 0) return null;
@@ -219,9 +231,19 @@ export function dominantTmdbMovie<T extends TmdbMovieResult>(hits: readonly T[])
   return !next || (v >= 20 && v >= 10 * Math.max(1, next.vote_count ?? 0)) ? top : null;
 }
 
-/** The TMDB id on a Letterboxd film page (`data-tmdb-id="17082"`), or null. */
+/**
+ * The TMDB id on a Letterboxd film page (`data-tmdb-id="17082"`), or null.
+ *
+ * A SERIES PAGE IS NOT A FILM (2.4.8). Letterboxd lists series too, and their
+ * pages still say `data-tmdb-type="movie"` with an id that is not the series
+ * ("Band of Brothers": 331214, a film id TMDB does not have; its link is
+ * themoviedb.org/tv/4613). Since the page is now trusted for every film, the
+ * page's own TMDB link decides: a /tv/ link is no film id at all.
+ */
 export function letterboxdTmdbId(html: string): number | null {
-  const id = Number((/data-tmdb-id="(\d+)"/.exec(html) ?? [])[1]);
+  const link = /themoviedb\.org\/(movie|tv)\/(\d+)/.exec(html);
+  if (link?.[1] === 'tv') return null;
+  const id = Number(link?.[2] ?? (/data-tmdb-id="(\d+)"/.exec(html) ?? [])[1]);
   return id > 0 ? id : null;
 }
 

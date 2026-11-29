@@ -32,7 +32,7 @@ import {
   tvdbRescueUrl,
   unzipExport,
 } from '../packages/tvtime-export/src';
-import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
+import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
 import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
@@ -809,16 +809,26 @@ async function imdbTvLinks(refs: readonly ImdbTvRef[], onProgress: (p: Progress)
  * The TMDB id a Letterboxd link points at, or null (2.4.5). A watched.csv link
  * opens the film page, which carries `data-tmdb-id`; a diary link opens a log
  * entry, which does not, so its film page is asked next. Short timeout, any
- * failure is null: this only ever breaks a tie.
+ * failure is null, and the title search answers instead.
+ *
+ * EVERY FILM, NOT ONLY A TIE (2.4.8). Asked only when two TMDB films shared a
+ * title and year, the link never ran for a film whose twin simply was not on
+ * the search's first page. It is the film's own answer, so it is now asked
+ * first for every Letterboxd film, and an answer is kept in meta per link:
+ * importing the same file again asks Letterboxd nothing.
  */
 async function letterboxdFilmTmdbId(uri: string): Promise<number | null> {
+  const key = `letterboxdTmdb:${uri}`;
+  const known = Number(getMeta(key));
+  if (known > 0) return known;
   const get = (u: string) => fetch(u, { signal: AbortSignal.timeout(8000) });
   try {
     const page = await get(uri);
-    const id = letterboxdTmdbId(await page.text());
-    if (id) return id;
+    const html = await page.text();
     const film = letterboxdFilmUrl(page.url || uri);
-    return film ? letterboxdTmdbId(await (await get(film)).text()) : null;
+    const id = letterboxdTmdbId(html) ?? (film && film !== page.url ? letterboxdTmdbId(await (await get(film)).text()) : null);
+    if (id) setMeta(key, String(id));
+    return id;
   } catch {
     return null;
   }
@@ -966,6 +976,8 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   let foreignNotes: NonNullable<ReturnType<typeof simklRows>['notes']> = { shows: [], movies: [] };
   let foreignMovieTmdb = new Map<string, number>();
   let foreignMovieLetterboxd = new Map<string, string>();
+  // "Banana (2010)" → "Banana": a twin's storage name, and the title to search (2.4.8)
+  let foreignMovieTitle = new Map<string, string>();
   // Bingers alone brings these: emotions, favourite characters by name, lists.
   let foreignExtra: Pick<ForeignRows, 'episodeEmotions' | 'movieEmotions' | 'episodeCharacters' | 'movieCharacters' | 'listRows'> = {};
   if (v2all.length === 0 && showRows.length === 0 && detectForeignSource(Object.keys(files)) === 'letterboxd') {
@@ -974,10 +986,18 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
       if (!k.toLowerCase().endsWith('.csv') || k.includes('__MACOSX')) continue;
       parsed[k] = parseCsv(strFromU8(files[k]));
     }
-    const mapped = letterboxdRows(parsed);
+    // Only the names that may be two films are resolved before the split
+    // (`letterboxdTwinUris`); every other film's link is asked in the lookup.
+    const twinIds = new Map<string, number | null>();
+    const twinUris = letterboxdTwinUris(parsed);
+    await pool(twinUris, async (u) => twinIds.set(u, await letterboxdFilmTmdbId(u)), 8, (done) =>
+      onProgress({ phase: 'Finding movie artwork…', done, total: twinUris.length }),
+    );
+    const mapped = letterboxdRows(parsed, (u) => twinIds.get(u) ?? null);
     v1 = mapped.movieRows;
     foreignMovieRatings = mapped.movieRatings;
     foreignMovieLetterboxd = new Map((mapped.movieLetterboxd ?? []).map((x) => [x.name, x.uri]));
+    foreignMovieTitle = new Map((mapped.movieLetterboxd ?? []).flatMap((x) => (x.title ? [[x.name, x.title] as const] : [])));
     source = 'letterboxd';
   }
 
@@ -1829,15 +1849,18 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         movieInfo.set(m.name, { poster: ex.poster, year: ex.year, tmdbId: ex.tmdbId });
         return null;
       }
-      // The file named the film's TMDB id (Simkl): ask for that film.
-      const fid = foreignMovieTmdb.get(m.name);
+      // The file named the film's TMDB id (Simkl), or its Letterboxd page
+      // does (2.4.8): ask for that film.
+      const lbxUri = foreignMovieLetterboxd.get(m.name);
+      const lbxId = lbxUri ? await letterboxdFilmTmdbId(lbxUri) : null;
+      const fid = foreignMovieTmdb.get(m.name) ?? lbxId;
       if (fid) {
         try {
           const f = await tmdb<{ poster_path?: string; release_date?: string; id: number }>(`/movie/${fid}`);
           movieInfo.set(m.name, {
             poster: f.poster_path ? `https://image.tmdb.org/t/p/w342${f.poster_path}` : null,
             year: (f.release_date || '').slice(0, 4) || null,
-            tmdbId: f.id,
+            tmdbId: f.id || fid,
             sure: true,
           });
           return null;
@@ -1846,8 +1869,10 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         }
       }
       type MovieHit = { title?: string; original_title?: string; poster_path?: string; release_date?: string; id: number; vote_count?: number };
+      // A twin told apart by its year is still searched by its own title.
+      const title = foreignMovieTitle.get(m.name) ?? m.name;
       // A curly apostrophe finds nothing on TMDB ("Amy’s Demon"); a straight one does.
-      const query = encodeURIComponent(searchableTitle(m.name));
+      const query = encodeURIComponent(searchableTitle(title));
       const res = await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}`);
       // Confident matches only (see `pickTmdbMovieResult`). THE YEAR THE
       // LIBRARY ALREADY KNOWS narrows them: a restore merges into rows the
@@ -1867,18 +1892,24 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
        * "Banana" (2009) is not on page one of a plain search; the 2010 "Banana"
        * is, and ±1 took it. When the first page has nothing from that very
        * year, the dated search is asked too and its same-year film wins.
+       *
+       * ALWAYS, NOT ONLY THEN (2.4.8). Page one holding ONE film of that year
+       * did not mean it was the only one: the Hong Kong "The Sniper" (2009) is
+       * there, the Kuwaiti one only in the dated search, so the pool had a
+       * single candidate and took it as sure.
        */
       let pool = res.results;
-      if (y > 1800 && !tmdbMovieCandidates(pool, m.name, knownYear).sameYear) {
+      if (y > 1800) {
         try {
           pool = [...(await tmdb<{ results: MovieHit[] }>(`/search/movie?query=${query}&primary_release_year=${y}`)).results, ...pool];
         } catch {
           // the first page is all there is
         }
       }
-      let pick = pickTmdbMovieResult(pool, m.name, knownYear);
-      const sameYear = y > 1800 && tmdbMovieCandidates(pool, m.name, knownYear).sameYear;
-      let sure = !!pick && sameYear;
+      let pick = pickTmdbMovieResult(pool, title, knownYear);
+      const sameYear = y > 1800 && tmdbMovieCandidates(pool, title, knownYear).sameYear;
+      // a film the Letterboxd page names otherwise is never sure (its /movie failed)
+      let sure = !!pick && sameYear && (!lbxId || pick.id === lbxId);
       /*
        * TWO FILMS, ONE TITLE, ONE YEAR: "The Sniper" (2009) from Hong Kong and
        * the Arabic one. Letterboxd's own page says which (`data-tmdb-id`), so
@@ -1887,14 +1918,14 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
        * when it dominates (a TV Time "Venom" beside a short), else left
        * unmatched for Fix match rather than guessed.
        */
-      const tie = pick || !(y > 1800) ? [] : tmdbMovieCandidates(pool, m.name, knownYear).hits;
+      const tie = pick || !(y > 1800) ? [] : tmdbMovieCandidates(pool, title, knownYear).hits;
       if (tie.length > 1) {
-        const uri = foreignMovieLetterboxd.get(m.name);
-        const id = uri ? await letterboxdFilmTmdbId(uri) : null;
-        const linked = tie.find((h) => h.id === id);
+        const linked = tie.find((h) => h.id === lbxId);
         pick = linked ?? dominantTmdbMovie(tie);
         if (!pick) return null;
-        sure = !!linked || sameYear;
+        // MOST VOTES IS A GUESS, NOT AN ANSWER (2.4.8): it fills an empty row
+        // and never replaces a film already linked. Only the page is sure.
+        sure = !!linked;
       }
       /*
        * TWO MORE TRIES, ONLY FOR WHAT THE FIRST MISSED (2.4.1, Henrike's
@@ -1909,12 +1940,12 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
        */
       if (!pick && y > 1800) {
         try {
-          pick = pickTmdbMovieResultLoose(pool, m.name, knownYear);
+          pick = pickTmdbMovieResultLoose(pool, title, knownYear);
           if (!pick) {
             const near = pool.filter((x) => Math.abs(Number((x.release_date || '').slice(0, 4)) - y) <= 1).slice(0, 3);
             for (const c of near) {
               const alt = await tmdb<{ titles?: { title?: string }[] }>(`/movie/${c.id}/alternative_titles`);
-              if ((alt.titles ?? []).some((t) => sameTitleLoose(t.title ?? '', m.name))) {
+              if ((alt.titles ?? []).some((t) => sameTitleLoose(t.title ?? '', title))) {
                 pick = c;
                 break;
               }
@@ -2381,7 +2412,8 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
             !cur.userAdded &&
             !getMeta(`movieFixed:${m.name}`)
           ) {
-            relinkMovie(m.name, info.tmdbId, info.poster, null);
+            // the file's year too: a merged twin's row held the other film's (2.4.8)
+            relinkMovie(m.name, info.tmdbId, info.poster, m.year ?? null);
           } else if (info) {
             db.runSync('UPDATE movies SET poster = COALESCE(poster, ?), year = COALESCE(year, ?), tmdbId = COALESCE(tmdbId, ?) WHERE name = ?', [
               info.poster,

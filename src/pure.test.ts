@@ -560,6 +560,19 @@ describe('pickMovieMatch (movie titles with no year)', () => {
     const r = pickMovieMatch([{ name: "The King's Man", year: '2021' }], 'the kings man', 2022);
     expect(r?.guessed).toBe(false);
   });
+
+  // An Arabic-only title used to normalise to "" (the old a-z0-9 strip removed
+  // every letter), so every Arabic candidate looked like an exact match and the
+  // year tie-break picked the wrong film. موز والقناص must match itself, not
+  // some other Arabic title sharing nothing but emptiness.
+  it('matches an Arabic title to itself, not another Arabic film', () => {
+    const r = pickMovieMatch(
+      [{ name: 'القناص', year: '2012' }, { name: 'موز والقناص', year: '2009' }],
+      'موز والقناص',
+      2015,
+    );
+    expect(r).toEqual({ hit: { name: 'موز والقناص', year: '2009' }, guessed: false });
+  });
 });
 
 describe('disambiguatedMovieName (same title, different films)', () => {

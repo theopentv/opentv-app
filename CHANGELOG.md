@@ -48,6 +48,36 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.8 — unreleased (code 29 Nov 2026, not built)
+
+A Kuwaiti film critic re-imported his Letterboxd file on 2.4.6 and "The Sniper"
+(2009) was still the Hong Kong film, "Banana" (2009) still the 2010 one.
+
+- **A Letterboxd film is the film its Letterboxd page names.** The page's TMDB id was
+  asked only when the search found two films of one title and year; the Kuwaiti
+  "The Sniper" is not on the search's first page, so the Hong Kong one was the only
+  candidate and was taken as certain. Every Letterboxd film with a link now asks its
+  page first (8 s timeout, 10 at a time, answer kept per link so a re-import asks
+  nothing). A series page (a themoviedb.org/tv link) is no film id. No answer: the
+  title search, as before.
+- **The title search always adds the dated search** when the file gives a year, not
+  only when the first page has no film of that year. Two same-title, same-year films
+  and no page answer: the most-voted is a guess that fills an empty row and never
+  replaces a film already linked.
+- **Two films with one name in one file are two films.** Both "Banana"s (2009, 2010),
+  or both 2009 "The Sniper"s, were one row (`movies.name` is the key) with one link
+  and the later watch's year, which steered the search to the other film: the
+  summary's "share a title with another film and were merged". A name with more than
+  one year or more than one film link has its links resolved first, and the second
+  film becomes "Banana (2010)", as TV Time's own twins do. Offline it still splits by
+  year; two same-year films stay one row.
+- **Re-importing repairs the rows already wrong** (the 2.4.6 relink, now also fixing the
+  year from the file). Fix match and films added in the app are still never changed.
+- **The TheTVDB fallback no longer loses non-Latin titles.** `pickMovieMatch` normalised
+  with `[^a-z0-9]`, which deletes every Arabic (or CJK) letter, so an Arabic-only title
+  collapsed to `""` and matched any other non-Latin film; it now folds the same way the
+  TMDB matcher does. This is the path a film with no Letterboxd link falls to.
+
 ## 2.4.7 — planned (27 Nov 2026, plan only; build on Mahmood's "start")
 
 **About 20 more languages.** The app has ten (en, ar, fr, it, es, pt-BR, pt-PT, de, tr, pl).
