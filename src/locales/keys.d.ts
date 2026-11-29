@@ -3113,6 +3113,7 @@ export type LocaleKey =
   | "whatsNew.v246.voiceover"
   | "whatsNew.v247.languages"
   | "whatsNew.v247.voiceover"
+  | "whatsNew.v249.crew"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"

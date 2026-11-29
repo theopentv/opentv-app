@@ -3068,6 +3068,9 @@
     "v247": {
       "languages": "OpenTV ara parla 30 idiomes: neerlandès, japonès, coreà, xinès, rus, ucraïnès, suec, danès, noruec, finès, txec, hongarès, romanès, grec, hebreu, indonesi, vietnamita, tailandès, hindi i català són nous",
       "voiceover": "Millor amb VoiceOver: l'hora del recordatori, el botó Crea sobre el teclat, i Treu que diu què treu"
+    },
+    "v249": {
+      "crew": "Cada pel·lícula mostra ara el director, el guionista i el productor — toca un nom per veure les seves pel·lícules i quantes n’has vist"
     }
   },
   "pickShows": {

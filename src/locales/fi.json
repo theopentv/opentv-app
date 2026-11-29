@@ -3068,6 +3068,9 @@
     "v247": {
       "languages": "OpenTV puhuu nyt 30 kieltä: hollanti, japani, korea, kiina, venäjä, ukraina, ruotsi, tanska, norja, suomi, tšekki, unkari, romania, kreikka, heprea, indonesia, vietnam, thai, hindi ja katalaani ovat uusia",
       "voiceover": "Parempi VoiceOverin kanssa: muistutusaika, Luo-painike näppäimistön yläpuolella ja Poista, joka kertoo, mitä se poistaa"
+    },
+    "v249": {
+      "crew": "Jokainen elokuva näyttää nyt ohjaajan, käsikirjoittajan ja tuottajan — napauta nimeä nähdäksesi heidän elokuvansa ja montako olet katsonut"
     }
   },
   "pickShows": {

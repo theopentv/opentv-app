@@ -2956,6 +2956,9 @@
     "v247": {
       "languages": "OpenTV giờ nói 30 ngôn ngữ: tiếng Hà Lan, Nhật, Hàn, Trung, Nga, Ukraina, Thụy Điển, Đan Mạch, Na Uy, Phần Lan, Séc, Hungary, Romania, Hy Lạp, Do Thái, Indonesia, Việt, Thái, Hindi và Catalan là mới",
       "voiceover": "Tốt hơn với VoiceOver: giờ nhắc, nút Tạo phía trên bàn phím, và nút Xóa nói rõ nó xóa gì"
+    },
+    "v249": {
+      "crew": "Mỗi phim giờ hiển thị đạo diễn, biên kịch và nhà sản xuất — chạm vào một tên để xem phim của họ và bạn đã xem bao nhiêu"
     }
   },
   "pickShows": {

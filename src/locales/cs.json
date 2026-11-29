@@ -3292,6 +3292,9 @@
     "v247": {
       "languages": "OpenTV teď mluví 30 jazyky: nově nizozemsky, japonsky, korejsky, čínsky, rusky, ukrajinsky, švédsky, dánsky, norsky, finsky, česky, maďarsky, rumunsky, řecky, hebrejsky, indonésky, vietnamsky, thajsky, hindsky a katalánsky",
       "voiceover": "Lepší s VoiceOver: čas připomenutí, tlačítko Vytvořit nad klávesnicí a Odebrat, které říká, co odebírá"
+    },
+    "v249": {
+      "crew": "Každý film teď uvádí režiséra, scenáristu a producenta — klepni na jméno a uvidíš jeho filmy a kolik jsi jich viděl"
     }
   },
   "pickShows": {

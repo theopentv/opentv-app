@@ -2956,6 +2956,9 @@
     "v247": {
       "languages": "OpenTV kini berbicara 30 bahasa: Belanda, Jepang, Korea, Mandarin, Rusia, Ukraina, Swedia, Denmark, Norwegia, Finlandia, Ceko, Hungaria, Rumania, Yunani, Ibrani, Indonesia, Vietnam, Thai, Hindi, dan Katalan adalah yang baru",
       "voiceover": "Lebih baik dengan VoiceOver: waktu pengingat, tombol Buat di atas keyboard, dan Hapus yang menyebut apa yang dihapusnya"
+    },
+    "v249": {
+      "crew": "Setiap film kini menampilkan sutradara, penulis, dan produsernya — ketuk nama untuk melihat film-filmnya dan berapa yang sudah kamu tonton"
     }
   },
   "pickShows": {

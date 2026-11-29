@@ -3292,6 +3292,9 @@
     "v247": {
       "languages": "OpenTV mówi teraz w 30 językach: nowe są niderlandzki, japoński, koreański, chiński, rosyjski, ukraiński, szwedzki, duński, norweski, fiński, czeski, węgierski, rumuński, grecki, hebrajski, indonezyjski, wietnamski, tajski, hindi i kataloński",
       "voiceover": "Lepiej z VoiceOver: godzina przypomnienia, przycisk Utwórz nad klawiaturą i Usuń, który mówi, co usuwa"
+    },
+    "v249": {
+      "crew": "Każdy film pokazuje teraz reżysera, scenarzystę i producenta — dotknij nazwiska, aby zobaczyć jego filmy i ile obejrzałeś"
     }
   },
   "pickShows": {

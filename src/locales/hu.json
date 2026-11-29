@@ -3068,6 +3068,9 @@
     "v247": {
       "languages": "Az OpenTV mostantól 30 nyelven beszél: új a holland, japán, koreai, kínai, orosz, ukrán, svéd, dán, norvég, finn, cseh, magyar, román, görög, héber, indonéz, vietnami, thai, hindi és katalán",
       "voiceover": "Jobb VoiceOverrel: az emlékeztető időpontja, a billentyűzet feletti Létrehozás gomb, és az Eltávolítás, ami megmondja, mit távolít el"
+    },
+    "v249": {
+      "crew": "Minden film megmutatja a rendezőt, forgatókönyvírót és producert — koppints egy névre a filmjeiért és hogy hányat láttál"
     }
   },
   "pickShows": {

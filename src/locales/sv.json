@@ -3068,6 +3068,9 @@
     "v247": {
       "languages": "OpenTV talar nu 30 språk: nederländska, japanska, koreanska, kinesiska, ryska, ukrainska, svenska, danska, norska, finska, tjeckiska, ungerska, rumänska, grekiska, hebreiska, indonesiska, vietnamesiska, thailändska, hindi och katalanska är nya",
       "voiceover": "Bättre med VoiceOver: påminnelsetiden, knappen Skapa ovanför tangentbordet och Ta bort som säger vad den tar bort"
+    },
+    "v249": {
+      "crew": "Varje film visar nu regissör, manusförfattare och producent — tryck på ett namn för deras filmer och hur många du sett"
     }
   },
   "pickShows": {
