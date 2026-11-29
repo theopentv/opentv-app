@@ -43,6 +43,9 @@ import {
   dominantAccent,
   pickBiography,
   personLife,
+  filmCrewRoles,
+  personFilmsInRole,
+  crewWatchedProgress,
   personCredits,
   personWatchedProgress,
   airCountdown,
@@ -4364,5 +4367,49 @@ describe('personWatchedProgress', () => {
   });
   it('rounds the percentage', () => {
     expect(personWatchedProgress(credits.slice(0, 3), new Set([1]), new Set())?.percent).toBe(33);
+  });
+});
+
+describe('film crew (director / writer / producer)', () => {
+  const crew = [
+    { id: 10, name: 'Meqdad Al-Kout', job: 'Director' },
+    { id: 10, name: 'Meqdad Al-Kout', job: 'Writer' }, // same person, two jobs
+    { id: 20, name: 'A Writer', job: 'Screenplay' },
+    { id: 30, name: 'A Producer', job: 'Producer' },
+    { id: 40, name: 'A Gaffer', job: 'Gaffer' }, // not surfaced
+    { id: 0, name: 'No id', job: 'Director' }, // dropped
+  ];
+
+  it('groups people by role, each once per role, and drops empty roles', () => {
+    expect(filmCrewRoles(crew)).toEqual([
+      { role: 'director', people: [{ id: 10, name: 'Meqdad Al-Kout' }] },
+      { role: 'writer', people: [{ id: 10, name: 'Meqdad Al-Kout' }, { id: 20, name: 'A Writer' }] },
+      { role: 'producer', people: [{ id: 30, name: 'A Producer' }] },
+    ]);
+    // a film with only a gaffer surfaces nothing
+    expect(filmCrewRoles([{ id: 40, name: 'A Gaffer', job: 'Gaffer' }])).toEqual([]);
+  });
+
+  it('builds a person’s films in a role, deduped, newest first', () => {
+    const credits = [
+      { id: 1, title: 'Banana', release_date: '2009-01-01', poster_path: '/b.jpg', job: 'Director' },
+      { id: 1, title: 'Banana', release_date: '2009-01-01', job: 'Writer' }, // same film, other job
+      { id: 2, title: 'The Sniper', release_date: '2012-06-01', job: 'Director' },
+      { id: 3, title: 'Produced Only', release_date: '2015-01-01', job: 'Producer' }, // not directing
+    ];
+    expect(personFilmsInRole(credits, 'director')).toEqual([
+      { tmdbId: 2, name: 'The Sniper', year: '2012', poster: null },
+      { tmdbId: 1, name: 'Banana', year: '2009', poster: 'https://image.tmdb.org/t/p/w342/b.jpg' },
+    ]);
+  });
+
+  it('counts seen X of Y by TMDB id, null when none seen', () => {
+    const films = [
+      { tmdbId: 1, name: 'A', year: null, poster: null },
+      { tmdbId: 2, name: 'B', year: null, poster: null },
+    ];
+    expect(crewWatchedProgress(films, new Set([1]))).toEqual({ watched: 1, total: 2, percent: 50 });
+    expect(crewWatchedProgress(films, new Set())).toBeNull();
+    expect(crewWatchedProgress([], new Set([1]))).toBeNull();
   });
 });

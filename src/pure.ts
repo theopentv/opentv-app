@@ -7073,6 +7073,100 @@ export function personWatchedProgress(
   return { watched, total, percent: Math.round((watched / total) * 100) };
 }
 
+// ── film crew: director / writer / producer (2.4.9) ──────────────────────────
+//
+// The actor page above runs on TheTVDB, whose crew is sparse (empty for most
+// Arab and Gulf films). The crew pages run on TMDB instead, where the film's
+// own detail already carries `credits.crew` — one field the movie screen
+// already fetches — and a person's films come from `/person/{id}/movie_credits`.
+// Films only: a director's body of work is films, and TV crew is a different
+// shape (`created_by`) left for later.
+
+/** A role a film's page surfaces, and the TMDB job titles that fill it. One
+ *  entry per person: a person who both wrote and directed appears under each. */
+export const CREW_ROLES = ['director', 'writer', 'producer'] as const;
+export type CrewRole = (typeof CREW_ROLES)[number];
+const CREW_JOBS: Record<CrewRole, readonly string[]> = {
+  director: ['Director'],
+  writer: ['Writer', 'Screenplay', 'Author'],
+  producer: ['Producer'],
+};
+
+export type TmdbCrewMember = { id: number; name?: string | null; job?: string | null };
+export type CrewPerson = { id: number; name: string };
+
+/**
+ * The people in each crew role for a film, from TMDB `credits.crew`. A person
+ * is named once per role however many jobs they hold in it (a film with two
+ * credited writers for one person), in TMDB's own order. Roles with nobody are
+ * dropped, so the movie page draws only what it has.
+ */
+export function filmCrewRoles(crew: readonly TmdbCrewMember[]): { role: CrewRole; people: CrewPerson[] }[] {
+  return CREW_ROLES.map((role) => {
+    const jobs = CREW_JOBS[role];
+    const people: CrewPerson[] = [];
+    const seen = new Set<number>();
+    for (const c of crew) {
+      if (!(c.id > 0) || !c.job || !jobs.includes(c.job) || seen.has(c.id)) continue;
+      const name = (c.name ?? '').trim();
+      if (!name) continue;
+      seen.add(c.id);
+      people.push({ id: c.id, name });
+    }
+    return { role, people };
+  }).filter((r) => r.people.length > 0);
+}
+
+export type TmdbCrewCredit = {
+  id: number;
+  title?: string | null;
+  original_title?: string | null;
+  poster_path?: string | null;
+  release_date?: string | null;
+  job?: string | null;
+};
+export type CrewFilm = { tmdbId: number; name: string; year: string | null; poster: string | null };
+
+/**
+ * A person's films in one role, from `/person/{id}/movie_credits` crew. The
+ * same film appears once even when they hold two jobs on it (wrote and
+ * produced), newest first, undated last — the way the actor page orders its
+ * credits.
+ */
+export function personFilmsInRole(crew: readonly TmdbCrewCredit[], role: CrewRole): CrewFilm[] {
+  const jobs = CREW_JOBS[role];
+  const out: CrewFilm[] = [];
+  const seen = new Set<number>();
+  for (const c of crew) {
+    if (!(c.id > 0) || !c.job || !jobs.includes(c.job) || seen.has(c.id)) continue;
+    const name = (c.title ?? c.original_title ?? '').trim();
+    if (!name) continue;
+    seen.add(c.id);
+    out.push({
+      tmdbId: c.id,
+      name,
+      year: (c.release_date ?? '').slice(0, 4) || null,
+      poster: c.poster_path ? `https://image.tmdb.org/t/p/w342${c.poster_path}` : null,
+    });
+  }
+  return out.sort((a, b) => (b.year ?? '0').localeCompare(a.year ?? '0'));
+}
+
+/**
+ * "You've watched 2 of 4" on a crew person's page — matched by TMDB id against
+ * the films the library already has, never by title. Null when there is
+ * nothing to claim (no films, or none seen), so the card never shows "0 of N".
+ */
+export function crewWatchedProgress(
+  films: readonly CrewFilm[],
+  watchedTmdbIds: ReadonlySet<number>,
+): { watched: number; total: number; percent: number } | null {
+  const total = films.length;
+  const watched = films.filter((f) => watchedTmdbIds.has(f.tmdbId)).length;
+  if (total === 0 || watched === 0) return null;
+  return { watched, total, percent: Math.round((watched / total) * 100) };
+}
+
 // ── where to watch ───────────────────────────────────────────────────────────
 
 /** Meta key for the region streaming availability is asked about. */
