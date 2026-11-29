@@ -48,6 +48,16 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.4.9 — unreleased (code 29 Nov 2026, not built)
+
+- **Follow a director, writer or producer.** A film's About tab now lists its
+  Director, Writer and Producer, each tappable, and opens a page of that person's
+  films in that role with a "you've watched X of Y" bar. It runs on TMDB, where
+  the film detail already carries the crew — TheTVDB's crew is empty for most
+  films outside the English-language mainstream, so an Arab or Gulf director's
+  page would have been blank. Films only for now; TV crew is a later pass.
+
+
 ## 2.4.8 — unreleased (code 29 Nov 2026, not built)
 
 A Kuwaiti film critic re-imported his Letterboxd file on 2.4.6 and "The Sniper"
