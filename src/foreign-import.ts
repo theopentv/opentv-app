@@ -405,25 +405,64 @@ export function isLetterboxdImportCsv(header: readonly string[]): boolean {
   return LBX_MARKERS.some((m) => keys.has(m));
 }
 
-export function letterboxdImportRows(table: readonly Record<string, string>[]): ForeignRows {
-  const rows: ForeignRows = { showRows: [], episodeRows: [], movieRows: [], movieRatings: [] };
-
-  for (const raw of table) {
+/** The single-file CSV normalised to the keys the ZIP namer reads (its column
+ *  is `Title`, the export's is `Name`), so one code path splits twins (2.4.8). */
+function lbxImportNorm(table: readonly Record<string, string>[]): Record<string, string>[] {
+  return table.map((raw) => {
     const r: Record<string, string> = {};
     for (const [k, v] of Object.entries(raw)) r[k.trim().toLowerCase()] = (v ?? '').trim();
+    return {
+      name: r.title ?? '',
+      year: r.year ?? '',
+      'letterboxd uri': r.letterboxduri || r['letterboxd uri'] || '',
+      watcheddate: r.watcheddate || r['watched date'] || '',
+      rating10: r.rating10 ?? '',
+      rating: r.rating ?? '',
+    };
+  });
+}
 
-    const name = r.title;
-    if (!name) continue;
-    const year = r.year ?? '';
-    const watched = r.watcheddate || r['watched date'];
-    const uri = r.letterboxduri || r['letterboxd uri'];
-    if (uri) (rows.movieLetterboxd ??= []).push({ name, uri });
+/** The links of a single-file CSV whose title appears for more than one year or
+ *  film — resolved before the split, exactly as `letterboxdTwinUris` does for
+ *  the ZIP (2.4.8). */
+export function letterboxdImportTwinUris(table: readonly Record<string, string>[]): string[] {
+  const years = new Map<string, Set<string>>();
+  const uris = new Map<string, Set<string>>();
+  for (const r of lbxImportNorm(table)) {
+    if (!r.name) continue;
+    const k = r.name.toLowerCase();
+    if (r.year) years.set(k, (years.get(k) ?? new Set()).add(r.year));
+    if (r['letterboxd uri']) uris.set(k, (uris.get(k) ?? new Set()).add(r['letterboxd uri']));
+  }
+  return [...uris].flatMap(([k, u]) => ((years.get(k)?.size ?? 0) > 1 || u.size > 1 ? [...u] : []));
+}
+
+export function letterboxdImportRows(
+  table: readonly Record<string, string>[],
+  idOf: (uri: string) => number | null = () => null,
+): ForeignRows {
+  const rows: ForeignRows = { showRows: [], episodeRows: [], movieRows: [], movieRatings: [] };
+  const norm = lbxImportNorm(table);
+  // Two films of one title become two rows ("Banana (2010)"), the second found
+  // by its link through `idOf`; one title, one row, as before (2.4.8).
+  const nameOf = letterboxdNamer({ all: norm }, idOf);
+
+  for (const r of norm) {
+    const title = r.name;
+    if (!title) continue;
+    const name = nameOf(r);
+    const year = r.year;
+    const uri = r['letterboxd uri'];
+    // The storage name differs from the title only for a split twin: the lookup
+    // still searches and links by the film's real title.
+    if (uri) (rows.movieLetterboxd ??= []).push(name !== title ? { name, uri, title } : { name, uri });
 
     /* RATING10 FIRST. A file that carries both is giving the same opinion at
        two resolutions, and ten points survives the trip better: 3.5 stars is
        7, and reading the 3.5 means deciding where the half goes all over
        again. */
     const ten = ratingFromTen(Number(r.rating10)) ?? ratingFromStars(Number(r.rating));
+    const watched = r.watcheddate;
 
     /*
      * A DATE OR A SCORE MEANS WATCHED; NEITHER MEANS WATCHLIST.
@@ -433,24 +472,12 @@ export function letterboxdImportRows(table: readonly Record<string, string>[]): 
      * nothing else, which is exactly the row that falls through to `towatch`.
      */
     if (watched || ten != null) {
-      rows.movieRows.push({
-        type: 'watch',
-        entity_type: 'movie',
-        movie_name: name,
-        movie_year: year,
-        created_at: imdbDay(watched),
-      });
+      rows.movieRows.push({ type: 'watch', entity_type: 'movie', movie_name: name, movie_year: year, created_at: imdbDay(watched) });
       if (ten != null) rows.movieRatings.push({ name, ten });
       continue;
     }
 
-    rows.movieRows.push({
-      type: 'towatch',
-      entity_type: 'movie',
-      movie_name: name,
-      movie_year: year,
-      created_at: '',
-    });
+    rows.movieRows.push({ type: 'towatch', entity_type: 'movie', movie_name: name, movie_year: year, created_at: '' });
   }
 
   return rows;

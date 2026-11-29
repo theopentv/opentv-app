@@ -32,7 +32,7 @@ import {
   tvdbRescueUrl,
   unzipExport,
 } from '../packages/tvtime-export/src';
-import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
+import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdImportTwinUris, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
 import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
@@ -1074,10 +1074,18 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         continue;
       }
       if (!isLetterboxdImportCsv(header)) continue;
-      const mapped = letterboxdImportRows(parsed);
+      // Two films of one title: resolve their links first so the split uses the
+      // real TMDB id, as the ZIP path does (2.4.8).
+      const twinUris = letterboxdImportTwinUris(parsed);
+      const twinIds = new Map<string, number | null>();
+      await pool(twinUris, async (u) => twinIds.set(u, await letterboxdFilmTmdbId(u)), 8);
+      const mapped = letterboxdImportRows(parsed, (u) => twinIds.get(u) ?? null);
       v1 = [...v1, ...mapped.movieRows];
       foreignMovieRatings = [...foreignMovieRatings, ...mapped.movieRatings];
-      for (const x of mapped.movieLetterboxd ?? []) foreignMovieLetterboxd.set(x.name, x.uri);
+      for (const x of mapped.movieLetterboxd ?? []) {
+        foreignMovieLetterboxd.set(x.name, x.uri);
+        if (x.title) foreignMovieTitle.set(x.name, x.title);
+      }
       // The import shape is Letterboxd's own; IMDb wins a ZIP holding both.
       source = source ?? 'letterboxd';
     }

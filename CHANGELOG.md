@@ -77,6 +77,10 @@ A Kuwaiti film critic re-imported his Letterboxd file on 2.4.6 and "The Sniper"
   with `[^a-z0-9]`, which deletes every Arabic (or CJK) letter, so an Arabic-only title
   collapsed to `""` and matched any other non-Latin film; it now folds the same way the
   TMDB matcher does. This is the path a film with no Letterboxd link falls to.
+- **The single-file Letterboxd CSV gets the same treatment as the ZIP.** A one-file
+  import (Title, Year, Letterboxd URI…) already matched by the link, but two films of one
+  title still merged into one row; it now resolves twin links and splits them ("Banana
+  (2010)") through the same `letterboxdNamer` the ZIP uses.
 
 ## 2.4.7 — planned (27 Nov 2026, plan only; build on Mahmood's "start")
 

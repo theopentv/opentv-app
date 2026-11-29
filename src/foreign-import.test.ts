@@ -579,6 +579,25 @@ describe('letterboxd import shape', () => {
     expect(rows.movieRows[0]).toMatchObject({ type: 'watch', created_at: '' });
     expect(rows.movieRatings).toEqual([{ name: 'Alien', ten: 10 }]);
   });
+
+  /** Two films of one title in a single CSV split into two rows (2.4.8), the
+   *  same as the ZIP path: the link tells them apart, the second takes its
+   *  year, and the lookup still searches each by its real title. */
+  it('splits two same-title films by their link', () => {
+    const rows = letterboxdImportRows(
+      csv([
+        'Title,Year,WatchedDate,Letterboxd URI'.split(','),
+        'Banana,2009,2026-08-03,https://boxd.it/C1SS'.split(','),
+        'Banana,2010,2026-08-04,https://boxd.it/other'.split(','),
+      ]),
+      (uri) => (uri === 'https://boxd.it/C1SS' ? 1006091 : 2),
+    );
+    expect(rows.movieRows.map((r) => r.movie_name)).toEqual(['Banana', 'Banana (2010)']);
+    expect(rows.movieLetterboxd).toEqual([
+      { name: 'Banana', uri: 'https://boxd.it/C1SS' },
+      { name: 'Banana (2010)', uri: 'https://boxd.it/other', title: 'Banana' },
+    ]);
+  });
 });
 
 /**
