@@ -4413,3 +4413,21 @@ describe('film crew (director / writer / producer)', () => {
     expect(crewWatchedProgress([], new Set([1]))).toBeNull();
   });
 });
+
+describe('search de-dupe keeps sequels, merges twins (2.5.0)', () => {
+  const tv = (title: string, sub: string, tmdbId: number | null = null) => ({ kind: 'tv' as const, title, sub, tmdbId });
+  it('merges a TheTVDB row and its differently-named TMDB twin by shared tmdbId, keeping TheTVDB', () => {
+    expect(mergeSearchFallback([tv('Violet Nights', '2026', 999)], [tv('ليل البنفسج', '2026', 999)]).map((r) => r.title)).toEqual(['Violet Nights']);
+  });
+  it('merges accent / punctuation / spacing variants of one title and year', () => {
+    expect(mergeSearchFallback([tv('The Office!', '2005')], [tv('the  office', '2005')]).map((r) => r.title)).toEqual(['The Office!']);
+  });
+  it('keeps a numbered sequel as its own row (never folded into part one)', () => {
+    expect(
+      mergeSearchFallback([tv('ليل البنفسج', '2026')], [tv('ليل البنفسج 2', '2026'), tv('ليل البنفسج 3', '2027')]).map((r) => r.title),
+    ).toEqual(['ليل البنفسج', 'ليل البنفسج 2', 'ليل البنفسج 3']);
+  });
+  it('keeps two real films of one title and year apart when their tmdb ids differ', () => {
+    expect(mergeSearchFallback([tv('Negative', '2017', 11)], [tv('Negative', '2017', 22)]).map((r) => r.tmdbId)).toEqual([11, 22]);
+  });
+});

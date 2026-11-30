@@ -1853,7 +1853,14 @@ function searchDedupeKey(h: SearchHit): string {
  * title and year are all there is, or every film would be listed twice.
  */
 function sameSearchHit(a: SearchHit, b: SearchHit): boolean {
-  return searchDedupeKey(a) === searchDedupeKey(b) && !(a.tmdbId && b.tmdbId && a.tmdbId !== b.tmdbId);
+  if (a.kind !== b.kind) return false;
+  // One TMDB id is one title in any language: a TheTVDB row and its TMDB twin,
+  // or two spellings of one film, collapse even when the names read differently.
+  if (a.tmdbId && b.tmdbId) return a.tmdbId === b.tmdbId;
+  // Otherwise the year must match and the titles must be the same forgivingly —
+  // accents, punctuation, spacing and "&"/"and" aside, but NOT the trailing
+  // "2"/"3" (or II/III): a sequel keeps its own row, never merged into part one.
+  return searchHitYear(a.sub) === searchHitYear(b.sub) && (sameTitleLoose(a.title, b.title) || searchDedupeKey(a) === searchDedupeKey(b));
 }
 
 /**

@@ -23,7 +23,7 @@
  * headers rather than discovered on a user's phone.
  */
 
-import { disambiguatedMovieName, EMOTION_NAMES } from '@/pure';
+import { disambiguatedMovieName, EMOTION_NAMES, parseCsv } from '@/pure';
 import { ratingFromStars, ratingFromTen } from '@/star-rating';
 
 /** The GDPR-shaped rows the importer consumes. Strings throughout, as CSV. */
@@ -435,6 +435,44 @@ export function letterboxdImportTwinUris(table: readonly Record<string, string>[
     if (r['letterboxd uri']) uris.set(k, (uris.get(k) ?? new Set()).add(r['letterboxd uri']));
   }
   return [...uris].flatMap(([k, u]) => ((years.get(k)?.size ?? 0) > 1 || u.size > 1 ? [...u] : []));
+}
+
+export type LetterboxdList = { name: string; films: { title: string; year: string; uri: string }[] };
+
+/**
+ * Custom lists from a Letterboxd ZIP: a `lists/` folder, one CSV per list, each
+ * in TWO sections — the list's own row (`…,Name,…,Description`), a blank line,
+ * then its films (`Position,Name,Year,URL,Description`). The watchlist and the
+ * four `LBX_TABLES` are single-section and read elsewhere; this reads ONLY the
+ * `lists/` folder, so a re-import of the same ZIP yields the same lists. Takes
+ * the decoded text of each file (the two sections break a single `parseCsv`).
+ * Returns each list's name and its films' title / year / Letterboxd URI, for
+ * the importer to match by the film URL — exactly as a watched film is — and
+ * turn into an OpenTV custom list.
+ */
+export function letterboxdLists(texts: Record<string, string>): LetterboxdList[] {
+  const low = (r: Record<string, string>) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k.trim().toLowerCase(), (v ?? '').trim()]));
+  const out: LetterboxdList[] = [];
+  for (const [path, text] of Object.entries(texts)) {
+    if (!/(^|\/)lists\/[^/]+\.csv$/i.test(path) || path.includes('__MACOSX')) continue;
+    const lines = (text ?? '').split(/\r?\n/);
+    // The films section starts after the first blank line between the two.
+    let blank = -1;
+    for (let i = 1; i < lines.length; i++)
+      if (lines[i].trim() === '') {
+        blank = i;
+        break;
+      }
+    const meta = blank > 0 ? low(parseCsv(lines.slice(0, blank).join('\n'))[0] ?? {}) : {};
+    const filmsCsv = blank >= 0 ? lines.slice(blank + 1).join('\n') : (text ?? '');
+    const films = parseCsv(filmsCsv)
+      .map(low)
+      .map((r) => ({ title: r.name ?? '', year: r.year ?? '', uri: r.url || r['letterboxd uri'] || '' }))
+      .filter((f) => f.title);
+    const name = meta.name || (path.split('/').pop() ?? '').replace(/\.csv$/i, '').replace(/[-_]+/g, ' ').trim();
+    if (name && films.length) out.push({ name, films });
+  }
+  return out;
 }
 
 export function letterboxdImportRows(

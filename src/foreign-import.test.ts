@@ -1,4 +1,4 @@
-import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRemoteHit, imdbRows, imdbTvRows, isImdbCsv, type ImdbTvHit, isLetterboxdImportCsv, letterboxdImportRows, letterboxdRows, serializdRecords, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows } from '@/foreign-import';
+import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRemoteHit, imdbRows, imdbTvRows, isImdbCsv, type ImdbTvHit, isLetterboxdImportCsv, letterboxdImportRows, letterboxdLists, letterboxdRows, serializdRecords, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows } from '@/foreign-import';
 
 /**
  * Real Letterboxd export headers, from their own documented format. The
@@ -1045,5 +1045,34 @@ describe('Bingers', () => {
     const list = out.listRows!.find((r) => r.name === 'avenger')!;
     const entries = listEntries(list.objects);
     expect(entries.map((e) => (e.kind === 'show' ? e.tvdbId : names.get(e.uuid!)))).toEqual(['Thor', 'Iron Man', 371028]);
+  });
+});
+
+
+describe('letterboxdLists', () => {
+  const csv =
+    'Date,Name,Tags,URL,Description\n' +
+    '2026-01-15,My Favorites,,https://letterboxd.com/salman/list/my-favorites/,Top picks\n' +
+    '\n' +
+    'Position,Name,Year,URL,Description\n' +
+    '1,Parasite,2019,https://letterboxd.com/film/parasite-2019/,\n' +
+    '2,"Chicken, with Plums",2011,https://letterboxd.com/film/chicken-with-plums/,note\n';
+
+  it('reads the list name and its films from a two-section lists/ CSV', () => {
+    const out = letterboxdLists({ 'lists/my-favorites.csv': csv });
+    expect(out).toHaveLength(1);
+    expect(out[0].name).toBe('My Favorites');
+    expect(out[0].films).toEqual([
+      { title: 'Parasite', year: '2019', uri: 'https://letterboxd.com/film/parasite-2019/' },
+      { title: 'Chicken, with Plums', year: '2011', uri: 'https://letterboxd.com/film/chicken-with-plums/' },
+    ]);
+  });
+
+  it('ignores non-list files and __MACOSX, falls back to the filename for an unnamed list', () => {
+    expect(letterboxdLists({ 'watched.csv': csv, '__MACOSX/lists/x.csv': csv })).toEqual([]);
+    const noName = 'Date,Name,Tags,URL,Description\n2026-01-01,,,https://letterboxd.com/x/list/best-of-2009/,\n\nPosition,Name,Year,URL\n1,Up,2009,https://letterboxd.com/film/up/\n';
+    const out = letterboxdLists({ 'lists/best-of-2009.csv': noName });
+    expect(out[0].name).toBe('best of 2009');
+    expect(out[0].films[0]).toEqual({ title: 'Up', year: '2009', uri: 'https://letterboxd.com/film/up/' });
   });
 });
