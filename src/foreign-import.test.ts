@@ -1051,6 +1051,7 @@ describe('Bingers', () => {
 
 describe('letterboxdLists', () => {
   const csv =
+    'Letterboxd list export v7\n' +
     'Date,Name,Tags,URL,Description\n' +
     '2026-01-15,My Favorites,,https://letterboxd.com/salman/list/my-favorites/,Top picks\n' +
     '\n' +
@@ -1070,7 +1071,7 @@ describe('letterboxdLists', () => {
 
   it('ignores non-list files and __MACOSX, falls back to the filename for an unnamed list', () => {
     expect(letterboxdLists({ 'watched.csv': csv, '__MACOSX/lists/x.csv': csv })).toEqual([]);
-    const noName = 'Date,Name,Tags,URL,Description\n2026-01-01,,,https://letterboxd.com/x/list/best-of-2009/,\n\nPosition,Name,Year,URL\n1,Up,2009,https://letterboxd.com/film/up/\n';
+    const noName = 'Letterboxd list export v7\nDate,Name,Tags,URL,Description\n2026-01-01,,,https://letterboxd.com/x/list/best-of-2009/,\n\nPosition,Name,Year,URL\n1,Up,2009,https://letterboxd.com/film/up/\n';
     const out = letterboxdLists({ 'lists/best-of-2009.csv': noName });
     expect(out[0].name).toBe('best of 2009');
     expect(out[0].films[0]).toEqual({ title: 'Up', year: '2009', uri: 'https://letterboxd.com/film/up/' });

@@ -456,6 +456,9 @@ export function letterboxdLists(texts: Record<string, string>): LetterboxdList[]
   for (const [path, text] of Object.entries(texts)) {
     if (!/(^|\/)lists\/[^/]+\.csv$/i.test(path) || path.includes('__MACOSX')) continue;
     const lines = (text ?? '').split(/\r?\n/);
+    // A list file opens with a one-line banner ("Letterboxd list export v7")
+    // before the list's own header row; drop it so the name is read, not lost.
+    if (lines[0]?.startsWith('Letterboxd list export')) lines.shift();
     // The films section starts after the first blank line between the two.
     let blank = -1;
     for (let i = 1; i < lines.length; i++)
