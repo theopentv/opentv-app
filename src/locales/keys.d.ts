@@ -3114,6 +3114,7 @@ export type LocaleKey =
   | "whatsNew.v247.languages"
   | "whatsNew.v247.voiceover"
   | "whatsNew.v249.crew"
+  | "whatsNew.v250.lists"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"

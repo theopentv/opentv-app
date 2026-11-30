@@ -3295,6 +3295,9 @@
     },
     "v249": {
       "crew": "Každý film teď uvádí režiséra, scenáristu a producenta — klepni na jméno a uvidíš jeho filmy a kolik jsi jich viděl"
+    },
+    "v250": {
+      "lists": "Import z Letterboxd teď přenese i vaše seznamy, každý film na svém místě"
     }
   },
   "pickShows": {

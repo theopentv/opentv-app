@@ -3071,6 +3071,9 @@
     },
     "v249": {
       "crew": "Hver film viser nu instruktør, manuskriptforfatter og producer — tryk på et navn for deres film og hvor mange du har set"
+    },
+    "v250": {
+      "lists": "Import fra Letterboxd tager nu også dine lister med, hver film på sin plads"
     }
   },
   "pickShows": {

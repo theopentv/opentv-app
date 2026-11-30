@@ -3071,6 +3071,9 @@
     },
     "v249": {
       "crew": "Minden film megmutatja a rendezőt, forgatókönyvírót és producert — koppints egy névre a filmjeiért és hogy hányat láttál"
+    },
+    "v250": {
+      "lists": "A Letterboxdból való importálás most a listáidat is áthozza, minden film a helyén"
     }
   },
   "pickShows": {

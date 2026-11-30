@@ -3071,6 +3071,9 @@
     },
     "v249": {
       "crew": "Every film names its director, writer and producer now — tap a name to see their films and how many you’ve watched"
+    },
+    "v250": {
+      "lists": "Importing from Letterboxd now brings your lists too, every film in its place"
     }
   },
   "pickShows": {

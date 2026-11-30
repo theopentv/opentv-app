@@ -2959,6 +2959,9 @@
     },
     "v249": {
       "crew": "Mỗi phim giờ hiển thị đạo diễn, biên kịch và nhà sản xuất — chạm vào một tên để xem phim của họ và bạn đã xem bao nhiêu"
+    },
+    "v250": {
+      "lists": "Nhập từ Letterboxd giờ mang theo cả danh sách của bạn, mỗi phim đúng chỗ"
     }
   },
   "pickShows": {

@@ -3071,6 +3071,9 @@
     },
     "v249": {
       "crew": "Cada filme mostra agora diretor, roteirista e produtor — toque num nome para ver seus filmes e quantos você já viu"
+    },
+    "v250": {
+      "lists": "A importação do Letterboxd agora traz suas listas também, cada filme no seu lugar"
     }
   },
   "pickShows": {

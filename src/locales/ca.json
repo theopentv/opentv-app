@@ -3071,6 +3071,9 @@
     },
     "v249": {
       "crew": "Cada pel·lícula mostra ara el director, el guionista i el productor — toca un nom per veure les seves pel·lícules i quantes n’has vist"
+    },
+    "v250": {
+      "lists": "La importació des de Letterboxd ara també porta les teves llistes, cada pel·lícula al seu lloc"
     }
   },
   "pickShows": {
