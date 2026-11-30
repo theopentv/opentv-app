@@ -113,7 +113,7 @@ const SCREEN_LAYOUT = remountOnLocale('(tabs)');
 const PRE_ONBOARDING = new Set([
   'welcome', 'language', 'restore', 'email-sign-in', 'verify-email', 'reset-password',
   'set-password', 'sign-in', 'handle', 'setup-profile', 'cloud-backup', 'self-host',
-  'import', 'moving', 'join', 'notify-optin', 'seed', 'pick-shows', 'paywall', 'devices',
+  'import', 'fix-match', 'moving', 'join', 'notify-optin', 'seed', 'pick-shows', 'paywall', 'devices',
 ]);
 
 /** The first route segment on screen, for launch prompts that must not cover another screen. */
