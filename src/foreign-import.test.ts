@@ -1,4 +1,4 @@
-import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRemoteHit, imdbRows, imdbTvRows, isImdbCsv, type ImdbTvHit, isLetterboxdImportCsv, letterboxdImportRows, letterboxdLists, letterboxdRows, serializdRecords, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows } from '@/foreign-import';
+import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRemoteHit, imdbRows, imdbTvRows, isImdbCsv, type ImdbTvHit, isLetterboxdImportCsv, letterboxdImportRows, letterboxdLists, letterboxdListRows, letterboxdRows, serializdRecords, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows } from '@/foreign-import';
 
 /**
  * Real Letterboxd export headers, from their own documented format. The
@@ -1074,5 +1074,30 @@ describe('letterboxdLists', () => {
     const out = letterboxdLists({ 'lists/best-of-2009.csv': noName });
     expect(out[0].name).toBe('best of 2009');
     expect(out[0].films[0]).toEqual({ title: 'Up', year: '2009', uri: 'https://letterboxd.com/film/up/' });
+  });
+});
+
+
+describe('letterboxdListRows', () => {
+  const lists = [
+    { name: 'Best of 2019', films: [
+      { title: 'Parasite', year: '2019', uri: 'https://letterboxd.com/film/parasite-2019/' },
+      { title: 'Unresolved', year: '', uri: 'https://letterboxd.com/film/nope/' },
+    ] },
+    { name: 'Empty', films: [{ title: 'Gone', year: '', uri: 'https://letterboxd.com/film/gone/' }] },
+  ];
+  const idOf = (u: string) => (u.includes('parasite') ? 496243 : null);
+
+  it('builds a list row of resolved films and a movie row so each name is found by uuid', () => {
+    const { listRows, movieRows } = letterboxdListRows(lists, idOf);
+    // "Empty" and the unresolved film drop out; only Parasite survives.
+    expect(listRows).toHaveLength(1);
+    expect(listRows[0].name).toBe('Best of 2019');
+    expect(listRows[0].type).toBe('list');
+    expect(listRows[0].objects).toMatch(/^\[map\[type:movie uuid:[0-9a-f-]+\]\]$/);
+    expect(movieRows).toHaveLength(1);
+    expect(movieRows[0]).toMatchObject({ type: 'list', entity_type: 'movie', movie_name: 'Parasite' });
+    // the list entry's uuid and the movie row's uuid are the same film
+    expect(listRows[0].objects).toContain(movieRows[0].uuid);
   });
 });

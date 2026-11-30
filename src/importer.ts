@@ -32,7 +32,7 @@ import {
   tvdbRescueUrl,
   unzipExport,
 } from '../packages/tvtime-export/src';
-import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdImportTwinUris, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
+import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdImportTwinUris, letterboxdLists, letterboxdListRows, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
 import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
@@ -998,6 +998,23 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     foreignMovieRatings = mapped.movieRatings;
     foreignMovieLetterboxd = new Map((mapped.movieLetterboxd ?? []).map((x) => [x.name, x.uri]));
     foreignMovieTitle = new Map((mapped.movieLetterboxd ?? []).flatMap((x) => (x.title ? [[x.name, x.title] as const] : [])));
+
+    // Custom lists (a `lists/` folder, one two-section CSV per list). Each film
+    // is matched by its Letterboxd link, exactly as a watched film is, then the
+    // lists become OpenTV custom lists through the same builder TV Time uses.
+    const lbxLists = letterboxdLists(
+      Object.fromEntries(Object.keys(files).filter((k) => /(^|\/)lists\/[^/]+\.csv$/i.test(k) && !k.includes('__MACOSX')).map((k) => [k, strFromU8(files[k])])),
+    );
+    if (lbxLists.length) {
+      const listIds = new Map(twinIds);
+      const uris = [...new Set(lbxLists.flatMap((l) => l.films.map((f) => f.uri)).filter((u) => u && !listIds.has(u)))];
+      await pool(uris, async (u) => listIds.set(u, await letterboxdFilmTmdbId(u)), 8, (done) =>
+        onProgress({ phase: 'Finding movie artwork…', done, total: uris.length }),
+      );
+      const built = letterboxdListRows(lbxLists, (u) => listIds.get(u) ?? null);
+      foreignExtra.listRows = built.listRows;
+      v1 = [...v1, ...built.movieRows];
+    }
     source = 'letterboxd';
   }
 

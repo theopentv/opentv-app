@@ -475,6 +475,38 @@ export function letterboxdLists(texts: Record<string, string>): LetterboxdList[]
   return out;
 }
 
+/**
+ * Each Letterboxd custom list as a TV Time list row the importer's list builder
+ * understands: every film that resolved to a TMDB id becomes a
+ * `map[type:movie uuid:…]` entry, and a film that is ONLY on a list (never
+ * watched or rated) still gets a `movieRows` row so its name is found by its
+ * uuid — the same carry the Simkl/Bingers importer uses for a list-only film.
+ * `idOf` gives a film's TMDB id from its Letterboxd URL (resolved and cached in
+ * the importer). A film whose link does not resolve is left out of its list.
+ */
+export function letterboxdListRows(
+  lists: readonly LetterboxdList[],
+  idOf: (uri: string) => number | null,
+): { listRows: Record<string, string>[]; movieRows: Record<string, string>[] } {
+  const listRows: Record<string, string>[] = [];
+  const movieRows: Record<string, string>[] = [];
+  const named = new Set<number>();
+  for (const list of lists) {
+    const entries: string[] = [];
+    for (const f of list.films) {
+      const id = f.uri ? idOf(f.uri) : null;
+      if (!(id && id > 0)) continue;
+      entries.push(`map[type:movie uuid:${filmUuid(id)}]`);
+      if (!named.has(id)) {
+        named.add(id);
+        movieRows.push({ type: 'list', entity_type: 'movie', movie_name: f.title, uuid: filmUuid(id) });
+      }
+    }
+    if (entries.length) listRows.push({ type: 'list', s_key: '', name: list.name, objects: `[${entries.join(' ')}]`, created_at: '' });
+  }
+  return { listRows, movieRows };
+}
+
 export function letterboxdImportRows(
   table: readonly Record<string, string>[],
   idOf: (uri: string) => number | null = () => null,
