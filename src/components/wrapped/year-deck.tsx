@@ -485,7 +485,7 @@ function Fill({ progress, colour }: { progress: SharedValue<number>; colour: str
  */
 function Frame({ bg, light = false, children, controls, entry = 'zoomIn' }: { bg: string; light?: boolean; children: ReactNode; controls?: ReactNode; entry?: 'zoomIn' | 'up' }) {
   const { W, H } = useContext(Dims);
-  const handle = useContext(HandleCtx);
+  const { handle, name } = useContext(HandleCtx);
   const k = Math.min(W / FW, H / FH);
   return (
     <View pointerEvents="box-none" style={{ width: W, height: H, backgroundColor: bg, overflow: 'hidden' }}>
@@ -501,19 +501,20 @@ function Frame({ bg, light = false, children, controls, entry = 'zoomIn' }: { bg
           ) : null}
         </Mo>
       </View>
-      <StoryChrome light={light} handle={handle} />
+      <StoryChrome light={light} handle={handle} name={name} />
     </View>
   );
 }
 
-const HandleCtx = createContext<string | null>(null);
+// on every card, not only the last: most people share one card, not the deck
+const HandleCtx = createContext<{ handle: string | null; name: string | null }>({ handle: null, name: null });
 
 /**
  * THE STORY'S CHROME, the full width of whatever it is laid over: the segment
  * bar (never photographed) and the OpenTV Wrapped line. The month deck wears
  * the same one, so the two Wrappeds open the same way.
  */
-export function StoryChrome({ light = false, handle }: { light?: boolean; handle: string | null }) {
+export function StoryChrome({ light = false, handle, name }: { light?: boolean; handle: string | null; name?: string | null }) {
   const deck = useContext(YearDeckContext);
   const still = useStill();
   const c = light ? INK : '#FFFFFF';
@@ -535,9 +536,9 @@ export function StoryChrome({ light = false, handle }: { light?: boolean; handle
       <View style={abs({ left: 14, right: 14, top: 24, flexDirection: 'row', alignItems: 'center', gap: 8 })}>
         <Image source={APP_ICON} style={{ width: 26, height: 26, borderRadius: 7 }} />
         <T s={13} w="800" ls={0} lh={1} c={c}>OpenTV Wrapped</T>
-        {handle ? (
-          <T s={13} w="700" ls={0} lh={1} c={c} style={{ marginLeft: 'auto', opacity: 0.85 }}>
-            @{handle}
+        {handle || name ? (
+          <T s={13} w="700" ls={0} lh={1} c={c} lines={1} style={{ marginStart: 'auto', opacity: 0.85, maxWidth: 200 }}>
+            {handle ? `@${handle}` : name}
           </T>
         ) : null}
       </View>
@@ -1132,7 +1133,7 @@ function NewShows({ d }: CardProps) {
   return (
     <Frame bg="#FF4FA3" light>
       <View style={abs({ right: -150, top: -150, width: 300, height: 300, borderRadius: 150, backgroundColor: Y })} />
-      {/* a tall script's taller lines end lower: the star steps down and in, clear of the full stop */}
+      {/* a tall script's line ends lower: the star steps down and in, and the posters step down under it */}
       <Mo k="spin" style={abs({ right: 24, top: TALL.has(currentLocale()) ? 480 : 452, width: 110, height: 110, alignItems: 'center', justifyContent: 'center' })}>
         <Ionicons name="star" size={TALL.has(currentLocale()) ? 92 : 110} color={INK} />
       </Mo>
@@ -1149,7 +1150,7 @@ function NewShows({ d }: CardProps) {
           <T s={60} c={INK} lines={1} fit>{tk('startedAfter', { count: d.newShows })}</T>
         </Mo>
       </View>
-      <View style={abs({ left: 0, right: 0, top: 548, height: 200 })}>
+      <View style={abs({ left: 0, right: 0, top: TALL.has(currentLocale()) ? 596 : 548, height: 200 })}>
         {DEAL.map((p, j) => (
           <Mo key={j} k="dealIn" delay={1300 + j * 150} style={abs({ left: p.x, top: p.y })}>
             <View style={rot(p.r)}>
@@ -1601,7 +1602,7 @@ export function YearCard({ slide, height, ...p }: CardProps & { slide: YearSlide
   })();
   return (
     <Dims.Provider value={dims}>
-      <HandleCtx.Provider value={p.handle}>{card}</HandleCtx.Provider>
+      <HandleCtx.Provider value={{ handle: p.handle, name: p.name ?? null }}>{card}</HandleCtx.Provider>
     </Dims.Provider>
   );
 }
