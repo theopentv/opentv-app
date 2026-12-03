@@ -807,10 +807,11 @@ function Everything({ d }: CardProps) {
   const shows = showCount(d);
   const quiet = a.length < 5;
   // THE HEAP GROWS WITH THE YEAR (3 Dec): 39 places of 62pt up to 39 titles, then
-  // smaller posters in more rows, up to ~165, so 720 titles look like 720 and not 39.
+  // smaller posters in more rows, up to ~100, and the rest as +N, so 720 titles look like 720 and not 39.
   // At 62 the geometry is the design's own: 65 across, 64 up, the top two rows one and two short.
   const total = a.length;
-  const w = total <= 39 ? 62 : total <= 80 ? 50 : total <= 120 ? 42 : 36;
+  // ponytail: at most ~100 (96 at 46pt) — smaller read as noise, not as a year (3 Dec)
+  const w = total <= 39 ? 62 : total <= 80 ? 50 : 46;
   const full = total <= 39 ? 7 : Math.floor(466 / (w * 1.05));
   const rowsN = total <= 39 ? 6 : Math.floor((836 - 330) / (w * 1.03)) + 1;
   const rows = Array.from({ length: rowsN }, (_, r) => full - Math.max(0, r - (rowsN - 3)));
