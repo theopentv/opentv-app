@@ -88,6 +88,7 @@ import {
   wrappedMonthSlides,
   wrappedSlides,
   wrappedTooQuiet,
+  wrappedYearOut,
   type WrappedMonthSlideId,
   type WrappedSlideId,
 } from '@/pure';
@@ -110,9 +111,13 @@ function imageUrlsIn(v: unknown): string[] {
   return v && typeof v === 'object' ? Object.values(v).flatMap(imageUrlsIn) : [];
 }
 
-/** The month that has just finished — what Wrapped means with no parameters. */
-function lastCompleteMonth(): string {
-  return shiftMonth(new Date().toISOString().slice(0, 7), -1);
+/**
+ * What Wrapped opens with no parameters: the year while it is out (December
+ * "so far", January final), otherwise the month that has just finished.
+ */
+function defaultPeriod(): string {
+  const today = todayISO();
+  return wrappedYearOut(today) ?? shiftMonth(today.slice(0, 7), -1);
 }
 
 export default function WrappedScreen() {
@@ -157,7 +162,7 @@ export default function WrappedScreen() {
   // The requested period, or the month that just ended. A bad parameter falls
   // back rather than rendering a range nobody meant — this is user input.
   const [key, setKey] = useState(
-    () => periodBounds(params.month ?? params.year ?? '')?.key ?? lastCompleteMonth(),
+    () => periodBounds(params.month ?? params.year ?? '')?.key ?? defaultPeriod(),
   );
   const period = periodBounds(key);
 
