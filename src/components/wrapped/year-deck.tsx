@@ -626,12 +626,16 @@ function Intro({ d }: CardProps) {
   const lane = (off: number) => Array.from({ length: 12 }, (_, i) => ({ art: cyc(a, off + (i % 6)), i: off + (i % 6) }));
   return (
     <Frame bg="#3A0CA3">
-      <Mo k="spin" style={abs({ right: -150, bottom: -130 })}>
-        <Burst size={460} deg={12} colour={Y} base="#FFB800" />
+      {/* THE OPENING FRAME IS NEVER EMPTY (3 Dec): the shapes and the year are
+          there almost at once, the lanes already moving; only the words follow. */}
+      <Mo k="pop" delay={250} style={abs({ right: -150, bottom: -130 })}>
+        <Mo k="spin">
+          <Burst size={460} deg={12} colour={Y} base="#FFB800" />
+        </Mo>
       </Mo>
-      <View style={abs({ left: -120, top: -70, width: 330, height: 300, backgroundColor: '#FF4FA3', borderTopLeftRadius: 140, borderTopRightRadius: 150, borderBottomRightRadius: 150, borderBottomLeftRadius: 115 })} />
+      <Mo k="pop" delay={0} style={abs({ left: -120, top: -70, width: 330, height: 300, backgroundColor: '#FF4FA3', borderTopLeftRadius: 140, borderTopRightRadius: 150, borderBottomRightRadius: 150, borderBottomLeftRadius: 115 })} />
       <View style={abs({ left: -90, top: 366, width: 620, height: 368, ...rot(-9) })}>
-        <Mo k="lanesIn" delay={200} style={{ gap: 14 }}>
+        <Mo k="lanesIn" delay={0} style={{ gap: 14 }}>
           {[0, 6].map((off) => (
             <Mo key={off} k={off ? 'laneR' : 'laneL'} style={{ flexDirection: 'row', gap: 12, width: 1548 }}>
               {lane(off).map((q, i) => (
@@ -642,21 +646,24 @@ function Intro({ d }: CardProps) {
         </Mo>
       </View>
       <View style={abs({ left: 22, right: 22, top: 86, alignItems: 'flex-start' })}>
-        <Mo k="land" delay={300}>
+        <Mo k="land" delay={80}>
           <T s={138} c={Y} lh={0.85} ls={-0.06}>{year(d)}.</T>
         </Mo>
-        <Words s={52} c={CREAM} style={{ marginTop: 10 }} items={wordsOf(tk('intro'), 800, 100)} />
+        <Words s={52} c={CREAM} style={{ marginTop: 10 }} items={wordsOf(tk('intro'), 450, 90)} />
       </View>
       <View style={abs({ left: 22, bottom: 84, ...rot(-4) })}>
-        <Mo k="pop" delay={1800}>
+        <Mo k="pop" delay={1200}>
           <View style={[{ backgroundColor: Y, paddingTop: 10, paddingHorizontal: 20, paddingBottom: 14, borderRadius: 18 }, hard('rgba(0,0,0,0.35)', 9, 8)]}>
             <T s={46} c={INK} lines={1} fit style={{ maxWidth: 330 }}>{tk('introCta')}</T>
           </View>
         </Mo>
       </View>
       {still ? null : (
-        <Mo k="nudge" delay={2400} style={abs({ right: 20, bottom: 34 })}>
-          <T s={15} w="800" ls={0.01} c={CREAM}>{tk('introTap')}</T>
+        // `nudge` only moves it: without the fade it sat there from the first frame, before anything else
+        <Mo k="up" delay={1800} style={abs({ right: 20, bottom: 34 })}>
+          <Mo k="nudge" delay={2400}>
+            <T s={15} w="800" ls={0.01} c={CREAM}>{tk('introTap')}</T>
+          </Mo>
         </Mo>
       )}
     </Frame>
