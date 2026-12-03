@@ -1070,7 +1070,8 @@ function ProfileScreen() {
           </Pressable>
         </Pressable>
       )}
-      {offerMonth != null && !simple && (
+      {/* the year leads while it is out: November's card waits until the year's is answered */}
+      {offerMonth != null && offerYear == null && offerFinal == null && !simple && (
         <Pressable
           style={[styles.wrappedBanner, themedNotice]}
           accessibilityRole="button"
