@@ -331,7 +331,8 @@ type Word = { t: string; d: number; hl?: boolean } | 'br';
 
 /** `.words`: one word at a time, each landing on its own delay. */
 function Words({ s, items, c, style, rowGap = 0, hlBg = Y, hlInk = INK }: { s: number; items: Word[]; c?: string; style?: ViewStyle; rowGap?: number; hlBg?: string; hlInk?: string }) {
-  const rtl = items.some((it) => it !== 'br' && /[\u0590-\u08FF]/.test(it.t));
+  // reversed only where the words run against the frame: a Latin show title in an Arabic deck
+  const rtl = items.some((it) => it !== 'br' && /[\u0590-\u08FF]/.test(it.t)) !== RTL.has(currentLocale());
   return (
     // the frame is left-to-right, so a right-to-left sentence has its words laid from the
     // right by hand; `flex-end` keeps the block on the design's left edge. Judged by the
@@ -484,7 +485,7 @@ function Frame({ bg, light = false, children, controls, entry = 'zoomIn' }: { bg
   const k = Math.min(W / FW, H / FH);
   return (
     <View pointerEvents="box-none" style={{ width: W, height: H, backgroundColor: bg, overflow: 'hidden' }}>
-      <View pointerEvents="box-none" style={abs({ left: (W - FW) / 2, top: (H - FH) / 2, width: FW, height: FH, direction: 'ltr', transform: [{ scale: k }] })}>
+      <View pointerEvents="box-none" style={abs({ left: (W - FW) / 2, top: (H - FH) / 2, width: FW, height: FH, direction: RTL.has(currentLocale()) ? 'rtl' : 'ltr', transform: [{ scale: k }] })}>
         <Mo k={entry === 'up' ? 'flyB' : 'zoomIn'} box style={abs({ left: 0, top: 0, width: FW, height: FH })}>
           <View pointerEvents="none" style={abs({ left: 0, top: 0, width: FW, height: FH })}>
             {children}
@@ -583,6 +584,9 @@ function wordsOf(line: string, from: number, step: number): Word[] {
   return out;
 }
 /** Tight tracking is drawn for Latin capitals; it tears joined and stacked scripts apart. */
+const RTL = new Set(['ar', 'he']);
+/** Digits read left to right in every language; in a mirrored frame the row still sits on its leading edge. */
+const DIGITS = (): ViewStyle => (RTL.has(currentLocale()) ? { flexDirection: 'row-reverse', justifyContent: 'flex-end' } : { flexDirection: 'row' });
 const TALL = new Set(['hi', 'th', 'vi']);
 const LOOSE = new Set(['ar', 'he', 'hi', 'th', 'ja', 'ko', 'zh-Hant']);
 const showCount = (d: Wrapped) => d.newShows + d.continuedShows;
@@ -723,7 +727,7 @@ function Hours({ d }: CardProps) {
             style={abs({ left: 22, right: 22, top: 92 })}
             items={[{ t: 'How', d: 300 }, { t: 'many', d: 400 }, { t: 'hours', d: 500 }, { t: 'of TV', d: 600 }, { t: 'this', d: 700 }, { t: 'year?', d: 800 }]}
           />
-          <View style={abs({ left: 22, right: 22, top: 300, flexDirection: 'row', gap: 12 })}>
+          <View style={abs({ left: 22, right: 22, top: 300, gap: 12, ...DIGITS() })}>
             {[0, 1, 2].map((i) => (
               <Mo key={i} k="pop" delay={900 + i * 100} style={{ flex: 1 }}>
                 <View style={[{ height: 170, borderRadius: 26, backgroundColor: INK, alignItems: 'center', justifyContent: 'center' }, hard('rgba(0,0,0,0.22)', 12)]}>
@@ -741,7 +745,7 @@ function Hours({ d }: CardProps) {
           <Mo k="land" style={abs({ left: 22, right: 22, top: 214, alignItems: 'flex-start' })}>
             <T s={56} c={CREAM} lines={1} fit>{tk('hoursBefore')}</T>
           </Mo>
-          <View style={abs({ left: 22, right: 22, top: 300, flexDirection: 'row', gap: 12 })}>
+          <View style={abs({ left: 22, right: 22, top: 300, gap: 12, ...DIGITS() })}>
             {digits.map((dg, i) => (
               <Reel key={i} digit={dg} i={i} size={size} />
             ))}

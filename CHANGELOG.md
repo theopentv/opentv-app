@@ -61,7 +61,8 @@ Play Console record rather than per-change.
 - **In all 30 languages.** The sentences live in `wrappedYear.deck`; a line is split
   at its number so the count-up sits where that language puts it, and scripts that
   cannot take tight tracking (Arabic, Hebrew, Hindi, Thai, Japanese, Korean, Chinese)
-  are set loose. The frame itself stays left-to-right.
+  are set loose. Arabic and Hebrew mirror the whole card, right to left; only
+  the digit tiles and Latin titles keep their own direction.
 - **Save All works in the background.** A second, finished copy of each card is
   drawn off-screen and photographed there, so the story keeps playing and the
   button counts "3 / 14" instead of a sheet covering the screen.
