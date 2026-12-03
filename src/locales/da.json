@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Fællesskab",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Ingen har vurderet denne",
+    "chartThin": {
+      "one": "{{count}} stemme indtil videre i denne sæson. Bedøm et afsnit og hjælp med at fylde grafen.",
+      "other": "{{count}} stemmer indtil videre i denne sæson. Bedøm et afsnit og hjælp med at fylde grafen."
+    },
     "markThrough": {
       "one": "Markér dette og alt før ({{count}})",
       "other": "Markér dette og alt før ({{count}})"

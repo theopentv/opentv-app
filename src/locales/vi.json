@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "Cộng đồng",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Chưa ai chấm tập này",
+    "chartThin": {
+      "other": "Mùa này mới có {{count}} lượt bình chọn. Hãy chấm điểm một tập để giúp lấp đầy biểu đồ."
+    },
     "markThrough": {
       "other": "Đánh dấu tập này và mọi tập trước đó ({{count}})"
     },

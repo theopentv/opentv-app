@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "คอมมูนิตี้",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "ยังไม่มีใครให้คะแนนตอนนี้",
+    "chartThin": {
+      "other": "ซีซันนี้มี {{count}} โหวตแล้ว ให้คะแนนสักตอนเพื่อช่วยเติมกราฟ"
+    },
     "markThrough": {
       "other": "ทำเครื่องหมายตอนนี้และทุกตอนก่อนหน้า ({{count}})"
     },

@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Yhteisö",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Kukaan ei ole arvostellut tätä",
+    "chartThin": {
+      "one": "Tällä kaudella toistaiseksi {{count}} ääni. Arvioi jakso ja auta täyttämään kaavio.",
+      "other": "Tällä kaudella toistaiseksi {{count}} ääntä. Arvioi jakso ja auta täyttämään kaavio."
+    },
     "markThrough": {
       "one": "Merkitse tämä ja kaikki sitä ennen ({{count}})",
       "other": "Merkitse tämä ja kaikki sitä ennen ({{count}})"

@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Community",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Noch niemand hat das bewertet",
+    "chartThin": {
+      "one": "Bisher {{count}} Stimme in dieser Staffel. Bewerte eine Folge, damit sich das Diagramm füllt.",
+      "other": "Bisher {{count}} Stimmen in dieser Staffel. Bewerte eine Folge, damit sich das Diagramm füllt."
+    },
     "markThrough": {
       "one": "Diese und alle davor markieren ({{count}})",
       "other": "Diese und alle davor markieren ({{count}})"

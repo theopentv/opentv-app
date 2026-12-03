@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Communauté",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Personne ne l’a notée",
+    "chartThin": {
+      "one": "{{count}} vote pour l’instant cette saison. Note un épisode pour aider à remplir le graphique.",
+      "other": "{{count}} votes pour l’instant cette saison. Note un épisode pour aider à remplir le graphique."
+    },
     "markThrough": {
       "one": "Marquer celle-ci et tout ce qui précède ({{count}})",
       "other": "Marquer celle-ci et tout ce qui précède ({{count}})"

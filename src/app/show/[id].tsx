@@ -1322,7 +1322,7 @@ export default function ShowScreen() {
             </>
           )}
 
-          {ratingSeasonsShown.some((r) => r.points.length > 0 || r.mine.length > 0) && (
+          {ratingSeasonsShown.some((r) => r.points.length > 0 || r.mine.length > 0 || r.state === 'thin') && (
             <>
               <View style={[styles.divider, { marginTop: 18 }]} />
               {/* BREATHING ROOM ABOVE THE HEADING. On a phone this sat directly
@@ -1384,6 +1384,23 @@ export default function ShowScreen() {
                 onMomentumScrollEnd={(e) => setChartPage(Math.round(e.nativeEvent.contentOffset.x / (CHART_W - 2 * space.lg)))}
                 style={{ marginHorizontal: space.lg }}>
                 {ratingSeasonsShown.map((rs) => {
+                  /*
+                   * TOO FEW VOTES FOR A LINE, AND NOTHING OF YOURS: the page
+                   * says how many votes there are instead of drawing a plot.
+                   * Four single votes drawn as a curve read as a community
+                   * verdict that does not exist — see `MIN_EPISODE_VOTES` in
+                   * rating-chart.ts. Same height as a plot, so the pager does
+                   * not change size under the finger.
+                   */
+                  if (rs.state === 'thin' && rs.mine.length === 0) {
+                    return (
+                      <View
+                        key={rs.season}
+                        style={{ width: CHART_W - 2 * space.lg, height: 150, justifyContent: 'center' }}>
+                        <Text style={styles.chartHint}>{t('show.chartThin', { count: rs.seasonVotes })}</Text>
+                      </View>
+                    );
+                  }
                   const plotW = CHART_W - 2 * space.lg - 34;
                   /*
                    * THE AXIS IS THE SEASON, NOT THE RATINGS ON IT.
@@ -1619,6 +1636,15 @@ export default function ShowScreen() {
                 }
                 if (shown.state === 'empty') {
                   return <Text style={styles.chartHint}>{t('show.chartNoRating')}</Text>;
+                }
+                // a thin season: the count is said once — inside the page when
+                // there is no plot, here when your own line is drawn above
+                if (shown.state === 'thin') {
+                  return (
+                    <Text style={styles.chartHint}>
+                      {shown.mine.length > 0 ? t('show.chartThin', { count: shown.seasonVotes }) : ' '}
+                    </Text>
+                  );
                 }
                 if (!picked || picked.season !== shown.season) {
                   return <Text style={styles.chartHint}>{t('show.chartHint')}</Text>;

@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Közösség",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Ezt senki nem értékelte",
+    "chartThin": {
+      "one": "Eddig {{count}} szavazat ebben az évadban. Értékelj egy epizódot, hogy megteljen a grafikon.",
+      "other": "Eddig {{count}} szavazat ebben az évadban. Értékelj egy epizódot, hogy megteljen a grafikon."
+    },
     "markThrough": {
       "one": "Ennek és az összes előzőnek a megjelölése ({{count}})",
       "other": "Ennek és az összes előzőnek a megjelölése ({{count}})"

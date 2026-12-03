@@ -1146,6 +1146,12 @@
     "chartKeyCommunity": "Komunita",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Tuto epizodu nikdo neohodnotil",
+    "chartThin": {
+      "one": "Zatím {{count}} hlas v této řadě. Ohodnoť díl a pomoz graf zaplnit.",
+      "few": "Zatím {{count}} hlasy v této řadě. Ohodnoť díl a pomoz graf zaplnit.",
+      "many": "Zatím {{count}} hlasu v této řadě. Ohodnoť díl a pomoz graf zaplnit.",
+      "other": "Zatím {{count}} hlasů v této řadě. Ohodnoť díl a pomoz graf zaplnit."
+    },
     "markThrough": {
       "one": "Označit tuto a vše před ní ({{count}})",
       "few": "Označit tuto a vše před ní ({{count}})",

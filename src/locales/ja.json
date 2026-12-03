@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "コミュニティ",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "まだ誰も評価していません",
+    "chartThin": {
+      "other": "このシーズンはまだ{{count}}票です。エピソードを評価してグラフを埋めるのを手伝ってください。"
+    },
     "markThrough": {
       "other": "これとそれ以前をすべてチェック ({{count}})"
     },

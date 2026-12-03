@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Community",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Niemand heeft deze beoordeeld",
+    "chartThin": {
+      "one": "Tot nu toe {{count}} stem dit seizoen. Beoordeel een aflevering om de grafiek te helpen vullen.",
+      "other": "Tot nu toe {{count}} stemmen dit seizoen. Beoordeel een aflevering om de grafiek te helpen vullen."
+    },
     "markThrough": {
       "one": "Markeer deze en alles ervoor ({{count}})",
       "other": "Markeer deze en alles ervoor ({{count}})"

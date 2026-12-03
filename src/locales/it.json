@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Community",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Nessuno l’ha votato",
+    "chartThin": {
+      "one": "Finora {{count}} voto in questa stagione. Vota un episodio per aiutare a riempire il grafico.",
+      "other": "Finora {{count}} voti in questa stagione. Vota un episodio per aiutare a riempire il grafico."
+    },
     "markThrough": {
       "one": "Segna questa e tutto ciò che precede ({{count}})",
       "other": "Segna questa e tutto ciò che precede ({{count}})"

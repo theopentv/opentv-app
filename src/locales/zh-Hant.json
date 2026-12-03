@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "社群",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "還沒有人為這一集評分",
+    "chartThin": {
+      "other": "這一季目前只有 {{count}} 票。為一集評分，幫忙把圖表填滿。"
+    },
     "markThrough": {
       "other": "標記這一集及之前所有集數（{{count}}）"
     },

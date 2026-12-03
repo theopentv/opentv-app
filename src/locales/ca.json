@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Comunitat",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Ningú ha puntuat aquest",
+    "chartThin": {
+      "one": "De moment, {{count}} vot aquesta temporada. Puntua un episodi per ajudar a omplir el gràfic.",
+      "other": "De moment, {{count}} vots aquesta temporada. Puntua un episodi per ajudar a omplir el gràfic."
+    },
     "markThrough": {
       "one": "Marca aquest i tots els anteriors ({{count}})",
       "other": "Marca aquest i tots els anteriors ({{count}})"

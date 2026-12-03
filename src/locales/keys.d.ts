@@ -2546,6 +2546,7 @@ export type LocaleKey =
   | "show.chartKeyTmdb"
   | "show.chartKeyYou"
   | "show.chartNoRating"
+  | "show.chartThin"
   | "show.commentsTitle"
   | "show.communityRatings"
   | "show.communityVotes"

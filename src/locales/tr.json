@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Topluluk",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Bunu henüz kimse puanlamadı",
+    "chartThin": {
+      "one": "Bu sezon şimdiye kadar {{count}} oy var. Grafiği doldurmaya yardım etmek için bir bölüm puanla.",
+      "other": "Bu sezon şimdiye kadar {{count}} oy var. Grafiği doldurmaya yardım etmek için bir bölüm puanla."
+    },
     "markThrough": {
       "one": "Bunu ve öncekilerin hepsini işaretle ({{count}})",
       "other": "Bunu ve öncekilerin hepsini işaretle ({{count}})"

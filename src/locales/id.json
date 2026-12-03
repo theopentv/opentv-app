@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "Komunitas",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Belum ada yang memberi rating",
+    "chartThin": {
+      "other": "Baru {{count}} suara musim ini. Beri rating satu episode untuk membantu mengisi grafik."
+    },
     "markThrough": {
       "other": "Tandai ini dan semua sebelumnya ({{count}})"
     },

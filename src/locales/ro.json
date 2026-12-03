@@ -1117,6 +1117,11 @@
     "chartKeyCommunity": "Comunitate",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Nimeni nu l-a notat",
+    "chartThin": {
+      "one": "Până acum, {{count}} vot în acest sezon. Notează un episod ca să ajuți la completarea graficului.",
+      "few": "Până acum, {{count}} voturi în acest sezon. Notează un episod ca să ajuți la completarea graficului.",
+      "other": "Până acum, {{count}} de voturi în acest sezon. Notează un episod ca să ajuți la completarea graficului."
+    },
     "markThrough": {
       "one": "Marchează acesta și tot ce e înainte ({{count}})",
       "few": "Marchează acesta și tot ce e înainte ({{count}})",

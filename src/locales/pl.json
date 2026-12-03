@@ -1146,6 +1146,12 @@
     "chartKeyCommunity": "Społeczność",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Nikt jeszcze tego nie ocenił",
+    "chartThin": {
+      "one": "Na razie {{count}} głos w tym sezonie. Oceń odcinek, aby pomóc wypełnić wykres.",
+      "few": "Na razie {{count}} głosy w tym sezonie. Oceń odcinek, aby pomóc wypełnić wykres.",
+      "many": "Na razie {{count}} głosów w tym sezonie. Oceń odcinek, aby pomóc wypełnić wykres.",
+      "other": "Na razie {{count}} głosu w tym sezonie. Oceń odcinek, aby pomóc wypełnić wykres."
+    },
     "markThrough": {
       "one": "Oznacz ten i wszystkie wcześniejsze ({{count}})",
       "few": "Oznacz ten i wszystkie wcześniejsze ({{count}})",

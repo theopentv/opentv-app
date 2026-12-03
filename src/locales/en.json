@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Community",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Nobody has rated this one",
+    "chartThin": {
+      "one": "{{count}} vote so far this season. Rate an episode to help fill the chart.",
+      "other": "{{count}} votes so far this season. Rate an episode to help fill the chart."
+    },
     "markThrough": {
       "one": "Mark this and everything before ({{count}})",
       "other": "Mark this and everything before ({{count}})"

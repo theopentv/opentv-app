@@ -1088,6 +1088,10 @@
     "chartKeyCommunity": "Community",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "Ingen har betygsatt den här",
+    "chartThin": {
+      "one": "{{count}} röst hittills den här säsongen. Betygsätt ett avsnitt och hjälp till att fylla diagrammet.",
+      "other": "{{count}} röster hittills den här säsongen. Betygsätt ett avsnitt och hjälp till att fylla diagrammet."
+    },
     "markThrough": {
       "one": "Markera det här och allt före ({{count}})",
       "other": "Markera det här och allt före ({{count}})"

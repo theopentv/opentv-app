@@ -1059,6 +1059,9 @@
     "chartKeyCommunity": "커뮤니티",
     "chartKeyTmdb": "TMDB",
     "chartNoRating": "아직 아무도 평가하지 않았어요",
+    "chartThin": {
+      "other": "이번 시즌은 아직 {{count}}표예요. 에피소드를 평가해 차트를 채워 주세요."
+    },
     "markThrough": {
       "other": "이 에피소드와 이전 에피소드 모두 표시 ({{count}})"
     },
