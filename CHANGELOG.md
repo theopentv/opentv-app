@@ -9,7 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
-| 2.5.2 | (next) | 136 | **built 3 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters |
+| 2.5.2 | (next) | 137 | **built 3 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters, edit your own comments with the history visible |
 | 2.2.3 | (next) | — | **3 Nov 2026** — Android only: a library with many pictures no longer freezes the app; backup pictures travel beside the ZIP |
 | 2.2.2 | 140 | 111 | **2 Nov 2026** — the puzzle streak survives a wiped or new phone (server + backups); iOS 111 replaces 2.2.0 (110) in review |
 | 2.2.1 | 135 | — | **2 Nov 2026** — Android only: the "imperative router is unavailable" crash (expo-router patch). iOS stays on 2.2.0 (110) |
