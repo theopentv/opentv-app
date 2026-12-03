@@ -796,7 +796,7 @@ function Hours({ d }: CardProps) {
 
 /** Every title in the order it was watched: the heap is laid oldest first, so the latest lands on top. */
 function artsByDate(d: Wrapped): Art[] {
-  const all = [...d.topShows.map((s) => ({ uri: s.poster, title: s.name, at: s.lastAt })), ...d.filmList.map((f) => ({ uri: f.poster, title: f.title, at: f.at }))];
+  const all = [...(d.heapShows ?? d.topShows).map((s) => ({ uri: s.poster, title: s.name, at: s.lastAt })), ...d.filmList.map((f) => ({ uri: f.poster, title: f.title, at: f.at }))];
   const seen = new Set<string>();
   const out = all.sort((x, y) => x.at.localeCompare(y.at)).filter((x) => !seen.has(x.title) && !!seen.add(x.title));
   return out.length > 0 ? out : [{ uri: null, title: 'OpenTV' }];
@@ -806,20 +806,38 @@ function Everything({ d }: CardProps) {
   const a = artsByDate(d);
   const shows = showCount(d);
   const quiet = a.length < 5;
-  // 39 places in the heap; a bigger library keeps its latest 39
-  const shown = a.slice(-39);
+  // THE HEAP GROWS WITH THE YEAR (3 Dec): 39 places of 62pt up to 39 titles, then
+  // smaller posters in more rows, up to ~165, so 720 titles look like 720 and not 39.
+  // At 62 the geometry is the design's own: 65 across, 64 up, the top two rows one and two short.
+  const n = a.length;
+  const w = n <= 39 ? 62 : n <= 80 ? 50 : n <= 120 ? 42 : 36;
+  const full = n <= 39 ? 7 : Math.floor(466 / (w * 1.05));
+  const rowsN = n <= 39 ? 6 : Math.floor((836 - 330) / (w * 1.03)) + 1;
+  const rows = Array.from({ length: rowsN }, (_, r) => full - Math.max(0, r - (rowsN - 3)));
+  const shown = a.slice(-rows.reduce((x, y) => x + y, 0));
   const pile: { art: Art; i: number; x: number; y: number; w: number; r: number; dl: number }[] = [];
   if (quiet) {
     a.slice(0, 4).forEach((art, j) => pile.push({ art, i: j, x: 4 + j * 91, y: 440 + Math.round(Math.abs(j - 1.5) * 22), w: 150, r: [-9, -3, 4, 10][j]!, dl: 500 + j * 220 }));
   } else {
+    const k1 = w / 62;
+    // the drop takes the same ~1.5 s however many rows there are
+    const rowMs = Math.round(1440 / rowsN);
     let k = 0;
-    [7, 7, 7, 7, 6, 5].forEach((cols, r) => {
+    rows.forEach((cols, r) => {
       for (let c = 0; c < cols; c++) {
         const j = (k * 7 + 3) % 97;
         // each title once before any comes round again, and never beside itself
         const ix = k;
         if (ix >= shown.length) continue;
-        pile.push({ art: shown[ix]!, i: ix, x: Math.round(-18 + (7 - cols) * 32 + c * 65 + (j % 13) - 6), y: Math.round(836 - r * 64 + (j % 9) - 4), w: 62, r: (j % 29) - 14, dl: 350 + r * 240 + ((c * 3) % 7) * 45 });
+        pile.push({
+          art: shown[ix]!,
+          i: ix,
+          x: Math.round(-18 + (full - cols) * w * 0.52 + c * w * 1.05 + ((j % 13) - 6) * k1),
+          y: Math.round(836 - r * w * 1.03 + ((j % 9) - 4) * k1),
+          w,
+          r: (j % 29) - 14,
+          dl: 350 + r * rowMs + ((c * 3) % 7) * 45,
+        });
         k++;
       }
     });

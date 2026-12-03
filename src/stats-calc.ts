@@ -602,6 +602,12 @@ export function computeWrapped(start: string, end: string) {
   const lastAt = new Map<number, string>();
   for (const w of p.watches) if (w.watchedAt > (lastAt.get(w.showId) ?? '')) lastAt.set(w.showId, w.watchedAt);
   const topShows = p.topShows.map((s) => ({ ...s, poster: posterOf.get(s.id) ?? null, backdrop: showMeta(s.id)?.backdrop ?? null, genres: showMeta(s.id)?.genres ?? [], lastAt: lastAt.get(s.id) ?? '' }));
+  // every show of the period, for the year's poster heap: `topShows` stops at eight
+  const libName = new Map(db.getAllSync<{ tvdbId: number; name: string }>('SELECT tvdbId, name FROM shows').map((r) => [r.tvdbId, r.name]));
+  const heapShows = [...lastAt].flatMap(([id, at]) => {
+    const name = libName.get(id);
+    return name ? [{ name, poster: posterOf.get(id) ?? null, lastAt: at }] : [];
+  });
 
   /** Every calendar day of the period with how many things were watched on
    *  it — zeros included, so the activity grid draws the month, not a list. */
@@ -627,6 +633,7 @@ export function computeWrapped(start: string, end: string) {
     films: films.length,
     minutes: p.minutes + films.reduce((n, m) => n + filmMinutes(m), 0),
     topShows,
+    heapShows,
     topGenres: topOf(p.genreSec),
     topDecade: topOf(p.decadeSec, 1)[0]?.name ?? null,
     newShows,
