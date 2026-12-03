@@ -309,12 +309,15 @@ function T({
   // and those scripts want air between lines too: the design's 0.95 leading makes their lines touch
   const tall = TALL.has(currentLocale()) && !isLatin(children) ? 1.4 : 1;
   const room = Math.max(0, -ls) * s + s * 0.05;
+  // a tanween over a lam-alef rises past even that line box, and a one-line fitted Text clips to
+  // its box: padding is drawing room, the margin takes it back
+  const pad = tall > 1 ? s * 0.25 : 0;
   return (
     <Text
       allowFontScaling={false}
       numberOfLines={lines}
       adjustsFontSizeToFit={fit}
-      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh + (tall > 1 ? 0.2 : 0) - tall) * s) / 2, paddingHorizontal: room, marginHorizontal: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
+      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh + (tall > 1 ? 0.2 : 0) - tall) * s) / 2 - pad, paddingVertical: pad, paddingHorizontal: room, marginHorizontal: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
       {children}
     </Text>
   );
