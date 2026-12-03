@@ -102,7 +102,12 @@
     "share": "แชร์",
     "shapeCard": "การ์ด",
     "shapePost": "โพสต์",
-    "shapeStory": "สตอรี่"
+    "shapeStory": "สตอรี่",
+    "statusWatched": "ดูแล้ว",
+    "statusWatchedAgain": "ดูซ้ำแล้ว",
+    "statusWatchlist": "อยู่ในรายการอยากดู",
+    "statusTracked": "ติดตามอยู่",
+    "myRating": "คะแนนของฉัน"
   },
   "shareProfile": {
     "title": "แชร์โปรไฟล์",

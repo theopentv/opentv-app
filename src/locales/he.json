@@ -108,7 +108,12 @@
     "share": "שיתוף",
     "shapeCard": "כרטיס",
     "shapePost": "פוסט",
-    "shapeStory": "סטורי"
+    "shapeStory": "סטורי",
+    "statusWatched": "צפיתי",
+    "statusWatchedAgain": "צפיתי שוב",
+    "statusWatchlist": "ברשימת הצפייה שלי",
+    "statusTracked": "במעקב",
+    "myRating": "הדירוג שלי"
   },
   "shareProfile": {
     "title": "שיתוף הפרופיל",

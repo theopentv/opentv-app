@@ -102,7 +102,12 @@
     "share": "공유",
     "shapeCard": "카드",
     "shapePost": "게시물",
-    "shapeStory": "스토리"
+    "shapeStory": "스토리",
+    "statusWatched": "시청함",
+    "statusWatchedAgain": "다시 봄",
+    "statusWatchlist": "보고 싶어요 목록에 있음",
+    "statusTracked": "추적 중",
+    "myRating": "내 평점"
   },
   "shareProfile": {
     "title": "프로필 공유",

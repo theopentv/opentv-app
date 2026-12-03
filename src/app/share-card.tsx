@@ -3,11 +3,11 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
-import { type ViewInstance, Alert, Dimensions, PixelRatio, Pressable, Share, StyleSheet, View, I18nManager } from 'react-native';
+import { type ViewInstance, Alert, Dimensions, PixelRatio, Platform, Pressable, Share, StyleSheet, View, I18nManager } from 'react-native';
 import { Text } from '@/components/text';
 
 import { NavHeader, Screen, useScreenWidth } from '@/components/ui';
-import { getEpisodeVote, getMovie, getShowBrief } from '@/db';
+import { getEpisodeVote, getMovie, getRewatchDates, getSeasonEpisodes, getShowBrief } from '@/db';
 import { episodeMeta, showMeta } from '@/metadata';
 import { movieMeta } from '@/movie-metadata';
 import { colors, radius, ls } from '@/theme';
@@ -27,30 +27,13 @@ const CARD_W = W - 32;
 const CARD_H = Math.round(CARD_W * 0.62);
 const BRAND_H = 34;
 /**
- * THE STORY SHAPE, and why it is a second layout rather than a taller card.
- *
- * A Story is 9:16 and the card is 1:0.62 — stretching one into the other gives
- * a letterboxed landscape ticket floating in a sea of background, which is
- * what every app that "supports Stories" by resizing produces. So the story is
- * its own composition: the poster IS the picture, full bleed, with the words
- * over the foot of it. That is the idiom of the format, and it is also the
- * only version worth anybody posting.
- *
- * Narrower than the card on purpose. At 9:16 a 300pt width is a 533pt image,
- * which does not fit above a share button on a phone; the preview is scaled to
- * fit the screen and `captureRef` renders it at device pixel density, so the
- * exported picture is full resolution regardless of how small it looks here.
- */
-/**
  * THE PICTURE IS 1080 WIDE. THE PREVIEW IS NOT. That distinction is the whole
  * of this block, and getting it wrong shipped a blurry export.
  *
  * `captureRef` snapshots `view.bounds.size` at the device scale — the view's
  * OWN layout size, not the screen's. The preview was 268pt to fit above a
  * share button, so on a 3x phone the exported story came out 804x1428 and
- * Instagram stretched it to 1080 wide. An earlier comment here claimed the
- * capture was "full resolution regardless of how small it looks"; it was not,
- * and nothing in the code made that true.
+ * Instagram stretched it to 1080 wide.
  *
  * So the card is LAID OUT at export size and only DISPLAYED small: the parent
  * scales it down for the preview, and the captured view keeps its full
@@ -64,23 +47,18 @@ const EXPORT_W = Math.round(STORY_PX / PixelRatio.get());
 /**
  * TWO TALL SHAPES, AND THE SECOND ONE EXISTS BECAUSE OF WHERE THE NAME SITS.
  *
- * A 9:16 story puts OPENTV and the tagline at the very bottom of a very tall
- * picture -- and a feed is the one place that shape is never shown whole.
  * Reddit's app clamps a tall image to about 4:5 and crops the BOTTOM, so a
- * post that reached three thousand people carried the film, the date, the
- * stars, and not one pixel of the app's name. The branding is the entire
- * reason this card is generated.
+ * 9:16 post that reached three thousand people carried the film, the date,
+ * the stars, and not one pixel of the app's name. 4:5 is the tallest a
+ * picture can be and still be displayed in full by Reddit, Twitter and the
+ * Instagram FEED, so Post is the shape that survives everywhere and is the
+ * default. Story stays 9:16 because Instagram Stories and TikTok want exactly
+ * that.
  *
- * 4:5 is the tallest a picture can be and still be displayed in full by
- * Reddit, Twitter and the Instagram FEED, so Post is the shape that survives
- * everywhere and is the default. Story stays 9:16 because Instagram Stories
- * and TikTok want exactly that and crop nothing.
- *
- * Same design, same code, one number different. The layout is driven by `ss()`
- * off the export WIDTH, which both shapes share, so nothing needed rescaling:
- * the poster simply crops less. At 9:16 a 2:3 poster loses a sixth of each
- * side -- that is how "THE QUEEN'S GAMBIT" came out as "UEEN'S GAMBIT" -- and
- * at 4:5 the box is wider than the artwork, so the sides survive intact.
+ * One layout ("Floor", the Dec 2026 design), two heights. The poster is drawn
+ * 2:3 at the full width from the top edge, and the words stand on a black
+ * floor anchored to the bottom — so Post loses the poster's lowest quarter
+ * under the floor and Story its last sixth, and neither ever crops a side.
  */
 const STORY_H = Math.round((EXPORT_W * 16) / 9);
 const POST_H = Math.round((EXPORT_W * 5) / 4);
@@ -99,23 +77,31 @@ function usePreview() {
   const w = Math.round(Math.min(Math.min(useScreenWidth(), 420) - 120, 268, ((SCREEN_H - 300) * 9) / 16));
   return { w, scale: w / EXPORT_W, storyH: Math.round((w * 16) / 9), postH: Math.round((w * 5) / 4) };
 }
-// Type scales against the EXPORT size, so the proportions are identical at
-// any preview size and on any device density.
-const SF = EXPORT_W / 268;
-const ss = (n: number) => Math.round(n * SF * 2) / 2;
-/** The scrim over the foot of the poster. Bands rather than a gradient
- *  library: `profile-template` already draws its ramps this way, and one more
- *  dependency for one screen is not a trade worth making. */
 /**
- * How dark the floor under the words is, and the value the fade above it ends
- * on.
- *
- * 0.93 WAS TOO MUCH. It made the bottom third of every poster a black slab —
- * readable, and no longer a picture of anything. The words are white on it and
- * the stars are brand-coloured, so 0.78 clears both comfortably while the
- * poster still shows through as the thing being shared.
+ * THE DESIGN IS IN IMAGE PIXELS, so the code is too. Every number in the
+ * Floor styles below is the design's own px value on a 1080-wide image, and
+ * `px()` turns it into points on this device — so the export is the design at
+ * 1:1 on any density, and the numbers can be checked against it by eye.
  */
-const FLOOR_A = 0.78;
+const px = (n: number) => Math.round(((n * EXPORT_W) / STORY_PX) * 4) / 4;
+/** Green CONFIRMS — the share picture has no theme, so not `colors.green`'s
+ *  light-mode variant either; the design's own value. */
+const GREEN = '#78BE3D';
+/**
+ * SCRIPTS WITH TALL MARKS get more line height and no tracking. Arabic's
+ * shadda and tanween, Devanagari's matras, Thai's stacked tone marks and
+ * Vietnamese's double diacritics all sit above (or below) a Latin line box,
+ * and a title set at 1.06 cut them off. The fix is room, never stripping the
+ * marks.
+ */
+const TALL_SCRIPTS = new Set(['ar', 'he', 'hi', 'th', 'vi']);
+/** The title steps down a size as it grows, so a long one wraps into lines
+ *  that still read rather than being cut. Character counts, because the
+ *  design's sizes were chosen by length (a 57-character title is the 50px
+ *  case). */
+/** The seal's ring is drawn in a 128-unit box scaled to the 132px seal. */
+const SEAL_K = 132 / 128;
+const titlePx = (name: string) => (name.length <= 22 ? 72 : name.length <= 38 ? 60 : 50);
 // scale type against a 358pt reference card so proportions hold on any phone
 const F = CARD_W / 358;
 const fs = (n: number) => Math.round(n * F * 2) / 2;
@@ -246,6 +232,64 @@ export default function ShareCardScreen() {
           .filter(Boolean)
           .join(' · ');
 
+  /*
+   * THE POST AND STORY (Floor) — what they say, decided once.
+   *
+   * Same status decision as the Card above (`trackedLabel`), in the design's
+   * sentence-case words rather than the Card's shouted badge. One addition:
+   * a REWATCH. "Watched again" plus a yellow seal with the count — the number
+   * needs no translation, which is why the design chose a seal over "3rd
+   * time" (ordinals differ in every one of thirty languages).
+   *
+   * THE SEAL COUNTS VIEWINGS, NOT REWATCHES: "×3" is "watched 3 times" in the
+   * design's own label, so a film rewatched twice shows ×3. Films keep
+   * `rewatchCount` beyond the first watch; episodes keep one `rewatch = 1`
+   * row per extra viewing. Either way the seal is 1 + that, and only drawn
+   * when it is at least 2.
+   */
+  const lang = currentLocale();
+  const epWatch = isEpisode ? getSeasonEpisodes(tvdbId, s).find((w) => w.episode === e) : undefined;
+  const timesWatched = isMovie
+    ? movie?.watchedAt
+      ? 1 + (movie.rewatchCount ?? 0)
+      : 0
+    : epWatch
+      ? 1 + (epWatch.rewatches ?? 0)
+      : 0;
+  const again = timesWatched > 1;
+  // The date beside "Watched again" is the LATEST viewing — that is the one
+  // being announced. An imported rewatch has no `lastRewatchAt`; then the
+  // only date there is, rather than none.
+  const lastWatch = isMovie
+    ? again
+      ? (movie?.lastRewatchAt ?? movie?.watchedAt ?? null)
+      : (movie?.watchedAt ?? null)
+    : epWatch
+      ? again
+        ? (getRewatchDates(tvdbId, s, e).at(-1) ?? epWatch.watchedAt)
+        : epWatch.watchedAt
+      : null;
+  const floorWhen = lastWatch
+    ? new Date(lastWatch).toLocaleDateString(intlTag(lang), { day: 'numeric', month: 'short', year: 'numeric' })
+    : null;
+  const floorStatus: { kind: 'watched' | 'list' | 'show'; label: string } | null = !trackedLabel
+    ? null
+    : isMovie && !movie?.watchedAt
+      ? { kind: 'list', label: t('shareCard.statusWatchlist') }
+      : !isMovie && !isEpisode
+        ? { kind: 'show', label: t('shareCard.statusTracked') }
+        : { kind: 'watched', label: t(again ? 'shareCard.statusWatchedAgain' : 'shareCard.statusWatched') };
+  // The year, and only the year: the design's line under the title. An
+  // episode puts "S2 · E5 · its name" in that place instead; a show keeps its
+  // seasons and network.
+  const floorMeta = isMovie
+    ? (movie?.year ?? null)
+    : isEpisode
+      ? [`S${s}`, `E${e}`, em?.title].filter(Boolean).join(' · ')
+      : subtitle || null;
+  const tall = TALL_SCRIPTS.has(lang);
+  const tPx = titlePx(displayName);
+
   const share = async () => {
     try {
       // lazy-load: needs the native module from the latest build
@@ -271,7 +315,18 @@ export default function ShareCardScreen() {
       //
       // Nothing is lost to JPEG's lack of transparency: every one of these
       // cards is opaque by construction.
-      const uri = await captureRef(cardRef, { format: 'jpg', quality: 0.92, useRenderInContext: true });
+      // THE SIZE IS STATED, NOT MEASURED, for Post and Story. iOS sizes the
+      // file from `view.bounds`, and in Arabic the card's bounds came out a
+      // fraction of a point over 450, which the renderer rounds UP: a
+      // 1080x1351 file with a white hairline along its foot. iOS takes the
+      // size in points, Android in pixels.
+      const exact =
+        shape === 'card'
+          ? {}
+          : Platform.OS === 'ios'
+            ? { width: EXPORT_W, height: shape === 'story' ? STORY_H : POST_H }
+            : { width: STORY_PX, height: Math.round((STORY_PX * (shape === 'story' ? 16 : 5)) / (shape === 'story' ? 9 : 4)) };
+      const uri = await captureRef(cardRef, { format: 'jpg', quality: 0.92, useRenderInContext: true, ...exact });
       // share the FILE via expo-sharing so it lands as an image on both platforms
       // (RN's Share only attaches `url` on iOS)
       // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -342,118 +397,137 @@ export default function ShareCardScreen() {
             ref={cardRef}
             collapsable={false}
             style={[styles.story, { height: shape === 'story' ? STORY_H : POST_H }]}>
-            {poster ? (
-              <Image source={{ uri: poster }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
-            ) : (
-              <View style={[StyleSheet.absoluteFill, styles.posterFallback]}>
-                <Text style={{ color: colors.brand, fontSize: ss(64), fontWeight: '900' }}>
-                  {displayName[0]?.toUpperCase()}
-                </Text>
-              </View>
-            )}
-
-            {/* A REAL GRADIENT, after two attempts at faking one.
-                Stacked views work elsewhere in this app — `profile-template`
-                ramps a page colour that way — but that ramp is 460pt tall and
-                sits behind ordinary content. Here the fade is a third of a
-                picture people POST, and at any band count the seams showed:
-                each band is a separate view rounded to device pixels, so the
-                edges land on whole pixels and read as lines drawn across the
-                poster. 24 striped, 96 still striped more faintly. The
-                technique has a limit and this is past it.
-                One native module, for the one screen whose output leaves the
-                app and is looked at by people who have never heard of it. */}
-            {/*
-              ONE ELEMENT, because two of them met in a visible line.
-              The fade ended at 0.78 and the floor began at 0.78, which is
-              continuous in arithmetic and not on a screen: `height: '42%'` of
-              640pt is 268.8, so the boundary landed on a fraction of a point
-              and rounding left a hairline between the two views with the
-              bright poster showing through it. A light line straight across
-              the middle of the picture.
-
-              Nothing to tune here -- a seam between two adjacent views is not
-              a value that can be got right, it is a seam. So the ramp and the
-              floor are now a single gradient that covers the words as well:
-              it reaches full darkness inside the padding above the badge and
-              stays there. There is no boundary left to show.
-            */}
-            <View style={styles.scrim}>
-              <LinearGradient
-                colors={['rgba(8,8,10,0)', `rgba(8,8,10,${FLOOR_A})`, `rgba(8,8,10,${FLOOR_A})`]}
-                locations={[0, 0.45, 1]}
-                style={StyleSheet.absoluteFill}
-                pointerEvents="none"
-              />
-
-            <View style={styles.storyFoot}>
-              {!!trackedLabel && (
-              <View style={styles.storyTracked}>
-                <Ionicons name="checkmark-circle" size={ss(13)} color={colors.brand} />
-                <Text style={styles.storyTrackedText}>
-                  {/* THE DATE BELONGS TO THE BADGE, not under the year.
-                      On its own line it sat directly beneath the release year
-                      as a second bare date — "2026" then "August 21, 2026" —
-                      and nothing said which was which. Attached to the word
-                      WATCHED it reads as one fact: watched, then, and the
-                      year below is plainly the film's. */}
-                  {watchedOn ? `${trackedLabel} · ${watchedOn}` : trackedLabel}
-                </Text>
-              </View>
-              )}
-              <Text style={styles.storyName} numberOfLines={3}>
-                {displayName}
-              </Text>
-              {!!subtitle && <Text style={styles.storySub}>{subtitle}</Text>}
-              {canRate && stars > 0 && (
-                /*
-                  WHOSE STARS THEY ARE, which bare stars do not say.
-                  The horizontal Card has always carried the label and this
-                  did not, so the one shape people actually post — the story —
-                  was the one where five stars beside a film's title read as a
-                  score somebody else gave it. On a picture going to strangers
-                  who have never opened this app, that is the difference
-                  between "I loved this" and an unattributed rating.
-
-                  One row rather than a label above a block of stars: three
-                  short words and five glyphs, and stacking them spends a line
-                  saying one thing. Same decision as the Card.
-                */
-                <View style={styles.storyRate}>
-                  <Text style={styles.storyRated}>{t('shareCard.iRated')}</Text>
-                  {/* THE EMPTY STARS ARE THE DENOMINATOR. Four filled
-                      glyphs alone read as "four"; four filled beside one
-                      empty reads as "four out of five", and nothing has to
-                      say so. At 0.25 on a bright poster showing through a
-                      0.78 scrim the fifth one could disappear, taking the
-                      scale with it -- so it sits at 0.4, dim enough to be
-                      plainly unfilled and solid enough to survive whatever
-                      is behind it. Drawn as views rather than one line of
-                      text so a film's half star can be cut in half. */}
-                  <StarRow
-                    ten={stars}
-                    size={styles.storyStars.fontSize}
-                    lineHeight={styles.storyStars.lineHeight}
-                    on={colors.brand}
-                    off="rgba(255,255,255,0.4)"
-                  />
+            {/* The poster at 2:3, full width, from the top edge. The floor
+                below covers its foot; the sides are never cropped. */}
+            <View style={styles.floorPoster}>
+              {poster ? (
+                <Image source={{ uri: poster }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
+              ) : (
+                <View style={[StyleSheet.absoluteFill, styles.posterFallback]}>
+                  <Text style={{ color: colors.brand, fontSize: px(200), fontWeight: '900' }}>
+                    {displayName[0]?.toUpperCase()}
+                  </Text>
                 </View>
               )}
-              {/* TWO LINES, because one did not survive its own words. The
-                  tagline was pushed right with `marginStart: 'auto'` and given
-                  no room to shrink, so "Open source · your data, forever" ran
-                  off the edge of the picture — and that string is translated
-                  into six languages, several of them longer. Stacked, it fits
-                  in all of them without a truncation to tune. */}
-              <View style={styles.storyBrand}>
-                <Image source={require('@/assets/images/mark.png')} style={styles.storyBadge} contentFit="contain" />
-                <Text style={styles.storyBrandText}>OPENTV</Text>
-                <Text style={styles.storyBrandUrl}>{SITE_HOST}</Text>
-              </View>
-              <Text style={styles.storyBrandCta} numberOfLines={2}>
-                {t('shareCard.openSourceTagline')}
-              </Text>
             </View>
+
+            <View style={styles.floorBottom}>
+              {/*
+                EVERY WORD STANDS ON SOLID BLACK, under the art rather than
+                over it, so it reads on any poster and can never land on the
+                film's own lettering. The short fade above only stops the
+                floor's edge slicing through that lettering.
+
+                The fade reaches opaque black at 90% and OVERLAPS the floor by
+                a couple of points. Two adjacent views meet on a fraction of a
+                point and rounding can leave a hairline of poster between them
+                (it did, on the old scrim); an overlap of black on black has
+                no seam to show.
+              */}
+              <LinearGradient
+                colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.45)', 'rgba(0,0,0,0.86)', '#000000']}
+                locations={[0, 0.3, 0.62, 0.9]}
+                style={styles.floorFade}
+                pointerEvents="none"
+              />
+              <View style={[styles.floor, shape === 'story' && styles.floorStory]}>
+                {!!floorStatus && (
+                  <View
+                    style={[styles.floorStatus, tall && styles.floorTallRow, again && styles.floorStatusSeal]}>
+                    {floorStatus.kind === 'watched' ? (
+                      <View style={[styles.floorIcon, { backgroundColor: GREEN }]}>
+                        <Ionicons name="checkmark-sharp" size={px(30)} color="#000" />
+                      </View>
+                    ) : floorStatus.kind === 'show' ? (
+                      // Still happening, so it takes the yellow that marks
+                      // actions; green is kept for what is finished.
+                      <View style={[styles.floorIcon, { backgroundColor: colors.brand }]}>
+                        <Ionicons name="play" size={px(20)} color={colors.onBrand} style={{ marginStart: px(3) }} />
+                      </View>
+                    ) : (
+                      <View style={[styles.floorIcon, styles.floorIconList]}>
+                        <Ionicons name="add" size={px(30)} color="#FFF" />
+                      </View>
+                    )}
+                    <Text style={styles.floorStatusText} numberOfLines={2}>
+                      <Text
+                        style={{
+                          color:
+                            floorStatus.kind === 'watched' ? GREEN : floorStatus.kind === 'show' ? colors.brand : '#FFF',
+                        }}>
+                        {floorStatus.label}
+                      </Text>
+                      {/* THE DATE BELONGS TO THE STATUS, not under the year:
+                          on its own line it read as a second bare date beside
+                          the release year. Attached to "Watched" it is one
+                          fact. A watchlist entry has no date, and inventing
+                          one would be the picture claiming something untrue. */}
+                      {floorStatus.kind === 'watched' && !!floorWhen && (
+                        <Text style={styles.floorWhen}>{` · ${floorWhen}`}</Text>
+                      )}
+                    </Text>
+                  </View>
+                )}
+                <Text
+                  style={[
+                    styles.floorTitle,
+                    {
+                      fontSize: px(tPx),
+                      lineHeight: px(tPx * (tall ? 1.38 : 1.06)),
+                      letterSpacing: tall ? 0 : ls(px(tPx * -0.025)),
+                    },
+                    tall && { marginTop: px(4) },
+                  ]}
+                  numberOfLines={3}>
+                  {displayName}
+                </Text>
+                <View style={[styles.floorMeta, tall && styles.floorTallRow]}>
+                  {!!floorMeta && <Text style={styles.floorMetaText}>{floorMeta}</Text>}
+                  {/* An episode's line is long, so the rating starts a row of its own. */}
+                  {isEpisode && stars > 0 && <View style={styles.floorBreak} />}
+                  {canRate && stars > 0 && (
+                    /* WHOSE STARS THEY ARE, which bare stars do not say: beside
+                       a title on a picture going to strangers, five stars read
+                       as a score somebody else gave it. "My rating", not the
+                       Card's "I rated:" — the design names no colon-label.
+                       THE EMPTY STARS ARE THE DENOMINATOR: four filled beside
+                       one dark reads as four out of five. No rating draws no
+                       stars at all — the row closes on the year and the logo,
+                       so nothing looks missing. */
+                    <View style={styles.floorRate}>
+                      <Text style={styles.floorMetaText}>{t('shareCard.myRating')}</Text>
+                      {/* StarRow draws a glyph at 0.82 of its box: a 46 box holds the design's 38px star, and -3 brings the pitch back to its 38 + 5. */}
+                      <StarRow ten={stars} size={px(46)} lineHeight={px(44)} gap={px(-3)} on={colors.brand} off="#3A3A3E" />
+                    </View>
+                  )}
+                  {/* Logo and address, always left to right — it is a URL —
+                      and pushed to the END of the row, which mirrors in
+                      Arabic. The share sheet carries only this picture, so a
+                      link not drawn here never arrives. */}
+                  <View style={styles.floorBrand}>
+                    {/* mark.png is the logo centred in a square; `cover` on a
+                        64x34 box crops it to the glyph's own 56x34. */}
+                    <Image source={require('@/assets/images/mark.png')} style={styles.floorLogo} contentFit="cover" />
+                    <Text style={styles.floorBrandText}>{SITE_HOST}</Text>
+                  </View>
+                </View>
+                {again && (
+                  /* THE SEAL — the one loud thing on the image, on the floor's
+                     top edge at the end side. The count is viewings ("×3" =
+                     watched three times). The ring is the design's SVG redrawn
+                     in views (no SVG library here): a circle, a gap cut at the
+                     top by a patch of the seal's own colour, and a triangle at
+                     the gap's left end pointing on, clockwise. */
+                  <View style={styles.seal}>
+                    <View style={styles.sealRing} />
+                    <View style={styles.sealGapTurn}>
+                      <View style={styles.sealGap} />
+                    </View>
+                    <View style={styles.sealArrow} />
+                    <Text style={styles.sealText}>{`×${timesWatched}`}</Text>
+                  </View>
+                )}
+              </View>
             </View>
           </View>
             </View>
@@ -698,49 +772,96 @@ const styles = StyleSheet.create({
   storyScale: { transformOrigin: I18nManager.isRTL ? 'top right' : 'top left' },
   story: {
     // Export size, not preview size. This is the rectangle that becomes the
-    // PNG; `storyScale` is the only thing that makes it look small.
+    // JPEG; `storyScale` is the only thing that makes it look small.
     width: EXPORT_W,
     // Square. `storyBox` is what rounds the preview -- see `cardFrame`.
     overflow: 'hidden',
-    backgroundColor: '#08080A',
-    justifyContent: 'flex-end',
+    backgroundColor: '#000',
   },
-  /** The ramp, ABOVE the floor rather than over it. Taller than it needs to
-   *  be on purpose: the same alpha spread over more height is a gentler step
-   *  per band, which is half of why the first version striped. */
-  /** The fade and the floor together. `paddingTop` is the ramp's room above
-   *  the words; the gradient behind it fills this whole box, so the darkest
-   *  part continues under the text with no edge anywhere. */
-  scrim: { paddingTop: ss(150) },
-  storyFoot: { padding: ss(18), gap: ss(2) },
-  storyTracked: { flexDirection: 'row', alignItems: 'center', gap: ss(5), marginBottom: ss(6) },
-  // `flex: 1` so a long date wraps inside the row instead of pushing the
-  // badge off the edge of the card.
-  storyTrackedText: {
-    flex: 1,
-    color: colors.brand,
-    fontSize: ss(11),
-    fontWeight: '800',
-    letterSpacing: ls(0.6),
-    textTransform: 'uppercase',
+  // ── Floor: every value is the design's px on a 1080-wide image ─────────
+  floorPoster: { position: 'absolute', top: 0, left: 0, width: EXPORT_W, height: px(1620), overflow: 'hidden' },
+  floorBottom: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  floorFade: { height: px(180), marginBottom: -2 },
+  floor: { backgroundColor: '#000', paddingTop: px(16), paddingHorizontal: px(56), paddingBottom: px(52) },
+  /** INSTAGRAM'S BOTTOM BAR covers the lowest 340px of a Story, so the block
+   *  ends 20px above it and that strip is left empty black. */
+  floorStory: { paddingBottom: px(364) },
+  floorStatus: { flexDirection: 'row', alignItems: 'center', gap: px(14), minHeight: px(44) },
+  // Clear of the seal, which overlaps the end of this row.
+  floorStatusSeal: { paddingEnd: px(160) },
+  floorTallRow: { minHeight: px(56) },
+  floorIcon: { width: px(40), height: px(40), borderRadius: px(20), alignItems: 'center', justifyContent: 'center' },
+  floorIconList: { borderWidth: px(4), borderColor: '#FFF' },
+  floorStatusText: { flexShrink: 1, fontSize: px(34), fontWeight: '800', letterSpacing: ls(px(-0.34)) },
+  floorWhen: { color: '#FFF', fontWeight: '600' },
+  floorTitle: { color: '#FFF', fontWeight: '900', marginTop: px(12) },
+  floorMeta: {
+    marginTop: px(14),
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: px(24),
+    rowGap: px(8),
+    minHeight: px(44),
   },
-  storyRate: { flexDirection: 'row', alignItems: 'center', gap: ss(7), marginTop: ss(8) },
-  storyRated: {
-    color: 'rgba(255,255,255,0.72)',
-    fontSize: ss(11),
-    fontWeight: '800',
-    letterSpacing: ls(0.6),
-    textTransform: 'uppercase',
+  floorMetaText: { color: '#A7A7AE', fontSize: px(32), fontWeight: '600' },
+  floorBreak: { flexBasis: '100%', height: 0 },
+  floorRate: { flexDirection: 'row', alignItems: 'center', gap: px(14) },
+  floorBrand: { marginStart: 'auto', flexDirection: 'row', alignItems: 'center', gap: px(12), direction: 'ltr' },
+  floorLogo: { width: px(64), height: px(34), marginHorizontal: px(-4) },
+  floorBrandText: { color: '#A7A7AE', fontSize: px(28), fontWeight: '600' },
+  seal: {
+    position: 'absolute',
+    end: px(56),
+    top: px(-70),
+    width: px(132),
+    height: px(132),
+    borderRadius: px(66),
+    backgroundColor: colors.brand,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: px(6) },
+    shadowOpacity: 0.55,
+    shadowRadius: 0,
   },
-  // Explicit lineHeight for the same reason the Card needed one: a bare
-  // fontSize leaves the glyph's descent to the platform and the row comes out
-  // taller than what is drawn in it.
-  storyStars: { fontSize: ss(19), lineHeight: ss(22) },
-  storyName: { color: '#FFFFFF', fontSize: ss(26), fontWeight: '900', lineHeight: ss(30), letterSpacing: ls(-0.4) },
-  storySub: { color: 'rgba(255,255,255,0.72)', fontSize: ss(13), fontWeight: '600', marginTop: ss(3) },
-  storyBrand: { flexDirection: 'row', alignItems: 'center', gap: ss(6), marginTop: ss(16) },
-  storyBadge: { width: ss(18), height: ss(18) },
-  storyBrandText: { color: '#FFFFFF', fontSize: ss(12), fontWeight: '900', letterSpacing: ls(0.8) },
-  storyBrandUrl: { color: 'rgba(255,255,255,0.6)', fontSize: ss(10.5), fontWeight: '700', marginStart: ss(2) },
-  storyBrandCta: { color: 'rgba(255,255,255,0.5)', fontSize: ss(10), fontWeight: '600', marginTop: ss(3) },
+  // The design's ring, in its own 128-unit viewBox drawn into the 132px seal:
+  // r 47, stroke 6, the gap 46 units of arc centred 7.5° left of the top.
+  sealRing: {
+    position: 'absolute',
+    left: px(66 - SEAL_K * 50),
+    top: px(66 - SEAL_K * 50),
+    width: px(SEAL_K * 100),
+    height: px(SEAL_K * 100),
+    borderRadius: px(SEAL_K * 50),
+    borderWidth: px(SEAL_K * 6),
+    borderColor: colors.onBrand,
+  },
+  sealGapTurn: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, transform: [{ rotate: '-7.5deg' }] },
+  sealGap: {
+    position: 'absolute',
+    left: px(66 - SEAL_K * 22),
+    top: px(66 - SEAL_K * 53),
+    width: px(SEAL_K * 44),
+    height: px(SEAL_K * 14),
+    backgroundColor: colors.brand,
+  },
+  // A triangle (the border trick): base 18 units on the ring's end, 14 deep,
+  // turned to the arc's direction of travel there.
+  sealArrow: {
+    position: 'absolute',
+    left: px(SEAL_K * 36.9),
+    top: px(SEAL_K * (25.6 - 9.05)),
+    width: 0,
+    height: 0,
+    borderTopWidth: px(SEAL_K * 9.05),
+    borderBottomWidth: px(SEAL_K * 9.05),
+    borderLeftWidth: px(SEAL_K * 14),
+    borderTopColor: 'transparent',
+    borderBottomColor: 'transparent',
+    borderLeftColor: colors.onBrand,
+    transformOrigin: 'left center',
+    transform: [{ rotate: '-35.4deg' }],
+  },
+  sealText: { color: colors.onBrand, fontSize: px(44), fontWeight: '900', letterSpacing: px(-0.88), direction: 'ltr' },
 });

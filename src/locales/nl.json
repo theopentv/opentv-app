@@ -105,7 +105,12 @@
     "share": "DEEL",
     "shapeCard": "Kaart",
     "shapePost": "Post",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Gezien",
+    "statusWatchedAgain": "Opnieuw gezien",
+    "statusWatchlist": "Op mijn kijklijst",
+    "statusTracked": "Bijgehouden",
+    "myRating": "Mijn cijfer"
   },
   "shareProfile": {
     "title": "Deel profiel",

@@ -105,7 +105,12 @@
     "share": "DELA",
     "shapeCard": "Kort",
     "shapePost": "Inlägg",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Sett",
+    "statusWatchedAgain": "Sett igen",
+    "statusWatchlist": "På min lista",
+    "statusTracked": "Följer",
+    "myRating": "Mitt betyg"
   },
   "shareProfile": {
     "title": "Dela profil",

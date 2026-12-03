@@ -105,7 +105,12 @@
     "share": "ΚΟΙΝΟΠΟΙΗΣΗ",
     "shapeCard": "Κάρτα",
     "shapePost": "Ανάρτηση",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Το είδα",
+    "statusWatchedAgain": "Το ξαναείδα",
+    "statusWatchlist": "Στη λίστα μου",
+    "statusTracked": "Το παρακολουθώ",
+    "myRating": "Η βαθμολογία μου"
   },
   "shareProfile": {
     "title": "Κοινοποίηση προφίλ",

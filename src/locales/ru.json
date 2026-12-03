@@ -111,7 +111,12 @@
     "share": "ПОДЕЛИТЬСЯ",
     "shapeCard": "Карточка",
     "shapePost": "Пост",
-    "shapeStory": "История"
+    "shapeStory": "История",
+    "statusWatched": "Просмотрено",
+    "statusWatchedAgain": "Пересмотрено",
+    "statusWatchlist": "В моём списке",
+    "statusTracked": "Отслеживаю",
+    "myRating": "Моя оценка"
   },
   "shareProfile": {
     "title": "Поделиться профилем",

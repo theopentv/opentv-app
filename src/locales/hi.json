@@ -105,7 +105,12 @@
     "share": "शेयर करें",
     "shapeCard": "कार्ड",
     "shapePost": "पोस्ट",
-    "shapeStory": "स्टोरी"
+    "shapeStory": "स्टोरी",
+    "statusWatched": "देखा",
+    "statusWatchedAgain": "फिर से देखा",
+    "statusWatchlist": "मेरी वॉचलिस्ट में",
+    "statusTracked": "ट्रैक कर रहे हैं",
+    "myRating": "मेरी रेटिंग"
   },
   "shareProfile": {
     "title": "प्रोफ़ाइल शेयर करें",

@@ -105,7 +105,12 @@
     "share": "PAYLAŞ",
     "shapeCard": "Kart",
     "shapePost": "Gönderi",
-    "shapeStory": "Hikâye"
+    "shapeStory": "Hikâye",
+    "statusWatched": "İzlendi",
+    "statusWatchedAgain": "Yeniden izlendi",
+    "statusWatchlist": "İzleme listemde",
+    "statusTracked": "Takipte",
+    "myRating": "Puanım"
   },
   "shareProfile": {
     "title": "Profili paylaş",

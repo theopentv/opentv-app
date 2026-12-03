@@ -105,7 +105,12 @@
     "share": "MEGOSZTÁS",
     "shapeCard": "Kártya",
     "shapePost": "Poszt",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Megnéztem",
+    "statusWatchedAgain": "Újra megnéztem",
+    "statusWatchlist": "A listámon",
+    "statusTracked": "Követem",
+    "myRating": "Értékelésem"
   },
   "shareProfile": {
     "title": "Profil megosztása",

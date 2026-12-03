@@ -102,7 +102,12 @@
     "share": "BAGIKAN",
     "shapeCard": "Kartu",
     "shapePost": "Postingan",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Sudah ditonton",
+    "statusWatchedAgain": "Ditonton lagi",
+    "statusWatchlist": "Di watchlist-ku",
+    "statusTracked": "Dilacak",
+    "myRating": "Rating-ku"
   },
   "shareProfile": {
     "title": "Bagikan profil",

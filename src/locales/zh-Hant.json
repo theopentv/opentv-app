@@ -102,7 +102,12 @@
     "share": "分享",
     "shapeCard": "卡片",
     "shapePost": "貼文",
-    "shapeStory": "限時動態"
+    "shapeStory": "限時動態",
+    "statusWatched": "已看",
+    "statusWatchedAgain": "重看了",
+    "statusWatchlist": "在我的待看清單",
+    "statusTracked": "追蹤中",
+    "myRating": "我的評分"
   },
   "shareProfile": {
     "title": "分享個人檔案",

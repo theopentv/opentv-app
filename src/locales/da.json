@@ -105,7 +105,12 @@
     "share": "DEL",
     "shapeCard": "Kort",
     "shapePost": "Opslag",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Set",
+    "statusWatchedAgain": "Set igen",
+    "statusWatchlist": "På min liste",
+    "statusTracked": "Følger",
+    "myRating": "Min vurdering"
   },
   "shareProfile": {
     "title": "Del profil",

@@ -102,7 +102,12 @@
     "share": "共有",
     "shapeCard": "カード",
     "shapePost": "投稿",
-    "shapeStory": "ストーリー"
+    "shapeStory": "ストーリー",
+    "statusWatched": "視聴済み",
+    "statusWatchedAgain": "もう一度観た",
+    "statusWatchlist": "ウォッチリストに追加済み",
+    "statusTracked": "記録中",
+    "myRating": "私の評価"
   },
   "shareProfile": {
     "title": "プロフィールを共有",

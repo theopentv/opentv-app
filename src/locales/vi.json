@@ -102,7 +102,12 @@
     "share": "CHIA SẺ",
     "shapeCard": "Thẻ",
     "shapePost": "Bài đăng",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Đã xem",
+    "statusWatchedAgain": "Đã xem lại",
+    "statusWatchlist": "Trong danh sách của tôi",
+    "statusTracked": "Đang theo dõi",
+    "myRating": "Điểm của tôi"
   },
   "shareProfile": {
     "title": "Chia sẻ hồ sơ",

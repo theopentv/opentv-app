@@ -111,7 +111,12 @@
     "share": "UDOSTĘPNIJ",
     "shapeCard": "Karta",
     "shapePost": "Post",
-    "shapeStory": "Relacja"
+    "shapeStory": "Relacja",
+    "statusWatched": "Obejrzane",
+    "statusWatchedAgain": "Obejrzane ponownie",
+    "statusWatchlist": "Na mojej liście",
+    "statusTracked": "Śledzę",
+    "myRating": "Moja ocena"
   },
   "shareProfile": {
     "title": "Udostępnij profil",

@@ -105,7 +105,12 @@
     "share": "COMPARTIR",
     "shapeCard": "Tarjeta",
     "shapePost": "Publicación",
-    "shapeStory": "Historia"
+    "shapeStory": "Historia",
+    "statusWatched": "Visto",
+    "statusWatchedAgain": "Visto de nuevo",
+    "statusWatchlist": "En mi lista",
+    "statusTracked": "Siguiendo",
+    "myRating": "Mi nota"
   },
   "shareProfile": {
     "title": "Compartir perfil",

@@ -105,7 +105,12 @@
     "share": "COMPARTEIX",
     "shapeCard": "Targeta",
     "shapePost": "Publicació",
-    "shapeStory": "Història"
+    "shapeStory": "Història",
+    "statusWatched": "Vist",
+    "statusWatchedAgain": "Vist de nou",
+    "statusWatchlist": "A la meva llista",
+    "statusTracked": "En seguiment",
+    "myRating": "La meva nota"
   },
   "shareProfile": {
     "title": "Comparteix el perfil",

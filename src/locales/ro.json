@@ -108,7 +108,12 @@
     "share": "DISTRIBUIE",
     "shapeCard": "Card",
     "shapePost": "Postare",
-    "shapeStory": "Poveste"
+    "shapeStory": "Poveste",
+    "statusWatched": "Vizionat",
+    "statusWatchedAgain": "Revăzut",
+    "statusWatchlist": "Pe lista mea",
+    "statusTracked": "Urmăresc",
+    "myRating": "Nota mea"
   },
   "shareProfile": {
     "title": "Distribuie profilul",

@@ -105,7 +105,12 @@
     "share": "JAA",
     "shapeCard": "Kortti",
     "shapePost": "Julkaisu",
-    "shapeStory": "Tarina"
+    "shapeStory": "Tarina",
+    "statusWatched": "Katsottu",
+    "statusWatchedAgain": "Katsottu uudelleen",
+    "statusWatchlist": "Katselulistallani",
+    "statusTracked": "Seuraan",
+    "myRating": "Arvosanani"
   },
   "shareProfile": {
     "title": "Jaa profiili",

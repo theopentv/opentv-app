@@ -117,7 +117,12 @@
     "share": "مشاركة",
     "shapeCard": "بطاقة",
     "shapePost": "منشور",
-    "shapeStory": "ستوري"
+    "shapeStory": "ستوري",
+    "statusWatched": "شاهدته",
+    "statusWatchedAgain": "شاهدته مجددًا",
+    "statusWatchlist": "في قائمة مشاهدتي",
+    "statusTracked": "أتابعه",
+    "myRating": "تقييمي"
   },
   "shareProfile": {
     "title": "شارك الملف الشخصي",

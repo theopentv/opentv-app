@@ -111,7 +111,12 @@
     "share": "SDÍLET",
     "shapeCard": "Karta",
     "shapePost": "Příspěvek",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Zhlédnuto",
+    "statusWatchedAgain": "Zhlédnuto znovu",
+    "statusWatchlist": "Na mém seznamu",
+    "statusTracked": "Sleduji",
+    "myRating": "Moje hodnocení"
   },
   "shareProfile": {
     "title": "Sdílet profil",

@@ -105,7 +105,12 @@
     "share": "SHARE",
     "shapeCard": "Card",
     "shapePost": "Post",
-    "shapeStory": "Story"
+    "shapeStory": "Story",
+    "statusWatched": "Watched",
+    "statusWatchedAgain": "Watched again",
+    "statusWatchlist": "On my watchlist",
+    "statusTracked": "Tracked",
+    "myRating": "My rating"
   },
   "shareProfile": {
     "title": "Share profile",
