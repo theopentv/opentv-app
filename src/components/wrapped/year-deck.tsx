@@ -1386,7 +1386,9 @@ function ActiveDays({ d }: CardProps) {
       <View style={abs({ left: 22, top: 590, width: 386, gap: 3.5 })}>
         {rows.map((row, m) => (
           <Mo key={m} k="up" delay={1400 + m * 70} style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-            <T s={11} w="800" ls={0} lh={1} c={CREAM} style={{ width: 16, opacity: 0.8 }}>{new Date(Date.UTC(2023, m, 1)).toLocaleDateString(loc(), { month: 'narrow', timeZone: 'UTC' })}</T>
+            <T s={11} w="800" ls={0} lh={1} c={CREAM} style={{ width: 16, opacity: 0.8 }}>
+            {/* Arabic's one-letter months (ي ف م ا…) name nothing, and its month names differ by country: a number does not */}
+            {currentLocale() === 'ar' ? m + 1 : new Date(Date.UTC(2023, m, 1)).toLocaleDateString(loc(), { month: 'narrow', timeZone: 'UTC' })}</T>
             {row.map((x, i) =>
               x.hot ? (
                 // Pink like its chip, and a size up: the run reads as one bar.
@@ -1530,7 +1532,7 @@ function Post({ d, handle, name }: CardProps) {
               </View>
             ) : null}
             {film ? (
-              <View style={{ gap: 8, paddingLeft: shows.length > 0 ? 14 : 0, borderLeftWidth: shows.length > 0 ? 3 : 0, borderLeftColor: INK }}>
+              <View style={{ gap: 8, paddingStart: shows.length > 0 ? 14 : 0, borderStartWidth: shows.length > 0 ? 3 : 0, borderStartColor: INK }}>
                 <T s={14} w="800" ls={0} lh={1} c={INK} lines={1} fit style={{ maxWidth: 74 }}>{tk('topFilmLabel')}</T>
                 <Mo k="flyR" delay={1300}>
                   <P a={{ uri: film.poster, title: film.title }} w={74} i={4} shadow={shot} />
