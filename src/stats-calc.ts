@@ -15,6 +15,7 @@ import {
   collagePosters,
   contrarianScore,
   ratingPersonality,
+  filmViewingAt,
   rewatchedTitles,
   showNameForStats,
   watchRuntimeSeconds,
@@ -494,7 +495,8 @@ function watchPass(range: DayRange) {
   // to (five bars, not ten), but `starSum` keeps the half, so the average
   // Wrapped prints is the one actually given.
   const epRatings = datedEpisodeRatings().filter((r) => inRange(r.at, range));
-  const movieRatings = getMovies().filter((m) => m.stars != null && inRange(m.watchedAt, range));
+  // a film rewatched in the period is one of its films, rating and all (`filmViewingAt`)
+  const movieRatings = getMovies().filter((m) => m.stars != null && (inRange(m.watchedAt, range) || filmViewingAt(m, range) != null));
   const starCounts = [0, 0, 0, 0, 0];
   let starSum = 0;
   for (const ten of [...epRatings.map((r) => r.stars), ...movieRatings.map((m) => m.stars)]) {
@@ -565,7 +567,11 @@ export function computeWrapped(start: string, end: string) {
   const p = watchPass(range);
 
   const allFilms = getMovies();
-  const films = allFilms.filter((m) => m.watchedAt != null && inRange(m.watchedAt, range));
+  // a rewatch is a viewing: the film counts in the period on the day it was watched in it
+  const films = allFilms.flatMap((m) => {
+    const at = filmViewingAt(m, range);
+    return at ? [{ ...m, watchedAt: at }] : [];
+  });
 
   // posters come from the library's own rows, which is where the app already
   // keeps artwork — no fetch to open a recap
@@ -788,7 +794,7 @@ export function computeCrowdCompare(year: number | null): { rows: CrowdRow[]; sc
   }
 
   for (const mv of getMovies()) {
-    if (mv.stars == null || !inRange(mv.watchedAt, range)) continue;
+    if (mv.stars == null || !(inRange(mv.watchedAt, range) || filmViewingAt(mv, range) != null)) continue;
     const crowd = movieMeta(mv.tmdbId)?.rating;
     if (!crowd) continue;
     const yours = mv.stars; // already out of ten
@@ -828,6 +834,12 @@ export function watchDayCounts(): Map<string, number> {
   add(
     db.getAllSync<{ d: string | null; n: number }>(
       "SELECT substr(watchedAt, 1, 10) AS d, COUNT(*) AS n FROM movies WHERE watchedAt IS NOT NULL GROUP BY d",
+    ),
+  );
+  // a rewatch is a day you watched something too; only the latest one is dated
+  add(
+    db.getAllSync<{ d: string | null; n: number }>(
+      'SELECT substr(lastRewatchAt, 1, 10) AS d, COUNT(*) AS n FROM movies WHERE rewatchCount > 0 AND lastRewatchAt IS NOT NULL GROUP BY d',
     ),
   );
   return counts;
@@ -931,10 +943,11 @@ export function topRated(kind: TopRatedKind, year: number | null, limit = 10): T
   const inYear = (at: string | null) => year == null || (at ?? '').startsWith(String(year));
   if (kind === 'movies') {
     const rows = db
-      .getAllSync<{ name: string; year: string | null; stars: number; at: string | null }>(
-        'SELECT name, year, stars, watchedAt AS at FROM movies WHERE stars IS NOT NULL AND stars > 0',
+      .getAllSync<{ name: string; year: string | null; stars: number; at: string | null; rewatchCount: number | null; lastRewatchAt: string | null }>(
+        'SELECT name, year, stars, watchedAt AS at, rewatchCount, lastRewatchAt FROM movies WHERE stars IS NOT NULL AND stars > 0',
       )
-      .filter((r) => inYear(r.at));
+      // rewatched that year: one of that year's films (`filmViewingAt`)
+      .filter((r) => inYear(r.at) || (year != null && (r.rewatchCount ?? 0) > 0 && inYear(r.lastRewatchAt)));
     return rankTopRated(rows, limit).map((r) => ({ key: `m:${r.name}`, name: r.name, sub: r.year?.slice(0, 4) || null, stars: r.stars }));
   }
   const names = libraryNames();

@@ -6051,6 +6051,25 @@ export function filmOfTheMonth<T extends { stars: number | null; at: string }>(f
 }
 
 /**
+ * THE DAY A FILM WAS WATCHED IN A PERIOD, counted the way Letterboxd does: a
+ * rewatch is a viewing. The first watch if it falls in the period, else the
+ * latest rewatch if that does — so a 2021 film rewatched in November 2026 is
+ * one of 2026's films, on its November date. Null: not watched in it.
+ *
+ * ponytail: ONE viewing per film per period — only the latest rewatch carries
+ * a date, so a film first watched and rewatched in the same year, or rewatched
+ * three times in it, counts once. A dated rewatch log would count each.
+ */
+export function filmViewingAt(
+  f: { watchedAt: string | null; rewatchCount: number | null; lastRewatchAt?: string | null },
+  range: { start: string; end: string },
+): string | null {
+  const within = (at: string | null | undefined) => !!at && at.slice(0, 10) >= range.start && at.slice(0, 10) <= range.end;
+  if (within(f.watchedAt)) return f.watchedAt;
+  return (f.rewatchCount ?? 0) > 0 && within(f.lastRewatchAt) ? f.lastRewatchAt! : null;
+}
+
+/**
  * WHAT YOU WENT BACK TO in a period, most first: a show by its rewatched
  * episodes, a film once. A film's rewatch is dated by `lastRewatchAt`, NOT by
  * `watchedAt` (the first watch) — a 2021 film rewatched in November is a
