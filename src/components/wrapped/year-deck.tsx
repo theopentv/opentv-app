@@ -809,10 +809,10 @@ function Everything({ d }: CardProps) {
   // THE HEAP GROWS WITH THE YEAR (3 Dec): 39 places of 62pt up to 39 titles, then
   // smaller posters in more rows, up to ~165, so 720 titles look like 720 and not 39.
   // At 62 the geometry is the design's own: 65 across, 64 up, the top two rows one and two short.
-  const n = a.length;
-  const w = n <= 39 ? 62 : n <= 80 ? 50 : n <= 120 ? 42 : 36;
-  const full = n <= 39 ? 7 : Math.floor(466 / (w * 1.05));
-  const rowsN = n <= 39 ? 6 : Math.floor((836 - 330) / (w * 1.03)) + 1;
+  const total = a.length;
+  const w = total <= 39 ? 62 : total <= 80 ? 50 : total <= 120 ? 42 : 36;
+  const full = total <= 39 ? 7 : Math.floor(466 / (w * 1.05));
+  const rowsN = total <= 39 ? 6 : Math.floor((836 - 330) / (w * 1.03)) + 1;
   const rows = Array.from({ length: rowsN }, (_, r) => full - Math.max(0, r - (rowsN - 3)));
   const shown = a.slice(-rows.reduce((x, y) => x + y, 0));
   const pile: { art: Art; i: number; x: number; y: number; w: number; r: number; dl: number }[] = [];
@@ -844,6 +844,9 @@ function Everything({ d }: CardProps) {
     // NEVER THE SAME POSTER TWICE: the heap stops when the titles run out
     pile.length = Math.min(pile.length, a.length);
   }
+  // MORE THAN THE HEAP HOLDS: the rest is a number on the pile, not left unsaid
+  const rest = quiet ? 0 : a.length - pile.length;
+  const heapTop = Math.round(836 - (rowsN - 1) * w * 1.03);
   return (
     <Frame bg="#1F3DFF">
       <Mo k="spin" style={abs({ right: -160, top: 300, width: 340, height: 340, borderRadius: 170, borderWidth: 40, borderColor: '#FF4FA3', borderStyle: 'dashed' })} />
@@ -854,6 +857,11 @@ function Everything({ d }: CardProps) {
           </View>
         </Mo>
       ))}
+      {rest > 0 ? (
+        <Mo k="stamp" delay={2000} dur={300} style={[abs({ end: 14, top: heapTop - 34, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 30, backgroundColor: Y }), rot(6), hard('rgba(0,0,0,0.4)', 5, 4)]}>
+          <T s={30} c="#000" lh={1} ls={-0.03}>{`+${n(rest)}`}</T>
+        </Mo>
+      ) : null}
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="up" delay={300}>
           <T s={24} w="800" ls={-0.01} c={CREAM}>{tk('everything')}</T>
