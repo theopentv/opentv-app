@@ -306,6 +306,7 @@ function T({
   if (ls < 0 && LOOSE.has(currentLocale()) && !isLatin(children)) ls = 0;
   // a line box of one em cuts the marks stacked above and below these scripts; the
   // margin gives the extra height back, so nothing moves
+  // and those scripts want air between lines too: the design's 0.95 leading makes their lines touch
   const tall = TALL.has(currentLocale()) && !isLatin(children) ? 1.4 : 1;
   const room = Math.max(0, -ls) * s + s * 0.05;
   return (
@@ -313,7 +314,7 @@ function T({
       allowFontScaling={false}
       numberOfLines={lines}
       adjustsFontSizeToFit={fit}
-      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh - tall) * s) / 2, paddingHorizontal: room, marginHorizontal: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
+      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh + (tall > 1 ? 0.2 : 0) - tall) * s) / 2, paddingHorizontal: room, marginHorizontal: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
       {children}
     </Text>
   );
