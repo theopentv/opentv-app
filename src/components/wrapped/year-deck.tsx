@@ -33,6 +33,7 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated';
 
+import { RewatchGlyph } from '@/components/rewatch-glyph';
 import { currentLocale, genreText, t } from '@/i18n';
 import { formatCount, intlTag } from '@/locale-resolve';
 import { watchingType, type WrappedShape } from '@/pure';
@@ -1179,21 +1180,11 @@ function NewShows({ d }: CardProps) {
 /** What was rewatched, the titles that can be drawn. */
 const rewatchArts = (d: Wrapped) => d.rewatched.filter((x) => x.title || x.poster).slice(0, 4);
 
-/**
- * OPENTV'S REWATCH MARK, the design's 128-unit SVG drawn in views: a ring with
- * a gap (dasharray 250 46, turned -70°) and the arrowhead at the gap. The gap
- * is painted over in the seal's own yellow; the head is a border triangle.
- */
+/** OpenTV's rewatch mark, the seal's ring: a real glyph centred in the seal, the count drawn over it. */
 function RewatchMark({ size }: { size: number }) {
-  const u = size / 128;
-  // the gap runs from 234.8° to 290°: its middle, on the ring
-  const g = (262.4 * Math.PI) / 180;
   return (
-    <View style={abs({ left: 0, top: 0, width: size, height: size })}>
-      <View style={abs({ left: 17 * u, top: 17 * u, width: 94 * u, height: 94 * u, borderRadius: 47 * u, borderWidth: 6 * u, borderColor: '#000' })} />
-      <View style={abs({ left: (64 + 44.5 * Math.cos(g) - 22) * u, top: (64 + 44.5 * Math.sin(g) - 6.5) * u, width: 44 * u, height: 13 * u, backgroundColor: Y, transform: [{ rotate: `${262.4 + 90}deg` }] })} />
-      {/* M48.3 17.5 L31.7 18.2 L42.1 33: a base of 16.6 at the top, its point 15.2 below */}
-      <View style={abs({ left: (40.3 - 8.3) * u, top: (25.45 - 7.6) * u, width: 0, height: 0, borderLeftWidth: 8.3 * u, borderRightWidth: 8.3 * u, borderTopWidth: 15.2 * u, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: '#000', transform: [{ rotate: '-2.4deg' }] })} />
+    <View style={abs({ left: 0, top: 0, width: size, height: size, alignItems: 'center', justifyContent: 'center' })}>
+      <RewatchGlyph size={size * 0.86} color="#000" />
     </View>
   );
 }
@@ -1244,7 +1235,8 @@ function Rewatch({ d }: CardProps) {
       <View style={abs({ left: 0, right: 0, top: fan.top, height: 340 })}>
         {top.map((x, j) => {
           const [start, y, r] = fan.at[j]!;
-          const label = `×${n(x.count)}`;
+          // the share card's seal: times watched — a film 1 + its rewatches, a show its rewatched episodes
+          const label = `×${n(x.times)}`;
           return (
             <Mo key={j} k="dealIn" delay={1500 + j * 150} style={abs({ start, top: y, width: fan.w, gap: 10 })}>
               <View style={rot(r)}>
@@ -1255,7 +1247,7 @@ function Rewatch({ d }: CardProps) {
               {top.length > 1 ? (
                 <Mo k="stamp" delay={1950 + j * 150} dur={300} style={[abs({ end: mini.off[0], top: mini.off[1], width: mini.s, height: mini.s, borderRadius: mini.s / 2, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 4, 3)]}>
                   <RewatchMark size={mini.s} />
-                  {x.count > 1 ? <T s={mini.f[sealClass(label)]!} c="#000" lh={1} ls={-0.03}>{label}</T> : null}
+                  <T s={mini.f[sealClass(label)]!} c="#000" lh={1} ls={-0.03}>{label}</T>
                 </Mo>
               ) : null}
             </Mo>

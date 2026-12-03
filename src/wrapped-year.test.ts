@@ -34,8 +34,8 @@ describe('wrappedYearOut', () => {
 });
 
 describe('periodOptions in December', () => {
-  it('offers the year still running from 1 December', () => {
-    expect(periodOptions('2026-12-01', [2026, 2025], 2)).toEqual(['2026-11', '2026-10', '2026', '2025']);
+  it('offers the year still running from 1 December, FIRST, before the months', () => {
+    expect(periodOptions('2026-12-01', [2026, 2025], 2)).toEqual(['2026', '2026-11', '2026-10', '2025']);
   });
   it('does not offer it on 30 November', () => {
     expect(periodOptions('2026-11-30', [2026, 2025], 1)).toEqual(['2026-10', '2025']);
@@ -208,8 +208,8 @@ describe('rewatchedTitles', () => {
       { showId: 3, rewatch: 0 },
     ];
     expect(rewatchedTitles(eps, [], YEAR, show)).toEqual([
-      { title: 'Show 2', poster: 'p2', count: 2, film: false },
-      { title: 'Show 1', poster: 'p1', count: 1, film: false },
+      { title: 'Show 2', poster: 'p2', count: 2, times: 2, film: false },
+      { title: 'Show 1', poster: 'p1', count: 1, times: 1, film: false },
     ]);
   });
 
@@ -219,11 +219,11 @@ describe('rewatchedTitles', () => {
       film('This year, rewatched next year', '2026-03-01 20:00:00', 1, '2027-01-02T10:00:00.000Z'),
       film('Never rewatched', '2026-05-01 20:00:00', null),
     ];
-    expect(rewatchedTitles([], films, YEAR, show).map((x) => x.title)).toEqual(['Old, rewatched this year']);
+    expect(rewatchedTitles([], films, YEAR, show).map((x) => [x.title, x.count, x.times])).toEqual([['Old, rewatched this year', 1, 4]]);
   });
 
   it('a film from before the rewatch date existed falls back to its first watch', () => {
     const films = [film('Legacy in range', '2026-02-01 20:00:00', 1, null), film('Legacy out of range', '2025-02-01 20:00:00', 2)];
-    expect(rewatchedTitles([], films, YEAR, show)).toEqual([{ title: 'Legacy in range', poster: null, count: 1, film: true }]);
+    expect(rewatchedTitles([], films, YEAR, show)).toEqual([{ title: 'Legacy in range', poster: null, count: 1, times: 2, film: true }]);
   });
 });
