@@ -8,7 +8,7 @@ import { NoteRow } from '@/components/note-row';
 import { Text } from '@/components/text';
 import type { GestureType } from 'react-native-gesture-handler';
 import { GestureDetector, LegacyScrollView as ScrollView } from 'react-native-gesture-handler';
-import Animated from 'react-native-reanimated';
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
@@ -550,6 +550,26 @@ export default function MovieScreen() {
   }, [tmdbId, tvdbId, dbMovie?.name, dbMovie?.poster, dbMovie?.tvdbId, name, routeYear]);
 
   const { gesture, headerGesture, animatedStyle, onScroll, onScrollBeginDrag, onScrollSettled, setAtTop } = useSwipeDown({ native: true, off: pane != null });
+  // The show page's collapsing banner, on films too: scrolling shrinks the
+  // backdrop to a bar under the close/⋯ and fades the title out with it.
+  const FULLH = insets.top + 230;
+  const BARH = insets.top + 54;
+  const COLLAPSE = 160;
+  const scrollY = useSharedValue(0);
+  const bannerStyle = useAnimatedStyle(() => ({
+    height: interpolate(scrollY.value, [0, COLLAPSE], [FULLH, BARH], Extrapolation.CLAMP),
+  }));
+  const metaFade = useAnimatedStyle(() => ({
+    opacity: interpolate(scrollY.value, [0, COLLAPSE * 0.55], [1, 0], Extrapolation.CLAMP),
+  }));
+  const onContentScroll = (e: Parameters<typeof onScroll>[0]) => {
+    scrollY.value = e.nativeEvent.contentOffset.y;
+    onScroll(e);
+  };
+  const onContentScrollSettled = (e: Parameters<typeof onScroll>[0]) => {
+    scrollY.value = e.nativeEvent.contentOffset.y;
+    onScrollSettled(e);
+  };
   // on a wide screen this screen sits beside the list instead of covering it
   const paneStyle = useDetailPaneStyle();
   // Opened wide (iPhone Duo), the film's thread sits beside the page.
@@ -1012,7 +1032,7 @@ export default function MovieScreen() {
         <StatusBarOnCover />
         {/* banner: backdrop with title + runtime · genres overlaid, like the real app */}
         <GestureDetector gesture={headerGesture}>
-          <View style={[styles.backdrop, { height: insets.top + 230 }]}>
+          <Animated.View style={[styles.backdrop, bannerStyle]}>
             {displayPoster && (
               <>
                 <Image
@@ -1032,7 +1052,7 @@ export default function MovieScreen() {
             )}
             {/* Where the drawn close/⋯ row was: the native header sits over it now. */}
             <View style={{ height: insets.top + 4 + 26 }} />
-            <View style={styles.backdropMeta}>
+            <Animated.View style={[styles.backdropMeta, metaFade]}>
               <View style={{ flex: 1 }}>
                 {/* shrinks instead of truncating — same reason as the show
                     header, and long film titles hit it just as hard */}
@@ -1047,8 +1067,8 @@ export default function MovieScreen() {
               <View style={[styles.favBadge, !dbMovie?.favorited && { opacity: 0 }]}>
                 <Ionicons name="heart" size={20} color="#fff" />
               </View>
-            </View>
-          </View>
+            </Animated.View>
+          </Animated.View>
         </GestureDetector>
 
         {/* release date · watch state · check */}
@@ -1138,6 +1158,7 @@ export default function MovieScreen() {
           onChange={(nextTab) => {
             setTab(nextTab);
             setAtTop(true);
+            scrollY.value = 0;
           }}
         />
 
@@ -1145,10 +1166,10 @@ export default function MovieScreen() {
           <ScrollView keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ paddingBottom: (tab === 'More' ? 96 : 30) + (inDb ? 0 : 80), paddingTop: 12 }}
             simultaneousHandlers={panRef}
-            onScroll={onScroll}
+            onScroll={onContentScroll}
             onScrollBeginDrag={onScrollBeginDrag}
-            onScrollEndDrag={onScrollSettled}
-            onMomentumScrollEnd={onScrollSettled}
+            onScrollEndDrag={onContentScrollSettled}
+            onMomentumScrollEnd={onContentScrollSettled}
             scrollEventThrottle={32}
             bounces>
             {tab === 'About' ? (
@@ -1573,7 +1594,7 @@ const styles = StyleSheet.create({
   },
   fixMatchTitle: { color: colors.onYellow, fontSize: 14.5, fontWeight: '800' },
   fixMatchSub: { color: colors.onYellow, fontSize: 12.5, opacity: 0.75 },
-  backdrop: { backgroundColor: colors.card, justifyContent: 'space-between' },
+  backdrop: { backgroundColor: colors.card, justifyContent: 'space-between', overflow: 'hidden' },
   backdropBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
