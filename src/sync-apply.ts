@@ -137,8 +137,9 @@ function apply(a: Action, ts = 0): void {
       }
       break;
     }
+    // the op's own time is the day of the rewatch: applying it here is not watching it again
     case 'rewatch':
-      markRewatched(a.show, a.s, a.e);
+      markRewatched(a.show, a.s, a.e, ts ? new Date(ts) : undefined);
       break;
     case 'rate':
       setEpisodeRating(a.show, a.s, a.e, a.ten);
@@ -176,7 +177,7 @@ function apply(a: Action, ts = 0): void {
       setCharacterVoteExact(a.show, a.s, a.e, a.name);
       break;
     case 'movieRewatch':
-      addMovieRewatch(a.name);
+      addMovieRewatch(a.name, ts ? new Date(ts) : undefined);
       break;
     case 'movieDelete':
       deleteMovie(a.name);

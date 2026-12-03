@@ -169,8 +169,28 @@ async function foldFilmsOnce(): Promise<void> {
   }
 }
 
+/** Film rewatch dates out of the preserved TV Time export, once, off the
+ *  critical path: one CSV, no network — not worth a REIMPORT_REV for everyone. */
+async function rewatchDatesOnce(): Promise<void> {
+  if (getMeta('rewatchDatesFromZip')) return;
+  try {
+    const bytes = await originalZipBytes();
+    if (bytes && bytes !== 'none') {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const { rebuildMovieRewatchDatesFromZip } = require('@/importer') as typeof import('@/importer');
+      rebuildMovieRewatchDatesFromZip(bytes);
+    }
+    // stamped when the answer is known: no ZIP, or read. An unknown (iCloud asleep) tries again next launch
+    if (bytes) setMeta('rewatchDatesFromZip', '1');
+  } catch {
+    // never let this touch startup
+  }
+}
+
 export async function runStartupRepairs(onPhase?: (phase: string | null) => void): Promise<void> {
   void foldFilmsOnce();
+  // after the first screens have drawn, not during them
+  setTimeout(() => void rewatchDatesOnce(), 8000);
   if (getMeta('repairRev') === REPAIR_REV) {
     // The full repair is done, but the importer may have improved since. This
     // pass is local and cheap — the preserved ZIP and a merge — so it is worth

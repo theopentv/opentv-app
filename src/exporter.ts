@@ -512,7 +512,11 @@ export function buildTvTimeZip({ notes = true, images = true }: { notes?: boolea
     });
   files['_opentv_extras.json'] = strToU8(
     JSON.stringify({
-      movies: movieLinks,
+      // every dated rewatch rides in the backup, or a restore would keep the count and lose the days
+      movies: movieLinks.map((m) => {
+        const dates = db.getAllSync<{ watchedAt: string }>('SELECT watchedAt FROM movie_rewatches WHERE name = ? ORDER BY watchedAt', [m.name]).map((r) => r.watchedAt);
+        return dates.length ? { ...m, rewatchDates: dates } : m;
+      }),
       shows: showLinks,
       epStars: epRatings,
       epWatchedOn,

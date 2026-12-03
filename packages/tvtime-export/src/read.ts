@@ -130,6 +130,8 @@ export type ExportMovie = {
   addedAt: string | null;
   runtime: number | null;
   rewatches: number;
+  /** the day of each 'rewatch' event row, oldest first — TV Time kept them; empty when it did not */
+  rewatchDates: string[];
   tvdbId: number | null;
   year: string | null;
 };
@@ -191,6 +193,7 @@ export function readMovies(v1Rows: readonly Row[]): ExportMovies {
         year: r.movie_year || cur?.year || null,
         runtime: r.runtime ? Number(r.runtime) : (cur?.runtime ?? null),
         rewatches: Math.max(cur?.rewatches ?? 0, Number(r.rewatch_count || 0)),
+        rewatchDates: [],
       });
     }
   }
@@ -198,6 +201,7 @@ export function readMovies(v1Rows: readonly Row[]): ExportMovies {
     if ((r.type === 'rewatch' || r.type === 'rewatch_count') && r.movie_name) {
       const cur = movieMap.get(r.movie_name);
       if (cur) cur.rewatches = Math.max(cur.rewatches, Number(r.rewatch_count || 0));
+      if (cur && r.type === 'rewatch' && r.created_at && !cur.rewatchDates.includes(r.created_at)) cur.rewatchDates.push(r.created_at);
     }
   }
   for (const r of v1Rows) {
@@ -209,9 +213,15 @@ export function readMovies(v1Rows: readonly Row[]): ExportMovies {
       addedAt: r.created_at || '',
       runtime: null,
       rewatches: 0,
+      rewatchDates: [],
       tvdbId: Number(r.movie_tvdb_id) || null,
       year: r.movie_year || null,
     });
+  }
+  for (const m of movieMap.values()) {
+    m.rewatchDates.sort();
+    // a count the events cannot reach is still a count: the dates fill what they can
+    m.rewatches = Math.max(m.rewatches, m.rewatchDates.length);
   }
   return { movies: [...movieMap.values()], audit: { watchRows, watchTitles, namelessWatchRows } };
 }

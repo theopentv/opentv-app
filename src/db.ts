@@ -1217,12 +1217,13 @@ export function getRewatchCount(showId: number, season: number, episode: number)
 }
 
 /** Add a rewatch record ("+1 Rewatched"). */
-export function markRewatched(showId: number, season: number, episode: number): void {
+/** `at`: when it really happened — a synced rewatch passes the other device's time, not "now". */
+export function markRewatched(showId: number, season: number, episode: number, at?: Date): void {
   db.runSync('INSERT INTO watches (showId, season, episode, watchedAt, rewatch) VALUES (?, ?, ?, ?, 1)', [
     showId,
     season,
     episode,
-    new Date().toISOString().slice(0, 19).replace('T', ' '),
+    (at ?? new Date()).toISOString().slice(0, 19).replace('T', ' '),
   ]);
   queueOp({ t: 'rewatch', show: showId, s: season, e: episode });
 }
@@ -3321,8 +3322,9 @@ export function clearMovieStars(name: string): void {
 }
 
 /** "+1 Rewatched" for a movie. */
-export function addMovieRewatch(name: string): void {
-  const now = new Date().toISOString();
+/** `at`: when it really happened — a synced rewatch passes the other device's time, not "now". */
+export function addMovieRewatch(name: string, at?: Date): void {
+  const now = (at ?? new Date()).toISOString();
   const key = movieKey(name);
   db.runSync(
     'UPDATE movies SET rewatchCount = COALESCE(rewatchCount, 0) + 1, lastRewatchAt = ? WHERE name = ?',

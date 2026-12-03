@@ -306,6 +306,20 @@ describe('profile, comments and notifications', () => {
   });
 });
 
+describe('readMovies rewatch dates', () => {
+  it('keeps the day of every rewatch event, oldest first, once each', () => {
+    const row = (type: string, at: string, n = '') => ({ type, entity_type: 'movie', movie_name: 'Carol', created_at: at, rewatch_count: n });
+    const { movies } = readMovies([
+      row('watch', '2019-12-24 20:00:00'),
+      row('rewatch', '2026-12-01 21:00:00', '2'),
+      row('rewatch', '2020-12-24 20:00:00', '1'),
+      row('rewatch', '2026-12-01 21:00:00', '2'),
+      row('rewatch_count', '2026-12-01 21:00:00', '3'),
+    ] as never);
+    expect(movies[0]).toMatchObject({ rewatches: 3, rewatchDates: ['2020-12-24 20:00:00', '2026-12-01 21:00:00'] });
+  });
+});
+
 describe('readCommunityExport', () => {
   it('maps the browser-extension files onto the GDPR columns', () => {
     const c = readCommunityExport(
@@ -321,7 +335,7 @@ describe('readCommunityExport', () => {
     expect(readShows(c.showRows, [])[0].archived).toBe(true);
     expect(readEpisodeWatches(c.episodeRows).map((w) => `${w.season}x${w.episode}`)).toEqual(['1x1']);
     expect(readMovies(c.movieRows).movies).toEqual([
-      { name: 'Heat', watchedAt: null, addedAt: '2020-01-01', runtime: null, rewatches: 0, tvdbId: 5, year: '1995' },
+      { name: 'Heat', watchedAt: null, addedAt: '2020-01-01', runtime: null, rewatches: 0, rewatchDates: [], tvdbId: 5, year: '1995' },
     ]);
   });
 });

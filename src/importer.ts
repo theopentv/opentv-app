@@ -45,6 +45,15 @@ import { lookupWithRetry, tmdb, pool } from '@/tmdb';
 import { fetchToDocuments } from '@/fetch-to-documents';
 import { netIsOpen } from '@/net-circuit';
 
+
+/** One dated film rewatch into the log, once: the same minute is the same rewatch, whichever file said it. */
+function logMovieRewatch(name: string, at: string): void {
+  db.runSync(
+    `INSERT INTO movie_rewatches (name, watchedAt) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM movie_rewatches WHERE name = ? AND replace(substr(watchedAt, 1, 16), 'T', ' ') = replace(substr(?, 1, 16), 'T', ' '))`,
+    [name, at, name, at],
+  );
+}
+
 export type Progress = { phase: string; done: number; total: number; counts?: { shows: number; episodes: number; movies: number } };
 /** total = rows in the export; added = new this import; existing = already in
  * the library (skipped, never duplicated); nameOnly = added but with no
@@ -261,6 +270,26 @@ export function rebuildBadgesFromZip(zipBytes: Uint8Array): void {
   if (!key) return;
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   (require('@/badges') as typeof import('@/badges')).saveBadgeRows(parseCsv(strFromU8(files[key])));
+}
+
+/**
+ * The day of every film rewatch TV Time kept, for a library imported before
+ * the importer read them (3 Dec 2026). One CSV out of the preserved export, no
+ * network; the log refuses a second copy, so running it twice adds nothing.
+ * Returns how many dates it found.
+ */
+export function rebuildMovieRewatchDatesFromZip(zipBytes: Uint8Array): number {
+  // only the one file: unzipping the whole export would hold the JS thread for seconds
+  const files = unzipSync(zipBytes, { filter: (f) => /(^|\/)tracking-prod-records\.csv$/i.test(f.name) && !f.name.includes('__MACOSX') });
+  const v1 = exportReader(files).csv('tracking-prod-records.csv');
+  let found = 0;
+  for (const m of readMovies(v1).movies) {
+    if (!m.rewatchDates.length) continue;
+    found += m.rewatchDates.length;
+    for (const at of m.rewatchDates) logMovieRewatch(m.name, at);
+    db.runSync("UPDATE movies SET lastRewatchAt = ? WHERE name = ? AND replace(COALESCE(lastRewatchAt, ''), 'T', ' ') < ?", [m.rewatchDates.at(-1)!, m.name, m.rewatchDates.at(-1)!]);
+  }
+  return found;
 }
 
 export function rebuildImportedListsFromZip(zipBytes?: Uint8Array): number {
@@ -873,7 +902,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   // OpenTV sidecar, present in our own backups/exports: database links made
   // in-app. Seeding them skips refetching and keeps the user's Fix match work.
   type Extras = {
-    movies?: { name: string; tmdbId: number | null; poster: string | null; year: string | null; watchedOn?: string | null; stars?: number | null; rewatchCount?: number | null }[];
+    movies?: { name: string; tmdbId: number | null; poster: string | null; year: string | null; watchedOn?: string | null; stars?: number | null; rewatchCount?: number | null; rewatchDates?: string[] }[];
     /** Out of ten when `epScale` is 10 (2.0.0 on); whole stars before it. */
     epStars?: { showId: number; season: number; episode: number; stars: number }[];
     epWatchedOn?: { showId: number; season: number; episode: number; source: string }[];
@@ -1657,6 +1686,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         ex.rewatchCount,
       ]);
     }
+    for (const at of ex.rewatchDates ?? []) logMovieRewatch(ex.name, at);
   }
   for (const ex of extras.epWatchedOn ?? []) {
     db.runSync(
@@ -2491,6 +2521,14 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     }
     // rewatch counts for movies that already existed — higher value wins
     for (const m of movies) {
+      // EVERY DATED REWATCH TV Time kept, into the log the Wrapped and the film
+      // page read (3 Dec 2026). Idempotent: a re-import adds no second copy.
+      for (const at of m.rewatchDates ?? []) {
+        logMovieRewatch(m.name, at);
+      }
+      if (m.rewatchDates?.length) {
+        db.runSync('UPDATE movies SET lastRewatchAt = ? WHERE name = ? AND COALESCE(lastRewatchAt, \'\') < ?', [m.rewatchDates.at(-1)!, m.name, m.rewatchDates.at(-1)!]);
+      }
       if (m.rewatches > 0) {
         db.runSync('UPDATE movies SET rewatchCount = ? WHERE name = ? AND COALESCE(rewatchCount, 0) < ?', [
           m.rewatches,
@@ -2658,6 +2696,7 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
         ex.rewatchCount,
       ]);
     }
+    for (const at of ex.rewatchDates ?? []) logMovieRewatch(ex.name, at);
   }
   for (const ex of extras.epWatchedOn ?? []) {
     db.runSync(
