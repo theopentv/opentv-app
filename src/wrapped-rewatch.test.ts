@@ -63,6 +63,12 @@ describe('computeWrapped counts a film rewatch as a viewing', () => {
     expect(y.firstTimes).toBe(1);
   });
 
+  it('the big seal sums the small ones: every viewing of what was rewatched', () => {
+    // Old Favourite 1 + 3, New And Again 1 + 1
+    expect(y.rewatched.map((x) => x.times)).toEqual([4, 2]);
+    expect(y.rewatchTimes).toBe(6);
+  });
+
   it('a month without the rewatch does not get it', () => {
     const oct = computeWrapped('2026-10-01', '2026-10-31');
     expect(oct.films).toBe(1);

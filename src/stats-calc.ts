@@ -735,6 +735,8 @@ function monthDetail(
     firstTimes: episodeCount - rows.filter((r) => r.rewatch === 1).length + filmList.filter((f) => !againFilms.has(f.title)).length,
     /** What was rewatched, most first — see `rewatchedTitles`. */
     rewatched,
+    /** Every viewing of what was rewatched, the year card's big seal: the small seals' `times`, summed. */
+    rewatchTimes: rewatched.reduce((n, x) => n + x.times, 0),
     /** Share of everything watched between 22:00 and 04:00, local time. */
     lateShare: all.length ? late / all.length : 0,
     maxFilmsInDay: Math.max(0, ...perDayFilms.values()),

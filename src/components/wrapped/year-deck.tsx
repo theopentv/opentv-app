@@ -1209,7 +1209,8 @@ function Rewatch({ d }: CardProps) {
   // a translation longer than the design's "You couldn't" steps the size down instead of wrapping into the seal
   const base = tall ? 50 : 56;
   const hs = Math.min(base, Math.round((base * 13) / Math.max(...head.split('\n').map((l) => l.length))));
-  const big = `×${n(d.rewatches)}`;
+  // the big seal means what the small ones do: times watched, summed over every title rewatched
+  const big = `×${n(d.rewatchTimes)}`;
   const mini = top.length === 4 ? { s: 50, off: [-12, -16], f: [16, 16, 13] } : { s: 58, off: [-14, -18], f: [19, 19, 15] };
   // the bar grows from the reading edge
   const origin = rtl ? 'right' : 'left';
@@ -1228,7 +1229,7 @@ function Rewatch({ d }: CardProps) {
         </Mo>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <T s={[104, 84, 56][sealClass(big)]!} c="#000" lh={1} ls={-0.04}>
-            ×<CountUp to={d.rewatches} delay={1200} ms={600} />
+            ×<CountUp to={d.rewatchTimes} delay={1200} ms={600} />
           </T>
         </View>
       </Mo>
