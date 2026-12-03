@@ -22,7 +22,7 @@ import { pool } from '@/tmdb';
 import { FoldSplit } from '@/components/fold-split';
 import { useMetaFillRunning } from '@/meta-fill';
 import { upcomingEpisodes } from '@/widget-data';
-import { airedTotalOf, progressColorOf, progressOf } from '@/show-status';
+import { episodesLeft, nextEpisodeOf as realNext, progressColorOf, progressOf } from '@/show-status';
 import { colors, radius, space, ls } from '@/theme';
 import { currentLocale, t } from '@/i18n';
 import { intlTag } from '@/locale-resolve';
@@ -43,47 +43,6 @@ function shortDate(iso: string): string {
   return d.toLocaleDateString(intlTag(currentLocale()), { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-/** The actual next episode, respecting season structure when we know it.
- * null = caught up (nothing left); 'unknown' = no metadata yet, structure
- * unverifiable — never invent episodes off it. */
-function realNext(sp: ShowProgress): { season: number; episode: number } | null | 'unknown' {
-  const m = showMeta(sp.tvdbId);
-  if (!m) return 'unknown';
-  const today = new Date().toISOString().slice(0, 10);
-  let s = sp.nextSeason;
-  let e = sp.nextEpisode;
-  for (;;) {
-    const count = m.seasons[String(s)]?.count ?? 0;
-    if (e <= count) {
-      // the next episode exists but hasn't aired — that's Upcoming's job,
-      // not the watch list's.
-      //
-      // NO AIR DATE COUNTS AS NOT AIRED. TheTVDB lists a season the moment it
-      // is announced, with its episodes carrying no date yet, so `em` existed,
-      // `em.air` was null, this guard was skipped and a finished show was told
-      // to watch S04E01 of a season that does not exist (reported on Foundation
-      // by two testers). An episode nobody can watch is never the next one, and
-      // that is the same standard as the verification guard below: suggest only
-      // what we can verify.
-      const em = m.episodes[`${s}-${e}`];
-      if (!em?.air || em.air > today) return null;
-      // verification guard: when this show's episode map is populated but has
-      // NOTHING for this episode, the season count is lying (a wrong metadata
-      // match once let a user check off FROM S04E19…E28 — episodes that don't
-      // exist). Suggest only what we can verify; never invent history.
-      if (!em && Object.keys(m.episodes).length > 0) return null;
-      return { season: s, episode: e };
-    }
-    const later = Object.keys(m.seasons)
-      .map(Number)
-      .filter((n) => n > s)
-      .sort((a, b) => a - b);
-    if (later.length === 0) return null;
-    s = later[0];
-    e = 1;
-  }
-}
-
 /** The season/episode a card is really pointing at: the verified next episode
  * when metadata allows it, else the raw maxEp+1 counter. Everything on a card —
  * the code, the still, the tap target — must resolve through this one helper,
@@ -98,14 +57,6 @@ function nextCoords(sp: ShowProgress, next: ReturnType<typeof realNext>): { seas
 function code(sp: ShowProgress, resolved?: ReturnType<typeof realNext>): string {
   const { season, episode } = nextCoords(sp, resolved ?? realNext(sp));
   return `S${String(season).padStart(2, '0')} | E${String(episode).padStart(2, '0')}`;
-}
-
-/** episodes remaining — "+139" on the real app's cards; aired only, so a
- * caught-up show never shows a phantom remainder */
-function episodesLeft(sp: ShowProgress): number | null {
-  const total = airedTotalOf(sp.tvdbId);
-  if (!total) return null;
-  return Math.max(total - Math.max(sp.watched, sp.episodesSeen), 0);
 }
 
 type Row =

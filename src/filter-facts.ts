@@ -21,7 +21,7 @@ import { isPlus } from '@/plus';
 import { runtimeBand, seasonAirState, type TitleFacts } from '@/pure';
 import { starsValue } from '@/star-rating';
 import { watchRegion } from '@/show-meta-fetch';
-import { airedTotalOf, showIsOver } from '@/show-status';
+import { showState } from '@/show-status';
 
 /** '1994' -> '1990s'. Anything that isn't a plausible year is no decade. */
 function decadeOf(year: string | null | undefined): string | null {
@@ -35,15 +35,7 @@ function decadeOf(year: string | null | undefined): string | null {
  * still means the same thing if the list is ever reordered.
  */
 export function showProgressClass(sp: ShowProgress): string {
-  if (sp.finished) return 'finished'; // user manually marked complete
-  if (sp.archived) return 'stopped';
-  const seen = Math.max(sp.watched, sp.episodesSeen);
-  if (seen === 0) return 'notStarted';
-  const total = airedTotalOf(sp.tvdbId);
-  if (total && seen >= total) {
-    return showIsOver(sp.tvdbId) ? 'finished' : 'upToDate';
-  }
-  return 'watching';
+  return showState(sp);
 }
 
 /*

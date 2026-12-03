@@ -1227,6 +1227,9 @@ export type ShowProgress = {
   episodesSeen: number;
   addedAt: string | null; // set when the show was added in-app (not via import)
   watched: number;
+  /** distinct specials (season 0) watched — inside `watched`, and taken back
+   *  out by `regularSeen` for every "how much is left" sum */
+  specials: number;
   lastWatchedAt: string | null;
   nextSeason: number;
   nextEpisode: number;
@@ -1257,13 +1260,18 @@ export function getShowProgress(): ShowProgress[] {
      FROM watches GROUP BY showId, season`,
   );
 
-  const byShow = new Map<number, { watched: number; last: string; season: number; maxEp: number }>();
+  // Specials never move the "next episode" pointer — same rule as
+  // `furthestWatched`. A show where only specials were watched starts at S1E1,
+  // not on the next special.
+  const byShow = new Map<number, { watched: number; specials: number; last: string; season: number; maxEp: number }>();
   for (const a of agg) {
+    const sp = a.season === 0 ? a.cnt : 0;
     const cur = byShow.get(a.showId);
     if (!cur) {
-      byShow.set(a.showId, { watched: a.cnt, last: a.last, season: a.season, maxEp: a.maxEp });
+      byShow.set(a.showId, { watched: a.cnt, specials: sp, last: a.last, season: a.season, maxEp: a.maxEp });
     } else {
       cur.watched += a.cnt;
+      cur.specials += sp;
       if (a.last > cur.last) cur.last = a.last;
       if (a.season > cur.season) {
         cur.season = a.season;
@@ -1277,9 +1285,10 @@ export function getShowProgress(): ShowProgress[] {
     return {
       ...s,
       watched: w?.watched ?? 0,
+      specials: w?.specials ?? 0,
       lastWatchedAt: w?.last ?? null,
-      nextSeason: w?.season ?? 1,
-      nextEpisode: (w?.maxEp ?? 0) + 1,
+      nextSeason: w?.season || 1,
+      nextEpisode: (w?.season ? w.maxEp : 0) + 1,
     };
   });
 }
@@ -4643,20 +4652,18 @@ export function primeHour(): { hour: number; pct: number } | null {
  * a show finished because nothing had told us how long it was.
  */
 export function finishedShowCount(): number {
-  const rows = db.getAllSync<{ tvdbId: number; seen: number; flag: number }>(
-    'SELECT tvdbId, episodesSeen AS seen, finished AS flag FROM shows',
-  );
-  if (rows.length === 0) return 0;
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { showMeta } = require('@/metadata') as typeof import('@/metadata');
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { regularSeen } = require('@/show-status') as typeof import('@/show-status');
   let n = 0;
-  for (const r of rows) {
-    if (r.flag === 1) {
+  for (const sp of getShowProgress()) {
+    if (sp.finished === 1) {
       n += 1;
       continue;
     }
-    const total = showMeta(r.tvdbId)?.totalEpisodes ?? 0;
-    if (total > 0 && r.seen >= total) n += 1;
+    const total = showMeta(sp.tvdbId)?.totalEpisodes ?? 0;
+    if (total > 0 && regularSeen(sp) >= total) n += 1;
   }
   return n;
 }
@@ -4747,17 +4754,22 @@ export function topRatedEpisodes(limit = 4): {
 }
 
 /**
- * Shows in progress: followed, not archived, not finished, most recently
+ * Shows in progress: followed and `showState` 'watching', most recently
  * watched first. The shelf a profile is actually about.
+ *
+ * It used to be every followed show not flagged finished, so a show with
+ * every episode watched sat here as "watching" until somebody flagged it by
+ * hand — most visibly one with unwatched specials, which the show page lists
+ * as an unticked season.
  */
 export function nowWatching(limit = 4): { tvdbId: number; name: string; poster: string | null }[] {
-  return db.getAllSync<{ tvdbId: number; name: string; poster: string | null }>(
-    'SELECT s.tvdbId AS tvdbId, s.name AS name, s.posterUrl AS poster,' +
-      ' (SELECT MAX(w.watchedAt) FROM watches w WHERE w.showId = s.tvdbId) AS last' +
-      ' FROM shows s WHERE s.followed = 1 AND s.archived = 0 AND s.finished = 0 AND s.episodesSeen > 0' +
-      ' ORDER BY last DESC LIMIT ?',
-    [limit],
-  );
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { showState } = require('@/show-status') as typeof import('@/show-status');
+  return getShowProgress()
+    .filter((sp) => sp.followed === 1 && showState(sp) === 'watching')
+    .sort((a, b) => (b.lastWatchedAt ?? '').localeCompare(a.lastWatchedAt ?? ''))
+    .slice(0, limit)
+    .map((sp) => ({ tvdbId: sp.tvdbId, name: sp.name, poster: sp.posterUrl }));
 }
 
 /** The owner's saved profile arrangement, or null when they have never

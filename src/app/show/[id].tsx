@@ -40,7 +40,7 @@ import { filledStarText } from '@/star-rating';
 import { fetchSeasonAggregates, useSeasonAggregatesAnswer, type SeasonAggregates } from '@/community-ratings';
 import { chartPages } from '@/rating-chart';
 import { useJoined } from '@/community-session';
-import { airedTotalOf, showIsOver } from '@/show-status';
+import { airedTotalOf, regularSeen, showIsOver } from '@/show-status';
 import { fetchShowMeta, providersLackKind } from '@/show-meta-fetch';
 import { appliedLight, colors, radius, space, ls } from '@/theme';
 import { SeasonEffect } from '@/components/season-effect';
@@ -326,7 +326,9 @@ export default function ShowScreen() {
     meta?.poster ??
     (show ? getMeta(`posterOverride:${show.tvdbId}`) : null);
 
-  const seen = Math.max(show?.episodesSeen ?? 0, seasons.reduce((n, s) => n + s.watched, 0));
+  // Specials out of both sides, as everywhere else — see `regularSeen`.
+  const specialsSeen = seasons.find((s) => s.season === 0)?.watched ?? 0;
+  const seen = regularSeen({ watched: seasons.reduce((n, s) => n + s.watched, 0), episodesSeen: show?.episodesSeen ?? 0, specials: specialsSeen });
   const isFinished = !!dbShow?.finished;
   const progress = isFinished ? 1 : meta?.totalEpisodes ? Math.min(seen / meta.totalEpisodes, 1) : Math.min(seen / 200, 1);
 

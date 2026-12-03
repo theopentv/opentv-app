@@ -680,7 +680,13 @@ export function importSource(): string | null {
  * (`(day, feeling)` pairs) that a phone which had already published would
  * otherwise never send. Same trap as 6 and 7.
  */
-const PUBLISH_REVISION = 8;
+/**
+ * Revision 9: "Watching now" and the Finished count leave specials out of the
+ * sums (`showState`), so a show with every episode watched stops being
+ * published as in progress. The library's shape did not change, so without a
+ * bump no phone would send the corrected widgets.
+ */
+const PUBLISH_REVISION = 9;
 
 /**
  * Publish only when there is something new to say.
