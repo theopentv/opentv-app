@@ -8,7 +8,7 @@ import { Text } from '@/components/text';
 
 import { NavHeader, Screen, useScreenWidth } from '@/components/ui';
 import { getEpisodeVote, getMovie, getRewatchDates, getSeasonEpisodes, getShowBrief, getShowProgress } from '@/db';
-import { airedTotalOf, progressOf } from '@/show-status';
+import { showState } from '@/show-status';
 import { episodeMeta, showMeta } from '@/metadata';
 import { movieMeta } from '@/movie-metadata';
 import { colors, radius, ls } from '@/theme';
@@ -281,8 +281,8 @@ export default function ShareCardScreen() {
    * "Watching" on a show somebody abandoned would be untrue.
    */
   const showSp = !isMovie && !isEpisode ? getShowProgress().find((x) => x.tvdbId === tvdbId) : undefined;
-  const showPct = showSp ? progressOf(showSp) : 0;
-  const watchingShow = !!showSp && !showSp.archived && showPct > 0 && showPct < 1 && airedTotalOf(tvdbId) != null;
+  // the one rule every screen uses (show-status.ts): specials never count toward what is left
+  const watchingShow = !!showSp && showState(showSp) === 'watching';
   const floorStatus: { kind: 'watched' | 'list' | 'watching' | 'tracked'; label: string; when?: string | null } | null =
     !trackedLabel
       ? null
