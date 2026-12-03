@@ -219,7 +219,7 @@ export function computeShowStats() {
 
   // remaining + pace + projection
   const watchedByShow = db.getAllSync<{ showId: number; n: number }>(
-    'SELECT showId, COUNT(DISTINCT season || "-" || episode) AS n FROM watches GROUP BY showId',
+    'SELECT showId, COUNT(DISTINCT season || "-" || episode) AS n FROM watches WHERE season > 0 GROUP BY showId',
   );
   let remaining = 0;
   let started = 0;
