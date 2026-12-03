@@ -7,7 +7,8 @@ import { type ViewInstance, Alert, Dimensions, PixelRatio, Platform, Pressable, 
 import { Text } from '@/components/text';
 
 import { NavHeader, Screen, useScreenWidth } from '@/components/ui';
-import { getEpisodeVote, getMovie, getRewatchDates, getSeasonEpisodes, getShowBrief } from '@/db';
+import { getEpisodeVote, getMovie, getRewatchDates, getSeasonEpisodes, getShowBrief, getShowProgress } from '@/db';
+import { airedTotalOf, progressOf } from '@/show-status';
 import { episodeMeta, showMeta } from '@/metadata';
 import { movieMeta } from '@/movie-metadata';
 import { colors, radius, ls } from '@/theme';
@@ -16,6 +17,7 @@ import { currentLocale, statusText, t } from '@/i18n';
 import { runtimeLabel } from '@/duration';
 import { SITE_HOST, withLink } from '@/share-link';
 import { StarRow } from '@/components/half-stars';
+import { RewatchGlyph } from '@/components/rewatch-glyph';
 import { oneAtATime } from '@/one-at-a-time';
 import { intlTag } from '@/locale-resolve';
 
@@ -99,8 +101,6 @@ const TALL_SCRIPTS = new Set(['ar', 'he', 'hi', 'th', 'vi']);
  *  that still read rather than being cut. Character counts, because the
  *  design's sizes were chosen by length (a 57-character title is the 50px
  *  case). */
-/** The seal's ring is drawn in a 128-unit box scaled to the 132px seal. */
-const SEAL_K = 132 / 128;
 const titlePx = (name: string) => (name.length <= 22 ? 72 : name.length <= 38 ? 60 : 50);
 // scale type against a 358pt reference card so proportions hold on any phone
 const F = CARD_W / 358;
@@ -272,13 +272,31 @@ export default function ShareCardScreen() {
   const floorWhen = lastWatch
     ? new Date(lastWatch).toLocaleDateString(intlTag(lang), { day: 'numeric', month: 'short', year: 'numeric' })
     : null;
-  const floorStatus: { kind: 'watched' | 'list' | 'show'; label: string } | null = !trackedLabel
-    ? null
-    : isMovie && !movie?.watchedAt
-      ? { kind: 'list', label: t('shareCard.statusWatchlist') }
-      : !isMovie && !isEpisode
-        ? { kind: 'show', label: t('shareCard.statusTracked') }
-        : { kind: 'watched', label: t(again ? 'shareCard.statusWatchedAgain' : 'shareCard.statusWatched') };
+  /*
+   * A SHOW PART-WAY THROUGH IS "WATCHING", by the same test that paints its
+   * progress bar yellow everywhere else (`progressOf`): started, not all the
+   * aired episodes seen, not marked finished, not stopped. "· Season N" is
+   * where the next episode is. Anything else — caught up, finished, stopped,
+   * no metadata yet — stays the plain "Tracked" it always was, because
+   * "Watching" on a show somebody abandoned would be untrue.
+   */
+  const showSp = !isMovie && !isEpisode ? getShowProgress().find((x) => x.tvdbId === tvdbId) : undefined;
+  const showPct = showSp ? progressOf(showSp) : 0;
+  const watchingShow = !!showSp && !showSp.archived && showPct > 0 && showPct < 1 && airedTotalOf(tvdbId) != null;
+  const floorStatus: { kind: 'watched' | 'list' | 'watching' | 'tracked'; label: string; when?: string | null } | null =
+    !trackedLabel
+      ? null
+      : isMovie && !movie?.watchedAt
+        ? { kind: 'list', label: t('shareCard.statusWatchlist') }
+        : !isMovie && !isEpisode
+          ? watchingShow
+            ? { kind: 'watching', label: t('shareCard.watching'), when: t('show.season', { n: showSp!.nextSeason }) }
+            : { kind: 'tracked', label: t('shareCard.statusTracked') }
+          : {
+              kind: 'watched',
+              label: t(again ? 'shareCard.statusWatchedAgain' : 'shareCard.statusWatched'),
+              when: floorWhen,
+            };
   // The year, and only the year: the design's line under the title. An
   // episode puts "S2 · E5 · its name" in that place instead; a show keeps its
   // seasons and network.
@@ -438,22 +456,24 @@ export default function ShareCardScreen() {
                       <View style={[styles.floorIcon, { backgroundColor: GREEN }]}>
                         <Ionicons name="checkmark-sharp" size={px(30)} color="#000" />
                       </View>
-                    ) : floorStatus.kind === 'show' ? (
+                    ) : floorStatus.kind === 'watching' ? (
                       // Still happening, so it takes the yellow that marks
                       // actions; green is kept for what is finished.
                       <View style={[styles.floorIcon, { backgroundColor: colors.brand }]}>
                         <Ionicons name="play" size={px(20)} color={colors.onBrand} style={{ marginStart: px(3) }} />
                       </View>
                     ) : (
+                      // Watchlist (+) and a tracked show (✓) share the quiet
+                      // white outline: neither is an action or a finish.
                       <View style={[styles.floorIcon, styles.floorIconList]}>
-                        <Ionicons name="add" size={px(30)} color="#FFF" />
+                        <Ionicons name={floorStatus.kind === 'list' ? 'add' : 'checkmark-sharp'} size={px(30)} color="#FFF" />
                       </View>
                     )}
                     <Text style={styles.floorStatusText} numberOfLines={2}>
                       <Text
                         style={{
                           color:
-                            floorStatus.kind === 'watched' ? GREEN : floorStatus.kind === 'show' ? colors.brand : '#FFF',
+                            floorStatus.kind === 'watched' ? GREEN : floorStatus.kind === 'watching' ? colors.brand : '#FFF',
                         }}>
                         {floorStatus.label}
                       </Text>
@@ -462,9 +482,7 @@ export default function ShareCardScreen() {
                           the release year. Attached to "Watched" it is one
                           fact. A watchlist entry has no date, and inventing
                           one would be the picture claiming something untrue. */}
-                      {floorStatus.kind === 'watched' && !!floorWhen && (
-                        <Text style={styles.floorWhen}>{` · ${floorWhen}`}</Text>
-                      )}
+                      {!!floorStatus.when && <Text style={styles.floorWhen}>{` · ${floorStatus.when}`}</Text>}
                     </Text>
                   </View>
                 )}
@@ -514,16 +532,14 @@ export default function ShareCardScreen() {
                 {again && (
                   /* THE SEAL — the one loud thing on the image, on the floor's
                      top edge at the end side. The count is viewings ("×3" =
-                     watched three times). The ring is the design's SVG redrawn
-                     in views (no SVG library here): a circle, a gap cut at the
-                     top by a patch of the seal's own colour, and a triangle at
-                     the gap's left end pointing on, clockwise. */
+                     watched three times). The ring is `RewatchGlyph`, the same
+                     mark the Wrapped rewatch seal draws, so the two match: a
+                     ring hand-built from views read as broken, its arrowhead
+                     adrift of the ring. */
                   <View style={styles.seal}>
-                    <View style={styles.sealRing} />
-                    <View style={styles.sealGapTurn}>
-                      <View style={styles.sealGap} />
+                    <View style={styles.sealRing}>
+                      <RewatchGlyph size={px(132 * 0.86)} color={colors.onBrand} />
                     </View>
-                    <View style={styles.sealArrow} />
                     <Text style={styles.sealText}>{`×${timesWatched}`}</Text>
                   </View>
                 )}
@@ -825,43 +841,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.55,
     shadowRadius: 0,
   },
-  // The design's ring, in its own 128-unit viewBox drawn into the 132px seal:
-  // r 47, stroke 6, the gap 46 units of arc centred 7.5° left of the top.
-  sealRing: {
-    position: 'absolute',
-    left: px(66 - SEAL_K * 50),
-    top: px(66 - SEAL_K * 50),
-    width: px(SEAL_K * 100),
-    height: px(SEAL_K * 100),
-    borderRadius: px(SEAL_K * 50),
-    borderWidth: px(SEAL_K * 6),
-    borderColor: colors.onBrand,
-  },
-  sealGapTurn: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, transform: [{ rotate: '-7.5deg' }] },
-  sealGap: {
-    position: 'absolute',
-    left: px(66 - SEAL_K * 22),
-    top: px(66 - SEAL_K * 53),
-    width: px(SEAL_K * 44),
-    height: px(SEAL_K * 14),
-    backgroundColor: colors.brand,
-  },
-  // A triangle (the border trick): base 18 units on the ring's end, 14 deep,
-  // turned to the arc's direction of travel there.
-  sealArrow: {
-    position: 'absolute',
-    left: px(SEAL_K * 36.9),
-    top: px(SEAL_K * (25.6 - 9.05)),
-    width: 0,
-    height: 0,
-    borderTopWidth: px(SEAL_K * 9.05),
-    borderBottomWidth: px(SEAL_K * 9.05),
-    borderLeftWidth: px(SEAL_K * 14),
-    borderTopColor: 'transparent',
-    borderBottomColor: 'transparent',
-    borderLeftColor: colors.onBrand,
-    transformOrigin: 'left center',
-    transform: [{ rotate: '-35.4deg' }],
-  },
+  // The ring: the shared rewatch glyph, centred, at the Wrapped seal's 0.86.
+  sealRing: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   sealText: { color: colors.onBrand, fontSize: px(44), fontWeight: '900', letterSpacing: px(-0.88), direction: 'ltr' },
 });
