@@ -9,7 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
-| 2.5.2 | (next) | 137 | **built 3 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters, edit your own comments with the history visible |
+| 2.5.2 | (next) | 138 | **built 3 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters, edit your own comments with the history visible, rewatches counted like Letterboxd with a dated log and their own Wrapped card, new share Post/Story, a chart that no longer flips, specials no longer keep a show watching (137 was uploaded, never submitted) |
 | 2.2.3 | (next) | — | **3 Nov 2026** — Android only: a library with many pictures no longer freezes the app; backup pictures travel beside the ZIP |
 | 2.2.2 | 140 | 111 | **2 Nov 2026** — the puzzle streak survives a wiped or new phone (server + backups); iOS 111 replaces 2.2.0 (110) in review |
 | 2.2.1 | 135 | — | **2 Nov 2026** — Android only: the "imperative router is unavailable" crash (expo-router patch). iOS stays on 2.2.0 (110) |
@@ -50,6 +50,25 @@ Play Console record rather than per-change.
 
 
 ## 2.5.2 — built 3 Dec 2026 (iOS 135)
+
+- **Rewatches count, the Letterboxd way.** A film rewatched in a period is one of
+  its films: its runtime in the hours, its day on the calendar, its place in the top
+  lists. A Wrapped card of its own ("You couldn't stay away") with a seal on each
+  poster counting that period's rewatches.
+- **Every rewatch keeps its date.** New `movie_rewatches` log: written by every
+  "+1 Rewatched", by a synced rewatch at the other device's time (episodes too), by
+  the TV Time import from its per-event `rewatch` rows, once from the preserved
+  export for existing libraries, and carried in backups. The film page lists the
+  dates on a tap of the date or the ×N.
+- **New share Post and Story** (Claude Design, "Floor"): the poster stays the hero,
+  a black floor carries status, title, year, rating and a yellow rewatch seal.
+  Watching is yellow, Watched and Tracked green.
+- **Community ratings chart no longer flips** between two sources on open, and
+  thin vote data is not drawn as a trend.
+- **Specials never keep a show watching**: one rule (`show-status.ts`) everywhere;
+  `PUBLISH_REVISION` 9.
+- **The Wrapped opens on the year** while it is out, and the intro card arrives
+  without an empty first frame.
 
 - **The year Wrapped plays as a story.** Fourteen new full-screen cards from the
   Claude Design prototype (`components/wrapped/year-deck.tsx`), drawn on the
