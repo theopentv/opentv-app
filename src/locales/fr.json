@@ -4124,6 +4124,11 @@
         "one": "Plus {{count}} que tu as continuée.",
         "other": "Plus {{count}} que tu as continuées."
       },
+      "rewatchBefore": "Tu as remis ça",
+      "rewatchAfter": {
+        "one": "fois.",
+        "other": "fois."
+      },
       "genre": "Ton genre :",
       "genreShare": "{{n}} de tout ce que tu as regardé.",
       "when": "Le {{day}} à *{{hour}}*, c’était ton moment.",

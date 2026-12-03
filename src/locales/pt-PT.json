@@ -4124,6 +4124,11 @@
         "one": "E mais {{count}} que continuaste.",
         "other": "E mais {{count}} que continuaste."
       },
+      "rewatchBefore": "Voltaste",
+      "rewatchAfter": {
+        "one": "vez.",
+        "other": "vezes."
+      },
       "genre": "O teu género:",
       "genreShare": "{{n}} de tudo o que viste.",
       "when": "A tua hora: {{day}}, *{{hour}}*.",

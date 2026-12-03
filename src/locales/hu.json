@@ -4124,6 +4124,11 @@
         "one": "Plusz {{count}}, amit folytattál.",
         "other": "Plusz {{count}}, amit folytattál."
       },
+      "rewatchBefore": "Visszatértél",
+      "rewatchAfter": {
+        "one": "alkalommal.",
+        "other": "alkalommal."
+      },
       "genre": "A műfajod:",
       "genreShare": "Minden nézésed {{n}}-a.",
       "when": "{{day}}, *{{hour}}*: ez volt a te időd.",

@@ -3960,6 +3960,10 @@
       "kept": {
         "other": "계속 이어 본 시리즈도 {{count}}개."
       },
+      "rewatchBefore": "다시 본 횟수는",
+      "rewatchAfter": {
+        "other": "번."
+      },
       "genre": "나의 장르:",
       "genreShare": "시청한 것의 {{n}}.",
       "when": "{{day}} *{{hour}}*, 나의 시간.",

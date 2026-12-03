@@ -4124,6 +4124,11 @@
         "one": "Plus {{count}} waar je mee doorging.",
         "other": "Plus {{count}} waar je mee doorging."
       },
+      "rewatchBefore": "Je keek",
+      "rewatchAfter": {
+        "one": "keer opnieuw.",
+        "other": "keer opnieuw."
+      },
       "genre": "Jouw genre:",
       "genreShare": "{{n}} van alles wat je keek.",
       "when": "{{day}} om *{{hour}}* was jouw moment.",

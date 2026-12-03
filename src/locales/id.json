@@ -3960,6 +3960,10 @@
       "kept": {
         "other": "Plus {{count}} yang kamu lanjutkan."
       },
+      "rewatchBefore": "Kamu menonton ulang",
+      "rewatchAfter": {
+        "other": "kali."
+      },
       "genre": "Genremu:",
       "genreShare": "{{n}} dari semua yang kamu tonton.",
       "when": "{{day}} pukul *{{hour}}* adalah waktumu.",

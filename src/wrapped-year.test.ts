@@ -5,6 +5,7 @@
  */
 import {
   periodOptions,
+  rewatchedTitles,
   wrappedFinalNotifyYear,
   wrappedFinalToOffer,
   wrappedOpenedStage,
@@ -190,5 +191,39 @@ describe('the year-complete notification', () => {
     const now = new Date('2026-12-05T09:00:00').getTime();
     expect(final(now, { wrappedFinalYear: null })).toEqual([]);
     expect(final(now, {}, { ...ON, wrapped: false })).toEqual([]);
+  });
+});
+
+describe('rewatchedTitles', () => {
+  const YEAR = { start: '2026-01-01', end: '2026-12-31' };
+  const show = (id: number) => ({ title: `Show ${id}`, poster: `p${id}` });
+  const film = (title: string, watchedAt: string, rewatchCount: number | null, lastRewatchAt?: string | null) => ({ title, poster: null, watchedAt, rewatchCount, lastRewatchAt });
+
+  it('ranks shows by rewatched episodes, first watches ignored', () => {
+    const eps = [
+      { showId: 1, rewatch: 1 },
+      { showId: 2, rewatch: 1 },
+      { showId: 2, rewatch: 1 },
+      { showId: 2, rewatch: 0 },
+      { showId: 3, rewatch: 0 },
+    ];
+    expect(rewatchedTitles(eps, [], YEAR, show)).toEqual([
+      { title: 'Show 2', poster: 'p2', count: 2, film: false },
+      { title: 'Show 1', poster: 'p1', count: 1, film: false },
+    ]);
+  });
+
+  it('dates a film rewatch by its latest rewatch, not its first watch', () => {
+    const films = [
+      film('Old, rewatched this year', '2021-08-26 01:28:33', 3, '2026-11-21T00:54:44.444Z'),
+      film('This year, rewatched next year', '2026-03-01 20:00:00', 1, '2027-01-02T10:00:00.000Z'),
+      film('Never rewatched', '2026-05-01 20:00:00', null),
+    ];
+    expect(rewatchedTitles([], films, YEAR, show).map((x) => x.title)).toEqual(['Old, rewatched this year']);
+  });
+
+  it('a film from before the rewatch date existed falls back to its first watch', () => {
+    const films = [film('Legacy in range', '2026-02-01 20:00:00', 1, null), film('Legacy out of range', '2025-02-01 20:00:00', 2)];
+    expect(rewatchedTitles([], films, YEAR, show)).toEqual([{ title: 'Legacy in range', poster: null, count: 1, film: true }]);
   });
 });

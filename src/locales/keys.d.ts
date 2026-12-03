@@ -3171,6 +3171,8 @@ export type LocaleKey =
   | "wrappedYear.deck.kept"
   | "wrappedYear.deck.madeWith"
   | "wrappedYear.deck.no"
+  | "wrappedYear.deck.rewatchAfter"
+  | "wrappedYear.deck.rewatchBefore"
   | "wrappedYear.deck.run"
   | "wrappedYear.deck.share"
   | "wrappedYear.deck.showsCount"

@@ -4452,6 +4452,13 @@
         "many": "Plus {{count}}, ve kterých pokračuješ.",
         "other": "Plus {{count}}, ve kterých pokračuješ."
       },
+      "rewatchBefore": "Zpátky k oblíbeným:",
+      "rewatchAfter": {
+        "one": "návrat.",
+        "few": "návraty.",
+        "many": "návratu.",
+        "other": "návratů."
+      },
       "genre": "Tvůj žánr:",
       "genreShare": "{{n}} všeho, co máš za sebou.",
       "when": "{{day}}, *{{hour}}*: tvůj čas.",

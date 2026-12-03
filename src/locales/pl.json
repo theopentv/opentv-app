@@ -4452,6 +4452,13 @@
         "many": "Plus {{count}} oglądanych dalej.",
         "other": "Plus {{count}} oglądanych dalej."
       },
+      "rewatchBefore": "Obejrzane ponownie:",
+      "rewatchAfter": {
+        "one": "raz.",
+        "few": "razy.",
+        "many": "razy.",
+        "other": "razy."
+      },
       "genre": "Twój gatunek:",
       "genreShare": "{{n}} wszystkich Twoich seansów.",
       "when": "{{day}}, *{{hour}}*: Twoja pora.",

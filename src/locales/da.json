@@ -4124,6 +4124,11 @@
         "one": "Plus {{count}}, du fortsatte med.",
         "other": "Plus {{count}}, du fortsatte med."
       },
+      "rewatchBefore": "Du vendte tilbage",
+      "rewatchAfter": {
+        "one": "gang.",
+        "other": "gange."
+      },
       "genre": "Din genre:",
       "genreShare": "{{n}} af alt, du så.",
       "when": "{{day}} kl. *{{hour}}* var din tid.",

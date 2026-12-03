@@ -3960,6 +3960,10 @@
       "kept": {
         "other": "さらに{{count}}本を観続けました。"
       },
+      "rewatchBefore": "もう一度観たのは",
+      "rewatchAfter": {
+        "other": "回。"
+      },
       "genre": "あなたのジャンル:",
       "genreShare": "観た作品の{{n}}。",
       "when": "いつもの時間は{{day}}の*{{hour}}*。",

@@ -4124,6 +4124,11 @@
         "one": "Ayrıca {{count}} diziye devam ettin.",
         "other": "Ayrıca {{count}} diziye devam ettin."
       },
+      "rewatchBefore": "Bu yıl",
+      "rewatchAfter": {
+        "one": "kez tekrar izledin.",
+        "other": "kez tekrar izledin."
+      },
       "genre": "Senin türün:",
       "genreShare": "İzlediğin her şeyin {{n}} kadarı.",
       "when": "{{day}} saat *{{hour}}* senin vaktindi.",

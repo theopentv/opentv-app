@@ -3960,6 +3960,10 @@
       "kept": {
         "other": "Cùng {{count}} phim bạn xem tiếp."
       },
+      "rewatchBefore": "Bạn đã xem lại",
+      "rewatchAfter": {
+        "other": "lần."
+      },
       "genre": "Thể loại của bạn:",
       "genreShare": "Chiếm {{n}} mọi thứ bạn đã xem.",
       "when": "{{day}} lúc *{{hour}}* là giờ của bạn.",

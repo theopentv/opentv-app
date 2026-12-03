@@ -4124,6 +4124,11 @@
         "one": "Lisäksi jatkoit {{count}} sarjaa.",
         "other": "Lisäksi jatkoit {{count}} sarjaa."
       },
+      "rewatchBefore": "Palasit vanhaan",
+      "rewatchAfter": {
+        "one": "kerran.",
+        "other": "kertaa."
+      },
       "genre": "Genresi:",
       "genreShare": "{{n}} kaikesta katsomastasi.",
       "when": "{{day}} klo *{{hour}}* oli sinun aikasi.",

@@ -61,6 +61,7 @@ export type YearSlideId =
   | 'top5films'
   | 'filmOfYear'
   | 'newShows'
+  | 'rewatch'
   | 'genre'
   | 'when'
   | 'biggestDay'
@@ -87,6 +88,8 @@ export function yearSlides(d: Wrapped & WrappedShape): YearSlideId[] {
   if (d.films >= 2) out.push('top5films');
   if (filmOfYear(d)) out.push('filmOfYear');
   if (d.newShows >= 2) out.push('newShows');
+  // new, then again: two is the smallest number the card can celebrate, like the shows above
+  if (d.rewatches >= 2 && rewatchArts(d).length > 0) out.push('rewatch');
   if (d.topGenres.length > 0) out.push('genre');
   if (d.episodes + d.films >= 10) out.push('when');
   if (d.biggestDay.count >= 3) out.push('biggestDay');
@@ -1169,6 +1172,79 @@ function NewShows({ d }: CardProps) {
   );
 }
 
+/* ── 8½ rewatch: the other half of "new" ────────────────────────────────── */
+
+/** What was rewatched, the titles that can be drawn. */
+const rewatchArts = (d: Wrapped) => d.rewatched.filter((x) => x.title || x.poster).slice(0, 4);
+
+function Rewatch({ d }: CardProps) {
+  const top = rewatchArts(d);
+  const big = d.rewatches >= 100 ? 190 : 250;
+  const tall = TALL.has(currentLocale());
+  // a fan of up to four, centred, the #1 on the leading edge (`start` mirrors with the frame)
+  // fewer titles, bigger posters; a tall script's lines push them down, so they shrink to keep off the bar
+  const W = (top.length <= 2 ? 124 : top.length === 3 ? 112 : 96) - (tall ? 16 : 0);
+  const GAP = 10;
+  const x0 = (FW - (top.length * W + (top.length - 1) * GAP)) / 2;
+  const fan = [-8, -3, 3, 8];
+  const total = Math.max(1, d.firstTimes + d.rewatches);
+  // a sliver of the bar still reads as "some": never thinner than a chip
+  const againW = Math.max(0.1, d.rewatches / total);
+  return (
+    <Frame bg="#19D3FF" light>
+      <View style={abs({ left: -150, top: -150, width: 300, height: 300, borderRadius: 150, backgroundColor: Y })} />
+      <Mo k="spin" style={abs({ end: 24, top: tall ? 480 : 452, width: 110, height: 110, alignItems: 'center', justifyContent: 'center' })}>
+        <Ionicons name="refresh" size={tall ? 92 : 110} color={INK} />
+      </Mo>
+      <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
+        <Mo k="land" delay={300}>
+          <T s={50} c={INK} lines={1} fit>{tk('rewatchBefore')}</T>
+        </Mo>
+        <Mo k="pop" delay={500}>
+          <T s={big} lh={0.82} ls={-0.07} c={INK} style={{ textShadowColor: '#FFFFFF', textShadowOffset: { width: 9, height: 9 }, textShadowRadius: 0.01, paddingRight: 40, marginRight: -40, paddingBottom: 14, marginBottom: -14 - 0.09 * big, marginTop: big * 0.06 }}>
+            <CountUp to={d.rewatches} delay={500} ms={900} />
+          </T>
+        </Mo>
+        <Mo k="land" delay={1000} style={{ marginTop: 10 }}>
+          <T s={60} c={INK} lines={1} fit>{tk('rewatchAfter', { count: d.rewatches })}</T>
+        </Mo>
+      </View>
+      <View style={abs({ left: 0, right: 0, top: tall ? 588 : 572, height: 200 })}>
+        {top.map((x, j) => (
+          <Mo key={j} k="dealIn" delay={1300 + j * 150} style={abs({ start: x0 + j * (W + GAP), top: Math.abs(fan[j]!) * 1.5 })}>
+            <View style={rot(fan[j]!)}>
+              <P a={{ uri: x.poster, title: x.title }} w={W} i={j} />
+              {x.count > 1 ? (
+                <View style={[abs({ end: 6, bottom: -12, paddingHorizontal: 10, height: 34, borderRadius: 17, backgroundColor: INK, alignItems: 'center', gap: 3 }), DIGITS()]}>
+                  <Ionicons name="refresh" size={16} color={Y} />
+                  <T s={20} c={Y} lh={1} ls={0}>{n(x.count)}</T>
+                </View>
+              ) : null}
+            </View>
+          </Mo>
+        ))}
+      </View>
+      <Mo k="up" delay={2300} style={abs({ left: 22, right: 22, bottom: 56 })}>
+        <View style={{ height: 20, borderRadius: 10, overflow: 'hidden', flexDirection: 'row', backgroundColor: CREAM }}>
+          <View style={{ flex: 1 }} />
+          <View style={{ width: `${againW * 100}%`, backgroundColor: INK }} />
+        </View>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 }}>
+          {[
+            { v: d.firstTimes, k: 'rewatchFirst' },
+            { v: d.rewatches, k: 'rewatchAgain' },
+          ].map((x, i) => (
+            <View key={x.k} style={{ alignItems: i ? 'flex-end' : 'flex-start', maxWidth: '50%' }}>
+              <T s={34} c={INK} lh={1}>{n(x.v)}</T>
+              <T s={17} w="800" ls={0} c={INK} lines={1} fit>{tt(`plus.wrapped.cards.m.${x.k}`)}</T>
+            </View>
+          ))}
+        </View>
+      </Mo>
+    </Frame>
+  );
+}
+
 /* ── 9 genre ────────────────────────────────────────────────────────────── */
 
 function Genre({ d }: CardProps) {
@@ -1585,6 +1661,8 @@ export function YearCard({ slide, height, ...p }: CardProps & { slide: YearSlide
         return <FilmOfYear {...p} />;
       case 'newShows':
         return <NewShows {...p} />;
+      case 'rewatch':
+        return <Rewatch {...p} />;
       case 'genre':
         return <Genre {...p} />;
       case 'when':

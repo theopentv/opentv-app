@@ -367,7 +367,7 @@ export function MonthRewatch({ d, label, width, handle }: CardProps) {
   const H = width * (16 / 9);
   const total = Math.max(1, d.firstTimes + d.rewatches);
   const barW = width - 36;
-  const again = d.filmList.filter((f) => f.rewatch && f.poster).slice(0, 3);
+  const again = d.rewatched.filter((x) => x.poster).slice(0, 3);
   return (
     <Canvas width={width}>
       <YellowLight size={width * 1.3} x={width * 0.75} y={H * 0.55} strength={0.9} />

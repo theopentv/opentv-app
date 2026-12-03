@@ -15,6 +15,7 @@ import {
   collagePosters,
   contrarianScore,
   ratingPersonality,
+  rewatchedTitles,
   showNameForStats,
   watchRuntimeSeconds,
   watchTimeShape,
@@ -563,7 +564,8 @@ export function computeWrapped(start: string, end: string) {
   const range: DayRange = { start, end };
   const p = watchPass(range);
 
-  const films = getMovies().filter((m) => m.watchedAt != null && inRange(m.watchedAt, range));
+  const allFilms = getMovies();
+  const films = allFilms.filter((m) => m.watchedAt != null && inRange(m.watchedAt, range));
 
   // posters come from the library's own rows, which is where the app already
   // keeps artwork — no fetch to open a recap
@@ -642,7 +644,7 @@ export function computeWrapped(start: string, end: string) {
     posters: collagePosters([...topShows.map((s) => s.poster), ...topFilms.map((m) => m.poster)]),
     days,
     totalDays: days.length,
-    ...monthDetail(range, p.watches.length, films, topShows, posterOf),
+    ...monthDetail(range, p.watches.length, films, allFilms, topShows, posterOf),
   };
 }
 
@@ -661,6 +663,7 @@ function monthDetail(
   range: DayRange,
   episodeCount: number,
   films: ReturnType<typeof getMovies>,
+  allFilms: ReturnType<typeof getMovies>,
   topShows: readonly { id: number; name: string; episodes: number; minutes: number; poster: string | null }[],
   posterOf: Map<number, string | null>,
 ) {
@@ -707,14 +710,25 @@ function monthDetail(
     ...filmList.map((f) => ({ title: f.title, poster: f.poster, minutes: f.minutes, episodes: 0, film: true })),
   ].sort((a, b) => b.minutes - a.minutes);
 
+  let lib: Map<number, string> | undefined;
+  const rewatched = rewatchedTitles(rows, allFilms, range, (id) => ({
+    // past the top eight `nameOf` does not reach: the library row, as every stats card names a show
+    title: nameOf.get(id) ?? showNameForStats(id, (lib ??= libraryNames()).get(id), showMeta(id)?.name) ?? '',
+    poster: posterOf.get(id) ?? null,
+  }));
+  const again = rewatched.reduce((n, x) => n + x.count, 0);
+  const againFilms = new Set(rewatched.filter((x) => x.film).map((x) => x.title));
+
   const perDayFilms = new Map<string, number>();
   for (const f of filmList) perDayFilms.set(f.at.slice(0, 10), (perDayFilms.get(f.at.slice(0, 10)) ?? 0) + 1);
 
   return {
     filmList,
     /** Episodes marked as rewatches, and films you have seen before. */
-    rewatches: rows.filter((r) => r.rewatch === 1).length + filmList.filter((f) => f.rewatch).length,
-    firstTimes: episodeCount + filmList.length - (rows.filter((r) => r.rewatch === 1).length + filmList.filter((f) => f.rewatch).length),
+    rewatches: again,
+    firstTimes: episodeCount - rows.filter((r) => r.rewatch === 1).length + filmList.filter((f) => !againFilms.has(f.title)).length,
+    /** What was rewatched, most first — see `rewatchedTitles`. */
+    rewatched,
     /** Share of everything watched between 22:00 and 04:00, local time. */
     lateShare: all.length ? late / all.length : 0,
     maxFilmsInDay: Math.max(0, ...perDayFilms.values()),
