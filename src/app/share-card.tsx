@@ -452,7 +452,8 @@ export default function ShareCardScreen() {
                 {!!floorStatus && (
                   <View
                     style={[styles.floorStatus, tall && styles.floorTallRow, again && styles.floorStatusSeal]}>
-                    {floorStatus.kind === 'watched' ? (
+                    {/* a tracked show is green like a watch (3 Dec): it confirms, it does not act */}
+                    {floorStatus.kind === 'watched' || floorStatus.kind === 'tracked' ? (
                       <View style={[styles.floorIcon, { backgroundColor: GREEN }]}>
                         <Ionicons name="checkmark-sharp" size={px(30)} color="#000" />
                       </View>
@@ -463,17 +464,16 @@ export default function ShareCardScreen() {
                         <Ionicons name="play" size={px(20)} color={colors.onBrand} style={{ marginStart: px(3) }} />
                       </View>
                     ) : (
-                      // Watchlist (+) and a tracked show (✓) share the quiet
-                      // white outline: neither is an action or a finish.
+                      // the watchlist keeps the quiet white outline: neither an action nor a finish
                       <View style={[styles.floorIcon, styles.floorIconList]}>
-                        <Ionicons name={floorStatus.kind === 'list' ? 'add' : 'checkmark-sharp'} size={px(30)} color="#FFF" />
+                        <Ionicons name="add" size={px(30)} color="#FFF" />
                       </View>
                     )}
                     <Text style={styles.floorStatusText} numberOfLines={2}>
                       <Text
                         style={{
                           color:
-                            floorStatus.kind === 'watched' ? GREEN : floorStatus.kind === 'watching' ? colors.brand : '#FFF',
+                            floorStatus.kind === 'watched' || floorStatus.kind === 'tracked' ? GREEN : floorStatus.kind === 'watching' ? colors.brand : '#FFF',
                         }}>
                         {floorStatus.label}
                       </Text>
