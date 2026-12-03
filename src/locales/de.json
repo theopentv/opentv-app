@@ -4060,7 +4060,117 @@
     "bannerTitle": "Dein {{year}} ist fertig",
     "bannerBody": "Dein Jahr läuft jetzt als Story, kostenlos zum Ansehen und Teilen",
     "notifyTitle": "Dein {{year}} ist fertig",
-    "notifyBody": "Dein Jahr mit Serien und Filmen, in ein paar Karten. Tippe, um es zu öffnen."
+    "notifyBody": "Dein Jahr mit Serien und Filmen, in ein paar Karten. Tippe, um es zu öffnen.",
+    "deck": {
+      "intro": "Du hast viel\ngeschaut.",
+      "introCta": "Mal sehen.",
+      "introTap": "Tippen zum Starten ›",
+      "hoursBefore": "Du hast",
+      "hoursAfter": {
+        "one": "Stunde ferngesehen.",
+        "other": "Stunden ferngesehen."
+      },
+      "hoursDays": {
+        "one": "Das ist {{count}} ganzer Tag.",
+        "other": "Das sind {{count}} ganze Tage."
+      },
+      "everything": "Alles, was du gesehen hast:",
+      "showsCount": {
+        "one": "{{n}} Serie.",
+        "other": "{{n}} Serien."
+      },
+      "filmsCount": {
+        "one": "{{n}} Film.",
+        "other": "{{n}} Filme."
+      },
+      "top1": "Deine Serie Nr. 1:",
+      "episodesCount": {
+        "one": "{{n}} Folge.",
+        "other": "{{n}} Folgen."
+      },
+      "durHours": {
+        "one": "{{count}} Stunde",
+        "other": "{{count}} Stunden"
+      },
+      "durHm": "{{h}} Std. {{m}} Min.",
+      "durMin": "{{m}} Min.",
+      "topShows": {
+        "one": "Deine Top-Serie",
+        "other": "Deine Top {{count}} Serien"
+      },
+      "topFilms": {
+        "one": "Dein Top-Film",
+        "other": "Deine Top {{count}} Filme"
+      },
+      "no": "Nr.",
+      "filmLead": "Und dein Film des Jahres ist",
+      "filmTitle": "Film des Jahres",
+      "filmOnly": "Nichts anderes hast du so hoch bewertet.",
+      "filmBest": "Dein bestbewerteter Film des Jahres.",
+      "startedBefore": "Du hast",
+      "startedAfter": {
+        "one": "neue Serie angefangen.",
+        "other": "neue Serien angefangen."
+      },
+      "kept": {
+        "one": "Plus {{count}}, die du weitergeschaut hast.",
+        "other": "Plus {{count}}, die du weitergeschaut hast."
+      },
+      "genre": "Dein Genre:",
+      "genreShare": "{{n}} von allem, was du gesehen hast.",
+      "when": "{{day}} um *{{hour}}* war deine Zeit.",
+      "bigEpisodes": {
+        "one": "{{n}} Folge",
+        "other": "{{n}} Folgen"
+      },
+      "bigFilms": {
+        "one": "{{n}} Film",
+        "other": "{{n}} Filme"
+      },
+      "bigInOneDay": "an einem Tag.",
+      "bigDate": "Das war am {{date}}.",
+      "daysBefore": "Du hast an",
+      "daysAfter": {
+        "one": "Tag geschaut.",
+        "other": "Tagen geschaut."
+      },
+      "run": {
+        "one": "Längste Strähne: {{count}} Tag am Stück",
+        "other": "Längste Strähne: {{count}} Tage am Stück"
+      },
+      "typeLead": "Dein Zuschauertyp ist",
+      "whyDayEpisodes": {
+        "one": "Du hast mal {{count}} Folge an einem Tag gesehen.",
+        "other": "Du hast mal {{count}} Folgen an einem Tag gesehen."
+      },
+      "whyDayFilms": {
+        "one": "Du hast mal {{count}} Film an einem Tag gesehen.",
+        "other": "Du hast mal {{count}} Filme an einem Tag gesehen."
+      },
+      "whyRun": {
+        "one": "Du hast {{count}} Tag am Stück geschaut.",
+        "other": "Du hast {{count}} Tage am Stück geschaut."
+      },
+      "whyOneShow": {
+        "one": "Du hast {{count}} Folge einer einzigen Serie gesehen.",
+        "other": "Du hast {{count}} Folgen einer einzigen Serie gesehen."
+      },
+      "whyFilms": {
+        "one": "Du hast {{count}} Film gesehen.",
+        "other": "Du hast {{count}} Filme gesehen."
+      },
+      "whoYear": "Das TV-Jahr von {{who}}",
+      "yourYear": "Dein TV-Jahr",
+      "hoursWatched": {
+        "one": "Stunde geschaut",
+        "other": "Stunden geschaut"
+      },
+      "topShowsLabel": "Top-Serien",
+      "topFilmLabel": "Top-Film",
+      "madeWith": "Erstellt mit OpenTV",
+      "share": "Teilen",
+      "again": "Nochmal ansehen"
+    }
   },
   "importSources": {
     "sofatime": "Dein Export aus den Einstellungen von Sofa Time: eine ZIP-Datei mit JSON-Dateien darin.",

@@ -4060,7 +4060,117 @@
     "bannerTitle": "Sinun {{year}} on valmis",
     "bannerBody": "Vuotesi toistuu nyt tarinana, ilmainen katsoa ja jakaa",
     "notifyTitle": "Sinun {{year}} on valmis",
-    "notifyBody": "Vuotesi sarjat ja elokuvat muutamassa kortissa. Avaa napauttamalla."
+    "notifyBody": "Vuotesi sarjat ja elokuvat muutamassa kortissa. Avaa napauttamalla.",
+    "deck": {
+      "intro": "Katsoit\npaljon.",
+      "introCta": "Katsotaan.",
+      "introTap": "Aloita napauttamalla ›",
+      "hoursBefore": "Katsoit",
+      "hoursAfter": {
+        "one": "tunnin.",
+        "other": "tuntia."
+      },
+      "hoursDays": {
+        "one": "Se on {{count}} täysi vuorokausi.",
+        "other": "Se on {{count}} täyttä vuorokautta."
+      },
+      "everything": "Kaikki katsomasi:",
+      "showsCount": {
+        "one": "{{n}} sarja.",
+        "other": "{{n}} sarjaa."
+      },
+      "filmsCount": {
+        "one": "{{n}} elokuva.",
+        "other": "{{n}} elokuvaa."
+      },
+      "top1": "Ykkössarjasi:",
+      "episodesCount": {
+        "one": "{{n}} jakso.",
+        "other": "{{n}} jaksoa."
+      },
+      "durHours": {
+        "one": "{{count}} tunti",
+        "other": "{{count}} tuntia"
+      },
+      "durHm": "{{h}} t {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Kärkisarjasi",
+        "other": "Top {{count}} -sarjasi"
+      },
+      "topFilms": {
+        "one": "Kärkielokuvasi",
+        "other": "Top {{count}} -elokuvasi"
+      },
+      "no": "Nro",
+      "filmLead": "Ja vuoden elokuvasi on",
+      "filmTitle": "Vuoden elokuva",
+      "filmOnly": "Et arvioinut mitään muuta yhtä korkealle.",
+      "filmBest": "Korkeimmalle arvioimasi elokuva tänä vuonna.",
+      "startedBefore": "Aloitit",
+      "startedAfter": {
+        "one": "uuden sarjan.",
+        "other": "uutta sarjaa."
+      },
+      "kept": {
+        "one": "Lisäksi jatkoit {{count}} sarjaa.",
+        "other": "Lisäksi jatkoit {{count}} sarjaa."
+      },
+      "genre": "Genresi:",
+      "genreShare": "{{n}} kaikesta katsomastasi.",
+      "when": "{{day}} klo *{{hour}}* oli sinun aikasi.",
+      "bigEpisodes": {
+        "one": "{{n}} jakso",
+        "other": "{{n}} jaksoa"
+      },
+      "bigFilms": {
+        "one": "{{n}} elokuva",
+        "other": "{{n}} elokuvaa"
+      },
+      "bigInOneDay": "yhdessä päivässä.",
+      "bigDate": "Se oli {{date}}.",
+      "daysBefore": "Katsoit",
+      "daysAfter": {
+        "one": "päivänä.",
+        "other": "päivänä."
+      },
+      "run": {
+        "one": "Pisin putki: {{count}} peräkkäin",
+        "other": "Pisin putki: {{count}} peräkkäin"
+      },
+      "typeLead": "Katsojatyyppisi on",
+      "whyDayEpisodes": {
+        "one": "Katsoit kerran {{count}} jakson päivässä.",
+        "other": "Katsoit kerran {{count}} jaksoa päivässä."
+      },
+      "whyDayFilms": {
+        "one": "Katsoit kerran {{count}} elokuvan päivässä.",
+        "other": "Katsoit kerran {{count}} elokuvaa päivässä."
+      },
+      "whyRun": {
+        "one": "Katsoit {{count}} päivänä peräkkäin.",
+        "other": "Katsoit {{count}} päivänä peräkkäin."
+      },
+      "whyOneShow": {
+        "one": "Katsoit {{count}} jakson yhtä sarjaa.",
+        "other": "Katsoit {{count}} jaksoa yhtä sarjaa."
+      },
+      "whyFilms": {
+        "one": "Katsoit {{count}} elokuvan.",
+        "other": "Katsoit {{count}} elokuvaa."
+      },
+      "whoYear": "{{who}}: TV-vuosi",
+      "yourYear": "TV-vuotesi",
+      "hoursWatched": {
+        "one": "tunti katsottu",
+        "other": "tuntia katsottu"
+      },
+      "topShowsLabel": "Kärkisarjat",
+      "topFilmLabel": "Kärkielokuva",
+      "madeWith": "Tehty OpenTV:llä",
+      "share": "Jaa",
+      "again": "Katso uudelleen"
+    }
   },
   "importSources": {
     "sofatime": "Vientisi Sofa Timen asetuksista: ZIP-tiedosto, jonka sisällä on JSON-tiedostoja.",

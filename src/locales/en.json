@@ -4060,7 +4060,117 @@
     "bannerTitle": "Your {{year}} is ready",
     "bannerBody": "Your year plays as a story now, free to watch and share",
     "notifyTitle": "Your {{year}} is ready",
-    "notifyBody": "Your year of shows and films, in a few cards. Tap to open it."
+    "notifyBody": "Your year of shows and films, in a few cards. Tap to open it.",
+    "deck": {
+      "intro": "You watched\na lot.",
+      "introCta": "Let’s see.",
+      "introTap": "Tap to start ›",
+      "hoursBefore": "You watched",
+      "hoursAfter": {
+        "one": "hour of TV.",
+        "other": "hours of TV."
+      },
+      "hoursDays": {
+        "one": "That’s {{count}} full day.",
+        "other": "That’s {{count}} full days."
+      },
+      "everything": "Everything you watched:",
+      "showsCount": {
+        "one": "{{n}} show.",
+        "other": "{{n}} shows."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} films."
+      },
+      "top1": "Your #1 show:",
+      "episodesCount": {
+        "one": "{{n}} episode.",
+        "other": "{{n}} episodes."
+      },
+      "durHours": {
+        "one": "{{count}} hour",
+        "other": "{{count}} hours"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Your top show",
+        "other": "Your top {{count}} shows"
+      },
+      "topFilms": {
+        "one": "Your top film",
+        "other": "Your top {{count}} films"
+      },
+      "no": "No.",
+      "filmLead": "And your film of the year is",
+      "filmTitle": "Film of the year",
+      "filmOnly": "Nothing else you watched rated as high.",
+      "filmBest": "Your highest-rated film this year.",
+      "startedBefore": "You started",
+      "startedAfter": {
+        "one": "new show.",
+        "other": "new shows."
+      },
+      "kept": {
+        "one": "Plus {{count}} you kept going with.",
+        "other": "Plus {{count}} you kept going with."
+      },
+      "genre": "Your genre:",
+      "genreShare": "{{n}} of everything you watched.",
+      "when": "{{day}}s at *{{hour}}* were yours.",
+      "bigEpisodes": {
+        "one": "{{n}} episode",
+        "other": "{{n}} episodes"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} films"
+      },
+      "bigInOneDay": "in one day.",
+      "bigDate": "That was {{date}}.",
+      "daysBefore": "You watched on",
+      "daysAfter": {
+        "one": "day.",
+        "other": "days."
+      },
+      "run": {
+        "one": "Longest run: {{count}} in a row",
+        "other": "Longest run: {{count}} in a row"
+      },
+      "typeLead": "Your watching type is",
+      "whyDayEpisodes": {
+        "one": "You once watched {{count}} episode in a day.",
+        "other": "You once watched {{count}} episodes in a day."
+      },
+      "whyDayFilms": {
+        "one": "You once watched {{count}} film in a day.",
+        "other": "You once watched {{count}} films in a day."
+      },
+      "whyRun": {
+        "one": "You watched {{count}} day in a row.",
+        "other": "You watched {{count}} days in a row."
+      },
+      "whyOneShow": {
+        "one": "You watched {{count}} episode of one show.",
+        "other": "You watched {{count}} episodes of one show."
+      },
+      "whyFilms": {
+        "one": "You watched {{count}} film.",
+        "other": "You watched {{count}} films."
+      },
+      "whoYear": "{{who}}’s year in TV",
+      "yourYear": "Your year in TV",
+      "hoursWatched": {
+        "one": "hour watched",
+        "other": "hours watched"
+      },
+      "topShowsLabel": "Top shows",
+      "topFilmLabel": "Top film",
+      "madeWith": "Made with OpenTV",
+      "share": "Share",
+      "again": "Watch again"
+    }
   },
   "importSources": {
     "sofatime": "Your export from Sofa Time's settings: a ZIP file with JSON files inside.",

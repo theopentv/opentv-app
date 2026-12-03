@@ -3906,7 +3906,97 @@
     "bannerTitle": "나의 {{year}}이(가) 준비됐어요",
     "bannerBody": "이제 한 해가 스토리처럼 재생돼요. 보기와 공유 모두 무료예요",
     "notifyTitle": "나의 {{year}}이(가) 준비됐어요",
-    "notifyBody": "한 해 동안 본 시리즈와 영화를 몇 장의 카드로 만들었어요. 눌러서 열어 보세요."
+    "notifyBody": "한 해 동안 본 시리즈와 영화를 몇 장의 카드로 만들었어요. 눌러서 열어 보세요.",
+    "deck": {
+      "intro": "정말 많이\n봤네요.",
+      "introCta": "한번 볼까요.",
+      "introTap": "탭해서 시작 ›",
+      "hoursBefore": "올해 시청한 시간은",
+      "hoursAfter": {
+        "other": "시간."
+      },
+      "hoursDays": {
+        "other": "꼬박 {{count}}일이에요."
+      },
+      "everything": "시청한 모든 것:",
+      "showsCount": {
+        "other": "시리즈 {{n}}개."
+      },
+      "filmsCount": {
+        "other": "영화 {{n}}편."
+      },
+      "top1": "나의 1위 시리즈:",
+      "episodesCount": {
+        "other": "에피소드 {{n}}개."
+      },
+      "durHours": {
+        "other": "{{count}}시간"
+      },
+      "durHm": "{{h}}시간 {{m}}분",
+      "durMin": "{{m}}분",
+      "topShows": {
+        "other": "나의 시리즈 톱 {{count}}"
+      },
+      "topFilms": {
+        "other": "나의 영화 톱 {{count}}"
+      },
+      "no": "No.",
+      "filmLead": "그리고 올해의 영화는",
+      "filmTitle": "올해의 영화",
+      "filmOnly": "이만큼 높게 평가한 작품은 없어요.",
+      "filmBest": "올해 가장 높게 평가한 영화예요.",
+      "startedBefore": "새로 시작한 시리즈는",
+      "startedAfter": {
+        "other": "개."
+      },
+      "kept": {
+        "other": "계속 이어 본 시리즈도 {{count}}개."
+      },
+      "genre": "나의 장르:",
+      "genreShare": "시청한 것의 {{n}}.",
+      "when": "{{day}} *{{hour}}*, 나의 시간.",
+      "bigEpisodes": {
+        "other": "에피소드 {{n}}개"
+      },
+      "bigFilms": {
+        "other": "영화 {{n}}편"
+      },
+      "bigInOneDay": "하루 만에.",
+      "bigDate": "{{date}}이었어요.",
+      "daysBefore": "시청한 날은",
+      "daysAfter": {
+        "other": "일."
+      },
+      "run": {
+        "other": "최장 기록: {{count}}일 연속"
+      },
+      "typeLead": "나의 시청 유형은",
+      "whyDayEpisodes": {
+        "other": "하루에 에피소드 {{count}}개를 본 적이 있어요."
+      },
+      "whyDayFilms": {
+        "other": "하루에 영화 {{count}}편을 본 적이 있어요."
+      },
+      "whyRun": {
+        "other": "{{count}}일 연속으로 봤어요."
+      },
+      "whyOneShow": {
+        "other": "한 시리즈의 에피소드 {{count}}개를 봤어요."
+      },
+      "whyFilms": {
+        "other": "영화 {{count}}편을 봤어요."
+      },
+      "whoYear": "{{who}}의 한 해",
+      "yourYear": "나의 한 해",
+      "hoursWatched": {
+        "other": "시간 시청"
+      },
+      "topShowsLabel": "톱 시리즈",
+      "topFilmLabel": "톱 영화",
+      "madeWith": "OpenTV로 제작",
+      "share": "공유",
+      "again": "다시 보기"
+    }
   },
   "importSources": {
     "sofatime": "Sofa Time 설정에서 내보낸 파일: JSON 파일이 들어 있는 ZIP 파일이에요.",

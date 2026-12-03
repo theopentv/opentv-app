@@ -223,14 +223,8 @@ export default function WrappedScreen() {
   const soFar = period != null && wrappedSoFar(period.key, today);
   const title = period ? periodLabel(period.key, today) : '';
   const isYear = period?.key.length === 4;
-  /*
-   * THE NEW YEAR DECK SPEAKS ENGLISH ONLY, so far. Its sentences are set word
-   * by word around the numbers ("You watched / 172 / hours of TV."), which is
-   * a layout per language, not a string per language. Until that is done the
-   * other twenty-nine keep the translated year cards, inside the same story:
-   * a recap in the wrong language is worse than an older one in the right one.
-   */
-  const newDeck = isYear && currentLocale() === 'en';
+  // the year is the new deck in every language; its sentences live in `wrappedYear.deck`
+  const newDeck = isYear;
   const slides: (WrappedSlideId | WrappedMonthSlideId | YearSlideId)[] =
     data && !wrappedTooQuiet(data) ? (newDeck ? yearSlides(data) : isYear ? wrappedSlides(data) : wrappedMonthSlides(data)) : [];
   const shownIndex = index;

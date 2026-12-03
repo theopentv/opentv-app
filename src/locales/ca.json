@@ -4060,7 +4060,117 @@
     "bannerTitle": "El teu {{year}} és a punt",
     "bannerBody": "Ara el teu any es reprodueix com una història, gratis per veure i compartir",
     "notifyTitle": "El teu {{year}} és a punt",
-    "notifyBody": "El teu any de sèries i pel·lícules, en unes quantes targetes. Toca per obrir-lo."
+    "notifyBody": "El teu any de sèries i pel·lícules, en unes quantes targetes. Toca per obrir-lo.",
+    "deck": {
+      "intro": "Has vist\nmolt.",
+      "introCta": "Vegem-ho.",
+      "introTap": "Toca per començar ›",
+      "hoursBefore": "Has vist",
+      "hoursAfter": {
+        "one": "hora de tele.",
+        "other": "hores de tele."
+      },
+      "hoursDays": {
+        "one": "Això és {{count}} dia sencer.",
+        "other": "Això són {{count}} dies sencers."
+      },
+      "everything": "Tot el que has vist:",
+      "showsCount": {
+        "one": "{{n}} sèrie.",
+        "other": "{{n}} sèries."
+      },
+      "filmsCount": {
+        "one": "{{n}} pel·lícula.",
+        "other": "{{n}} pel·lícules."
+      },
+      "top1": "La teva sèrie núm. 1:",
+      "episodesCount": {
+        "one": "{{n}} episodi.",
+        "other": "{{n}} episodis."
+      },
+      "durHours": {
+        "one": "{{count}} hora",
+        "other": "{{count}} hores"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "La teva millor sèrie",
+        "other": "Les teves {{count}} millors sèries"
+      },
+      "topFilms": {
+        "one": "La teva millor pel·lícula",
+        "other": "Les teves {{count}} millors pel·lícules"
+      },
+      "no": "Núm.",
+      "filmLead": "I la teva pel·lícula de l'any és",
+      "filmTitle": "Pel·lícula de l'any",
+      "filmOnly": "No has puntuat res més tan alt.",
+      "filmBest": "La pel·lícula que has puntuat més alt aquest any.",
+      "startedBefore": "Has començat",
+      "startedAfter": {
+        "one": "sèrie nova.",
+        "other": "sèries noves."
+      },
+      "kept": {
+        "one": "I {{count}} més que has continuat.",
+        "other": "I {{count}} més que has continuat."
+      },
+      "genre": "El teu gènere:",
+      "genreShare": "Un {{n}} de tot el que has vist.",
+      "when": "{{day}} a les *{{hour}}*: el teu moment.",
+      "bigEpisodes": {
+        "one": "{{n}} episodi",
+        "other": "{{n}} episodis"
+      },
+      "bigFilms": {
+        "one": "{{n}} pel·lícula",
+        "other": "{{n}} pel·lícules"
+      },
+      "bigInOneDay": "en un sol dia.",
+      "bigDate": "Va ser el {{date}}.",
+      "daysBefore": "Has vist alguna cosa",
+      "daysAfter": {
+        "one": "dia.",
+        "other": "dies."
+      },
+      "run": {
+        "one": "Ratxa més llarga: {{count}} dia seguit",
+        "other": "Ratxa més llarga: {{count}} dies seguits"
+      },
+      "typeLead": "El teu tipus d'espectador és",
+      "whyDayEpisodes": {
+        "one": "Un cop vas veure {{count}} episodi en un dia.",
+        "other": "Un cop vas veure {{count}} episodis en un dia."
+      },
+      "whyDayFilms": {
+        "one": "Un cop vas veure {{count}} pel·lícula en un dia.",
+        "other": "Un cop vas veure {{count}} pel·lícules en un dia."
+      },
+      "whyRun": {
+        "one": "Has vist coses {{count}} dia seguit.",
+        "other": "Has vist coses {{count}} dies seguits."
+      },
+      "whyOneShow": {
+        "one": "Has vist {{count}} episodi d'una sola sèrie.",
+        "other": "Has vist {{count}} episodis d'una sola sèrie."
+      },
+      "whyFilms": {
+        "one": "Has vist {{count}} pel·lícula.",
+        "other": "Has vist {{count}} pel·lícules."
+      },
+      "whoYear": "{{who}}: un any de tele",
+      "yourYear": "El teu any de tele",
+      "hoursWatched": {
+        "one": "hora vista",
+        "other": "hores vistes"
+      },
+      "topShowsLabel": "Millors sèries",
+      "topFilmLabel": "Millor pel·lícula",
+      "madeWith": "Fet amb OpenTV",
+      "share": "Comparteix",
+      "again": "Torna-ho a veure"
+    }
   },
   "importSources": {
     "sofatime": "La teva exportació de la configuració de Sofa Time: un fitxer ZIP amb fitxers JSON a dins.",

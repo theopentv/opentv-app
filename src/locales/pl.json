@@ -4368,7 +4368,157 @@
     "bannerTitle": "Twoje podsumowanie {{year}} jest gotowe",
     "bannerBody": "Twój rok odtwarza się teraz jak relacja, za darmo do obejrzenia i udostępnienia",
     "notifyTitle": "Twoje podsumowanie {{year}} jest gotowe",
-    "notifyBody": "Twój rok z serialami i filmami, w kilku kartach. Dotknij, aby otworzyć."
+    "notifyBody": "Twój rok z serialami i filmami, w kilku kartach. Dotknij, aby otworzyć.",
+    "deck": {
+      "intro": "Sporo się\noglądało.",
+      "introCta": "Zobaczmy.",
+      "introTap": "Dotknij, aby zacząć ›",
+      "hoursBefore": "Masz za sobą",
+      "hoursAfter": {
+        "one": "godzinę przed ekranem.",
+        "few": "godziny przed ekranem.",
+        "many": "godzin przed ekranem.",
+        "other": "godziny przed ekranem."
+      },
+      "hoursDays": {
+        "one": "To {{count}} pełny dzień.",
+        "few": "To {{count}} pełne dni.",
+        "many": "To {{count}} pełnych dni.",
+        "other": "To {{count}} pełnego dnia."
+      },
+      "everything": "Wszystko obejrzane:",
+      "showsCount": {
+        "one": "{{n}} serial.",
+        "few": "{{n}} seriale.",
+        "many": "{{n}} seriali.",
+        "other": "{{n}} serialu."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "few": "{{n}} filmy.",
+        "many": "{{n}} filmów.",
+        "other": "{{n}} filmu."
+      },
+      "top1": "Twój serial nr 1:",
+      "episodesCount": {
+        "one": "{{n}} odcinek.",
+        "few": "{{n}} odcinki.",
+        "many": "{{n}} odcinków.",
+        "other": "{{n}} odcinka."
+      },
+      "durHours": {
+        "one": "{{count}} godzina",
+        "few": "{{count}} godziny",
+        "many": "{{count}} godzin",
+        "other": "{{count}} godziny"
+      },
+      "durHm": "{{h}} godz. {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Twój najlepszy serial",
+        "few": "Twój top {{count}} seriali",
+        "many": "Twój top {{count}} seriali",
+        "other": "Twój top {{count}} seriali"
+      },
+      "topFilms": {
+        "one": "Twój najlepszy film",
+        "few": "Twój top {{count}} filmów",
+        "many": "Twój top {{count}} filmów",
+        "other": "Twój top {{count}} filmów"
+      },
+      "no": "Nr",
+      "filmLead": "A Twój film roku to",
+      "filmTitle": "Film roku",
+      "filmOnly": "Nic innego nie ma u Ciebie tak wysokiej oceny.",
+      "filmBest": "Twój najwyżej oceniony film tego roku.",
+      "startedBefore": "Zaczęte w tym roku:",
+      "startedAfter": {
+        "one": "nowy serial.",
+        "few": "nowe seriale.",
+        "many": "nowych seriali.",
+        "other": "nowego serialu."
+      },
+      "kept": {
+        "one": "Plus {{count}} oglądany dalej.",
+        "few": "Plus {{count}} oglądane dalej.",
+        "many": "Plus {{count}} oglądanych dalej.",
+        "other": "Plus {{count}} oglądanych dalej."
+      },
+      "genre": "Twój gatunek:",
+      "genreShare": "{{n}} wszystkich Twoich seansów.",
+      "when": "{{day}}, *{{hour}}*: Twoja pora.",
+      "bigEpisodes": {
+        "one": "{{n}} odcinek",
+        "few": "{{n}} odcinki",
+        "many": "{{n}} odcinków",
+        "other": "{{n}} odcinka"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "few": "{{n}} filmy",
+        "many": "{{n}} filmów",
+        "other": "{{n}} filmu"
+      },
+      "bigInOneDay": "w jeden dzień.",
+      "bigDate": "To było {{date}}.",
+      "daysBefore": "Coś leciało przez",
+      "daysAfter": {
+        "one": "dzień.",
+        "few": "dni.",
+        "many": "dni.",
+        "other": "dnia."
+      },
+      "run": {
+        "one": "Najdłuższa passa: {{count}} dzień z rzędu",
+        "few": "Najdłuższa passa: {{count}} dni z rzędu",
+        "many": "Najdłuższa passa: {{count}} dni z rzędu",
+        "other": "Najdłuższa passa: {{count}} dnia z rzędu"
+      },
+      "typeLead": "Twój typ widza to",
+      "whyDayEpisodes": {
+        "one": "Rekord dnia: {{count}} odcinek.",
+        "few": "Rekord dnia: {{count}} odcinki.",
+        "many": "Rekord dnia: {{count}} odcinków.",
+        "other": "Rekord dnia: {{count}} odcinka."
+      },
+      "whyDayFilms": {
+        "one": "Rekord dnia: {{count}} film.",
+        "few": "Rekord dnia: {{count}} filmy.",
+        "many": "Rekord dnia: {{count}} filmów.",
+        "other": "Rekord dnia: {{count}} filmu."
+      },
+      "whyRun": {
+        "one": "Oglądanie {{count}} dzień z rzędu.",
+        "few": "Oglądanie {{count}} dni z rzędu.",
+        "many": "Oglądanie {{count}} dni z rzędu.",
+        "other": "Oglądanie {{count}} dnia z rzędu."
+      },
+      "whyOneShow": {
+        "one": "{{count}} odcinek jednego serialu.",
+        "few": "{{count}} odcinki jednego serialu.",
+        "many": "{{count}} odcinków jednego serialu.",
+        "other": "{{count}} odcinka jednego serialu."
+      },
+      "whyFilms": {
+        "one": "{{count}} obejrzany film.",
+        "few": "{{count}} obejrzane filmy.",
+        "many": "{{count}} obejrzanych filmów.",
+        "other": "{{count}} obejrzanego filmu."
+      },
+      "whoYear": "{{who}}: rok w TV",
+      "yourYear": "Twój rok w TV",
+      "hoursWatched": {
+        "one": "godzina oglądania",
+        "few": "godziny oglądania",
+        "many": "godzin oglądania",
+        "other": "godziny oglądania"
+      },
+      "topShowsLabel": "Top seriale",
+      "topFilmLabel": "Top film",
+      "madeWith": "Stworzone w OpenTV",
+      "share": "Udostępnij",
+      "again": "Obejrzyj ponownie"
+    }
   },
   "importSources": {
     "sofatime": "Eksport z ustawień Sofa Time: plik ZIP z plikami JSON w środku.",

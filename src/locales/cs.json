@@ -4368,7 +4368,157 @@
     "bannerTitle": "Tvůj {{year}} je připravený",
     "bannerBody": "Tvůj rok se teď přehrává jako příběh, zdarma ke zhlédnutí i sdílení",
     "notifyTitle": "Tvůj {{year}} je připravený",
-    "notifyBody": "Tvůj rok seriálů a filmů v pár kartách. Klepnutím ho otevři."
+    "notifyBody": "Tvůj rok seriálů a filmů v pár kartách. Klepnutím ho otevři.",
+    "deck": {
+      "intro": "Bylo toho\nhodně.",
+      "introCta": "Pojďme se podívat.",
+      "introTap": "Začni klepnutím ›",
+      "hoursBefore": "Máš za sebou",
+      "hoursAfter": {
+        "one": "hodinu sledování.",
+        "few": "hodiny sledování.",
+        "many": "hodiny sledování.",
+        "other": "hodin sledování."
+      },
+      "hoursDays": {
+        "one": "To je {{count}} celý den.",
+        "few": "To jsou {{count}} celé dny.",
+        "many": "To je {{count}} celého dne.",
+        "other": "To je {{count}} celých dní."
+      },
+      "everything": "Všechno, co máš za sebou:",
+      "showsCount": {
+        "one": "{{n}} seriál.",
+        "few": "{{n}} seriály.",
+        "many": "{{n}} seriálu.",
+        "other": "{{n}} seriálů."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "few": "{{n}} filmy.",
+        "many": "{{n}} filmu.",
+        "other": "{{n}} filmů."
+      },
+      "top1": "Tvůj seriál č. 1:",
+      "episodesCount": {
+        "one": "{{n}} epizoda.",
+        "few": "{{n}} epizody.",
+        "many": "{{n}} epizody.",
+        "other": "{{n}} epizod."
+      },
+      "durHours": {
+        "one": "{{count}} hodina",
+        "few": "{{count}} hodiny",
+        "many": "{{count}} hodiny",
+        "other": "{{count}} hodin"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Tvůj top seriál",
+        "few": "Tvoje top {{count}} seriály",
+        "many": "Tvých top {{count}} seriálů",
+        "other": "Tvých top {{count}} seriálů"
+      },
+      "topFilms": {
+        "one": "Tvůj top film",
+        "few": "Tvoje top {{count}} filmy",
+        "many": "Tvých top {{count}} filmů",
+        "other": "Tvých top {{count}} filmů"
+      },
+      "no": "Č.",
+      "filmLead": "A tvůj film roku je",
+      "filmTitle": "Film roku",
+      "filmOnly": "Nic jiného u tebe nemá tak vysoké hodnocení.",
+      "filmBest": "Tvůj nejlépe hodnocený film roku.",
+      "startedBefore": "Rozkoukáno:",
+      "startedAfter": {
+        "one": "nový seriál.",
+        "few": "nové seriály.",
+        "many": "nového seriálu.",
+        "other": "nových seriálů."
+      },
+      "kept": {
+        "one": "Plus {{count}}, ve kterém pokračuješ.",
+        "few": "Plus {{count}}, ve kterých pokračuješ.",
+        "many": "Plus {{count}}, ve kterých pokračuješ.",
+        "other": "Plus {{count}}, ve kterých pokračuješ."
+      },
+      "genre": "Tvůj žánr:",
+      "genreShare": "{{n}} všeho, co máš za sebou.",
+      "when": "{{day}}, *{{hour}}*: tvůj čas.",
+      "bigEpisodes": {
+        "one": "{{n}} epizoda",
+        "few": "{{n}} epizody",
+        "many": "{{n}} epizody",
+        "other": "{{n}} epizod"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "few": "{{n}} filmy",
+        "many": "{{n}} filmu",
+        "other": "{{n}} filmů"
+      },
+      "bigInOneDay": "za jediný den.",
+      "bigDate": "Bylo to {{date}}.",
+      "daysBefore": "Sledování v",
+      "daysAfter": {
+        "one": "dni.",
+        "few": "dnech.",
+        "many": "dne.",
+        "other": "dnech."
+      },
+      "run": {
+        "one": "Nejdelší šňůra: {{count}} v řadě",
+        "few": "Nejdelší šňůra: {{count}} v řadě",
+        "many": "Nejdelší šňůra: {{count}} v řadě",
+        "other": "Nejdelší šňůra: {{count}} v řadě"
+      },
+      "typeLead": "Tvůj divácký typ je",
+      "whyDayEpisodes": {
+        "one": "Jednou to byla {{count}} epizoda za den.",
+        "few": "Jednou to byly {{count}} epizody za den.",
+        "many": "Jednou to bylo {{count}} epizody za den.",
+        "other": "Jednou to bylo {{count}} epizod za den."
+      },
+      "whyDayFilms": {
+        "one": "Jednou to byl {{count}} film za den.",
+        "few": "Jednou to byly {{count}} filmy za den.",
+        "many": "Jednou to bylo {{count}} filmu za den.",
+        "other": "Jednou to bylo {{count}} filmů za den."
+      },
+      "whyRun": {
+        "one": "Sledování {{count}} den v řadě.",
+        "few": "Sledování {{count}} dny v řadě.",
+        "many": "Sledování {{count}} dne v řadě.",
+        "other": "Sledování {{count}} dní v řadě."
+      },
+      "whyOneShow": {
+        "one": "{{count}} epizoda jednoho seriálu.",
+        "few": "{{count}} epizody jednoho seriálu.",
+        "many": "{{count}} epizody jednoho seriálu.",
+        "other": "{{count}} epizod jednoho seriálu."
+      },
+      "whyFilms": {
+        "one": "{{count}} zhlédnutý film.",
+        "few": "{{count}} zhlédnuté filmy.",
+        "many": "{{count}} zhlédnutého filmu.",
+        "other": "{{count}} zhlédnutých filmů."
+      },
+      "whoYear": "{{who}}: rok u obrazovky",
+      "yourYear": "Tvůj rok u obrazovky",
+      "hoursWatched": {
+        "one": "hodina sledování",
+        "few": "hodiny sledování",
+        "many": "hodiny sledování",
+        "other": "hodin sledování"
+      },
+      "topShowsLabel": "Top seriály",
+      "topFilmLabel": "Top film",
+      "madeWith": "Vytvořeno v OpenTV",
+      "share": "Sdílet",
+      "again": "Přehrát znovu"
+    }
   },
   "importSources": {
     "sofatime": "Tvůj export z nastavení Sofa Time: soubor ZIP se soubory JSON uvnitř.",

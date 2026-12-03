@@ -3906,7 +3906,97 @@
     "bannerTitle": "你的 {{year}} 準備好了",
     "bannerBody": "你的一年現在像限時動態一樣播放，免費觀看與分享",
     "notifyTitle": "你的 {{year}} 準備好了",
-    "notifyBody": "用幾張卡片回顧你這一年的影集和電影。點一下開啟。"
+    "notifyBody": "用幾張卡片回顧你這一年的影集和電影。點一下開啟。",
+    "deck": {
+      "intro": "你看了\n好多。",
+      "introCta": "來看看。",
+      "introTap": "點一下開始 ›",
+      "hoursBefore": "你今年看了",
+      "hoursAfter": {
+        "other": "小時。"
+      },
+      "hoursDays": {
+        "other": "等於整整 {{count}} 天。"
+      },
+      "everything": "你看過的全部：",
+      "showsCount": {
+        "other": "{{n}} 部影集。"
+      },
+      "filmsCount": {
+        "other": "{{n}} 部電影。"
+      },
+      "top1": "你的第 1 名影集：",
+      "episodesCount": {
+        "other": "{{n}} 集。"
+      },
+      "durHours": {
+        "other": "{{count}} 小時"
+      },
+      "durHm": "{{h}} 小時 {{m}} 分鐘",
+      "durMin": "{{m}} 分鐘",
+      "topShows": {
+        "other": "你的前 {{count}} 名影集"
+      },
+      "topFilms": {
+        "other": "你的前 {{count}} 名電影"
+      },
+      "no": "No.",
+      "filmLead": "而你的年度電影是",
+      "filmTitle": "年度電影",
+      "filmOnly": "你看過的沒有比它評分更高的。",
+      "filmBest": "你今年評分最高的電影。",
+      "startedBefore": "你開始看了",
+      "startedAfter": {
+        "other": "部新影集。"
+      },
+      "kept": {
+        "other": "另外還有 {{count}} 部繼續追。"
+      },
+      "genre": "你的類型：",
+      "genreShare": "占你看過的 {{n}}。",
+      "when": "{{day}} *{{hour}}* 是你的時段。",
+      "bigEpisodes": {
+        "other": "{{n}} 集"
+      },
+      "bigFilms": {
+        "other": "{{n}} 部電影"
+      },
+      "bigInOneDay": "一天看完。",
+      "bigDate": "那天是 {{date}}。",
+      "daysBefore": "你有",
+      "daysAfter": {
+        "other": "天在看。"
+      },
+      "run": {
+        "other": "最長紀錄：連續 {{count}} 天"
+      },
+      "typeLead": "你的觀看類型是",
+      "whyDayEpisodes": {
+        "other": "你曾經一天看了 {{count}} 集。"
+      },
+      "whyDayFilms": {
+        "other": "你曾經一天看了 {{count}} 部電影。"
+      },
+      "whyRun": {
+        "other": "你連續看了 {{count}} 天。"
+      },
+      "whyOneShow": {
+        "other": "同一部影集你看了 {{count}} 集。"
+      },
+      "whyFilms": {
+        "other": "你看了 {{count}} 部電影。"
+      },
+      "whoYear": "{{who}} 的影視年度",
+      "yourYear": "你的影視年度",
+      "hoursWatched": {
+        "other": "小時觀看"
+      },
+      "topShowsLabel": "最愛影集",
+      "topFilmLabel": "最愛電影",
+      "madeWith": "以 OpenTV 製作",
+      "share": "分享",
+      "again": "再看一次"
+    }
   },
   "importSources": {
     "sofatime": "你從 Sofa Time 設定匯出的檔案：內含 JSON 檔案的 ZIP 檔案。",

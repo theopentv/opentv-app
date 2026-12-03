@@ -4060,7 +4060,117 @@
     "bannerTitle": "Votre {{year}} est prêt",
     "bannerBody": "Ton année défile maintenant comme une story, gratuite à regarder et à partager",
     "notifyTitle": "Votre {{year}} est prêt",
-    "notifyBody": "Votre année de séries et de films, en quelques cartes. Touchez pour l'ouvrir."
+    "notifyBody": "Votre année de séries et de films, en quelques cartes. Touchez pour l'ouvrir.",
+    "deck": {
+      "intro": "Tu as beaucoup\nregardé.",
+      "introCta": "Voyons ça.",
+      "introTap": "Touche pour commencer ›",
+      "hoursBefore": "Tu as regardé",
+      "hoursAfter": {
+        "one": "heure de télé.",
+        "other": "heures de télé."
+      },
+      "hoursDays": {
+        "one": "Soit {{count}} jour entier.",
+        "other": "Soit {{count}} jours entiers."
+      },
+      "everything": "Tout ce que tu as regardé :",
+      "showsCount": {
+        "one": "{{n}} série.",
+        "other": "{{n}} séries."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} films."
+      },
+      "top1": "Ta série n° 1 :",
+      "episodesCount": {
+        "one": "{{n}} épisode.",
+        "other": "{{n}} épisodes."
+      },
+      "durHours": {
+        "one": "{{count}} heure",
+        "other": "{{count}} heures"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Ta meilleure série",
+        "other": "Ton top {{count}} séries"
+      },
+      "topFilms": {
+        "one": "Ton meilleur film",
+        "other": "Ton top {{count}} films"
+      },
+      "no": "N°",
+      "filmLead": "Et ton film de l’année est",
+      "filmTitle": "Film de l’année",
+      "filmOnly": "Rien d’autre n’a été aussi bien noté.",
+      "filmBest": "Ton film le mieux noté cette année.",
+      "startedBefore": "Tu as commencé",
+      "startedAfter": {
+        "one": "nouvelle série.",
+        "other": "nouvelles séries."
+      },
+      "kept": {
+        "one": "Plus {{count}} que tu as continuée.",
+        "other": "Plus {{count}} que tu as continuées."
+      },
+      "genre": "Ton genre :",
+      "genreShare": "{{n}} de tout ce que tu as regardé.",
+      "when": "Le {{day}} à *{{hour}}*, c’était ton moment.",
+      "bigEpisodes": {
+        "one": "{{n}} épisode",
+        "other": "{{n}} épisodes"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} films"
+      },
+      "bigInOneDay": "en une journée.",
+      "bigDate": "C’était le {{date}}.",
+      "daysBefore": "Tu as regardé pendant",
+      "daysAfter": {
+        "one": "jour.",
+        "other": "jours."
+      },
+      "run": {
+        "one": "Record : {{count}} jour d’affilée",
+        "other": "Record : {{count}} jours d’affilée"
+      },
+      "typeLead": "Ton style de visionnage est",
+      "whyDayEpisodes": {
+        "one": "Tu as déjà regardé {{count}} épisode en un jour.",
+        "other": "Tu as déjà regardé {{count}} épisodes en un jour."
+      },
+      "whyDayFilms": {
+        "one": "Tu as déjà regardé {{count}} film en un jour.",
+        "other": "Tu as déjà regardé {{count}} films en un jour."
+      },
+      "whyRun": {
+        "one": "Tu as regardé {{count}} jour d’affilée.",
+        "other": "Tu as regardé {{count}} jours d’affilée."
+      },
+      "whyOneShow": {
+        "one": "Tu as regardé {{count}} épisode d’une même série.",
+        "other": "Tu as regardé {{count}} épisodes d’une même série."
+      },
+      "whyFilms": {
+        "one": "Tu as regardé {{count}} film.",
+        "other": "Tu as regardé {{count}} films."
+      },
+      "whoYear": "L’année télé de {{who}}",
+      "yourYear": "Ton année télé",
+      "hoursWatched": {
+        "one": "heure regardée",
+        "other": "heures regardées"
+      },
+      "topShowsLabel": "Top séries",
+      "topFilmLabel": "Top film",
+      "madeWith": "Fait avec OpenTV",
+      "share": "Partager",
+      "again": "Revoir"
+    }
   },
   "importSources": {
     "sofatime": "Votre export depuis les réglages de Sofa Time : un fichier ZIP contenant des fichiers JSON.",

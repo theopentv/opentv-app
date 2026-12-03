@@ -4060,7 +4060,117 @@
     "bannerTitle": "Il tuo {{year}} è pronto",
     "bannerBody": "Ora il tuo anno scorre come una storia, gratis da guardare e condividere",
     "notifyTitle": "Il tuo {{year}} è pronto",
-    "notifyBody": "Il tuo anno di serie e film, in poche card. Tocca per aprirlo."
+    "notifyBody": "Il tuo anno di serie e film, in poche card. Tocca per aprirlo.",
+    "deck": {
+      "intro": "Hai guardato\nun sacco.",
+      "introCta": "Vediamo.",
+      "introTap": "Tocca per iniziare ›",
+      "hoursBefore": "Hai guardato",
+      "hoursAfter": {
+        "one": "ora di TV.",
+        "other": "ore di TV."
+      },
+      "hoursDays": {
+        "one": "Cioè {{count}} giorno intero.",
+        "other": "Cioè {{count}} giorni interi."
+      },
+      "everything": "Tutto ciò che hai guardato:",
+      "showsCount": {
+        "one": "{{n}} serie.",
+        "other": "{{n}} serie."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} film."
+      },
+      "top1": "La tua serie n. 1:",
+      "episodesCount": {
+        "one": "{{n}} episodio.",
+        "other": "{{n}} episodi."
+      },
+      "durHours": {
+        "one": "{{count}} ora",
+        "other": "{{count}} ore"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "La tua serie top",
+        "other": "Le tue {{count}} serie top"
+      },
+      "topFilms": {
+        "one": "Il tuo film top",
+        "other": "I tuoi {{count}} film top"
+      },
+      "no": "N.",
+      "filmLead": "E il tuo film dell’anno è",
+      "filmTitle": "Film dell’anno",
+      "filmOnly": "Nient’altro ha avuto un voto così alto.",
+      "filmBest": "Il tuo film col voto più alto quest’anno.",
+      "startedBefore": "Hai iniziato",
+      "startedAfter": {
+        "one": "nuova serie.",
+        "other": "nuove serie."
+      },
+      "kept": {
+        "one": "Più {{count}} che hai continuato.",
+        "other": "Più {{count}} che hai continuato."
+      },
+      "genre": "Il tuo genere:",
+      "genreShare": "{{n}} di tutto ciò che hai guardato.",
+      "when": "Il tuo momento: {{day}}, *{{hour}}*.",
+      "bigEpisodes": {
+        "one": "{{n}} episodio",
+        "other": "{{n}} episodi"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} film"
+      },
+      "bigInOneDay": "in un giorno.",
+      "bigDate": "Era il {{date}}.",
+      "daysBefore": "Hai guardato per",
+      "daysAfter": {
+        "one": "giorno.",
+        "other": "giorni."
+      },
+      "run": {
+        "one": "Record: {{count}} giorno di fila",
+        "other": "Record: {{count}} giorni di fila"
+      },
+      "typeLead": "Il tuo stile di visione è",
+      "whyDayEpisodes": {
+        "one": "Una volta hai guardato {{count}} episodio in un giorno.",
+        "other": "Una volta hai guardato {{count}} episodi in un giorno."
+      },
+      "whyDayFilms": {
+        "one": "Una volta hai guardato {{count}} film in un giorno.",
+        "other": "Una volta hai guardato {{count}} film in un giorno."
+      },
+      "whyRun": {
+        "one": "Hai guardato per {{count}} giorno di fila.",
+        "other": "Hai guardato per {{count}} giorni di fila."
+      },
+      "whyOneShow": {
+        "one": "Hai guardato {{count}} episodio di una sola serie.",
+        "other": "Hai guardato {{count}} episodi di una sola serie."
+      },
+      "whyFilms": {
+        "one": "Hai guardato {{count}} film.",
+        "other": "Hai guardato {{count}} film."
+      },
+      "whoYear": "L’anno in TV di {{who}}",
+      "yourYear": "Il tuo anno in TV",
+      "hoursWatched": {
+        "one": "ora guardata",
+        "other": "ore guardate"
+      },
+      "topShowsLabel": "Top serie",
+      "topFilmLabel": "Top film",
+      "madeWith": "Creato con OpenTV",
+      "share": "Condividi",
+      "again": "Rivedi"
+    }
   },
   "importSources": {
     "sofatime": "La tua esportazione dalle impostazioni di Sofa Time: un file ZIP con dentro dei file JSON.",

@@ -4060,7 +4060,117 @@
     "bannerTitle": "Kész a te {{year}} évad",
     "bannerBody": "Az éved mostantól történetként játszódik le, ingyen megnézheted és megoszthatod",
     "notifyTitle": "Kész a te {{year}} évad",
-    "notifyBody": "A sorozatokkal és filmekkel teli éved néhány kártyában. Koppints a megnyitáshoz."
+    "notifyBody": "A sorozatokkal és filmekkel teli éved néhány kártyában. Koppints a megnyitáshoz.",
+    "deck": {
+      "intro": "Sokat\nnéztél.",
+      "introCta": "Lássuk.",
+      "introTap": "Koppints a kezdéshez ›",
+      "hoursBefore": "Megnéztél",
+      "hoursAfter": {
+        "one": "órányi tévét.",
+        "other": "órányi tévét."
+      },
+      "hoursDays": {
+        "one": "Ez {{count}} teljes nap.",
+        "other": "Ez {{count}} teljes nap."
+      },
+      "everything": "Minden, amit néztél:",
+      "showsCount": {
+        "one": "{{n}} sorozat.",
+        "other": "{{n}} sorozat."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} film."
+      },
+      "top1": "Első számú sorozatod:",
+      "episodesCount": {
+        "one": "{{n}} rész.",
+        "other": "{{n}} rész."
+      },
+      "durHours": {
+        "one": "{{count}} óra",
+        "other": "{{count}} óra"
+      },
+      "durHm": "{{h}} ó {{m}} perc",
+      "durMin": "{{m}} perc",
+      "topShows": {
+        "one": "A legjobb sorozatod",
+        "other": "A top {{count}} sorozatod"
+      },
+      "topFilms": {
+        "one": "A legjobb filmed",
+        "other": "A top {{count}} filmed"
+      },
+      "no": "Sz.",
+      "filmLead": "És nálad az év filmje",
+      "filmTitle": "Az év filmje",
+      "filmOnly": "Semmi mást nem értékeltél ilyen magasra.",
+      "filmBest": "Idén ezt a filmet értékelted a legjobbra.",
+      "startedBefore": "Elkezdtél",
+      "startedAfter": {
+        "one": "új sorozatot.",
+        "other": "új sorozatot."
+      },
+      "kept": {
+        "one": "Plusz {{count}}, amit folytattál.",
+        "other": "Plusz {{count}}, amit folytattál."
+      },
+      "genre": "A műfajod:",
+      "genreShare": "Minden nézésed {{n}}-a.",
+      "when": "{{day}}, *{{hour}}*: ez volt a te időd.",
+      "bigEpisodes": {
+        "one": "{{n}} rész",
+        "other": "{{n}} rész"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} film"
+      },
+      "bigInOneDay": "egyetlen nap alatt.",
+      "bigDate": "Ekkor: {{date}}.",
+      "daysBefore": "Néztél valamit",
+      "daysAfter": {
+        "one": "napon.",
+        "other": "napon."
+      },
+      "run": {
+        "one": "Leghosszabb széria: {{count}} nap egymás után",
+        "other": "Leghosszabb széria: {{count}} nap egymás után"
+      },
+      "typeLead": "A nézői típusod:",
+      "whyDayEpisodes": {
+        "one": "Egyszer {{count}} részt néztél egy nap alatt.",
+        "other": "Egyszer {{count}} részt néztél egy nap alatt."
+      },
+      "whyDayFilms": {
+        "one": "Egyszer {{count}} filmet néztél egy nap alatt.",
+        "other": "Egyszer {{count}} filmet néztél egy nap alatt."
+      },
+      "whyRun": {
+        "one": "{{count}} napig néztél egyhuzamban.",
+        "other": "{{count}} napig néztél egyhuzamban."
+      },
+      "whyOneShow": {
+        "one": "{{count}} részt néztél egyetlen sorozatból.",
+        "other": "{{count}} részt néztél egyetlen sorozatból."
+      },
+      "whyFilms": {
+        "one": "{{count}} filmet néztél.",
+        "other": "{{count}} filmet néztél."
+      },
+      "whoYear": "{{who}} tévés éve",
+      "yourYear": "A te tévés éved",
+      "hoursWatched": {
+        "one": "megnézett óra",
+        "other": "megnézett óra"
+      },
+      "topShowsLabel": "Top sorozatok",
+      "topFilmLabel": "Top film",
+      "madeWith": "OpenTV-vel készült",
+      "share": "Megosztás",
+      "again": "Újranézem"
+    }
   },
   "importSources": {
     "sofatime": "Az exportod a Sofa Time beállításaiból: egy ZIP-fájl JSON-fájlokkal.",

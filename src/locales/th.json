@@ -3906,7 +3906,97 @@
     "bannerTitle": "{{year}} ของคุณพร้อมแล้ว",
     "bannerBody": "ตอนนี้ปีของคุณเล่นเหมือนสตอรี่ ดูและแชร์ได้ฟรี",
     "notifyTitle": "{{year}} ของคุณพร้อมแล้ว",
-    "notifyBody": "ปีของซีรีส์และภาพยนตร์ของคุณ ในไม่กี่การ์ด แตะเพื่อเปิด"
+    "notifyBody": "ปีของซีรีส์และภาพยนตร์ของคุณ ในไม่กี่การ์ด แตะเพื่อเปิด",
+    "deck": {
+      "intro": "คุณดู\nเยอะมาก",
+      "introCta": "มาดูกัน",
+      "introTap": "แตะเพื่อเริ่ม ›",
+      "hoursBefore": "คุณดูทีวีไป",
+      "hoursAfter": {
+        "other": "ชั่วโมง"
+      },
+      "hoursDays": {
+        "other": "เท่ากับ {{count}} วันเต็ม"
+      },
+      "everything": "ทุกอย่างที่คุณดู:",
+      "showsCount": {
+        "other": "ซีรีส์ {{n}} เรื่อง"
+      },
+      "filmsCount": {
+        "other": "ภาพยนตร์ {{n}} เรื่อง"
+      },
+      "top1": "ซีรีส์อันดับ 1 ของคุณ:",
+      "episodesCount": {
+        "other": "{{n}} ตอน"
+      },
+      "durHours": {
+        "other": "{{count}} ชั่วโมง"
+      },
+      "durHm": "{{h}} ชม. {{m}} นาที",
+      "durMin": "{{m}} นาที",
+      "topShows": {
+        "other": "ซีรีส์ {{count}} อันดับแรกของคุณ"
+      },
+      "topFilms": {
+        "other": "ภาพยนตร์ {{count}} อันดับแรกของคุณ"
+      },
+      "no": "ที่",
+      "filmLead": "และภาพยนตร์แห่งปีของคุณคือ",
+      "filmTitle": "ภาพยนตร์แห่งปี",
+      "filmOnly": "ไม่มีเรื่องไหนที่คุณให้คะแนนสูงเท่านี้",
+      "filmBest": "ภาพยนตร์ที่คุณให้คะแนนสูงสุดปีนี้",
+      "startedBefore": "คุณเริ่มดูซีรีส์ใหม่",
+      "startedAfter": {
+        "other": "เรื่อง"
+      },
+      "kept": {
+        "other": "และดูต่ออีก {{count}} เรื่อง"
+      },
+      "genre": "แนวของคุณ:",
+      "genreShare": "{{n}} ของทุกอย่างที่คุณดู",
+      "when": "{{day}} เวลา *{{hour}}* คือเวลาของคุณ",
+      "bigEpisodes": {
+        "other": "{{n}} ตอน"
+      },
+      "bigFilms": {
+        "other": "ภาพยนตร์ {{n}} เรื่อง"
+      },
+      "bigInOneDay": "ในวันเดียว",
+      "bigDate": "วันนั้นคือ {{date}}",
+      "daysBefore": "คุณดูไปทั้งหมด",
+      "daysAfter": {
+        "other": "วัน"
+      },
+      "run": {
+        "other": "ต่อเนื่องนานสุด: {{count}} วันติด"
+      },
+      "typeLead": "สไตล์การดูของคุณคือ",
+      "whyDayEpisodes": {
+        "other": "คุณเคยดู {{count}} ตอนในวันเดียว"
+      },
+      "whyDayFilms": {
+        "other": "คุณเคยดูภาพยนตร์ {{count}} เรื่องในวันเดียว"
+      },
+      "whyRun": {
+        "other": "คุณดูติดต่อกัน {{count}} วัน"
+      },
+      "whyOneShow": {
+        "other": "คุณดูซีรีส์เรื่องเดียวไป {{count}} ตอน"
+      },
+      "whyFilms": {
+        "other": "คุณดูภาพยนตร์ {{count}} เรื่อง"
+      },
+      "whoYear": "ปีแห่งการดูของ {{who}}",
+      "yourYear": "ปีแห่งการดูของคุณ",
+      "hoursWatched": {
+        "other": "ชั่วโมงที่ดู"
+      },
+      "topShowsLabel": "ซีรีส์อันดับต้น",
+      "topFilmLabel": "ภาพยนตร์อันดับหนึ่ง",
+      "madeWith": "สร้างด้วย OpenTV",
+      "share": "แชร์",
+      "again": "ดูอีกครั้ง"
+    }
   },
   "importSources": {
     "sofatime": "ไฟล์ส่งออกของคุณจากการตั้งค่าของ Sofa Time: ไฟล์ ZIP ที่มีไฟล์ JSON อยู่ข้างใน",

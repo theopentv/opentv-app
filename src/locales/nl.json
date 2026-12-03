@@ -4060,7 +4060,117 @@
     "bannerTitle": "Je {{year}} staat klaar",
     "bannerBody": "Je jaar speelt nu af als een verhaal, gratis om te bekijken en te delen",
     "notifyTitle": "Je {{year}} staat klaar",
-    "notifyBody": "Je jaar aan series en films, in een paar kaarten. Tik om het te openen."
+    "notifyBody": "Je jaar aan series en films, in een paar kaarten. Tik om het te openen.",
+    "deck": {
+      "intro": "Je hebt veel\ngekeken.",
+      "introCta": "Eens kijken.",
+      "introTap": "Tik om te beginnen ›",
+      "hoursBefore": "Je keek",
+      "hoursAfter": {
+        "one": "uur tv.",
+        "other": "uur tv."
+      },
+      "hoursDays": {
+        "one": "Dat is {{count}} volle dag.",
+        "other": "Dat zijn {{count}} volle dagen."
+      },
+      "everything": "Alles wat je keek:",
+      "showsCount": {
+        "one": "{{n}} serie.",
+        "other": "{{n}} series."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} films."
+      },
+      "top1": "Je nr. 1-serie:",
+      "episodesCount": {
+        "one": "{{n}} aflevering.",
+        "other": "{{n}} afleveringen."
+      },
+      "durHours": {
+        "one": "{{count}} uur",
+        "other": "{{count}} uur"
+      },
+      "durHm": "{{h}} u {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Je topserie",
+        "other": "Je top {{count}} series"
+      },
+      "topFilms": {
+        "one": "Je topfilm",
+        "other": "Je top {{count}} films"
+      },
+      "no": "Nr.",
+      "filmLead": "En jouw film van het jaar is",
+      "filmTitle": "Film van het jaar",
+      "filmOnly": "Niets anders gaf je zo’n hoog cijfer.",
+      "filmBest": "Je hoogst beoordeelde film dit jaar.",
+      "startedBefore": "Je begon aan",
+      "startedAfter": {
+        "one": "nieuwe serie.",
+        "other": "nieuwe series."
+      },
+      "kept": {
+        "one": "Plus {{count}} waar je mee doorging.",
+        "other": "Plus {{count}} waar je mee doorging."
+      },
+      "genre": "Jouw genre:",
+      "genreShare": "{{n}} van alles wat je keek.",
+      "when": "{{day}} om *{{hour}}* was jouw moment.",
+      "bigEpisodes": {
+        "one": "{{n}} aflevering",
+        "other": "{{n}} afleveringen"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} films"
+      },
+      "bigInOneDay": "op één dag.",
+      "bigDate": "Dat was op {{date}}.",
+      "daysBefore": "Je keek op",
+      "daysAfter": {
+        "one": "dag.",
+        "other": "dagen."
+      },
+      "run": {
+        "one": "Langste reeks: {{count}} dag op rij",
+        "other": "Langste reeks: {{count}} dagen op rij"
+      },
+      "typeLead": "Jouw kijktype is",
+      "whyDayEpisodes": {
+        "one": "Je keek ooit {{count}} aflevering op één dag.",
+        "other": "Je keek ooit {{count}} afleveringen op één dag."
+      },
+      "whyDayFilms": {
+        "one": "Je keek ooit {{count}} film op één dag.",
+        "other": "Je keek ooit {{count}} films op één dag."
+      },
+      "whyRun": {
+        "one": "Je keek {{count}} dag op rij.",
+        "other": "Je keek {{count}} dagen op rij."
+      },
+      "whyOneShow": {
+        "one": "Je keek {{count}} aflevering van één serie.",
+        "other": "Je keek {{count}} afleveringen van één serie."
+      },
+      "whyFilms": {
+        "one": "Je keek {{count}} film.",
+        "other": "Je keek {{count}} films."
+      },
+      "whoYear": "Het tv-jaar van {{who}}",
+      "yourYear": "Jouw tv-jaar",
+      "hoursWatched": {
+        "one": "uur gekeken",
+        "other": "uur gekeken"
+      },
+      "topShowsLabel": "Topseries",
+      "topFilmLabel": "Topfilm",
+      "madeWith": "Gemaakt met OpenTV",
+      "share": "Delen",
+      "again": "Opnieuw bekijken"
+    }
   },
   "importSources": {
     "sofatime": "Je export uit de instellingen van Sofa Time: een ZIP-bestand met JSON-bestanden erin.",

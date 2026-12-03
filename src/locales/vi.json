@@ -3906,7 +3906,97 @@
     "bannerTitle": "{{year}} của bạn đã sẵn sàng",
     "bannerBody": "Giờ năm của bạn phát như một story, xem và chia sẻ miễn phí",
     "notifyTitle": "{{year}} của bạn đã sẵn sàng",
-    "notifyBody": "Năm xem phim bộ và phim của bạn, trong vài tấm thẻ. Chạm để mở."
+    "notifyBody": "Năm xem phim bộ và phim của bạn, trong vài tấm thẻ. Chạm để mở.",
+    "deck": {
+      "intro": "Bạn đã xem\nrất nhiều.",
+      "introCta": "Cùng xem nào.",
+      "introTap": "Chạm để bắt đầu ›",
+      "hoursBefore": "Bạn đã xem",
+      "hoursAfter": {
+        "other": "giờ TV."
+      },
+      "hoursDays": {
+        "other": "Tức là {{count}} ngày trọn vẹn."
+      },
+      "everything": "Mọi thứ bạn đã xem:",
+      "showsCount": {
+        "other": "{{n}} phim bộ."
+      },
+      "filmsCount": {
+        "other": "{{n}} phim."
+      },
+      "top1": "Phim bộ số 1 của bạn:",
+      "episodesCount": {
+        "other": "{{n}} tập."
+      },
+      "durHours": {
+        "other": "{{count}} giờ"
+      },
+      "durHm": "{{h}} giờ {{m}} phút",
+      "durMin": "{{m}} phút",
+      "topShows": {
+        "other": "Top {{count}} phim bộ của bạn"
+      },
+      "topFilms": {
+        "other": "Top {{count}} phim của bạn"
+      },
+      "no": "Số",
+      "filmLead": "Và phim của năm với bạn là",
+      "filmTitle": "Phim của năm",
+      "filmOnly": "Không gì khác được bạn chấm cao như vậy.",
+      "filmBest": "Phim bạn chấm điểm cao nhất năm nay.",
+      "startedBefore": "Bạn đã bắt đầu",
+      "startedAfter": {
+        "other": "phim bộ mới."
+      },
+      "kept": {
+        "other": "Cùng {{count}} phim bạn xem tiếp."
+      },
+      "genre": "Thể loại của bạn:",
+      "genreShare": "Chiếm {{n}} mọi thứ bạn đã xem.",
+      "when": "{{day}} lúc *{{hour}}* là giờ của bạn.",
+      "bigEpisodes": {
+        "other": "{{n}} tập"
+      },
+      "bigFilms": {
+        "other": "{{n}} phim"
+      },
+      "bigInOneDay": "trong một ngày.",
+      "bigDate": "Đó là {{date}}.",
+      "daysBefore": "Bạn đã xem trong",
+      "daysAfter": {
+        "other": "ngày."
+      },
+      "run": {
+        "other": "Chuỗi dài nhất: {{count}} ngày liên tiếp"
+      },
+      "typeLead": "Kiểu xem của bạn là",
+      "whyDayEpisodes": {
+        "other": "Bạn từng xem {{count}} tập trong một ngày."
+      },
+      "whyDayFilms": {
+        "other": "Bạn từng xem {{count}} phim trong một ngày."
+      },
+      "whyRun": {
+        "other": "Bạn đã xem {{count}} ngày liên tiếp."
+      },
+      "whyOneShow": {
+        "other": "Bạn đã xem {{count}} tập của một phim bộ."
+      },
+      "whyFilms": {
+        "other": "Bạn đã xem {{count}} phim."
+      },
+      "whoYear": "Một năm xem TV của {{who}}",
+      "yourYear": "Một năm xem TV của bạn",
+      "hoursWatched": {
+        "other": "giờ đã xem"
+      },
+      "topShowsLabel": "Phim bộ hàng đầu",
+      "topFilmLabel": "Phim hàng đầu",
+      "madeWith": "Tạo bằng OpenTV",
+      "share": "Chia sẻ",
+      "again": "Xem lại"
+    }
   },
   "importSources": {
     "sofatime": "Tệp xuất từ cài đặt của Sofa Time: một tệp ZIP chứa các tệp JSON.",

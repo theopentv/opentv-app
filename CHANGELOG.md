@@ -9,7 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
-| 2.5.2 | (next) | 135 | **built 3 Dec 2026** — the year Wrapped as a story (English), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters |
+| 2.5.2 | (next) | 136 | **built 3 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters |
 | 2.2.3 | (next) | — | **3 Nov 2026** — Android only: a library with many pictures no longer freezes the app; backup pictures travel beside the ZIP |
 | 2.2.2 | 140 | 111 | **2 Nov 2026** — the puzzle streak survives a wiped or new phone (server + backups); iOS 111 replaces 2.2.0 (110) in review |
 | 2.2.1 | 135 | — | **2 Nov 2026** — Android only: the "imperative router is unavailable" crash (expo-router patch). iOS stays on 2.2.0 (110) |
@@ -58,9 +58,10 @@ Play Console record rather than per-change.
   behind a drumroll, a heatmap of the year with the longest run lit, the watching
   type, and a poster to share. It advances by itself with music; a tap steps.
   Months get the same story bar and auto-advance around their existing cards.
-- **English only for now.** The new cards set their sentences word by word around
-  the numbers, which is a layout per language. The other 29 languages keep the
-  translated year cards inside the new story. Translating the deck is the next job.
+- **In all 30 languages.** The sentences live in `wrappedYear.deck`; a line is split
+  at its number so the count-up sits where that language puts it, and scripts that
+  cannot take tight tracking (Arabic, Hebrew, Hindi, Thai, Japanese, Korean, Chinese)
+  are set loose. The frame itself stays left-to-right.
 - **Save All works in the background.** A second, finished copy of each card is
   drawn off-screen and photographed there, so the story keeps playing and the
   button counts "3 / 14" instead of a sheet covering the screen.

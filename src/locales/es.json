@@ -4060,7 +4060,117 @@
     "bannerTitle": "Tu {{year}} está listo",
     "bannerBody": "Ahora tu año se reproduce como una historia, gratis para ver y compartir",
     "notifyTitle": "Tu {{year}} está listo",
-    "notifyBody": "Tu año de series y películas, en unas pocas tarjetas. Toca para abrirlo."
+    "notifyBody": "Tu año de series y películas, en unas pocas tarjetas. Toca para abrirlo.",
+    "deck": {
+      "intro": "Viste\nmuchísimo.",
+      "introCta": "Vamos a ver.",
+      "introTap": "Toca para empezar ›",
+      "hoursBefore": "Viste",
+      "hoursAfter": {
+        "one": "hora de tele.",
+        "other": "horas de tele."
+      },
+      "hoursDays": {
+        "one": "Es {{count}} día entero.",
+        "other": "Son {{count}} días enteros."
+      },
+      "everything": "Todo lo que viste:",
+      "showsCount": {
+        "one": "{{n}} serie.",
+        "other": "{{n}} series."
+      },
+      "filmsCount": {
+        "one": "{{n}} película.",
+        "other": "{{n}} películas."
+      },
+      "top1": "Tu serie n.º 1:",
+      "episodesCount": {
+        "one": "{{n}} episodio.",
+        "other": "{{n}} episodios."
+      },
+      "durHours": {
+        "one": "{{count}} hora",
+        "other": "{{count}} horas"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Tu mejor serie",
+        "other": "Tus {{count}} mejores series"
+      },
+      "topFilms": {
+        "one": "Tu mejor película",
+        "other": "Tus {{count}} mejores películas"
+      },
+      "no": "N.º",
+      "filmLead": "Y tu película del año es",
+      "filmTitle": "Película del año",
+      "filmOnly": "No puntuaste nada más tan alto.",
+      "filmBest": "Tu película mejor puntuada del año.",
+      "startedBefore": "Empezaste",
+      "startedAfter": {
+        "one": "serie nueva.",
+        "other": "series nuevas."
+      },
+      "kept": {
+        "one": "Y {{count}} con la que seguiste.",
+        "other": "Y {{count}} con las que seguiste."
+      },
+      "genre": "Tu género:",
+      "genreShare": "{{n}} de todo lo que viste.",
+      "when": "Tu momento: {{day}}, *{{hour}}*.",
+      "bigEpisodes": {
+        "one": "{{n}} episodio",
+        "other": "{{n}} episodios"
+      },
+      "bigFilms": {
+        "one": "{{n}} película",
+        "other": "{{n}} películas"
+      },
+      "bigInOneDay": "en un día.",
+      "bigDate": "Fue el {{date}}.",
+      "daysBefore": "Viste algo",
+      "daysAfter": {
+        "one": "día.",
+        "other": "días."
+      },
+      "run": {
+        "one": "Racha más larga: {{count}} día seguido",
+        "other": "Racha más larga: {{count}} días seguidos"
+      },
+      "typeLead": "Tu forma de ver es",
+      "whyDayEpisodes": {
+        "one": "Una vez viste {{count}} episodio en un día.",
+        "other": "Una vez viste {{count}} episodios en un día."
+      },
+      "whyDayFilms": {
+        "one": "Una vez viste {{count}} película en un día.",
+        "other": "Una vez viste {{count}} películas en un día."
+      },
+      "whyRun": {
+        "one": "Viste {{count}} día seguido.",
+        "other": "Viste {{count}} días seguidos."
+      },
+      "whyOneShow": {
+        "one": "Viste {{count}} episodio de una sola serie.",
+        "other": "Viste {{count}} episodios de una sola serie."
+      },
+      "whyFilms": {
+        "one": "Viste {{count}} película.",
+        "other": "Viste {{count}} películas."
+      },
+      "whoYear": "El año en tele de {{who}}",
+      "yourYear": "Tu año en tele",
+      "hoursWatched": {
+        "one": "hora vista",
+        "other": "horas vistas"
+      },
+      "topShowsLabel": "Mejores series",
+      "topFilmLabel": "Mejor película",
+      "madeWith": "Hecho con OpenTV",
+      "share": "Compartir",
+      "again": "Ver de nuevo"
+    }
   },
   "importSources": {
     "sofatime": "Tu exportación desde los ajustes de Sofa Time: un archivo ZIP con archivos JSON dentro.",

@@ -4060,7 +4060,117 @@
     "bannerTitle": "{{year}} özetin hazır",
     "bannerBody": "Yılın artık bir hikâye gibi oynuyor, izlemesi ve paylaşması ücretsiz",
     "notifyTitle": "{{year}} özetin hazır",
-    "notifyBody": "Dizilerle ve filmlerle geçen yılın, birkaç kartta. Açmak için dokun."
+    "notifyBody": "Dizilerle ve filmlerle geçen yılın, birkaç kartta. Açmak için dokun.",
+    "deck": {
+      "intro": "Çok şey\nizledin.",
+      "introCta": "Bakalım.",
+      "introTap": "Başlamak için dokun ›",
+      "hoursBefore": "Tam",
+      "hoursAfter": {
+        "one": "saat TV izledin.",
+        "other": "saat TV izledin."
+      },
+      "hoursDays": {
+        "one": "Bu, tam {{count}} gün eder.",
+        "other": "Bu, tam {{count}} gün eder."
+      },
+      "everything": "İzlediğin her şey:",
+      "showsCount": {
+        "one": "{{n}} dizi.",
+        "other": "{{n}} dizi."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} film."
+      },
+      "top1": "1 numaralı dizin:",
+      "episodesCount": {
+        "one": "{{n}} bölüm.",
+        "other": "{{n}} bölüm."
+      },
+      "durHours": {
+        "one": "{{count}} saat",
+        "other": "{{count}} saat"
+      },
+      "durHm": "{{h}} sa {{m}} dk",
+      "durMin": "{{m}} dk",
+      "topShows": {
+        "one": "En iyi dizin",
+        "other": "En iyi {{count}} dizin"
+      },
+      "topFilms": {
+        "one": "En iyi filmin",
+        "other": "En iyi {{count}} filmin"
+      },
+      "no": "No.",
+      "filmLead": "Ve bu yılki filmin",
+      "filmTitle": "Yılın filmi",
+      "filmOnly": "Başka hiçbir şeye bu kadar yüksek puan vermedin.",
+      "filmBest": "Bu yıl en yüksek puan verdiğin film.",
+      "startedBefore": "Bu yıl",
+      "startedAfter": {
+        "one": "yeni diziye başladın.",
+        "other": "yeni diziye başladın."
+      },
+      "kept": {
+        "one": "Ayrıca {{count}} diziye devam ettin.",
+        "other": "Ayrıca {{count}} diziye devam ettin."
+      },
+      "genre": "Senin türün:",
+      "genreShare": "İzlediğin her şeyin {{n}} kadarı.",
+      "when": "{{day}} saat *{{hour}}* senin vaktindi.",
+      "bigEpisodes": {
+        "one": "{{n}} bölüm",
+        "other": "{{n}} bölüm"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} film"
+      },
+      "bigInOneDay": "tek bir günde.",
+      "bigDate": "Tarih: {{date}}.",
+      "daysBefore": "Toplam",
+      "daysAfter": {
+        "one": "farklı günde izledin.",
+        "other": "farklı günde izledin."
+      },
+      "run": {
+        "one": "En uzun seri: art arda {{count}} gün",
+        "other": "En uzun seri: art arda {{count}} gün"
+      },
+      "typeLead": "Senin izleme tipin",
+      "whyDayEpisodes": {
+        "one": "Bir keresinde günde {{count}} bölüm izledin.",
+        "other": "Bir keresinde günde {{count}} bölüm izledin."
+      },
+      "whyDayFilms": {
+        "one": "Bir keresinde günde {{count}} film izledin.",
+        "other": "Bir keresinde günde {{count}} film izledin."
+      },
+      "whyRun": {
+        "one": "Art arda {{count}} gün izledin.",
+        "other": "Art arda {{count}} gün izledin."
+      },
+      "whyOneShow": {
+        "one": "Tek bir diziden {{count}} bölüm izledin.",
+        "other": "Tek bir diziden {{count}} bölüm izledin."
+      },
+      "whyFilms": {
+        "one": "{{count}} film izledin.",
+        "other": "{{count}} film izledin."
+      },
+      "whoYear": "{{who}} için TV yılı",
+      "yourYear": "Senin TV yılın",
+      "hoursWatched": {
+        "one": "saat izlendi",
+        "other": "saat izlendi"
+      },
+      "topShowsLabel": "En iyi diziler",
+      "topFilmLabel": "En iyi film",
+      "madeWith": "OpenTV ile yapıldı",
+      "share": "Paylaş",
+      "again": "Tekrar izle"
+    }
   },
   "importSources": {
     "sofatime": "Sofa Time ayarlarından aldığın dışa aktarım: içinde JSON dosyaları olan bir ZIP dosyası.",

@@ -4214,7 +4214,137 @@
     "bannerTitle": "{{year}} tău este gata",
     "bannerBody": "Anul tău rulează acum ca o poveste, gratuit de văzut și de distribuit",
     "notifyTitle": "{{year}} tău este gata",
-    "notifyBody": "Anul tău de seriale și filme, în câteva carduri. Atinge pentru a-l deschide."
+    "notifyBody": "Anul tău de seriale și filme, în câteva carduri. Atinge pentru a-l deschide.",
+    "deck": {
+      "intro": "Ai vizionat\nmult.",
+      "introCta": "Hai să vedem.",
+      "introTap": "Atinge pentru a începe ›",
+      "hoursBefore": "Ai vizionat",
+      "hoursAfter": {
+        "one": "oră de TV.",
+        "few": "ore de TV.",
+        "other": "de ore de TV."
+      },
+      "hoursDays": {
+        "one": "Adică {{count}} zi întreagă.",
+        "few": "Adică {{count}} zile întregi.",
+        "other": "Adică {{count}} de zile întregi."
+      },
+      "everything": "Tot ce ai vizionat:",
+      "showsCount": {
+        "one": "{{n}} serial.",
+        "few": "{{n}} seriale.",
+        "other": "{{n}} de seriale."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "few": "{{n}} filme.",
+        "other": "{{n}} de filme."
+      },
+      "top1": "Serialul tău nr. 1:",
+      "episodesCount": {
+        "one": "{{n}} episod.",
+        "few": "{{n}} episoade.",
+        "other": "{{n}} de episoade."
+      },
+      "durHours": {
+        "one": "{{count}} oră",
+        "few": "{{count}} ore",
+        "other": "{{count}} de ore"
+      },
+      "durHm": "{{h}} h {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Serialul tău de top",
+        "few": "Top {{count}} seriale ale tale",
+        "other": "Top {{count}} seriale ale tale"
+      },
+      "topFilms": {
+        "one": "Filmul tău de top",
+        "few": "Top {{count}} filme ale tale",
+        "other": "Top {{count}} filme ale tale"
+      },
+      "no": "Nr.",
+      "filmLead": "Iar filmul anului pentru tine este",
+      "filmTitle": "Filmul anului",
+      "filmOnly": "Nimic altceva n-a primit o notă la fel de mare.",
+      "filmBest": "Filmul tău cu cea mai mare notă anul acesta.",
+      "startedBefore": "Ai început",
+      "startedAfter": {
+        "one": "serial nou.",
+        "few": "seriale noi.",
+        "other": "de seriale noi."
+      },
+      "kept": {
+        "one": "Plus {{count}} pe care l-ai continuat.",
+        "few": "Plus {{count}} pe care le-ai continuat.",
+        "other": "Plus {{count}} pe care le-ai continuat."
+      },
+      "genre": "Genul tău:",
+      "genreShare": "{{n}} din tot ce ai vizionat.",
+      "when": "{{day}} la *{{hour}}* a fost momentul tău.",
+      "bigEpisodes": {
+        "one": "{{n}} episod",
+        "few": "{{n}} episoade",
+        "other": "{{n}} de episoade"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "few": "{{n}} filme",
+        "other": "{{n}} de filme"
+      },
+      "bigInOneDay": "într-o singură zi.",
+      "bigDate": "Asta a fost pe {{date}}.",
+      "daysBefore": "Ai vizionat în",
+      "daysAfter": {
+        "one": "zi.",
+        "few": "zile.",
+        "other": "de zile."
+      },
+      "run": {
+        "one": "Cea mai lungă serie: {{count}} zi la rând",
+        "few": "Cea mai lungă serie: {{count}} zile la rând",
+        "other": "Cea mai lungă serie: {{count}} de zile la rând"
+      },
+      "typeLead": "Tipul tău de spectator este",
+      "whyDayEpisodes": {
+        "one": "Ai vizionat odată {{count}} episod într-o zi.",
+        "few": "Ai vizionat odată {{count}} episoade într-o zi.",
+        "other": "Ai vizionat odată {{count}} de episoade într-o zi."
+      },
+      "whyDayFilms": {
+        "one": "Ai vizionat odată {{count}} film într-o zi.",
+        "few": "Ai vizionat odată {{count}} filme într-o zi.",
+        "other": "Ai vizionat odată {{count}} de filme într-o zi."
+      },
+      "whyRun": {
+        "one": "Ai vizionat {{count}} zi la rând.",
+        "few": "Ai vizionat {{count}} zile la rând.",
+        "other": "Ai vizionat {{count}} de zile la rând."
+      },
+      "whyOneShow": {
+        "one": "Ai vizionat {{count}} episod dintr-un singur serial.",
+        "few": "Ai vizionat {{count}} episoade dintr-un singur serial.",
+        "other": "Ai vizionat {{count}} de episoade dintr-un singur serial."
+      },
+      "whyFilms": {
+        "one": "Ai vizionat {{count}} film.",
+        "few": "Ai vizionat {{count}} filme.",
+        "other": "Ai vizionat {{count}} de filme."
+      },
+      "whoYear": "Anul TV al lui {{who}}",
+      "yourYear": "Anul tău TV",
+      "hoursWatched": {
+        "one": "oră vizionată",
+        "few": "ore vizionate",
+        "other": "de ore vizionate"
+      },
+      "topShowsLabel": "Top seriale",
+      "topFilmLabel": "Top film",
+      "madeWith": "Creat cu OpenTV",
+      "share": "Distribuie",
+      "again": "Vezi din nou"
+    }
   },
   "importSources": {
     "sofatime": "Exportul tău din setările Sofa Time: un fișier ZIP cu fișiere JSON înăuntru.",

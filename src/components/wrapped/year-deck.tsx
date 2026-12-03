@@ -1,7 +1,6 @@
 /* eslint-disable react-native/no-raw-text, no-restricted-syntax --
-   ENGLISH ON PURPOSE, for now: wrapped.tsx only renders this deck when the app
-   is in English (see `newDeck`), and `T` is a Text the raw-text rule cannot
-   see through. Both go when the deck is translated. */
+   `T` is a Text the raw-text rule cannot see through; the sentences come from
+   `wrappedYear.deck` in the locale files. */
 /**
  * THE YEAR DECK, 2026 REDESIGN (branch wrapped-2026, preview).
  *
@@ -303,17 +302,26 @@ function T({
   // letter-space and iOS clips the drawing to it — the 6 of "2026" lost its
   // right side. The padding gives the ink its room; the margin takes the
   // layout back, so nothing moves.
+  // only for the script itself: a year or a count keeps the design's tracking in every language
+  if (ls < 0 && LOOSE.has(currentLocale()) && !isLatin(children)) ls = 0;
+  // a line box of one em cuts the marks stacked above and below these scripts; the
+  // margin gives the extra height back, so nothing moves
+  const tall = TALL.has(currentLocale()) && !isLatin(children) ? 1.4 : 1;
   const room = Math.max(0, -ls) * s + s * 0.05;
   return (
     <Text
       allowFontScaling={false}
       numberOfLines={lines}
       adjustsFontSizeToFit={fit}
-      style={[{ fontSize: s, lineHeight: s, marginVertical: ((lh - 1) * s) / 2, paddingRight: room, marginRight: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
+      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh - tall) * s) / 2, paddingRight: room, marginRight: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
       {children}
     </Text>
   );
 }
+
+/** Plain Latin text and digits, as far as can be told without rendering. An element is a CountUp: digits. */
+const isLatin = (c: ReactNode): boolean =>
+  Array.isArray(c) ? c.every(isLatin) : typeof c === 'string' || typeof c === 'number' ? !/[^\u0000-\u024F]/.test(String(c)) : true;
 
 const abs = (s: ViewStyle): ViewStyle => ({ position: 'absolute', ...s });
 const hard = (colour: string, dy: number, dx = 0): ViewStyle => ({ shadowColor: colour, shadowOpacity: 1, shadowRadius: 0, shadowOffset: { width: dx, height: dy } });
@@ -323,19 +331,24 @@ type Word = { t: string; d: number; hl?: boolean } | 'br';
 
 /** `.words`: one word at a time, each landing on its own delay. */
 function Words({ s, items, c, style, rowGap = 0, hlBg = Y, hlInk = INK }: { s: number; items: Word[]; c?: string; style?: ViewStyle; rowGap?: number; hlBg?: string; hlInk?: string }) {
+  const rtl = items.some((it) => it !== 'br' && /[\u0590-\u08FF]/.test(it.t));
   return (
-    <View style={[{ flexDirection: 'row', flexWrap: 'wrap', columnGap: s * 0.2, rowGap }, style]}>
+    // the frame is left-to-right, so a right-to-left sentence has its words laid from the
+    // right by hand; `flex-end` keeps the block on the design's left edge. Judged by the
+    // words, not the app language: a Latin show title in an Arabic app still reads left to right
+    <View style={[{ flexDirection: rtl ? 'row-reverse' : 'row', justifyContent: rtl ? 'flex-end' : 'flex-start', flexWrap: 'wrap', columnGap: s * 0.2, rowGap }, style]}>
       {items.map((it, i) =>
         it === 'br' ? (
           <View key={i} style={{ flexBasis: '100%', height: 0 }} />
         ) : (
-          <Mo key={i} k="land" delay={it.d}>
+          <Mo key={i} k="land" delay={it.d} style={{ maxWidth: '100%' }}>
             {it.hl ? (
               <View style={{ backgroundColor: hlBg, borderRadius: 12, paddingLeft: 10, paddingRight: 12, paddingTop: s * 0.06, paddingBottom: s * 0.1 }}>
                 <T s={s} c={hlInk} lh={1}>{it.t}</T>
               </View>
             ) : (
-              <T s={s} c={c}>{it.t}</T>
+              // a language without spaces is one long item: it shrinks to the line instead of breaking mid-word
+              <T s={s} c={c} lines={1} fit>{it.t}</T>
             )}
           </Mo>
         ),
@@ -471,7 +484,7 @@ function Frame({ bg, light = false, children, controls, entry = 'zoomIn' }: { bg
   const k = Math.min(W / FW, H / FH);
   return (
     <View pointerEvents="box-none" style={{ width: W, height: H, backgroundColor: bg, overflow: 'hidden' }}>
-      <View pointerEvents="box-none" style={abs({ left: (W - FW) / 2, top: (H - FH) / 2, width: FW, height: FH, transform: [{ scale: k }] })}>
+      <View pointerEvents="box-none" style={abs({ left: (W - FW) / 2, top: (H - FH) / 2, width: FW, height: FH, direction: 'ltr', transform: [{ scale: k }] })}>
         <Mo k={entry === 'up' ? 'flyB' : 'zoomIn'} box style={abs({ left: 0, top: 0, width: FW, height: FH })}>
           <View pointerEvents="none" style={abs({ left: 0, top: 0, width: FW, height: FH })}>
             {children}
@@ -533,8 +546,45 @@ const hoursOf = (d: Wrapped) => Math.round(d.minutes / 60);
 const year = (d: Wrapped) => d.start.slice(0, 4);
 const loc = () => intlTag(currentLocale());
 const fmtDay = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString(loc(), { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const hoursText = (m: number) => (m >= 120 ? `${n(Math.round(m / 60))} hours` : m >= 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} min`);
-const plural = (v: number, one: string, many: string) => (v === 1 ? one : many);
+/** The deck's own strings, `wrappedYear.deck.*`. */
+const tk = (k: string, vars?: Record<string, unknown>) => tt(`wrappedYear.deck.${k}`, vars);
+const hoursText = (m: number) =>
+  m >= 120 ? tk('durHours', { count: Math.round(m / 60) }) : m >= 60 ? tk('durHm', { h: Math.floor(m / 60), m: m % 60 }) : tk('durMin', { m });
+/**
+ * A LINE WITH A LIVE NUMBER IN IT. The translation says where the number goes
+ * (`{{n}}`); the card puts a counting node there. So "13 shows." and
+ * "13 مسلسلًا." keep their own word order and the number still counts up.
+ */
+const SLOT = '\u0001';
+function around(k: string, count: number): [string, string] {
+  const line = tk(k, { count, n: SLOT });
+  const i = line.indexOf(SLOT);
+  return i < 0 ? [line, ''] : [line.slice(0, i), line.slice(i + 1)];
+}
+/**
+ * A SENTENCE AS LANDING WORDS: split on spaces, `*like this*` is the
+ * highlighted run, a newline is a forced break. A language without spaces is
+ * one item, which lands whole and wraps inside itself.
+ */
+function wordsOf(line: string, from: number, step: number): Word[] {
+  const out: Word[] = [];
+  let d = from;
+  // t() opens Arabic and Hebrew lines with a direction mark; as a word of its own it is a gap
+  for (const m of line.replace(/\u200F/g, '').match(/\*[^*]+\*|\n|[^\s*]+/g) ?? []) {
+    const prev = out[out.length - 1];
+    if (m === '\n') out.push('br');
+    // punctuation left alone after a highlight wraps to a line of its own; the chip ends the thought
+    else if (prev && prev !== 'br' && prev.hl && /^[.。،,:;!?]+$/.test(m)) continue;
+    else {
+      out.push(m.startsWith('*') ? { t: m.slice(1, -1), d, hl: true } : { t: m, d });
+      d += step;
+    }
+  }
+  return out;
+}
+/** Tight tracking is drawn for Latin capitals; it tears joined and stacked scripts apart. */
+const TALL = new Set(['hi', 'th', 'vi']);
+const LOOSE = new Set(['ar', 'he', 'hi', 'th', 'ja', 'ko', 'zh-Hant']);
 const showCount = (d: Wrapped) => d.newShows + d.continuedShows;
 
 /** Every title with art, shows first, then films best-rated first. */
@@ -579,18 +629,18 @@ function Intro({ d }: CardProps) {
         <Mo k="land" delay={300}>
           <T s={138} c={Y} lh={0.85} ls={-0.06}>{year(d)}.</T>
         </Mo>
-        <Words s={52} c={CREAM} style={{ marginTop: 10 }} items={[{ t: 'You', d: 800 }, { t: 'watched', d: 900 }, 'br', { t: 'a', d: 1000 }, { t: 'lot.', d: 1100 }]} />
+        <Words s={52} c={CREAM} style={{ marginTop: 10 }} items={wordsOf(tk('intro'), 800, 100)} />
       </View>
       <View style={abs({ left: 22, bottom: 84, ...rot(-4) })}>
         <Mo k="pop" delay={1800}>
           <View style={[{ backgroundColor: Y, paddingTop: 10, paddingHorizontal: 20, paddingBottom: 14, borderRadius: 18 }, hard('rgba(0,0,0,0.35)', 9, 8)]}>
-            <T s={46} c={INK}>Let’s see.</T>
+            <T s={46} c={INK} lines={1} fit style={{ maxWidth: 330 }}>{tk('introCta')}</T>
           </View>
         </Mo>
       </View>
       {still ? null : (
         <Mo k="nudge" delay={2400} style={abs({ right: 20, bottom: 34 })}>
-          <T s={15} w="800" ls={0.01} c={CREAM}>Tap to start ›</T>
+          <T s={15} w="800" ls={0.01} c={CREAM}>{tk('introTap')}</T>
         </Mo>
       )}
     </Frame>
@@ -688,22 +738,22 @@ function Hours({ d }: CardProps) {
         </>
       ) : (
         <>
-          <Mo k="land" style={abs({ left: 22, top: 214 })}>
-            <T s={56} c={CREAM}>You watched</T>
+          <Mo k="land" style={abs({ left: 22, right: 22, top: 214, alignItems: 'flex-start' })}>
+            <T s={56} c={CREAM} lines={1} fit>{tk('hoursBefore')}</T>
           </Mo>
           <View style={abs({ left: 22, right: 22, top: 300, flexDirection: 'row', gap: 12 })}>
             {digits.map((dg, i) => (
               <Reel key={i} digit={dg} i={i} size={size} />
             ))}
           </View>
-          <Mo k="land" delay={2700} style={abs({ left: 22, top: 500 })}>
-            <T s={64} c={CREAM}>{plural(h, 'hour', 'hours')} of TV.</T>
+          <Mo k="land" delay={2700} style={abs({ left: 22, right: 22, top: 500, alignItems: 'flex-start' })}>
+            <T s={64} c={CREAM} lines={1} fit>{tk('hoursAfter', { count: h })}</T>
           </Mo>
           {days >= 1 ? (
             <View style={abs({ left: 22, top: 598, ...rot(-3) })}>
               <Mo k="pop" delay={3200}>
                 <View style={{ backgroundColor: INK, paddingTop: 12, paddingHorizontal: 18, paddingBottom: 15, borderRadius: 16 }}>
-                  <T s={34} c={Y}>That’s {n(days)} full {plural(days, 'day', 'days')}.</T>
+                  <T s={34} c={Y} lines={1} fit style={{ maxWidth: 340 }}>{tk('hoursDays', { count: days })}</T>
                 </View>
               </Mo>
             </View>
@@ -765,19 +815,23 @@ function Everything({ d }: CardProps) {
       ))}
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="up" delay={300}>
-          <T s={24} w="800" ls={-0.01} c={CREAM}>Everything you watched:</T>
+          <T s={24} w="800" ls={-0.01} c={CREAM}>{tk('everything')}</T>
         </Mo>
         {shows > 0 ? (
           <Mo k="land" delay={2200} style={{ marginTop: 16, ...rot(-3) }}>
-            <T s={68} lh={0.92} c={Y}>
-              <CountUp to={shows} delay={2300} ms={700} /> {plural(shows, 'show', 'shows')}.
+            <T s={68} lh={0.92} c={Y} lines={1} fit>
+              {around('showsCount', shows)[0]}
+              <CountUp to={shows} delay={2300} ms={700} />
+              {around('showsCount', shows)[1]}
             </T>
           </Mo>
         ) : null}
         {d.films > 0 ? (
           <Mo k="land" delay={2600}>
-            <T s={68} lh={0.92} c={CREAM}>
-              <CountUp to={d.films} delay={2700} ms={700} /> {plural(d.films, 'film', 'films')}.
+            <T s={68} lh={0.92} c={CREAM} lines={1} fit>
+              {around('filmsCount', d.films)[0]}
+              <CountUp to={d.films} delay={2700} ms={700} />
+              {around('filmsCount', d.films)[1]}
             </T>
           </Mo>
         ) : null}
@@ -870,12 +924,14 @@ function Number1({ d }: CardProps) {
           ) : null}
           <View style={abs({ left: 22, right: 22, bottom: 70, alignItems: 'flex-start' })}>
             <Mo k="up" delay={800}>
-              <T s={28} w="800" ls={-0.01} c={CREAM}>Your #1 show:</T>
+              <T s={28} w="800" ls={-0.01} c={CREAM}>{tk('top1')}</T>
             </Mo>
             <Words s={size} c={CREAM} style={{ marginTop: 8 }} items={words.map((t1, i) => ({ t: t1, d: 1000 + i * 200 }))} />
             <Mo k="up" delay={1600} style={{ marginTop: 16 }}>
               <T s={30} c={Y}>
-                <CountUp to={top.episodes} delay={1500} ms={800} /> {plural(top.episodes, 'episode', 'episodes')}. {hoursText(top.minutes)}.
+                {around('episodesCount', top.episodes)[0]}
+                <CountUp to={top.episodes} delay={1500} ms={800} />
+                {around('episodesCount', top.episodes)[1]} {hoursText(top.minutes)}.
               </T>
             </Mo>
           </View>
@@ -893,7 +949,7 @@ function Top5Shows({ d }: CardProps) {
   return (
     <Frame bg="#FF7A1A" light>
       <Mo k="land" delay={200} style={abs({ left: 22, top: 84 })}>
-        <T s={44} c={INK}>Your top {list.length} shows</T>
+        <T s={44} c={INK} lines={1} fit style={{ maxWidth: 386 }}>{tk('topShows', { count: list.length })}</T>
       </Mo>
       <View style={abs({ left: 16, right: 16, top: 158, gap: quiet ? 14 : 10 })}>
         {list.map((s, j) => {
@@ -941,7 +997,7 @@ function Top5Films({ d }: CardProps) {
         />
       ))}
       <Mo k="land" delay={200} style={abs({ left: 22, top: 84 })}>
-        <T s={44} c={INK}>Your top {list.length} films</T>
+        <T s={44} c={INK} lines={1} fit style={{ maxWidth: 386 }}>{tk('topFilms', { count: list.length })}</T>
       </Mo>
       <View style={abs({ left: 18, right: 18, top: 158, gap: 14 })}>
         {list.map((f, j) => (
@@ -966,7 +1022,7 @@ function Top5Films({ d }: CardProps) {
               </View>
               <Mo k="tear" delay={1300 + j * 300} style={{ width: 84, transformOrigin: 'left top' }}>
                 <View style={{ flex: 1, backgroundColor: CREAM, borderTopRightRadius: 16, borderBottomRightRadius: 16, alignItems: 'center', justifyContent: 'center', gap: 2 }}>
-                  <T s={12} w="800" ls={0.04} lh={1} c={INK}>No.</T>
+                  <T s={12} w="800" ls={0.04} lh={1} c={INK}>{tk('no')}</T>
                   <T s={56} lh={1} c={INK}>{j + 1}</T>
                 </View>
               </Mo>
@@ -990,6 +1046,7 @@ function FilmOfYear({ d }: CardProps) {
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ph]);
+  const lead = wordsOf(tk('filmLead'), 200, 200);
   const full = Math.floor(Math.round(film.stars ?? 0) / 2);
   const same = d.filmList.filter((f) => (f.stars ?? 0) >= (film.stars ?? 0)).length;
   return (
@@ -1002,11 +1059,11 @@ function FilmOfYear({ d }: CardProps) {
             <View style={{ width: 300, height: 300, borderRadius: 150, backgroundColor: Y }} />
           </Mo>
           <View style={abs({ left: 22, right: 22, top: 120, flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'flex-end' })}>
-            <Words s={60} c={CREAM} items={[{ t: 'And', d: 200 }, { t: 'your', d: 400 }, { t: 'film', d: 600 }, { t: 'of the', d: 800 }, { t: 'year', d: 1000 }]} />
+            <Words s={60} c={CREAM} items={lead.slice(0, -1)} />
             {/* "is" and its dots share a line of their own: left to wrap, the
                 dots fell alone onto a third line, under "of" */}
             <View style={{ width: '100%', flexDirection: 'row', alignItems: 'flex-end', columnGap: 14 }}>
-              <Words s={60} c={CREAM} items={[{ t: 'is', d: 1200 }]} />
+              <Words s={60} c={CREAM} items={lead.slice(-1)} />
               <Mo k="fadeIn" delay={1400} style={{ flexDirection: 'row', gap: 8, paddingBottom: 12 }}>
                 {[0, 150, 300].map((dl) => (
                   <Mo key={dl} k="dot" delay={1400 + dl} style={{ width: 14, height: 14, borderRadius: 7, backgroundColor: Y }} />
@@ -1022,7 +1079,7 @@ function FilmOfYear({ d }: CardProps) {
           </Mo>
           <Confetti />
           <Mo k="up" delay={200} style={abs({ left: 0, right: 0, top: 86 })}>
-            <T s={24} w="800" ls={0} c={Y} style={{ textAlign: 'center' }}>Film of the year</T>
+            <T s={24} w="800" ls={0} c={Y} style={{ textAlign: 'center' }}>{tk('filmTitle')}</T>
           </Mo>
           <View style={abs({ left: 90, top: 126, ...rot(-4) })}>
             <Mo k="dropIn" delay={150}>
@@ -1041,7 +1098,7 @@ function FilmOfYear({ d }: CardProps) {
           </View>
           <Mo k="up" delay={2400} style={abs({ left: 22, right: 22, top: 722 })}>
             <T s={24} w="800" ls={-0.01} c={CREAM} style={{ textAlign: 'center' }}>
-              {same === 1 ? 'Nothing else you watched rated as high.' : 'Your highest-rated film this year.'}
+              {tk(same === 1 ? 'filmOnly' : 'filmBest')}
             </T>
           </Mo>
           <Mo k="flash" style={abs({ left: 0, top: 0, width: FW, height: FH, backgroundColor: '#FFFFFF' })} />
@@ -1072,7 +1129,7 @@ function NewShows({ d }: CardProps) {
       </Mo>
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="land" delay={300}>
-          <T s={50} c={INK}>You started</T>
+          <T s={50} c={INK} lines={1} fit>{tk('startedBefore')}</T>
         </Mo>
         <Mo k="pop" delay={500}>
           <T s={big} lh={0.82} ls={-0.07} c={INK} style={{ textShadowColor: Y, textShadowOffset: { width: 9, height: 9 }, textShadowRadius: 0.01, paddingRight: 40, marginRight: -40, paddingBottom: 14, marginBottom: -14 - 0.09 * big, marginTop: big * 0.06 }}>
@@ -1080,7 +1137,7 @@ function NewShows({ d }: CardProps) {
           </T>
         </Mo>
         <Mo k="land" delay={1000} style={{ marginTop: 10 }}>
-          <T s={60} c={INK}>new {plural(d.newShows, 'show', 'shows')}.</T>
+          <T s={60} c={INK} lines={1} fit>{tk('startedAfter', { count: d.newShows })}</T>
         </Mo>
       </View>
       <View style={abs({ left: 0, right: 0, top: 548, height: 200 })}>
@@ -1094,7 +1151,7 @@ function NewShows({ d }: CardProps) {
       </View>
       {d.continuedShows > 0 ? (
         <Mo k="up" delay={2500} style={abs({ left: 22, right: 22, bottom: 64 })}>
-          <T s={22} w="800" ls={-0.01} c={INK}>Plus {n(d.continuedShows)} you kept going with.</T>
+          <T s={22} w="800" ls={-0.01} c={INK}>{tk('kept', { count: d.continuedShows })}</T>
         </Mo>
       ) : null}
     </Frame>
@@ -1117,10 +1174,11 @@ function Genre({ d }: CardProps) {
   const name = genreText(g1!.name);
   const gSize = Math.min(102, Math.floor(380 / (0.52 * (name.length + 1))));
   const R = 905;
+  const share = around('genreShare', pct(g1!.minutes));
   const text = (ink: string) => (
     <View style={{ alignItems: 'flex-start' }}>
       <Mo k="land" delay={300}>
-        <T s={50} c={ink}>Your genre:</T>
+        <T s={50} c={ink} lines={1} fit>{tk('genre')}</T>
       </Mo>
       <Mo k="land" delay={1500} style={{ marginTop: 26, marginLeft: -2, ...rot(-5) }}>
         <T s={gSize} c={ink} style={{ textShadowColor: INK, textShadowOffset: { width: 7, height: 7 }, textShadowRadius: 0.01, paddingRight: 24, marginRight: -24, paddingBottom: 10, marginBottom: -10 }}>
@@ -1129,10 +1187,11 @@ function Genre({ d }: CardProps) {
       </Mo>
       <Mo k="up" delay={2000} style={{ marginTop: 36 }}>
         <T s={26} w="800" ls={-0.01} lh={1.1} c={ink} style={{ lineHeight: 38, marginVertical: -5 }}>
+          {share[0]}
           <Text style={{ color: Y, fontSize: 34, fontWeight: '900' }}>
             <CountUp to={pct(g1!.minutes)} delay={2000} ms={800} />%
-          </Text>{' '}
-          of everything you watched.
+          </Text>
+          {share[1]}
         </T>
       </Mo>
     </View>
@@ -1180,7 +1239,10 @@ function When({ d }: CardProps) {
   const max = Math.max(1, ...d.weekdays);
   const hour = d.hours.indexOf(Math.max(...d.hours));
   const dayName = (i: number, style: 'long' | 'short') => new Date(Date.UTC(2023, 0, 1 + i)).toLocaleDateString(loc(), { weekday: style, timeZone: 'UTC' });
-  const hourName = new Date(Date.UTC(2023, 0, 1, hour)).toLocaleTimeString(loc(), { hour: 'numeric', timeZone: 'UTC' }).toLowerCase();
+  const hourName = new Date(Date.UTC(2023, 0, 1, hour)).toLocaleTimeString(loc(), { hour: 'numeric', timeZone: 'UTC' })
+    .replace(/AM|PM/, (m) => m.toLowerCase())
+    // a bare "2" (ru, uk…) is not a time of day
+    .replace(/^\d+$/, (m) => `${m.padStart(2, '0')}:00`);
   const tick = (x: number, y: number, r: number, key: string) => (
     <View key={key} style={abs({ left: 93 - 4 + x, top: 93 - 10 + y, width: 8, height: 20, borderRadius: 4, backgroundColor: INK, ...rot(r) })} />
   );
@@ -1193,7 +1255,7 @@ function When({ d }: CardProps) {
         hlBg={INK}
         hlInk={Y}
         style={abs({ left: 22, right: 22, top: 86 })}
-        items={[{ t: `${dayName(top, 'long')}s`, d: 300 }, { t: 'at', d: 500 }, { t: hourName, d: 700, hl: true }, { t: 'were', d: 900 }, { t: 'yours.', d: 1100 }]}
+        items={wordsOf(tk('when', { day: dayName(top, 'long'), hour: hourName }), 300, 200)}
       />
       <Mo k="pop" delay={600} style={[abs({ left: 110, top: 306, width: 210, height: 210, borderRadius: 105, backgroundColor: CREAM, borderWidth: 12, borderColor: INK }), hard('rgba(0,0,0,0.2)', 10)]}>
         {tick(0, -74, 0, 't12')}
@@ -1239,7 +1301,7 @@ function BiggestDay({ d }: CardProps) {
   const day = new Date(`${d.biggestDay.date.slice(0, 10)}T12:00:00Z`);
   const back = (k: number) => new Date(day.getTime() - k * 86400000);
   const month = (x: Date) => x.toLocaleDateString(loc(), { month: 'long', timeZone: 'UTC' });
-  const what = d.episodes === 0 ? plural(d.biggestDay.count, 'film', 'films') : plural(d.biggestDay.count, 'episode', 'episodes');
+  const what = around(d.episodes === 0 ? 'bigFilms' : 'bigEpisodes', d.biggestDay.count);
   return (
     <Frame bg="#FF3B2F">
       <View style={abs({ left: -140, top: -120, width: 420, height: 420, borderRadius: 210, backgroundColor: '#FF7A1A' })} />
@@ -1255,18 +1317,19 @@ function BiggestDay({ d }: CardProps) {
       </View>
       <View style={abs({ left: 22, right: 22, top: 496, alignItems: 'flex-start' })}>
         <Mo k="land" delay={1800}>
-          <T s={60} c={CREAM} lines={1}>
+          <T s={60} c={CREAM} lines={1} fit>
+            {what[0]}
             <Text style={{ color: Y }}>
               <CountUp to={d.biggestDay.count} delay={1800} ms={600} />
-            </Text>{' '}
-            {what}
+            </Text>
+            {what[1]}
           </T>
         </Mo>
         <Mo k="land" delay={2100}>
-          <T s={60} c={CREAM}>in one day.</T>
+          <T s={60} c={CREAM} lines={1} fit>{tk('bigInOneDay')}</T>
         </Mo>
         <Mo k="up" delay={2600} style={{ marginTop: 22 }}>
-          <T s={30} w="800" ls={-0.01} c={CREAM}>That was {fmtDay(d.biggestDay.date)}.</T>
+          <T s={30} w="800" ls={-0.01} c={CREAM}>{tk('bigDate', { date: fmtDay(d.biggestDay.date) })}</T>
         </Mo>
       </View>
     </Frame>
@@ -1295,7 +1358,7 @@ function ActiveDays({ d }: CardProps) {
       <View style={abs({ right: -130, top: -70, width: 340, height: 320, backgroundColor: '#FF4FA3', borderTopLeftRadius: 170, borderTopRightRadius: 130, borderBottomRightRadius: 120, borderBottomLeftRadius: 175 })} />
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="land" delay={300}>
-          <T s={46} c={CREAM}>You watched on</T>
+          <T s={46} c={CREAM} lines={1} fit>{tk('daysBefore')}</T>
         </Mo>
         <Mo k="pop" delay={500}>
           <T s={212} lh={0.84} ls={-0.07} c={Y} style={{ marginTop: 14 }}>
@@ -1303,14 +1366,14 @@ function ActiveDays({ d }: CardProps) {
           </T>
         </Mo>
         <Mo k="land" delay={1200} style={{ marginTop: 4 }}>
-          <T s={72} c={CREAM}>days.</T>
+          <T s={72} c={CREAM} lines={1} fit>{tk('daysAfter', { count: d.activeDays })}</T>
         </Mo>
       </View>
       {d.longestStreak >= 2 ? (
         <View style={abs({ left: 22, top: 516, ...rot(-3) })}>
           <Mo k="pop" delay={2600}>
             <View style={{ backgroundColor: PINK, paddingTop: 10, paddingHorizontal: 16, paddingBottom: 13, borderRadius: 14 }}>
-              <T s={26} c="#fff">Longest run: {n(d.longestStreak)} in a row</T>
+              <T s={26} c="#fff" lines={1} fit style={{ maxWidth: 340 }}>{tk('run', { count: d.longestStreak })}</T>
             </View>
           </Mo>
         </View>
@@ -1318,7 +1381,7 @@ function ActiveDays({ d }: CardProps) {
       <View style={abs({ left: 22, top: 590, width: 386, gap: 3.5 })}>
         {rows.map((row, m) => (
           <Mo key={m} k="up" delay={1400 + m * 70} style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-            <T s={11} w="800" ls={0} lh={1} c={CREAM} style={{ width: 16, opacity: 0.8 }}>{'JFMAMJJASOND'[m]}</T>
+            <T s={11} w="800" ls={0} lh={1} c={CREAM} style={{ width: 16, opacity: 0.8 }}>{new Date(Date.UTC(2023, m, 1)).toLocaleDateString(loc(), { month: 'narrow', timeZone: 'UTC' })}</T>
             {row.map((x, i) =>
               x.hot ? (
                 // Pink like its chip, and a size up: the run reads as one bar.
@@ -1346,10 +1409,10 @@ function typeParts(d: Wrapped) {
 
 function reasons(d: Wrapped): string[] {
   const out: string[] = [];
-  if (d.biggestDay.count >= 3) out.push(`You once watched ${n(d.biggestDay.count)} ${d.episodes === 0 ? 'films' : 'episodes'} in a day.`);
-  if (d.longestStreak >= 3) out.push(`You watched ${n(d.longestStreak)} days in a row.`);
-  if ((d.topShows[0]?.episodes ?? 0) >= 10) out.push(`You watched ${n(d.topShows[0]!.episodes)} episodes of one show.`);
-  if (d.films >= 5) out.push(`You watched ${n(d.films)} films.`);
+  if (d.biggestDay.count >= 3) out.push(tk(d.episodes === 0 ? 'whyDayFilms' : 'whyDayEpisodes', { count: d.biggestDay.count }));
+  if (d.longestStreak >= 3) out.push(tk('whyRun', { count: d.longestStreak }));
+  if ((d.topShows[0]?.episodes ?? 0) >= 10) out.push(tk('whyOneShow', { count: d.topShows[0]!.episodes }));
+  if (d.films >= 5) out.push(tk('whyFilms', { count: d.films }));
   return out.slice(0, 2);
 }
 
@@ -1361,7 +1424,7 @@ function Type({ d }: CardProps) {
         <Mo k="burstPop" delay={1440} style={abs({ left: -485, top: -340 })}>
           <Burst size={1400} deg={9} colour="rgba(255,79,163,0.6)" />
         </Mo>
-        <Words s={50} c={CREAM} style={abs({ left: 22, right: 22, top: 104 })} items={[{ t: 'Your', d: 300 }, { t: 'watching', d: 400 }, { t: 'type', d: 500 }, { t: 'is', d: 600 }]} />
+        <Words s={50} c={CREAM} style={abs({ left: 22, right: 22, top: 104 })} items={wordsOf(tk('typeLead'), 300, 100)} />
         <Mo k="slam" delay={1200} style={abs({ left: 22, right: 22, top: 262 })}>
           <View style={[{ backgroundColor: Y, padding: 9 }, hard('rgba(0,0,0,0.4)', 12, 10), rot(-5)]}>
             <View style={{ borderWidth: 4, borderColor: INK, paddingTop: 20, paddingHorizontal: 18, paddingBottom: 14 }}>
@@ -1403,7 +1466,7 @@ function Post({ d, handle, name }: CardProps) {
   const { the, name: tname } = typeParts(d);
   const type = the ? `${the} ${tname}` : tname;
   const h = hoursOf(d);
-  const who = handle ? `@${handle}’s year in TV` : name ? `${name}’s year in TV` : 'Your year in TV';
+  const who = handle ? tk('whoYear', { who: `@${handle}` }) : name ? tk('whoYear', { who: name }) : tk('yourYear');
   const shot: ViewStyle = hard('rgba(0,0,0,0.25)', 5);
   return (
     <Frame
@@ -1415,12 +1478,12 @@ function Post({ d, handle, name }: CardProps) {
             <Mo k="pop" delay={2400}>
               <Pressable accessibilityRole="button" onPress={deck.share} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, height: 66, paddingHorizontal: 40, borderRadius: 33, backgroundColor: CREAM }}>
                 <Ionicons name="share-outline" size={26} color={INK} />
-                <T s={26} c={INK} lh={1}>Share</T>
+                <T s={26} c={INK} lh={1}>{tk('share')}</T>
               </Pressable>
             </Mo>
             <Mo k="up" delay={2700}>
               <Pressable accessibilityRole="button" onPress={deck.again} style={{ paddingVertical: 6, paddingHorizontal: 12, minHeight: 44, justifyContent: 'center' }}>
-                <T s={16} w="800" ls={0} lh={1} c={CREAM} style={{ textDecorationLine: 'underline' }}>Watch again</T>
+                <T s={16} w="800" ls={0} lh={1} c={CREAM} style={{ textDecorationLine: 'underline' }}>{tk('again')}</T>
               </Pressable>
             </Mo>
           </View>
@@ -1442,16 +1505,16 @@ function Post({ d, handle, name }: CardProps) {
               </View>
             </Mo>
           </View>
-          <Mo k="flyL" delay={900} style={{ marginTop: 18, flexDirection: 'row', alignItems: 'baseline', gap: 10 }}>
+          <Mo k="flyL" delay={900} style={{ marginTop: 18, flexDirection: 'row', alignItems: 'baseline', gap: 10, alignSelf: 'stretch' }}>
             <T s={92} lh={0.85} ls={-0.06} c={INK}>
               <CountUp to={h} delay={900} ms={1200} />
             </T>
-            <T s={24} c={INK}>{plural(h, 'hour', 'hours')} watched</T>
+            <T s={24} c={INK} lines={1} fit style={{ flexShrink: 1 }}>{tk('hoursWatched', { count: h })}</T>
           </Mo>
           <View style={{ flexDirection: 'row', gap: 14, marginTop: 18, alignSelf: 'stretch' }}>
             {shows.length > 0 ? (
               <View style={{ gap: 8 }}>
-                <T s={14} w="800" ls={0} lh={1} c={INK}>Top shows</T>
+                <T s={14} w="800" ls={0} lh={1} c={INK} lines={1} fit style={{ maxWidth: 238 }}>{tk('topShowsLabel')}</T>
                 <View style={{ flexDirection: 'row', gap: 8 }}>
                   {shows.map((s, i) => (
                     <Mo key={s.id} k={i ? 'flyB' : 'flyL'} delay={i ? 1100 : 900}>
@@ -1463,7 +1526,7 @@ function Post({ d, handle, name }: CardProps) {
             ) : null}
             {film ? (
               <View style={{ gap: 8, paddingLeft: shows.length > 0 ? 14 : 0, borderLeftWidth: shows.length > 0 ? 3 : 0, borderLeftColor: INK }}>
-                <T s={14} w="800" ls={0} lh={1} c={INK}>Top film</T>
+                <T s={14} w="800" ls={0} lh={1} c={INK} lines={1} fit style={{ maxWidth: 74 }}>{tk('topFilmLabel')}</T>
                 <Mo k="flyR" delay={1300}>
                   <P a={{ uri: film.poster, title: film.title }} w={74} i={4} shadow={shot} />
                 </Mo>
@@ -1473,7 +1536,7 @@ function Post({ d, handle, name }: CardProps) {
           <Mo k="up" delay={2000} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 20, alignSelf: 'stretch', paddingTop: 14, borderTopWidth: 3, borderTopColor: INK }}>
             <Image source={APP_ICON} style={{ width: 42, height: 42, borderRadius: 10 }} />
             <View style={{ gap: 3 }}>
-              <T s={18} lh={1} c={INK}>Made with OpenTV</T>
+              <T s={18} lh={1} c={INK}>{tk('madeWith')}</T>
               <T s={13} w="700" ls={0} lh={1} c={INK}>{handle ? `${SITE_HOST}/@${handle}` : SITE_HOST}</T>
             </View>
           </Mo>

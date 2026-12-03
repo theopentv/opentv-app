@@ -3906,7 +3906,97 @@
     "bannerTitle": "{{year}}-mu sudah siap",
     "bannerBody": "Tahunmu sekarang diputar seperti story, gratis untuk ditonton dan dibagikan",
     "notifyTitle": "{{year}}-mu sudah siap",
-    "notifyBody": "Tahunmu dalam serial dan film, dalam beberapa kartu. Ketuk untuk membukanya."
+    "notifyBody": "Tahunmu dalam serial dan film, dalam beberapa kartu. Ketuk untuk membukanya.",
+    "deck": {
+      "intro": "Kamu banyak\nmenonton.",
+      "introCta": "Yuk, lihat.",
+      "introTap": "Ketuk untuk mulai ›",
+      "hoursBefore": "Kamu menonton",
+      "hoursAfter": {
+        "other": "jam TV."
+      },
+      "hoursDays": {
+        "other": "Itu {{count}} hari penuh."
+      },
+      "everything": "Semua yang kamu tonton:",
+      "showsCount": {
+        "other": "{{n}} serial."
+      },
+      "filmsCount": {
+        "other": "{{n}} film."
+      },
+      "top1": "Serial nomor 1-mu:",
+      "episodesCount": {
+        "other": "{{n}} episode."
+      },
+      "durHours": {
+        "other": "{{count}} jam"
+      },
+      "durHm": "{{h}} j {{m}} mnt",
+      "durMin": "{{m}} mnt",
+      "topShows": {
+        "other": "{{count}} serial teratasmu"
+      },
+      "topFilms": {
+        "other": "{{count}} film teratasmu"
+      },
+      "no": "No.",
+      "filmLead": "Dan film terbaikmu tahun ini adalah",
+      "filmTitle": "Film tahun ini",
+      "filmOnly": "Tak ada lagi yang kamu beri nilai setinggi ini.",
+      "filmBest": "Film dengan nilai tertinggimu tahun ini.",
+      "startedBefore": "Kamu memulai",
+      "startedAfter": {
+        "other": "serial baru."
+      },
+      "kept": {
+        "other": "Plus {{count}} yang kamu lanjutkan."
+      },
+      "genre": "Genremu:",
+      "genreShare": "{{n}} dari semua yang kamu tonton.",
+      "when": "{{day}} pukul *{{hour}}* adalah waktumu.",
+      "bigEpisodes": {
+        "other": "{{n}} episode"
+      },
+      "bigFilms": {
+        "other": "{{n}} film"
+      },
+      "bigInOneDay": "dalam satu hari.",
+      "bigDate": "Itu pada {{date}}.",
+      "daysBefore": "Kamu menonton pada",
+      "daysAfter": {
+        "other": "hari."
+      },
+      "run": {
+        "other": "Rentetan terpanjang: {{count}} hari beruntun"
+      },
+      "typeLead": "Tipe penontonmu adalah",
+      "whyDayEpisodes": {
+        "other": "Kamu pernah menonton {{count}} episode sehari."
+      },
+      "whyDayFilms": {
+        "other": "Kamu pernah menonton {{count}} film sehari."
+      },
+      "whyRun": {
+        "other": "Kamu menonton {{count}} hari berturut-turut."
+      },
+      "whyOneShow": {
+        "other": "Kamu menonton {{count}} episode dari satu serial."
+      },
+      "whyFilms": {
+        "other": "Kamu menonton {{count}} film."
+      },
+      "whoYear": "Tahun TV {{who}}",
+      "yourYear": "Tahun TV-mu",
+      "hoursWatched": {
+        "other": "jam ditonton"
+      },
+      "topShowsLabel": "Serial teratas",
+      "topFilmLabel": "Film teratas",
+      "madeWith": "Dibuat dengan OpenTV",
+      "share": "Bagikan",
+      "again": "Tonton lagi"
+    }
   },
   "importSources": {
     "sofatime": "Ekspormu dari pengaturan Sofa Time: file ZIP berisi file JSON.",

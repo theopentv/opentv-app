@@ -4060,7 +4060,117 @@
     "bannerTitle": "Dit {{year}} er klar",
     "bannerBody": "Dit år afspilles nu som en historie, gratis at se og dele",
     "notifyTitle": "Dit {{year}} er klar",
-    "notifyBody": "Dit år med serier og film i nogle få kort. Tryk for at åbne det."
+    "notifyBody": "Dit år med serier og film i nogle få kort. Tryk for at åbne det.",
+    "deck": {
+      "intro": "Du har set\nmeget.",
+      "introCta": "Lad os se.",
+      "introTap": "Tryk for at starte ›",
+      "hoursBefore": "Du så",
+      "hoursAfter": {
+        "one": "times tv.",
+        "other": "timers tv."
+      },
+      "hoursDays": {
+        "one": "Det er {{count}} helt døgn.",
+        "other": "Det er {{count}} hele døgn."
+      },
+      "everything": "Alt, du så:",
+      "showsCount": {
+        "one": "{{n}} serie.",
+        "other": "{{n}} serier."
+      },
+      "filmsCount": {
+        "one": "{{n}} film.",
+        "other": "{{n}} film."
+      },
+      "top1": "Din serie nr. 1:",
+      "episodesCount": {
+        "one": "{{n}} afsnit.",
+        "other": "{{n}} afsnit."
+      },
+      "durHours": {
+        "one": "{{count}} time",
+        "other": "{{count}} timer"
+      },
+      "durHm": "{{h}} t {{m}} min",
+      "durMin": "{{m}} min",
+      "topShows": {
+        "one": "Din topserie",
+        "other": "Dine top {{count}} serier"
+      },
+      "topFilms": {
+        "one": "Din topfilm",
+        "other": "Dine top {{count}} film"
+      },
+      "no": "Nr.",
+      "filmLead": "Og din film i år er",
+      "filmTitle": "Årets film",
+      "filmOnly": "Intet andet, du så, fik så høj en bedømmelse.",
+      "filmBest": "Din højest bedømte film i år.",
+      "startedBefore": "Du begyndte på",
+      "startedAfter": {
+        "one": "ny serie.",
+        "other": "nye serier."
+      },
+      "kept": {
+        "one": "Plus {{count}}, du fortsatte med.",
+        "other": "Plus {{count}}, du fortsatte med."
+      },
+      "genre": "Din genre:",
+      "genreShare": "{{n}} af alt, du så.",
+      "when": "{{day}} kl. *{{hour}}* var din tid.",
+      "bigEpisodes": {
+        "one": "{{n}} afsnit",
+        "other": "{{n}} afsnit"
+      },
+      "bigFilms": {
+        "one": "{{n}} film",
+        "other": "{{n}} film"
+      },
+      "bigInOneDay": "på én dag.",
+      "bigDate": "Det var {{date}}.",
+      "daysBefore": "Du så noget",
+      "daysAfter": {
+        "one": "dag.",
+        "other": "dage."
+      },
+      "run": {
+        "one": "Længste stime: {{count}} i træk",
+        "other": "Længste stime: {{count}} i træk"
+      },
+      "typeLead": "Din seertype er",
+      "whyDayEpisodes": {
+        "one": "Du så engang {{count}} afsnit på én dag.",
+        "other": "Du så engang {{count}} afsnit på én dag."
+      },
+      "whyDayFilms": {
+        "one": "Du så engang {{count}} film på én dag.",
+        "other": "Du så engang {{count}} film på én dag."
+      },
+      "whyRun": {
+        "one": "Du så noget {{count}} dag i træk.",
+        "other": "Du så noget {{count}} dage i træk."
+      },
+      "whyOneShow": {
+        "one": "Du så {{count}} afsnit af én serie.",
+        "other": "Du så {{count}} afsnit af én serie."
+      },
+      "whyFilms": {
+        "one": "Du så {{count}} film.",
+        "other": "Du så {{count}} film."
+      },
+      "whoYear": "Tv-året for {{who}}",
+      "yourYear": "Dit tv-år",
+      "hoursWatched": {
+        "one": "times tv",
+        "other": "timers tv"
+      },
+      "topShowsLabel": "Topserier",
+      "topFilmLabel": "Topfilm",
+      "madeWith": "Lavet med OpenTV",
+      "share": "Del",
+      "again": "Se igen"
+    }
   },
   "importSources": {
     "sofatime": "Din eksport fra Sofa Times indstillinger: en ZIP-fil med JSON-filer indeni.",

@@ -3906,7 +3906,97 @@
     "bannerTitle": "{{year}}年の準備ができました",
     "bannerBody": "1年がストーリーとして再生されます。視聴も共有も無料です",
     "notifyTitle": "{{year}}年の準備ができました",
-    "notifyBody": "番組と映画で振り返る1年を、数枚のカードで。タップして開きます。"
+    "notifyBody": "番組と映画で振り返る1年を、数枚のカードで。タップして開きます。",
+    "deck": {
+      "intro": "今年は\nたくさん観ました。",
+      "introCta": "見てみましょう。",
+      "introTap": "タップして開始 ›",
+      "hoursBefore": "今年観たのは",
+      "hoursAfter": {
+        "other": "時間。"
+      },
+      "hoursDays": {
+        "other": "まる{{count}}日分です。"
+      },
+      "everything": "観た作品のすべて:",
+      "showsCount": {
+        "other": "番組{{n}}本。"
+      },
+      "filmsCount": {
+        "other": "映画{{n}}本。"
+      },
+      "top1": "1位の番組:",
+      "episodesCount": {
+        "other": "{{n}}エピソード。"
+      },
+      "durHours": {
+        "other": "{{count}}時間"
+      },
+      "durHm": "{{h}}時間{{m}}分",
+      "durMin": "{{m}}分",
+      "topShows": {
+        "other": "番組トップ{{count}}"
+      },
+      "topFilms": {
+        "other": "映画トップ{{count}}"
+      },
+      "no": "No.",
+      "filmLead": "そして、今年の1本は",
+      "filmTitle": "今年の映画",
+      "filmOnly": "これほど高く評価した作品は他にありません。",
+      "filmBest": "今年いちばん高く評価した映画。",
+      "startedBefore": "新しく観始めた番組は",
+      "startedAfter": {
+        "other": "本。"
+      },
+      "kept": {
+        "other": "さらに{{count}}本を観続けました。"
+      },
+      "genre": "あなたのジャンル:",
+      "genreShare": "観た作品の{{n}}。",
+      "when": "いつもの時間は{{day}}の*{{hour}}*。",
+      "bigEpisodes": {
+        "other": "{{n}}エピソード"
+      },
+      "bigFilms": {
+        "other": "映画{{n}}本"
+      },
+      "bigInOneDay": "1日で。",
+      "bigDate": "{{date}}のことです。",
+      "daysBefore": "観た日は",
+      "daysAfter": {
+        "other": "日。"
+      },
+      "run": {
+        "other": "最長記録: {{count}}日連続"
+      },
+      "typeLead": "あなたの視聴タイプは",
+      "whyDayEpisodes": {
+        "other": "1日で{{count}}エピソード観た日がありました。"
+      },
+      "whyDayFilms": {
+        "other": "1日で映画を{{count}}本観た日がありました。"
+      },
+      "whyRun": {
+        "other": "{{count}}日連続で観ました。"
+      },
+      "whyOneShow": {
+        "other": "ひとつの番組を{{count}}エピソード観ました。"
+      },
+      "whyFilms": {
+        "other": "映画を{{count}}本観ました。"
+      },
+      "whoYear": "{{who}}の1年",
+      "yourYear": "あなたの1年",
+      "hoursWatched": {
+        "other": "時間視聴"
+      },
+      "topShowsLabel": "トップ番組",
+      "topFilmLabel": "トップ映画",
+      "madeWith": "OpenTVで作成",
+      "share": "共有",
+      "again": "もう一度見る"
+    }
   },
   "importSources": {
     "sofatime": "Sofa Timeの設定からのエクスポート: JSONファイルが入ったZIPファイルです。",
