@@ -240,6 +240,17 @@ export function readSeasonAggregates(showTvdbId: number, season: number): Season
 }
 
 /**
+ * True when a real season fetch has written this season — not merely the
+ * library prefetch, which files a few rated episodes under `fetchedAt: 0`
+ * (see `fileAggregate` in community-prefetch.ts). Stale counts as complete:
+ * staleness decides whether to refetch, not whether the answer is whole.
+ */
+export function seasonComplete(showTvdbId: number, season: number): boolean {
+  const entry = readCache(showTvdbId, season);
+  return !!entry && entry.fetchedAt > 0;
+}
+
+/**
  * Refresh a season from the server, unless the cache is still fresh.
  *
  * Resolves with the season's map — from the network, or from a cache that was
@@ -296,6 +307,22 @@ export async function fetchSeasonAggregates(
  * when not joined" fall out of the data rather than out of a branch in the UI.
  */
 export function useSeasonAggregates(showTvdbId: number | undefined, season: number): SeasonAggregates {
+  return useSeasonAggregatesAnswer(showTvdbId, season).data;
+}
+
+/**
+ * `useSeasonAggregates`, plus whether the season has ANSWERED: a complete
+ * season fetch is cached, or this mount's request has settled (offline
+ * included). An empty map alone cannot tell "nobody voted" from "not asked
+ * yet", and the show screen's chart has to draw those two differently or it
+ * flips from one to the other in front of the reader.
+ *
+ * In state for the same reason the data is — see below.
+ */
+export function useSeasonAggregatesAnswer(
+  showTvdbId: number | undefined,
+  season: number,
+): { data: SeasonAggregates; answered: boolean } {
   const joined = useJoined();
   // Nothing is held in state: the cache is SQLite and SQLite is read during
   // render everywhere else in this app. The counter exists only to say "the
@@ -336,37 +363,45 @@ export function useSeasonAggregates(showTvdbId: number | undefined, season: numb
    * vote changing numbers for the SAME season — is handled by the
    * subscription below, which is a real update.
    */
-  const [held, setHeld] = useState<{ season: number; data: SeasonAggregates }>(() => ({
+  const [held, setHeld] = useState<{ season: number; data: SeasonAggregates; answered: boolean }>(() => ({
     season,
     data: isJoined() && showTvdbId ? readSeasonAggregates(showTvdbId, season) : {},
+    answered: isJoined() && !!showTvdbId && seasonComplete(showTvdbId, season),
   }));
   if (held.season !== season) {
     setHeld({
       season,
       data: isJoined() && showTvdbId ? readSeasonAggregates(showTvdbId, season) : {},
+      answered: isJoined() && !!showTvdbId && seasonComplete(showTvdbId, season),
     });
   }
   const value = held.season === season ? held.data : {};
+  const answered = held.season === season && held.answered;
 
   useEffect(() => {
     if (!joined || !showTvdbId) return;
     let alive = true;
-    const reread = () => {
-      if (alive) setHeld({ season, data: readSeasonAggregates(showTvdbId, season) });
+    const reread = (settled: boolean) => {
+      if (alive)
+        setHeld((h) => ({
+          season,
+          data: readSeasonAggregates(showTvdbId, season),
+          answered: settled || (h.season === season && h.answered) || seasonComplete(showTvdbId, season),
+        }));
     };
     // Two ways the cache moves: somebody voted on this device, or the
     // background refresh landed. Both end here.
-    const off = onAggregates(reread);
+    const off = onAggregates(() => reread(false));
     // A fresh cache resolves immediately rather than answering null — see
     // `fetchSeasonAggregates` — so this also covers a change of season.
-    void fetchSeasonAggregates(showTvdbId, season).then(reread);
+    void fetchSeasonAggregates(showTvdbId, season).then(() => reread(true));
     return () => {
       alive = false;
       off();
     };
   }, [joined, showTvdbId, season]);
 
-  return joined && showTvdbId ? value : {};
+  return joined && showTvdbId ? { data: value, answered } : { data: {}, answered: false };
 }
 
 // ── one target, for the screens that are not a season ────────────────────────

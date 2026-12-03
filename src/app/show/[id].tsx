@@ -35,9 +35,10 @@ import { InMyLibrary } from '@/components/in-my-library';
 import { markWatchedWithPrompt } from '@/mark';
 import { showTvdbIdForTmdb } from '@/catalog';
 import { absoluteEpisode, episodeMeta, onShowMetaChange, seasonTotal, showMeta, tvdbIdForTmdb, type EpisodeMeta, type ShowMeta, type SimilarMeta, orderedEpisodes } from '@/metadata';
-import { airCountdown, communityScore, communityScoreFromCounts, ratingSeries, characterFace } from '@/pure';
+import { airCountdown, ratingSeries, characterFace } from '@/pure';
 import { filledStarText } from '@/star-rating';
-import { readSeasonAggregates, useSeasonAggregates } from '@/community-ratings';
+import { fetchSeasonAggregates, useSeasonAggregatesAnswer, type SeasonAggregates } from '@/community-ratings';
+import { chartPages } from '@/rating-chart';
 import { useJoined } from '@/community-session';
 import { airedTotalOf, showIsOver } from '@/show-status';
 import { fetchShowMeta, providersLackKind } from '@/show-meta-fetch';
@@ -454,16 +455,18 @@ export default function ShowScreen() {
    * halved — the exact inverse of the `(starIndex + 1) * 2` the two vote
    * screens send.
    *
-   * ONE REQUEST, FOR THE SEASON BEING LOOKED AT. `useSeasonAggregates` is a
-   * hook and cannot be called per page; the other pages read the cache
-   * synchronously, the way everything else in this app reads its state, so
-   * swiping back to a season already visited is free and swiping to a new one
-   * costs the single request its own page triggers.
+   * ONE REQUEST FOR THE SEASON BEING LOOKED AT, AND ONE FOR EACH NEIGHBOUR.
+   * `useSeasonAggregates` is a hook and cannot be called per page, so the
+   * active season comes from it and the pages either side are fetched ahead
+   * of the finger (a fresh cache answers without a request).
    *
-   * TMDB REMAINS THE FALLBACK, per season. A community weeks old has no votes
-   * on almost any show yet, and replacing a chart that works today with an
-   * empty space on every show but a handful would be a straight loss. The
-   * section still disappears entirely when NEITHER source has anything.
+   * TMDB WAS THE FALLBACK PER SEASON, AND THAT WAS THE FLICKER. A page whose
+   * season had not answered yet drew "TMDB ratings", then turned into
+   * "Community ratings" with another line when its request landed. The source
+   * is now one per show — community for a member, TMDB otherwise — and a
+   * member's unanswered season is a quiet loading page, not TMDB's line. See
+   * `chartPages` in rating-chart.ts. The section still disappears entirely
+   * when no page has anything to draw.
    */
   const joined = useJoined();
   const chartSeasonNums = useMemo(() => {
@@ -479,77 +482,58 @@ export default function ShowScreen() {
   // the id alone, not the row: `show` is rebuilt on every render, and a memo
   // that depends on it is a memo that never holds
   const chartTvdbId = show?.tvdbId;
-  const activeAgg = useSeasonAggregates(chartTvdbId, activeSeason);
-
-  const ratingSeasonsShown = useMemo(() => {
-    /**
-     * The community's line for one season, plus how many people it speaks for.
-     *
-     * THE VOTE COUNT IS RETURNED, not just the scores, because the heading has
-     * to say whose numbers these are. A chart titled "Community ratings" that
-     * silently fell back to TMDB was telling the reader that strangers on
-     * OpenTV had rated a show nobody here has opened — and it is the reason
-     * this screen looked like it had no community on it at all.
-     */
-    const communityFor = (season: number): { points: { episode: number; value: number }[]; votes: number } => {
-      if (!joined || chartTvdbId == null) return { points: [], votes: 0 };
-      const agg = season === activeSeason ? activeAgg : readSeasonAggregates(chartTvdbId, season);
-      const rows = Object.values(agg)
-        .filter((a) => a.vote_count > 0)
-        .sort((a, b) => a.episode - b.episode);
-      return {
-        points: rows.flatMap((a) => {
-          /*
-           * THE DISTRIBUTION, NOT THE SUM. `score_sum / vote_count` counts
-           * emotions-only votes as zeros — see `communityScoreFromCounts`. The
-           * old sum stays as the fallback for rows cached before the server
-           * carried a distribution, so an old cache degrades rather than
-           * disappears.
-           */
-          /*
-           * THE FALLBACK IS FOR A MISSING FIELD, NOT AN EMPTY ONE, and that
-           * distinction is the whole bug. An episode people only reacted to
-           * comes back with `score_counts: {}` — nobody scored it — and
-           * falling through to `score_sum / vote_count` turned that honest
-           * "no score" into a hard 0.0 sitting at the bottom of the chart.
-           * `undefined` means the row was cached before the server carried a
-           * distribution at all; that is the only case worth guessing at.
-           */
-          const s =
-            a.score_counts === undefined
-              ? communityScore(a.vote_count, a.score_sum)
-              : communityScoreFromCounts(a.score_counts);
-          /*
-           * NO SCORE MEANS NO POINT, and `?? 0` here is what undid the whole
-           * fix above: the average was computed as null exactly as intended
-           * and then turned into a zero on the very next line. An episode
-           * nobody scored must leave the line, not sit at the bottom of it.
-           */
-          if (s == null) return [];
-          // clamped, not trusted: a rollup mid-repair can hold a sum that no
-          // longer matches its count, and a point off the axis draws off-screen
-          return [{ episode: a.episode, value: Math.max(0, Math.min(5, s / 2)) }];
-        }),
-        votes: rows.reduce((n, a) => n + a.vote_count, 0),
-      };
+  const active = useSeasonAggregatesAnswer(chartTvdbId, activeSeason);
+  /**
+   * EVERY SEASON THAT HAS ANSWERED, HELD IN STATE — the pages either side of
+   * the one being looked at, fetched before the finger gets there, and every
+   * page already visited. A paging ScrollView shows the next page while it is
+   * being dragged in, so a neighbour that waits for its own request is a page
+   * that appears blank and then fills in under the reader's thumb.
+   *
+   * State, not a render-time cache read plus a counter: React Compiler
+   * memoises the read against its arguments and the counter compiles away
+   * (CLAUDE.md, "React Compiler is on").
+   */
+  const [answered, setAnswered] = useState<{ show?: number; seasons: Record<number, SeasonAggregates> }>({ seasons: {} });
+  const activeAnswered = active.answered;
+  const activeData = active.data;
+  // the active season joins the held set DURING RENDER (React's pattern for
+  // state that follows other state), so the page just swiped away from never
+  // spends a frame unanswered on its way off-screen
+  if (
+    joined &&
+    chartTvdbId != null &&
+    activeAnswered &&
+    (answered.show !== chartTvdbId || answered.seasons[activeSeason] !== activeData)
+  ) {
+    setAnswered((a) => ({
+      show: chartTvdbId,
+      seasons: { ...(a.show === chartTvdbId ? a.seasons : {}), [activeSeason]: activeData },
+    }));
+  }
+  useEffect(() => {
+    if (!joined || chartTvdbId == null) return;
+    let alive = true;
+    const i = chartSeasonNums.indexOf(activeSeason);
+    for (const season of [chartSeasonNums[i - 1], chartSeasonNums[i + 1]]) {
+      if (season == null) continue;
+      // a fresh cache answers without a request; a failure answers with
+      // whatever is cached, or nothing — either way the page stops waiting
+      void fetchSeasonAggregates(chartTvdbId, season).then((data) => {
+        if (!alive) return;
+        setAnswered((a) => ({
+          show: chartTvdbId,
+          seasons: { ...(a.show === chartTvdbId ? a.seasons : {}), [season]: data ?? {} },
+        }));
+      });
+    }
+    return () => {
+      alive = false;
     };
-    return chartSeasonNums
-      .map((season) => {
-        /*
-         * YOUR OWN LINE, ALWAYS, whether or not anybody else has voted. It is
-         * the only line most people will ever have: the community is small and
-         * `EpisodeMeta.rating` is never populated, so a chart that needed one
-         * of those two to exist showed nothing at all for nearly everybody.
-         */
-        const mine = (myRatings.get(season) ?? []).slice().sort((a, b) => a.episode - b.episode);
-        const community = communityFor(season);
-        if (community.points.length > 0) {
-          const avg = community.points.reduce((a, b) => a + b.value, 0) / community.points.length;
-          return { season, points: community.points, mine, community: true, votes: community.votes, avg };
-        }
-        const tmdb = ratingSeasons.find((r) => r.season === season)?.points ?? [];
-        return { season, points: tmdb, mine, community: false, votes: 0, avg: 0 };
-      })
+  }, [joined, chartTvdbId, activeSeason, chartSeasonNums]);
+
+  const ratingSeasonsShown = useMemo(
+    () =>
       /*
        * EVERY SEASON IS A PAGE, even one nobody has voted on.
        *
@@ -561,9 +545,32 @@ export default function ShowScreen() {
        *
        * The SECTION still disappears when no season anywhere has anything;
        * that guard is at the render site.
+       *
+       * ONE SOURCE FOR THE WHOLE SHOW — see `chartPages` in rating-chart.ts
+       * for why a page no longer picks its own.
        */
-      ;
-  }, [chartSeasonNums, ratingSeasons, joined, chartTvdbId, activeSeason, activeAgg, myRatings]);
+      chartPages({
+        seasons: chartSeasonNums,
+        joined,
+        tmdb: new Map(ratingSeasons.map((r) => [r.season, r.points])),
+        /*
+         * YOUR OWN LINE, ALWAYS, whether or not anybody else has voted. It is
+         * the only line most people will ever have: the community is small and
+         * `EpisodeMeta.rating` is never populated, so a chart that needed one
+         * of those two to exist showed nothing at all for nearly everybody.
+         */
+        mine: myRatings,
+        community: (season) =>
+          season === activeSeason
+            ? activeAnswered
+              ? activeData
+              : null
+            : answered.show === chartTvdbId
+              ? (answered.seasons[season] ?? null)
+              : null,
+      }),
+    [chartSeasonNums, ratingSeasons, joined, chartTvdbId, activeSeason, activeAnswered, activeData, answered, myRatings],
+  );
 
   /**
    * WHAT IS ACTUALLY IN THE LIBRARY, read from the database and re-read on
@@ -1336,9 +1343,14 @@ export default function ShowScreen() {
                       </Text>
                       <Text style={styles.caption2}>{t('show.season', { n: shown.season })}</Text>
                     </View>
+                    {/* THE LINE IS KEPT EVEN WHEN IT IS BLANK, so a season's
+                        vote count arriving — or a swipe to a season nobody
+                        voted on — does not move the chart under the finger */}
                     {shown.community && (
                       <Text style={[styles.caption2, { paddingHorizontal: space.lg, marginTop: 2 }]}>
-                        {t('show.communityVotes', { avg: fmtDecimal(shown.avg), count: shown.votes, max: 5 })}
+                        {shown.votes > 0
+                          ? t('show.communityVotes', { avg: fmtDecimal(shown.avg), count: shown.votes, max: 5 })
+                          : ' '}
                       </Text>
                     )}
                   </>
@@ -1596,6 +1608,18 @@ export default function ShowScreen() {
               {(() => {
                 const shown = ratingSeasonsShown[Math.min(chartPage, ratingSeasonsShown.length - 1)];
                 if (!shown) return null;
+                /*
+                 * NO TAP HINT OVER AN EMPTY GRID. A page still waiting on its
+                 * season says so quietly; a page with nothing to draw says
+                 * nobody rated it — an answer, where "tap the chart" over a
+                 * blank grid promised something that was not there.
+                 */
+                if (shown.state === 'loading' && shown.mine.length === 0) {
+                  return <Text style={styles.chartHint}>{t('show.loading')}</Text>;
+                }
+                if (shown.state === 'empty') {
+                  return <Text style={styles.chartHint}>{t('show.chartNoRating')}</Text>;
+                }
                 if (!picked || picked.season !== shown.season) {
                   return <Text style={styles.chartHint}>{t('show.chartHint')}</Text>;
                 }
