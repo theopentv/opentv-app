@@ -4678,10 +4678,10 @@
     "notifyTitle": "{{year}} جاهز",
     "notifyBody": "سنتك مع المسلسلات والأفلام في بطاقات قليلة. اضغط لتفتحها.",
     "deck": {
-      "intro": "شاهدتَ\nالكثير.",
-      "introCta": "لنرَ.",
+      "intro": "شاهدت\nالكثير.",
+      "introCta": "لنر.",
       "introTap": "اضغط للبدء ›",
-      "hoursBefore": "قضيتَ",
+      "hoursBefore": "قضيت",
       "hoursAfter": {
         "zero": "ساعة أمام الشاشة.",
         "one": "ساعة أمام الشاشة.",
@@ -4755,7 +4755,7 @@
       "filmTitle": "فيلم العام",
       "filmOnly": "لم ينل غيره هذا التقييم منك.",
       "filmBest": "أعلى فيلم قيّمته هذا العام.",
-      "startedBefore": "بدأتَ",
+      "startedBefore": "بدأت",
       "startedAfter": {
         "zero": "مسلسل جديد.",
         "one": "مسلسلًا جديدًا.",
@@ -4793,7 +4793,7 @@
       },
       "bigInOneDay": "في يوم واحد.",
       "bigDate": "كان ذلك في {{date}}.",
-      "daysBefore": "شاهدتَ في",
+      "daysBefore": "شاهدت في",
       "daysAfter": {
         "zero": "يوم.",
         "one": "يوم.",
@@ -4863,7 +4863,7 @@
       },
       "topShowsLabel": "أفضل المسلسلات",
       "topFilmLabel": "أفضل فيلم",
-      "madeWith": "صُنع بـ OpenTV",
+      "madeWith": "صنع بـ OpenTV",
       "share": "مشاركة",
       "again": "إعادة العرض"
     }

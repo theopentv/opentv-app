@@ -313,7 +313,7 @@ function T({
       allowFontScaling={false}
       numberOfLines={lines}
       adjustsFontSizeToFit={fit}
-      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh - tall) * s) / 2, paddingRight: room, marginRight: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
+      style={[{ fontSize: s, lineHeight: s * tall, marginVertical: ((lh - tall) * s) / 2, paddingHorizontal: room, marginHorizontal: -room, fontWeight: w, letterSpacing: ls * s, color: c }, style as TextStyle]}>
       {children}
     </Text>
   );
@@ -587,7 +587,7 @@ function wordsOf(line: string, from: number, step: number): Word[] {
 const RTL = new Set(['ar', 'he']);
 /** Digits read left to right in every language; in a mirrored frame the row still sits on its leading edge. */
 const DIGITS = (): ViewStyle => (RTL.has(currentLocale()) ? { flexDirection: 'row-reverse', justifyContent: 'flex-end' } : { flexDirection: 'row' });
-const TALL = new Set(['hi', 'th', 'vi']);
+const TALL = new Set(['ar', 'hi', 'th', 'vi']);
 const LOOSE = new Set(['ar', 'he', 'hi', 'th', 'ja', 'ko', 'zh-Hant']);
 const showCount = (d: Wrapped) => d.newShows + d.continuedShows;
 
