@@ -1013,7 +1013,8 @@
     "spoilersTitle": "Pozor, spoilery!",
     "spoilersBody": "Tento film jsi neviděl. Opravdu chceš číst komentáře?",
     "displayAnyway": "Přesto zobrazit",
-    "watchedThisMovie": "Tento film jsem viděl"
+    "watchedThisMovie": "Tento film jsem viděl",
+    "rewatchUndated": "Dřívější zhlédnutí: datum neuloženo"
   },
   "show": {
     "loadFailed": "Tento seriál se nepodařilo načíst — zkontroluj připojení a zkus to znovu.",

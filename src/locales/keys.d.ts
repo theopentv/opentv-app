@@ -1313,6 +1313,7 @@ export type LocaleKey =
   | "movie.removeConfirmBody"
   | "movie.requireWatchedBody"
   | "movie.requireWatchedTitle"
+  | "movie.rewatchUndated"
   | "movie.spoilersBody"
   | "movie.spoilersTitle"
   | "movie.tabs.about"

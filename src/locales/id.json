@@ -950,7 +950,8 @@
     "spoilersTitle": "Awas spoiler!",
     "spoilersBody": "Kamu belum menonton film ini. Yakin mau membaca komentarnya?",
     "displayAnyway": "Tampilkan saja",
-    "watchedThisMovie": "Aku sudah menonton film ini"
+    "watchedThisMovie": "Aku sudah menonton film ini",
+    "rewatchUndated": "Tonton ulang sebelumnya: tanggal tidak disimpan"
   },
   "show": {
     "loadFailed": "Tidak bisa memuat serial ini — periksa koneksimu dan coba lagi.",

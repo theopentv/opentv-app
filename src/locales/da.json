@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoilere forude!",
     "spoilersBody": "Du har ikke set denne film. Er du sikker på, at du vil læse kommentarerne?",
     "displayAnyway": "Vis alligevel",
-    "watchedThisMovie": "Jeg har set denne film"
+    "watchedThisMovie": "Jeg har set denne film",
+    "rewatchUndated": "Tidligere gensyn: dato ikke gemt"
   },
   "show": {
     "loadFailed": "Kunne ikke indlæse denne serie — tjek din forbindelse, og prøv igen.",

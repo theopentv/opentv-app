@@ -971,7 +971,8 @@
     "spoilersTitle": "Achtung, Spoiler!",
     "spoilersBody": "Du hast diesen Film noch nicht gesehen. Willst du die Kommentare wirklich lesen?",
     "displayAnyway": "Trotzdem anzeigen",
-    "watchedThisMovie": "Ich hab den Film gesehen"
+    "watchedThisMovie": "Ich hab den Film gesehen",
+    "rewatchUndated": "Frühere Wiederholungen: Datum nicht gespeichert"
   },
   "show": {
     "loadFailed": "Diese Serie konnte nicht geladen werden — prüf deine Verbindung und versuch es noch mal.",

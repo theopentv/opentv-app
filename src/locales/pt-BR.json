@@ -971,7 +971,8 @@
     "spoilersTitle": "Cuidado com spoilers!",
     "spoilersBody": "Você ainda não assistiu a este filme. Tem certeza de que quer ler os comentários?",
     "displayAnyway": "Mostrar mesmo assim",
-    "watchedThisMovie": "Já assisti a este filme"
+    "watchedThisMovie": "Já assisti a este filme",
+    "rewatchUndated": "Revisões anteriores: data não salva"
   },
   "show": {
     "loadFailed": "Não foi possível carregar esta série — verifique sua conexão e tente de novo.",

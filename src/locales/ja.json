@@ -950,7 +950,8 @@
     "spoilersTitle": "ネタバレにご注意ください！",
     "spoilersBody": "この映画はまだ観ていません。本当にコメントを読みますか？",
     "displayAnyway": "それでも表示",
-    "watchedThisMovie": "この映画を観ました"
+    "watchedThisMovie": "この映画を観ました",
+    "rewatchUndated": "以前の再視聴：日付は保存されていません"
   },
   "show": {
     "loadFailed": "この番組を読み込めませんでした。接続を確認して、もう一度お試しください。",

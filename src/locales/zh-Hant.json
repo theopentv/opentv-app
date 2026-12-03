@@ -950,7 +950,8 @@
     "spoilersTitle": "前方有劇透！",
     "spoilersBody": "你還沒看過這部電影。確定要閱讀留言嗎？",
     "displayAnyway": "仍要顯示",
-    "watchedThisMovie": "我看過這部電影了"
+    "watchedThisMovie": "我看過這部電影了",
+    "rewatchUndated": "較早的重看：未儲存日期"
   },
   "show": {
     "loadFailed": "無法載入這部影集 — 請檢查網路連線後再試一次。",

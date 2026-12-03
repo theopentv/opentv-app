@@ -1013,7 +1013,8 @@
     "spoilersTitle": "Uwaga, spoilery!",
     "spoilersBody": "Ten film nie jest jeszcze obejrzany. Na pewno chcesz czytać komentarze?",
     "displayAnyway": "Pokaż mimo to",
-    "watchedThisMovie": "Ten film mam obejrzany"
+    "watchedThisMovie": "Ten film mam obejrzany",
+    "rewatchUndated": "Wcześniejsze powtórki: data niezapisana"
   },
   "show": {
     "loadFailed": "Nie udało się wczytać serialu — sprawdź połączenie i spróbuj ponownie.",

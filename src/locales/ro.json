@@ -992,7 +992,8 @@
     "spoilersTitle": "Atenție, spoilere!",
     "spoilersBody": "Nu ai vizionat acest film. Sigur vrei să citești comentariile?",
     "displayAnyway": "Afișează oricum",
-    "watchedThisMovie": "Am vizionat acest film"
+    "watchedThisMovie": "Am vizionat acest film",
+    "rewatchUndated": "Revizionări anterioare: data nu a fost salvată"
   },
   "show": {
     "loadFailed": "Nu s-a putut încărca acest serial — verifică conexiunea și încearcă din nou.",

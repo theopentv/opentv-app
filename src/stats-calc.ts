@@ -717,7 +717,10 @@ function monthDetail(
   ].sort((a, b) => b.minutes - a.minutes);
 
   let lib: Map<number, string> | undefined;
-  const rewatched = rewatchedTitles(rows, allFilms, range, (id) => ({
+  const logged = new Map<string, string[]>();
+  for (const r of db.getAllSync<{ name: string; watchedAt: string }>('SELECT name, watchedAt FROM movie_rewatches ORDER BY watchedAt'))
+    logged.set(r.name, [...(logged.get(r.name) ?? []), r.watchedAt]);
+  const rewatched = rewatchedTitles(rows, allFilms.map((f) => ({ ...f, rewatchDates: logged.get(f.name) })), range, (id) => ({
     // past the top eight `nameOf` does not reach: the library row, as every stats card names a show
     title: nameOf.get(id) ?? showNameForStats(id, (lib ??= libraryNames()).get(id), showMeta(id)?.name) ?? '',
     poster: posterOf.get(id) ?? null,
@@ -735,7 +738,7 @@ function monthDetail(
     firstTimes: episodeCount - rows.filter((r) => r.rewatch === 1).length + filmList.filter((f) => !againFilms.has(f.title)).length,
     /** What was rewatched, most first — see `rewatchedTitles`. */
     rewatched,
-    /** Every viewing of what was rewatched, the year card's big seal: the small seals' `times`, summed. */
+    /** The year card's big seal: every rewatch in the period, the small seals summed. */
     rewatchTimes: rewatched.reduce((n, x) => n + x.times, 0),
     /** Share of everything watched between 22:00 and 04:00, local time. */
     lateShare: all.length ? late / all.length : 0,
@@ -838,12 +841,8 @@ export function watchDayCounts(): Map<string, number> {
       "SELECT substr(watchedAt, 1, 10) AS d, COUNT(*) AS n FROM movies WHERE watchedAt IS NOT NULL GROUP BY d",
     ),
   );
-  // a rewatch is a day you watched something too; only the latest one is dated
-  add(
-    db.getAllSync<{ d: string | null; n: number }>(
-      'SELECT substr(lastRewatchAt, 1, 10) AS d, COUNT(*) AS n FROM movies WHERE rewatchCount > 0 AND lastRewatchAt IS NOT NULL GROUP BY d',
-    ),
-  );
+  // a rewatch is a day you watched something too — every dated one (`movie_rewatches`)
+  add(db.getAllSync<{ d: string | null; n: number }>('SELECT substr(watchedAt, 1, 10) AS d, COUNT(*) AS n FROM movie_rewatches GROUP BY d'));
   return counts;
 }
 

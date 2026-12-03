@@ -971,7 +971,8 @@
     "spoilersTitle": "Let op, spoilers!",
     "spoilersBody": "Je hebt deze film niet gezien. Weet je zeker dat je de reacties wilt lezen?",
     "displayAnyway": "Toon toch",
-    "watchedThisMovie": "Ik heb deze film gezien"
+    "watchedThisMovie": "Ik heb deze film gezien",
+    "rewatchUndated": "Eerdere herhalingen: datum niet opgeslagen"
   },
   "show": {
     "loadFailed": "Deze serie kon niet worden geladen — controleer je verbinding en probeer het opnieuw.",

@@ -950,7 +950,8 @@
     "spoilersTitle": "스포일러 주의!",
     "spoilersBody": "아직 이 영화를 보지 않았어요. 댓글을 읽어도 될까요?",
     "displayAnyway": "그래도 보기",
-    "watchedThisMovie": "이 영화를 봤어요"
+    "watchedThisMovie": "이 영화를 봤어요",
+    "rewatchUndated": "이전 재시청: 날짜가 저장되지 않음"
   },
   "show": {
     "loadFailed": "이 시리즈를 불러오지 못했어요. 연결 상태를 확인하고 다시 시도해 주세요.",

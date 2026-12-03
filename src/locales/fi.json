@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoilereita edessä!",
     "spoilersBody": "Et ole katsonut tätä elokuvaa. Haluatko varmasti lukea kommentit?",
     "displayAnyway": "Näytä silti",
-    "watchedThisMovie": "Olen katsonut tämän elokuvan"
+    "watchedThisMovie": "Olen katsonut tämän elokuvan",
+    "rewatchUndated": "Aiemmat uudelleenkatselut: päivää ei tallennettu"
   },
   "show": {
     "loadFailed": "Sarjan lataus epäonnistui — tarkista yhteytesi ja yritä uudelleen.",

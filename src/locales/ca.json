@@ -971,7 +971,8 @@
     "spoilersTitle": "Compte amb els espòilers!",
     "spoilersBody": "No has vist aquesta pel·lícula. Segur que vols llegir els comentaris?",
     "displayAnyway": "Mostra igualment",
-    "watchedThisMovie": "He vist aquesta pel·lícula"
+    "watchedThisMovie": "He vist aquesta pel·lícula",
+    "rewatchUndated": "Revisionats anteriors: data no desada"
   },
   "show": {
     "loadFailed": "No s'ha pogut carregar aquesta sèrie: comprova la connexió i torna-ho a provar.",

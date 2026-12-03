@@ -532,14 +532,12 @@ export default function ShareCardScreen() {
                 {again && (
                   /* THE SEAL — the one loud thing on the image, on the floor's
                      top edge at the end side. The count is viewings ("×3" =
-                     watched three times). The ring is `RewatchGlyph`, the same
+                     watched three times). A small `RewatchGlyph` sits above the count, the same
                      mark the Wrapped rewatch seal draws, so the two match: a
                      ring hand-built from views read as broken, its arrowhead
                      adrift of the ring. */
                   <View style={styles.seal}>
-                    <View style={styles.sealRing}>
-                      <RewatchGlyph size={px(132 * 0.86)} color={colors.onBrand} />
-                    </View>
+                    <RewatchGlyph size={px(40)} color={colors.onBrand} />
                     <Text style={styles.sealText}>{`×${timesWatched}`}</Text>
                   </View>
                 )}
@@ -842,6 +840,5 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
   },
   // The ring: the shared rewatch glyph, centred, at the Wrapped seal's 0.86.
-  sealRing: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-  sealText: { color: colors.onBrand, fontSize: px(44), fontWeight: '900', letterSpacing: px(-0.88), direction: 'ltr' },
+  sealText: { color: colors.onBrand, fontSize: px(38), lineHeight: px(42), fontWeight: '900', letterSpacing: px(-0.88), direction: 'ltr' },
 });

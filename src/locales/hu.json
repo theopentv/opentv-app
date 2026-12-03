@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoiler következik!",
     "spoilersBody": "Még nem nézted meg ezt a filmet. Biztosan el akarod olvasni a kommenteket?",
     "displayAnyway": "Megjelenítés mégis",
-    "watchedThisMovie": "Megnéztem ezt a filmet"
+    "watchedThisMovie": "Megnéztem ezt a filmet",
+    "rewatchUndated": "Korábbi újranézések: dátum nincs mentve"
   },
   "show": {
     "loadFailed": "Nem sikerült betölteni ezt a sorozatot — ellenőrizd a kapcsolatot, és próbáld újra.",

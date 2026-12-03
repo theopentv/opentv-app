@@ -23,6 +23,7 @@ import {
   getMovieCharacterVote,
   getMovieEmotions,
   getMovieForRoute,
+  getMovieRewatchDates,
   getMovies,
   movieBackdropOverride,
   setInterest as saveInterest,
@@ -205,6 +206,7 @@ export default function MovieScreen() {
         setWatched(fresh.watchedAt != null);
         setWatchedAt(fresh.watchedAt);
         setRewatches(fresh.rewatchCount ?? 0);
+        setRwDates(null);
         // the favourite too: the row may not have existed at mount (an
         // untracked film gets one the moment it is marked watched)
         setFavChar(getMovieCharacterVote(fresh.name)?.name ?? null);
@@ -561,6 +563,8 @@ export default function MovieScreen() {
   const [watched, setWatched] = useState(dbMovie?.watchedAt != null);
   const [watchedAt, setWatchedAt] = useState<string | null>(dbMovie?.watchedAt ?? null);
   const [rewatches, setRewatches] = useState<number>(dbMovie?.rewatchCount ?? 0);
+  // every viewing, listed on a tap of the date or the ×N; read in the tap, never in render (React Compiler)
+  const [rwDates, setRwDates] = useState<string[] | null>(null);
   // OUT OF TEN since 2.0.0 (7 = three and a half stars) — the column's own
   // scale, so nothing converts on the way in or out. See `star-rating.ts`.
   const [stars, setStars] = useState<number | null>(dbMovie?.stars ?? null);
@@ -1055,20 +1059,39 @@ export default function MovieScreen() {
           <Text style={styles.metaText} accessibilityLabel={mm?.release ? t('a11y.released', { date: shortDate(mm.release) }) : undefined}>
             {mm?.release ? shortDate(mm.release) : (displayYear ?? '—')}
           </Text>
-          <Ionicons name="eye-outline" size={17} color={colors.dim} style={{ marginStart: 10 }} />
-          <Text style={styles.metaText} accessibilityLabel={watchedAt ? t('show.watchedOnDate', { date: shortDate(watchedAt) }) : undefined}>
-            {watchedAt ? shortDate(watchedAt) : t('media.notWatched')}
-          </Text>
-          {rewatches > 0 && (
-            <Text style={[styles.metaText, { color: colors.yellow }]} accessibilityLabel={t('a11y.rewatches', { count: rewatches })}>
-              {`↻ ×${rewatches}`}
+          <Pressable
+            disabled={rewatches === 0}
+            onPress={() => {
+              tapSelection();
+              setRwDates((open) => (open ? null : getMovieRewatchDates(dbMovie?.name ?? name ?? '')));
+            }}
+            hitSlop={8}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Ionicons name="eye-outline" size={17} color={colors.dim} style={{ marginStart: 10 }} />
+            <Text style={styles.metaText} accessibilityLabel={watchedAt ? t('show.watchedOnDate', { date: shortDate(watchedAt) }) : undefined}>
+              {watchedAt ? shortDate(watchedAt) : t('media.notWatched')}
             </Text>
-          )}
+            {rewatches > 0 && (
+              <Text style={[styles.metaText, { color: colors.yellow }]} accessibilityLabel={t('a11y.rewatches', { count: rewatches })}>
+                {`↻ ×${rewatches}`}
+              </Text>
+            )}
+          </Pressable>
 
           <View style={{ marginStart: 'auto' }}>
             <CheckCircle watched={watched} onPress={toggleWatched} size={42} opensMarkAs what={title} />
           </View>
         </View>
+
+        {rwDates && (
+          <View style={styles.rwList}>
+            {watchedAt && <Text style={styles.metaText}>{shortDate(watchedAt)}</Text>}
+            {rwDates.map((d, i) => (
+              <Text key={i} style={[styles.metaText, { color: colors.yellow }]}>{`↻ ${shortDate(d)}`}</Text>
+            ))}
+            {rewatches > rwDates.length && <Text style={[styles.metaText, { color: colors.faint }]}>{`↻ ×${rewatches - rwDates.length} · ${t('movie.rewatchUndated')}`}</Text>}
+          </View>
+        )}
 
         {/* WHEN IT WENT ON THE LIST, which the database has always known and
             the app never said. `addedAt` is written by the importer and by
@@ -1580,6 +1603,7 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
   },
   metaText: { color: colors.dim, fontSize: 14 },
+  rwList: { paddingHorizontal: space.lg, paddingBottom: 10, gap: 4 },
   rowBetween: {
     flexDirection: 'row',
     justifyContent: 'space-between',

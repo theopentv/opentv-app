@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoilers framför!",
     "spoilersBody": "Du har inte sett den här filmen. Är du säker på att du vill läsa kommentarerna?",
     "displayAnyway": "Visa ändå",
-    "watchedThisMovie": "Jag har sett den här filmen"
+    "watchedThisMovie": "Jag har sett den här filmen",
+    "rewatchUndated": "Tidigare omtittningar: datum inte sparat"
   },
   "show": {
     "loadFailed": "Det gick inte att läsa in serien — kontrollera din anslutning och försök igen.",

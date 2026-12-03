@@ -950,7 +950,8 @@
     "spoilersTitle": "Cẩn thận tiết lộ nội dung!",
     "spoilersBody": "Bạn chưa xem phim này. Bạn có chắc muốn đọc bình luận không?",
     "displayAnyway": "Vẫn hiển thị",
-    "watchedThisMovie": "Tôi đã xem phim này"
+    "watchedThisMovie": "Tôi đã xem phim này",
+    "rewatchUndated": "Lần xem lại trước: chưa lưu ngày"
   },
   "show": {
     "loadFailed": "Không thể tải phim bộ này — hãy kiểm tra kết nối và thử lại.",

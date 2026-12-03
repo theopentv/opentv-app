@@ -1181,10 +1181,14 @@ function NewShows({ d }: CardProps) {
 const rewatchArts = (d: Wrapped) => d.rewatched.filter((x) => x.title || x.poster).slice(0, 4);
 
 /** OpenTV's rewatch mark, the seal's ring: a real glyph centred in the seal, the count drawn over it. */
-function RewatchMark({ size }: { size: number }) {
+/** The seal's face: a small arrow ABOVE the count, never behind it — the
+ *  count drawn over a full-size arrow read as one tangled glyph (3 Dec). */
+function SealFace({ size, s, spin, children }: { size: number; s: number; spin?: boolean; children: React.ReactNode }) {
+  const g = <RewatchGlyph size={Math.round(size * 0.3)} color="#000" />;
   return (
-    <View style={abs({ left: 0, top: 0, width: size, height: size, alignItems: 'center', justifyContent: 'center' })}>
-      <RewatchGlyph size={size * 0.86} color="#000" />
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: size * 0.02 }}>
+      {spin ? <Mo k="spin" delay={1700} dur={6000}>{g}</Mo> : g}
+      <T s={s} c="#000" lh={1} ls={-0.03}>{children}</T>
     </View>
   );
 }
@@ -1211,7 +1215,7 @@ function Rewatch({ d }: CardProps) {
   const hs = Math.min(base, Math.round((base * 13) / Math.max(...head.split('\n').map((l) => l.length))));
   // the big seal means what the small ones do: times watched, summed over every title rewatched
   const big = `×${n(d.rewatchTimes)}`;
-  const mini = top.length === 4 ? { s: 50, off: [-12, -16], f: [16, 16, 13] } : { s: 58, off: [-14, -18], f: [19, 19, 15] };
+  const mini = top.length === 4 ? { s: 50, off: [-12, -16], f: [14, 13, 11] } : { s: 58, off: [-14, -18], f: [16, 15, 12] };
   // the bar grows from the reading edge
   const origin = rtl ? 'right' : 'left';
   return (
@@ -1223,15 +1227,10 @@ function Rewatch({ d }: CardProps) {
         </Mo>
       </Mo>
       <Words s={hs} c={CREAM} style={abs({ left: 22, right: 22, top: tall ? 78 : 84 })} items={wordsOf(head, 300, 100)} />
-      <Mo k="sealIn" delay={1000} style={[abs({ start: 104, top: 218, width: 240, height: 240, borderRadius: 120, backgroundColor: Y }), hard('rgba(0,0,0,0.35)', 12, 10)]}>
-        <Mo k="spin" delay={1700} dur={20000} style={abs({ left: 0, top: 0, width: 240, height: 240 })}>
-          <RewatchMark size={240} />
-        </Mo>
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <T s={[104, 84, 56][sealClass(big)]!} c="#000" lh={1} ls={-0.04}>
-            ×<CountUp to={d.rewatchTimes} delay={1200} ms={600} />
-          </T>
-        </View>
+      <Mo k="sealIn" delay={1000} style={[abs({ start: 119, top: 238, width: 192, height: 192, borderRadius: 96, backgroundColor: Y }), hard('rgba(0,0,0,0.35)', 10, 8)]}>
+        <SealFace size={192} s={[64, 52, 40][sealClass(big)]!} spin>
+          ×<CountUp to={d.rewatchTimes} delay={1200} ms={600} />
+        </SealFace>
       </Mo>
       <View style={abs({ left: 0, right: 0, top: fan.top, height: 340 })}>
         {top.map((x, j) => {
@@ -1247,8 +1246,7 @@ function Rewatch({ d }: CardProps) {
               {/* one title: the big seal already says it */}
               {top.length > 1 ? (
                 <Mo k="stamp" delay={1950 + j * 150} dur={300} style={[abs({ end: mini.off[0], top: mini.off[1], width: mini.s, height: mini.s, borderRadius: mini.s / 2, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 4, 3)]}>
-                  <RewatchMark size={mini.s} />
-                  <T s={mini.f[sealClass(label)]!} c="#000" lh={1} ls={-0.03}>{label}</T>
+                  <SealFace size={mini.s} s={mini.f[sealClass(label)]!}>{label}</SealFace>
                 </Mo>
               ) : null}
             </Mo>

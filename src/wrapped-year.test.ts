@@ -219,11 +219,23 @@ describe('rewatchedTitles', () => {
       film('This year, rewatched next year', '2026-03-01 20:00:00', 1, '2027-01-02T10:00:00.000Z'),
       film('Never rewatched', '2026-05-01 20:00:00', null),
     ];
-    expect(rewatchedTitles([], films, YEAR, show).map((x) => [x.title, x.count, x.times])).toEqual([['Old, rewatched this year', 1, 4]]);
+    expect(rewatchedTitles([], films, YEAR, show).map((x) => [x.title, x.count, x.times])).toEqual([['Old, rewatched this year', 1, 1]]);
+  });
+
+  it('counts only the dated rewatches inside the period', () => {
+    const films = [
+      { ...film('Carol', '2019-12-24 20:00:00', 3), rewatchDates: ['2020-12-24T20:00:00Z', '2026-12-01T20:00:00Z'] },
+      { ...film('Manchester', '2021-08-26 01:28:33', 3), rewatchDates: ['2026-03-01T20:00:00Z', '2026-11-21T00:54:44Z'] },
+      { ...film('Gone last year', '2020-01-01 20:00:00', 1), rewatchDates: ['2025-06-01T20:00:00Z'] },
+    ];
+    expect(rewatchedTitles([], films, YEAR, show).map((x) => [x.title, x.count, x.times])).toEqual([
+      ['Manchester', 2, 2],
+      ['Carol', 1, 1],
+    ]);
   });
 
   it('a film from before the rewatch date existed falls back to its first watch', () => {
     const films = [film('Legacy in range', '2026-02-01 20:00:00', 1, null), film('Legacy out of range', '2025-02-01 20:00:00', 2)];
-    expect(rewatchedTitles([], films, YEAR, show)).toEqual([{ title: 'Legacy in range', poster: null, count: 1, times: 2, film: true }]);
+    expect(rewatchedTitles([], films, YEAR, show)).toEqual([{ title: 'Legacy in range', poster: null, count: 1, times: 1, film: true }]);
   });
 });

@@ -124,6 +124,25 @@ try {
 } catch {
   // column already there
 }
+// EVERY film rewatch, dated (3 Dec 2026). `rewatchCount` stays the total, and
+// counts rewatches from before this table (imports, older builds) that carry no
+// date; only `lastRewatchAt` survived of those, so it is seeded here once. A
+// year's Wrapped counts the rows inside the year; the film page lists them all.
+db.execSync(`
+  CREATE TABLE IF NOT EXISTS movie_rewatches (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    watchedAt TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS movie_rewatches_name ON movie_rewatches (name);
+`);
+if (!db.getFirstSync("SELECT 1 FROM meta WHERE key = 'movieRewatchLogSeeded'")) {
+  db.execSync(`
+    INSERT INTO movie_rewatches (name, watchedAt)
+      SELECT name, lastRewatchAt FROM movies WHERE rewatchCount > 0 AND lastRewatchAt IS NOT NULL;
+    INSERT OR REPLACE INTO meta (key, value) VALUES ('movieRewatchLogSeeded', '1');
+  `);
+}
 db.execSync(`
   CREATE TABLE IF NOT EXISTS episode_watched_on (
     showId INTEGER NOT NULL,
@@ -3233,6 +3252,7 @@ function movieKey(name: string): string {
 }
 
 export function setMovieWatched(name: string, watched: boolean): void {
+  if (!watched) db.runSync('DELETE FROM movie_rewatches WHERE name = ?', [movieKey(name)]);
   db.runSync('UPDATE movies SET watchedAt = ?, rewatchCount = CASE WHEN ? THEN rewatchCount ELSE NULL END WHERE name = ?', [
     watched ? new Date().toISOString() : null,
     watched ? 1 : 0,
@@ -3263,6 +3283,7 @@ export function deleteMovie(name: string): void {
     db.runSync('DELETE FROM ratings WHERE movie = ?', [name]);
     db.runSync('DELETE FROM emotions WHERE movie = ?', [name]);
     db.runSync('DELETE FROM movie_notes WHERE movie = ? OR movie = ?', [name, row?.name ?? name]);
+    db.runSync('DELETE FROM movie_rewatches WHERE name = ? OR name = ?', [name, row?.name ?? name]);
     db.runSync('DELETE FROM movies WHERE name = ? OR originalName = ?', [name, name]);
     const dead = deletedMovieNames();
     if (row?.name) dead.add(row.name);
@@ -3301,11 +3322,22 @@ export function clearMovieStars(name: string): void {
 
 /** "+1 Rewatched" for a movie. */
 export function addMovieRewatch(name: string): void {
+  const now = new Date().toISOString();
+  const key = movieKey(name);
   db.runSync(
     'UPDATE movies SET rewatchCount = COALESCE(rewatchCount, 0) + 1, lastRewatchAt = ? WHERE name = ?',
-    [new Date().toISOString(), movieKey(name)],
+    [now, key],
   );
+  db.runSync('INSERT INTO movie_rewatches (name, watchedAt) VALUES (?, ?)', [key, now]);
   queueOp({ t: 'movieRewatch', name });
+}
+
+/** Every DATED rewatch of a film, oldest first. Fewer than `rewatchCount`
+ *  when some came from an import or a build before the log (see the table). */
+export function getMovieRewatchDates(name: string): string[] {
+  return db
+    .getAllSync<{ watchedAt: string }>('SELECT watchedAt FROM movie_rewatches WHERE name = ? ORDER BY watchedAt', [movieKey(name)])
+    .map((r) => r.watchedAt);
 }
 
 /** "Where did you watch?" — persisted per movie, like the real app. */

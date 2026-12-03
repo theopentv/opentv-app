@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoilere foran!",
     "spoilersBody": "Du har ikke sett denne filmen. Er du sikker på at du vil lese kommentarene?",
     "displayAnyway": "Vis likevel",
-    "watchedThisMovie": "Jeg har sett denne filmen"
+    "watchedThisMovie": "Jeg har sett denne filmen",
+    "rewatchUndated": "Tidligere gjensyn: dato ikke lagret"
   },
   "show": {
     "loadFailed": "Kunne ikke laste denne serien – sjekk tilkoblingen og prøv igjen.",

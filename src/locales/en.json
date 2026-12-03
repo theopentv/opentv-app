@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoilers ahead!",
     "spoilersBody": "You haven't watched this movie. Are you sure you want to read the comments?",
     "displayAnyway": "Display anyway",
-    "watchedThisMovie": "I've watched this movie"
+    "watchedThisMovie": "I've watched this movie",
+    "rewatchUndated": "Earlier rewatches: date not saved"
   },
   "show": {
     "loadFailed": "Couldn't load this show — check your connection and try again.",

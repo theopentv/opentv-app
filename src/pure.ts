@@ -6072,30 +6072,34 @@ export function filmViewingAt(
 
 /**
  * WHAT YOU WENT BACK TO in a period, most first: a show by its rewatched
- * episodes, a film once. A film's rewatch is dated by `lastRewatchAt`, NOT by
- * `watchedAt` (the first watch) — a 2021 film rewatched in November is a
- * rewatch of this year, and judging it by `watchedAt` lost every one of them.
- * A row from before `lastRewatchAt` existed falls back to the old reading:
- * first logged in the period, already marked as seen before.
- *
- * ponytail: one per film — only the LATEST rewatch carries a date, so a film
- * rewatched three times this year counts once. A dated rewatch log would fix it.
+ * episodes, a film by its rewatches INSIDE the period — Christmas Carol
+ * rewatched once this year is ×1, whatever it was before (3 Dec 2026).
+ * `rewatchDates` is the dated log (`movie_rewatches`). A film with none — an
+ * imported rewatch, or the table not read — falls back to one rewatch dated by
+ * `lastRewatchAt`, or by `watchedAt` for a row older than that column.
  */
 export function rewatchedTitles(
   episodes: readonly { showId: number; rewatch: number }[],
-  films: readonly { title: string; poster: string | null; watchedAt: string | null; rewatchCount: number | null; lastRewatchAt?: string | null }[],
+  films: readonly { title: string; poster: string | null; watchedAt: string | null; rewatchCount: number | null; lastRewatchAt?: string | null; rewatchDates?: readonly string[] }[],
   range: { start: string; end: string },
   show: (id: number) => { title: string; poster: string | null },
 ): { title: string; poster: string | null; count: number; times: number; film: boolean }[] {
   const within = (at: string | null | undefined) => !!at && at.slice(0, 10) >= range.start && at.slice(0, 10) <= range.end;
   const perShow = new Map<number, number>();
   for (const e of episodes) if (e.rewatch === 1) perShow.set(e.showId, (perShow.get(e.showId) ?? 0) + 1);
+  const filmCount = (f: (typeof films)[number]) =>
+    (f.rewatchCount ?? 0) <= 0
+      ? 0
+      : f.rewatchDates?.length
+        ? f.rewatchDates.filter(within).length
+        : +(f.lastRewatchAt ? within(f.lastRewatchAt) : within(f.watchedAt));
   return [
     ...[...perShow].map(([id, count]) => ({ ...show(id), count, times: count, film: false })),
-    ...films
-      .filter((f) => (f.rewatchCount ?? 0) > 0 && (f.lastRewatchAt ? within(f.lastRewatchAt) : within(f.watchedAt)))
-      // `times`, what its seal prints, is every viewing ever — "×2" for a film seen twice, as the share card counts
-      .map((f) => ({ title: f.title, poster: f.poster, count: 1, times: 1 + (f.rewatchCount ?? 0), film: true })),
+    ...films.flatMap((f) => {
+      const count = filmCount(f);
+      // `times`, what its seal prints: rewatches in the period, the same as a show's
+      return count ? [{ title: f.title, poster: f.poster, count, times: count, film: true }] : [];
+    }),
   ].sort((a, b) => b.count - a.count);
 }
 

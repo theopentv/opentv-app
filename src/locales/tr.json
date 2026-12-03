@@ -971,7 +971,8 @@
     "spoilersTitle": "Spoiler uyarısı!",
     "spoilersBody": "Bu filmi izlemedin. Yorumları okumak istediğine emin misin?",
     "displayAnyway": "Yine de göster",
-    "watchedThisMovie": "Bu filmi izledim"
+    "watchedThisMovie": "Bu filmi izledim",
+    "rewatchUndated": "Önceki tekrar izlemeler: tarih kaydedilmedi"
   },
   "show": {
     "loadFailed": "Bu dizi yüklenemedi — bağlantını kontrol edip tekrar dene.",
