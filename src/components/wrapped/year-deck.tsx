@@ -1129,8 +1129,9 @@ function NewShows({ d }: CardProps) {
   return (
     <Frame bg="#FF4FA3" light>
       <View style={abs({ right: -150, top: -150, width: 300, height: 300, borderRadius: 150, backgroundColor: Y })} />
-      <Mo k="spin" style={abs({ right: 24, top: 452, width: 110, height: 110, alignItems: 'center', justifyContent: 'center' })}>
-        <Ionicons name="star" size={110} color={INK} />
+      {/* a tall script's taller lines end lower: the star steps down and in, clear of the full stop */}
+      <Mo k="spin" style={abs({ right: 24, top: TALL.has(currentLocale()) ? 480 : 452, width: 110, height: 110, alignItems: 'center', justifyContent: 'center' })}>
+        <Ionicons name="star" size={TALL.has(currentLocale()) ? 92 : 110} color={INK} />
       </Mo>
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="land" delay={300}>
