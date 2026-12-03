@@ -45,6 +45,11 @@ export function offerTranslate(language: string | null | undefined): boolean {
   return language.slice(0, 2).toLowerCase() !== readerLanguage();
 }
 
+/** An edited comment's translations are of its old words: drop them. */
+export function forgetTranslations(commentId: string): void {
+  for (const key of [...cache.keys()]) if (key.startsWith(`${commentId}|`)) cache.delete(key);
+}
+
 /** What is already known, without asking anybody. Null means "not yet". */
 export function cachedTranslation(commentId: string, lang = readerLanguage()): Translation | null {
   return cache.get(`${commentId}|${lang}`) ?? null;

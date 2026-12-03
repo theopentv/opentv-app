@@ -48,14 +48,16 @@ import {
 import { Text } from '@/components/text';
 
 import { ApiError } from '@/api';
-import type { Comment, ThreadTarget } from '@/community-comments';
+import type { Comment, CommentRevision, ThreadTarget } from '@/community-comments';
 import { targetLabel } from '@/community-target';
-import { cachedTranslation, translateComment } from '@/community-translate';
+import { cachedTranslation, forgetTranslations, translateComment } from '@/community-translate';
 import {
   avatarUri,
   commentImageUri,
   blockProfile,
   deleteComment,
+  editComment,
+  fetchRevisions,
   fetchReplies,
   fetchThread,
   likeComment,
@@ -67,10 +69,11 @@ import { getHandle, getProfileId, useJoined } from '@/community-session';
 import { useCommentAttachment } from '@/components/comment-attachment';
 import { isPlus, usePaywallOverModal } from '@/plus';
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
+import { editActions } from '@/components/comment-moderation';
 import { CONTENT_MAX_WIDTH } from '@/components/ui';
 import { tapLight, tapSelection } from '@/haptics';
 import { currentLocale, t } from '@/i18n';
-import { formatCount, formatPagedCount } from '@/locale-resolve';
+import { formatCount, formatPagedCount, intlTag } from '@/locale-resolve';
 import {
   COMMENT_BODY_MAX,
   REPORT_REASONS,
@@ -87,7 +90,7 @@ import {
   type LocalCommentPicture,
   archivedCommentKey,
 } from '@/pure';
-import { addOwnComment, getComments, tombstoneArchivedComment } from '@/db';
+import { addOwnComment, editOwnCommentText, getComments, tombstoneArchivedComment } from '@/db';
 import { documentFileUri } from '@/library';
 import { colors, radius, space, ls } from '@/theme';
 
@@ -131,7 +134,7 @@ function isTemp(c: Comment): boolean {
 }
 
 /** The message for a failed write, from the code — never from the server's English. */
-function errorMessage(e: unknown): string {
+export function errorMessage(e: unknown): string {
   return t(commentErrorKey(e instanceof ApiError ? e.code : 'unknown'));
 }
 
@@ -146,6 +149,49 @@ function Avatar({ author }: { author: Comment['author'] }) {
     <View style={[styles.avatar, styles.avatarLetter]}>
       <Text style={styles.avatarLetterText}>{(author.handle[0] ?? '?').toUpperCase()}</Text>
     </View>
+  );
+}
+
+/**
+ * EDIT HISTORY: every version of a comment, newest first, the current one
+ * marked. Spoiler versions sit behind the same tap-to-show as a comment does.
+ * Mounted only while open, so nothing is fetched for a card nobody asked about.
+ */
+function EditHistory({ id, onClose }: { id: string; onClose: () => void }) {
+  const [versions, setVersions] = useState<CommentRevision[] | null>(null);
+  const [shown, setShown] = useState<ReadonlySet<number>>(new Set());
+  useEffect(() => {
+    let cancelled = false;
+    void fetchRevisions(id).then((v) => {
+      if (!cancelled) setVersions(v);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+  return (
+    <ActionSheet visible title={t('community.comments.historyTitle')} actions={[]} onClose={onClose}>
+      {versions == null ? (
+        <ActivityIndicator style={{ marginVertical: space.lg }} color={colors.dim} />
+      ) : (
+        versions.map((v, i) => (
+          <View key={`${v.created_at}-${i}`} style={[styles.version, i > 0 && styles.versionLine]}>
+            <Text style={styles.versionMeta}>
+              {new Date(v.created_at).toLocaleString(intlTag(currentLocale()), { dateStyle: 'medium', timeStyle: 'short' })}
+              {v.current ? ` · ${t('community.comments.historyCurrent')}` : ''}
+            </Text>
+            {v.is_spoiler === 1 && !shown.has(i) ? (
+              <Pressable accessibilityRole="button" style={styles.spoiler} onPress={() => setShown((p) => new Set(p).add(i))}>
+                <Ionicons name="eye-off-outline" size={16} color={colors.dim} />
+                <Text style={styles.spoilerText}>{t('community.comments.spoilerHidden')}</Text>
+              </Pressable>
+            ) : v.body.length > 0 ? (
+              <Text style={styles.body}>{v.body}</Text>
+            ) : null}
+          </View>
+        ))
+      )}
+    </ActionSheet>
   );
 }
 
@@ -217,6 +263,15 @@ export function CommentRow({
   const [failed, setFailed] = useState(false);
   const hidden = spoilerHidden(c, revealed ? new Set([c.id]) : new Set());
   const age = relativeTime(c.created_at, now);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  // AN EDIT CHANGES THE WORDS UNDER A MOUNTED CARD: a translation held here is
+  // of the old ones, so it goes (React's "adjust state on a prop change").
+  const [seenBody, setSeenBody] = useState(c.body);
+  if (seenBody !== c.body) {
+    setSeenBody(c.body);
+    setTranslation(null);
+    setShowTranslated(false);
+  }
 
   return (
     // Not an element itself: the author, the ⋯, like and reply are all inside
@@ -251,7 +306,19 @@ export function CommentRow({
               {c.author.display_name ? `@${c.author.handle} · ` : ''}
               {/* Not yet on the server: say so, instead of "just now" (facc's checklist). */}
               {isTemp(c) ? t('community.comments.sending') : age ? t(age.key, { count: age.count }) : ''}
-              {c.edited_at ? ` · ${t('community.comments.edited')}` : ''}
+              {/* "edited" OPENS THE HISTORY: every earlier version stays
+                  readable, so a reply can be read against what it answered. */}
+              {c.edited_at ? (
+                <Text
+                  style={styles.editedLink}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('community.comments.historyTitle')}
+                  onPress={() => setHistoryOpen(true)}>
+                  {` · ${t('community.comments.edited')}`}
+                </Text>
+              ) : (
+                ''
+              )}
               {c.imported_at ? ` · ${t('community.comments.imported')}` : ''}
               {localOnly ? ` · ${t('commsuni.localOnly')}` : ''}
             </Text>
@@ -261,6 +328,7 @@ export function CommentRow({
           <Ionicons name="ellipsis-horizontal" size={18} color={colors.dim} />
         </Pressable>
       </View>
+      {historyOpen && <EditHistory id={c.id} onClose={() => setHistoryOpen(false)} />}
 
       {/* Where it lives, in the same pill the shared board's rows carry
           (WATCHFORGE, TV TIME…), so one list reads as one list. */}
@@ -493,6 +561,10 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
   // THE PENCIL, as TV Time had it: the thread is the screen, and the box opens
   // when somebody means to write. It stays open while there is anything in it.
   const [writing, setWriting] = useState(false);
+  // EDITING one of your own: the same box, holding its words. The draft that
+  // was there is put aside and comes back when the edit ends.
+  const [editing, setEditing] = useState<Comment | null>(null);
+  const [heldDraft, setHeldDraft] = useState('');
   // The one-time CommsUni question, before the first comment on a shared board.
   const [asking, setAsking] = useState(false);
   const insets = useSafeAreaInsets();
@@ -760,6 +832,47 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
     }
   };
 
+  const startEdit = (c: Comment) => {
+    setHeldDraft(text);
+    setText(c.body);
+    setSpoiler(c.is_spoiler === 1);
+    setEditing(c);
+  };
+
+  const endEdit = () => {
+    setEditing(null);
+    setText(heldDraft);
+    setSpoiler(false);
+  };
+
+  const saveEdit = async () => {
+    const c = editing;
+    if (!c || sending) return;
+    const body = text.trim();
+    setSending(true);
+    try {
+      const saved = await editComment(c.id, body, spoiler);
+      // The archive follows, so its content key (and a later delete) matches.
+      editOwnCommentText(c.id, { text: c.body, date: c.created_at }, saved.body);
+      // Replaced in place, keeping what this screen knows that PATCH does not
+      // recount for it (a pending picture, a share mark).
+      forgetTranslations(c.id);
+      patch(c.id, (x) => ({ ...x, ...saved, image_pending: x.image_pending, shared: x.shared }));
+      endEdit();
+    } catch (e) {
+      // Shared meanwhile (another phone): it can never be saved, so the card
+      // learns it and the box closes. Anything else keeps the words in the box,
+      // as with a failed send.
+      if (e instanceof ApiError && e.code === 'shared') {
+        patch(c.id, (x) => ({ ...x, shared: true }));
+        endEdit();
+      }
+      Alert.alert(t('community.comments.editFailedTitle'), errorMessage(e));
+    } finally {
+      setSending(false);
+    }
+  };
+
   const confirmDelete = (c: Comment) => {
     // A shared comment says what deleting cannot undo, at the point of deleting (§B6.3).
     Alert.alert(t('community.comments.deleteTitle'), t(c.shared ? 'commsuni.deleteBody' : 'community.comments.deleteBody'), [
@@ -856,6 +969,8 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
     const mine = myId !== null && c.author.id === myId;
     if (mine) {
       return [
+        // Edit, or why not (shared to CommsUni) -- see `editActions`.
+        ...editActions(c, startEdit),
         {
           text: t('community.comments.delete'),
           icon: 'trash-outline',
@@ -897,7 +1012,11 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
   const bodyFailure = commentBodyError(text);
   const overLength = bodyFailure === 'too_long';
   // Send is live for words, or for a picture with none.
-  const canSend = overLength ? false : bodyFailure === null || attach.attachment != null;
+  const canSend = overLength
+    ? false
+    : bodyFailure === null || attach.attachment != null ||
+      // An edit may empty the words only where a picture stands in for them.
+      (editing != null && (editing.image != null || editing.image_pending === true));
 
 
   const shared = useBoard(board);
@@ -1013,16 +1132,30 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
      joins the tools above the keyboard; everywhere else it stays top-right.
      The strip is inferred from an inset on the right only. */
   const besideStrip = Platform.OS === 'ios' && insets.right > insets.left;
+  // ✕ on the writing screen. For an edit it is Cancel: the comment keeps its
+  // old words and the draft that was put aside comes back.
+  const closeWriting = () => {
+    if (editing) return endEdit();
+    setWriting(false);
+    setReplyTo(null);
+  };
+
   const postButton = (
     <Pressable accessibilityRole="button"
       disabled={!canSend || sending}
       style={[styles.post, (!canSend || sending) && styles.sendOff]}
       onPress={() => {
+        // An edit stays open until it is saved, so a failure keeps the box.
+        if (editing) return void saveEdit();
         void send();
         setWriting(false);
         setReplyTo(null);
       }}>
-      {sending ? <ActivityIndicator size="small" color={colors.onYellow} /> : <Text style={styles.postText}>{t('createTopic.post')}</Text>}
+      {sending ? (
+        <ActivityIndicator size="small" color={colors.onYellow} />
+      ) : (
+        <Text style={styles.postText}>{t(editing ? 'community.comments.save' : 'createTopic.post')}</Text>
+      )}
     </Pressable>
   );
 
@@ -1094,35 +1227,29 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
         keyboard. Closing keeps what was typed for next time.
       */}
       <Modal
-        visible={joined && (writing || replyTo != null) && !paywall.away}
+        visible={joined && (writing || replyTo != null || editing != null) && !paywall.away}
         animationType="slide"
         presentationStyle="fullScreen"
         onDismiss={paywall.onDismiss}
-        onRequestClose={() => {
-          setWriting(false);
-          setReplyTo(null);
-        }}>
-        <StripClose
-          enabled={besideStrip}
-          onClose={() => {
-            setWriting(false);
-            setReplyTo(null);
-          }}>
+        onRequestClose={closeWriting}>
+        <StripClose enabled={besideStrip} onClose={closeWriting}>
         <KeyboardAvoidingView style={[styles.writeScreen, { paddingTop: insets.top + 8, paddingLeft: insets.left, paddingRight: insets.right }]} behavior="padding">
           {/* beside the strip the ✕ is a native one, in the strip (StripClose) */}
           {!besideStrip && (
             <View style={styles.writeHead}>
               <Pressable accessibilityRole="button"
                 hitSlop={12}
-                accessibilityLabel={t('community.comments.closeWriting')}
-                onPress={() => {
-                  setWriting(false);
-                  setReplyTo(null);
-                }}>
+                accessibilityLabel={t(editing ? 'community.comments.cancelEdit' : 'community.comments.closeWriting')}
+                onPress={closeWriting}>
                 <Ionicons name="close" size={26} color={colors.text} />
               </Pressable>
               {postButton}
             </View>
+          )}
+          {editing && (
+            <Text style={styles.writeReplying} numberOfLines={1}>
+              {t('community.comments.editing')}
+            </Text>
           )}
           {replyTo && (
             <Text style={styles.writeReplying} numberOfLines={1}>
@@ -1146,7 +1273,7 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
             />
           {overLength && <Text style={styles.overLength}>{t('community.comments.errTooLong')}</Text>}
           {/* Only a top-level comment goes to CommsUni; a reply here stays on OpenTV. */}
-          {board && sharingOn() && !replyTo && <CommsuniNotice />}
+          {board && sharingOn() && !replyTo && !editing && <CommsuniNotice />}
           {attach.attachment != null && (
             <View style={styles.attachRow}>
               <Image source={{ uri: attach.attachment.uri }} style={styles.attachThumb} contentFit="cover" />
@@ -1159,7 +1286,7 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
             </View>
           )}
           <View style={[styles.writeTools, { paddingBottom: keyboardUp ? 10 : Math.max(insets.bottom, 10) }]}>
-            {attach.canAttach && (
+            {attach.canAttach && !editing && (
               <Pressable hitSlop={8} style={styles.attachBtn} onPress={() => (isPlus() ? attach.open() : paywall.open('comment_image'))} disabled={sending} accessibilityRole="button" accessibilityLabel={t('a11y.attachImage')}>
                 <Ionicons
                   name={attach.attachment ? 'image' : 'image-outline'}
@@ -1194,7 +1321,7 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
         {attach.ui}
       </Modal>
 
-      {!(writing || replyTo != null) && attach.ui}
+      {!(writing || replyTo != null || editing != null) && attach.ui}
       {report.sheet}
       <ConsentSheet
         visible={asking}
@@ -1222,6 +1349,10 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
 
 const styles = StyleSheet.create({
   writeScreen: { flex: 1, backgroundColor: colors.bg },
+  editedLink: { textDecorationLine: 'underline' },
+  version: { paddingHorizontal: space.lg, paddingVertical: space.md, gap: 6 },
+  versionLine: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
+  versionMeta: { color: colors.dim, fontSize: 12.5 },
   writeHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.md },
   post: { backgroundColor: colors.yellow, borderRadius: radius.pill, paddingHorizontal: 18, height: 36, minWidth: 74, alignItems: 'center', justifyContent: 'center' },
   postText: { color: colors.onYellow, fontSize: 14, fontWeight: '900', letterSpacing: ls(1), textTransform: 'uppercase' },

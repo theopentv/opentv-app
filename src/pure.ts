@@ -2594,8 +2594,13 @@ export function commentErrorKey(
   | ReturnType<typeof communityErrorKey>
   | 'community.comments.errTooLong'
   | 'community.comments.errGone'
+  | 'community.comments.sharedNoEdit'
   | 'community.comments.translateFailed' {
   switch (code) {
+    // An edit refused because the comment went to CommsUni (maybe from
+    // another phone): say why, not a generic failure.
+    case 'shared':
+      return 'community.comments.sharedNoEdit';
     // TRANSIENT, unlike `unavailable`. The row offers "try again" rather than
     // disappearing, because the model being busy says nothing about whether
     // this comment can ever be translated.

@@ -2101,6 +2101,25 @@ export function tombstoneArchivedComment(key: string): void {
   }
 }
 
+/**
+ * An edited comment's new words, in this phone's archive too.
+ *
+ * By the SERVER'S ID, which is the identity an app comment has; the archive's
+ * content key (`archivedCommentKey`) then follows the new text, so deleting it
+ * from the thread later still finds this row. A row that never learned its id
+ * is matched as `addOwnComment` would have written it, and learns it now.
+ * Imported comments are not edited in the app (their server id is a hash of
+ * the original words), so they never reach here.
+ */
+export function editOwnCommentText(serverId: string, before: { text: string; date: string }, text: string): void {
+  const res = db.runSync('UPDATE comments SET text = ? WHERE serverId = ?', [text, serverId]);
+  if (res.changes > 0) return;
+  db.runSync(
+    "UPDATE comments SET text = ?, serverId = ?, origin = 'app' WHERE rowid = (SELECT rowid FROM comments WHERE serverId IS NULL AND text = ? AND date = ? LIMIT 1)",
+    [text, serverId, before.text, before.date],
+  );
+}
+
 export function addOwnComment(row: {
   entity: string;
   text: string;

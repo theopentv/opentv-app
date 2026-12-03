@@ -67,6 +67,8 @@ export type Comment = {
   reply_count: number;
   created_at: string;
   edited_at: string | null;
+  /** Earlier versions kept on the server (`fetchRevisions`). Absent from an older server. */
+  edit_count?: number;
   /**
    * The photograph attached to this comment, and only once somebody has cleared
    * it for showing. `null` means no picture, an unreviewed one, or a refused
@@ -265,6 +267,23 @@ export async function fetchComment(id: string): Promise<Comment | null> {
   }
 }
 
+/** One version of a comment's words, from its edit history. */
+export type CommentRevision = { body: string; is_spoiler: number; created_at: string; current: boolean };
+
+/**
+ * A comment's edit history, newest first, the current words on top. Never
+ * rejects: a gone comment and a failed request both read as no history.
+ */
+export async function fetchRevisions(id: string): Promise<CommentRevision[]> {
+  try {
+    const token = await readToken();
+    const res = await api<{ items?: CommentRevision[] }>(`/v1/comments/${encodeURIComponent(id)}/revisions`, { token });
+    return Array.isArray(res?.items) ? res.items : [];
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchReplies(parentId: string, cursor?: string | null): Promise<ThreadPage> {
   try {
     const token = await readToken();
@@ -378,6 +397,23 @@ export async function postComment(input: NewComment): Promise<Comment> {
 export async function deleteComment(id: string): Promise<void> {
   await write((token) => api<void>(`/v1/comments/${encodeURIComponent(id)}`, { method: 'DELETE', token }));
   track('comment_delete');
+}
+
+/**
+ * Edit your own comment's words (and, if given, its spoiler flag). Answers the
+ * reshaped comment, `edited_at` set. A comment shared to CommsUni is refused
+ * with 409 `shared` -- the UI never offers it, this is the backstop.
+ */
+export async function editComment(id: string, body: string, isSpoiler?: boolean): Promise<Comment> {
+  const edited = await write((token) =>
+    api<Comment>(`/v1/comments/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      token,
+      body: isSpoiler === undefined ? { body } : { body, is_spoiler: isSpoiler },
+    }),
+  );
+  track('comment_edit');
+  return edited;
 }
 
 /** What both like endpoints answer with: the authoritative count after the change. */

@@ -21,10 +21,14 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { type TextInputInstance, ActivityIndicator, FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, type TextInput, View } from 'react-native';
+import { type TextInputInstance, ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, type TextInput, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { ApiError } from '@/api';
+import { forgetTranslations } from '@/community-translate';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
+  editComment,
   fetchComment,
   fetchReplies,
   likeComment,
@@ -37,8 +41,8 @@ import { targetLabel } from '@/community-target';
 import { useCommentModeration } from '@/components/comment-moderation';
 import { useCommentAttachment } from '@/components/comment-attachment';
 import { CommentComposer } from '@/components/comment-composer';
-import { CommentRow, type Row } from '@/components/comment-thread';
-import { addOwnComment } from '@/db';
+import { CommentRow, errorMessage, type Row } from '@/components/comment-thread';
+import { addOwnComment, editOwnCommentText } from '@/db';
 import { commentBodyError } from '@/pure';
 import { ContentColumn, NavHeader, Screen } from '@/components/ui';
 import { tapLight } from '@/haptics';
@@ -66,6 +70,7 @@ export default function CommentScreen() {
    */
   const moderation = useCommentModeration({
     myId,
+    onEdit: (c) => startEdit(c),
     onDeleted: (c) => {
       if (root !== null && root !== 'missing' && root.id === c.id) router.back();
       else setReplies((prev) => prev.filter((x) => x.id !== c.id));
@@ -106,6 +111,48 @@ export default function CommentScreen() {
   const [sending, setSending] = useState(false);
   const attach = useCommentAttachment();
   const inputRef = useRef<TextInputInstance | null>(null);
+
+  /*
+   * EDITING your own comment or reply, in the same box: its words go in, Send
+   * saves them, ✕ on the note puts back what was being written before. A
+   * failure keeps the words in the box.
+   */
+  const [editing, setEditing] = useState<Comment | null>(null);
+  const [heldDraft, setHeldDraft] = useState('');
+  const startEdit = (c: Comment) => {
+    setHeldDraft(text);
+    setText(c.body);
+    setSpoiler(c.is_spoiler === 1);
+    setEditing(c);
+    inputRef.current?.focus();
+  };
+  const endEdit = () => {
+    setEditing(null);
+    setText(heldDraft);
+    setSpoiler(false);
+  };
+  const saveEdit = async () => {
+    const c = editing;
+    if (!c || sending) return;
+    const pictured = c.image != null || c.image_pending === true;
+    if (commentBodyError(text) !== null && !(pictured && commentBodyError(text) === 'empty')) return;
+    setSending(true);
+    try {
+      const saved = await editComment(c.id, text.trim(), spoiler);
+      editOwnCommentText(c.id, { text: c.body, date: c.created_at }, saved.body);
+      forgetTranslations(c.id);
+      patch(c.id, (x) => ({ ...x, ...saved, image_pending: x.image_pending, shared: x.shared, reply_count: x.reply_count }));
+      endEdit();
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'shared') {
+        patch(c.id, (x) => ({ ...x, shared: true }));
+        endEdit();
+      }
+      Alert.alert(t('community.comments.editFailedTitle'), errorMessage(e));
+    } finally {
+      setSending(false);
+    }
+  };
 
   const patch = (target: string, fn: (x: Comment) => Comment) => {
     setRoot((prev) => (prev != null && prev !== 'missing' && prev.id === target ? fn(prev) : prev));
@@ -273,6 +320,14 @@ export default function CommentScreen() {
             ) : undefined
           }
         />
+        {editing && (
+          <View style={styles.editingBar}>
+            <Text style={styles.editingText} numberOfLines={1}>{t('community.comments.editing')}</Text>
+            <Pressable hitSlop={10} onPress={endEdit} accessibilityRole="button" accessibilityLabel={t('community.comments.cancelEdit')}>
+              <Ionicons name="close" size={18} color={colors.dim} />
+            </Pressable>
+          </View>
+        )}
         {/* Every post here answers the comment at the top, so no reply bar. */}
         <CommentComposer
           value={text}
@@ -280,11 +335,11 @@ export default function CommentScreen() {
           spoiler={spoiler}
           onToggleSpoiler={() => setSpoiler((v) => !v)}
           sending={sending}
-          onSend={() => void send()}
+          onSend={() => void (editing ? saveEdit() : send())}
           joined={joined}
           inputRef={inputRef}
           attachment={attach.attachment}
-          onAttach={attach.canAttach ? attach.open : undefined}
+          onAttach={attach.canAttach && !editing ? attach.open : undefined}
           onRemoveAttachment={attach.clear}
         />
         {/* The composer is the last thing on the screen, so it clears the
@@ -299,5 +354,7 @@ export default function CommentScreen() {
 
 const styles = StyleSheet.create({
   spinner: { marginTop: 40 },
+  editingBar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: space.lg, paddingVertical: 6 },
+  editingText: { flex: 1, color: colors.dim, fontSize: 13 },
   gone: { color: colors.dim, fontSize: 15, textAlign: 'center', marginTop: 60, paddingHorizontal: space.xl },
 });

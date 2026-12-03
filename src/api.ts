@@ -110,6 +110,10 @@ export type ApiErrorCode =
   // server for them to read. Its own code because the answer is a screen —
   // turn backup on — not a retry.
   | 'no_backup'
+  // A comment shared to CommsUni: its words can no longer be edited.
+  | 'shared'
+  // The comment changed between reading it and writing the edit.
+  | 'conflict'
   | 'internal'
   // ── synthetic, client-side only ──
   | 'network'
@@ -141,6 +145,8 @@ const SERVER_CODES: readonly string[] = [
   'device_limit',
   'not_configured',
   'no_backup',
+  'shared',
+  'conflict',
   'internal',
 ];
 

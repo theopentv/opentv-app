@@ -187,6 +187,7 @@ describe('relativeTime', () => {
 describe('commentErrorKey', () => {
   it('says a comment is too long when the server refuses its size', () => {
     expect(commentErrorKey('too_large')).toBe('community.comments.errTooLong');
+    expect(commentErrorKey('shared')).toBe('community.comments.sharedNoEdit');
     expect(commentErrorKey('invalid_body')).toBe('community.comments.errTooLong');
   });
 

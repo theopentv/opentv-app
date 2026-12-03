@@ -24,7 +24,7 @@ import { CommentsList } from '@/components/comments-list';
 import { StripClose } from '@/components/strip-close';
 import { CONTENT_MAX_WIDTH, NavHeader, Screen, useScreenWidth } from '@/components/ui';
 import seed from '@/seed';
-import db, { addOwnComment, countSeedableCommentRows, dedupeOwnComments, getComments, getMeta, getMovie, setMeta } from '@/db';
+import db, { addOwnComment, countSeedableCommentRows, dedupeOwnComments, editOwnCommentText, getComments, getMeta, getMovie, setMeta } from '@/db';
 import { serverUrl } from '@/server-url';
 import { documentFileUri, isSeedLibrary } from '@/library';
 import { episodeMeta } from '@/metadata';
@@ -42,7 +42,11 @@ import {
   commentImageUri,
   deleteComment as deleteCommentOnServer,
   deleteImportedComment,
+  editComment,
+  fetchComment,
+  type Comment as ServerComment,
 } from '@/community-comments';
+import { errorMessage } from '@/components/comment-thread';
 import { isJoined } from '@/community-session';
 import { requireOptionalNativeModule } from 'expo-modules-core';
 
@@ -168,7 +172,7 @@ function loadDeleted(): Set<string> {
   }
 }
 
-type Sheet = { kind: 'own' | 'share'; key: string; text: string; entity: string } | null;
+type Sheet = { kind: 'own' | 'share'; key: string; text: string; entity: string; date?: string; serverId?: string | null } | null;
 
 export default function CommentsScreen() {
   const W = useScreenWidth();
@@ -556,7 +560,7 @@ export default function CommentsScreen() {
             // useful destination is the episode or film it was written about.
             onPress: () => openEntity(c.entity),
             onPressEntity: () => openEntity(c.entity),
-            onMenu: () => setSheet({ kind: 'own', key, text: c.text, entity: c.entity }),
+            onMenu: () => openOwnSheet({ kind: 'own', key, text: c.text, entity: c.entity, date: c.date, serverId: c.serverId }),
             onShare: () => setSheet({ kind: 'share', key, text: c.text, entity: c.entity }),
           };
       }),
@@ -566,18 +570,63 @@ export default function CommentsScreen() {
     [shown, username, seedLib, archiveReady],
   );
 
+  /*
+   * EDITING A COMMENT THIS APP POSTED, same rules as in its thread: only one
+   * with a server id (imports are addressed by a hash of their words), and
+   * never one shared to CommsUni. The server is asked when the ⋯ opens, so
+   * the sheet offers Edit or says why not -- the archive cannot know.
+   */
+  const [sheetServer, setSheetServer] = useState<{ key: string; c: ServerComment | null } | null>(null);
+  const openOwnSheet = (next: NonNullable<Sheet>) => {
+    setSheet(next);
+    setSheetServer(null);
+    if (!next.serverId || !joined) return;
+    void fetchComment(next.serverId).then((c) => setSheetServer({ key: next.key, c }));
+  };
+  const [editing, setEditing] = useState<{ serverId: string; before: { text: string; date: string }; picture: boolean } | null>(null);
+  const [heldDraft, setHeldDraft] = useState('');
+  const [saving, setSaving] = useState(false);
+  const startEdit = (c: ServerComment, date: string, localText: string) => {
+    setSheet(null);
+    setHeldDraft(draft);
+    setDraft(c.body);
+    setEditing({ serverId: c.id, before: { text: localText, date }, picture: c.image != null || c.image_pending === true });
+  };
+  const endEdit = () => {
+    setEditing(null);
+    setDraft(heldDraft);
+  };
+  const saveEdit = async () => {
+    if (!editing || saving) return;
+    setSaving(true);
+    try {
+      const saved = await editComment(editing.serverId, draft.trim());
+      editOwnCommentText(editing.serverId, editing.before, saved.body);
+      setAll(getComments());
+      endEdit();
+    } catch (e) {
+      // The words stay in the box.
+      Alert.alert(t('community.comments.editFailedTitle'), errorMessage(e));
+    } finally {
+      setSaving(false);
+    }
+  };
+  const canPost = editing ? !saving && (draft.trim().length > 0 || editing.picture) : canSendLocal;
+
   const postButton = (
     <Pressable
       accessibilityRole="button"
-      disabled={!canSendLocal}
-      style={[styles.post, !canSendLocal && styles.localSendOff]}
+      disabled={!canPost}
+      style={[styles.post, !canPost && styles.localSendOff]}
       onPress={() => {
+        if (editing) return void saveEdit();
         setWriting(false);
         void sendLocal();
       }}>
-      <Text style={styles.postText}>{t('createTopic.post')}</Text>
+      <Text style={styles.postText}>{t(editing ? 'community.comments.save' : 'createTopic.post')}</Text>
     </Pressable>
   );
+  const closeWriting = () => (editing ? endEdit() : setWriting(false));
 
   return (
     <Screen>
@@ -681,18 +730,19 @@ export default function CommentsScreen() {
           <Ionicons name="pencil" size={24} color={colors.onYellow} />
         </Pressable>
       )}
-      <Modal visible={canWriteLocally && writing} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setWriting(false)}>
-        <StripClose enabled={besideStrip} onClose={() => setWriting(false)}>
+      <Modal visible={(canWriteLocally && writing) || editing != null} animationType="slide" presentationStyle="fullScreen" onRequestClose={closeWriting}>
+        <StripClose enabled={besideStrip} onClose={closeWriting}>
         <KeyboardAvoidingView style={[styles.writeScreen, { paddingTop: insets.top + 8, paddingLeft: insets.left, paddingRight: insets.right }]} behavior="padding">
           {/* beside the strip the ✕ is a native one, in the strip (StripClose) */}
           {!besideStrip && (
             <View style={styles.writeHead}>
-              <Pressable accessibilityRole="button" hitSlop={12} accessibilityLabel={t('a11y.close')} onPress={() => setWriting(false)}>
+              <Pressable accessibilityRole="button" hitSlop={12} accessibilityLabel={t(editing ? 'community.comments.cancelEdit' : 'a11y.close')} onPress={closeWriting}>
                 <Ionicons name="close" size={26} color={colors.text} />
               </Pressable>
               {postButton}
             </View>
           )}
+          {editing && <Text style={styles.editingNote}>{t('community.comments.editing')}</Text>}
           <TextInput
             style={styles.writeInput}
             value={draft}
@@ -720,9 +770,11 @@ export default function CommentsScreen() {
             </View>
           )}
           <View style={[styles.writeTools, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-            <Pressable hitSlop={8} style={styles.attachBtn} onPress={() => void pickLocalImage()} accessibilityRole="button" accessibilityLabel={t('a11y.attachImage')}>
-              <Ionicons name={localImage ? 'image' : 'image-outline'} size={19} color={localImage ? colors.yellow : colors.dim} />
-            </Pressable>
+            {!editing && (
+              <Pressable hitSlop={8} style={styles.attachBtn} onPress={() => void pickLocalImage()} accessibilityRole="button" accessibilityLabel={t('a11y.attachImage')}>
+                <Ionicons name={localImage ? 'image' : 'image-outline'} size={19} color={localImage ? colors.yellow : colors.dim} />
+              </Pressable>
+            )}
             {besideStrip && <View style={{ flex: 1 }} />}
             {besideStrip && postButton}
           </View>
@@ -739,10 +791,28 @@ export default function CommentsScreen() {
         <Pressable style={styles.backdrop} onPress={() => setSheet(null)} accessible={false}>
           <View style={styles.sheet} accessibilityViewIsModal onAccessibilityEscape={() => setSheet(null)}>
             {sheet.kind === 'own' ? (
-              <Pressable accessibilityRole="button" style={[styles.sheetRow, { borderBottomWidth: 0 }]} onPress={() => deleteComment(sheet.key)}>
-                <Ionicons name="trash-outline" size={20} color={colors.text} />
-                <Text style={styles.sheetLabel}>{t('comments.deleteComment')}</Text>
-              </Pressable>
+              <>
+                {sheetServer?.key === sheet.key && sheetServer.c != null && sheetServer.c.imported_at == null && (
+                  sheetServer.c.shared ? (
+                    <View style={styles.sheetRow}>
+                      <Ionicons name="lock-closed-outline" size={20} color={colors.faint} />
+                      <Text style={[styles.sheetLabel, { color: colors.faint }]}>{t('community.comments.sharedNoEdit')}</Text>
+                    </View>
+                  ) : (
+                    <Pressable
+                      accessibilityRole="button"
+                      style={styles.sheetRow}
+                      onPress={() => startEdit(sheetServer.c!, sheet.date ?? '', sheet.text)}>
+                      <Ionicons name="create-outline" size={20} color={colors.text} />
+                      <Text style={styles.sheetLabel}>{t('community.comments.edit')}</Text>
+                    </Pressable>
+                  )
+                )}
+                <Pressable accessibilityRole="button" style={[styles.sheetRow, { borderBottomWidth: 0 }]} onPress={() => deleteComment(sheet.key)}>
+                  <Ionicons name="trash-outline" size={20} color={colors.text} />
+                  <Text style={styles.sheetLabel}>{t('comments.deleteComment')}</Text>
+                </Pressable>
+              </>
             ) : (
               <>
                 <Text style={styles.sheetTitle} accessibilityRole="header">
@@ -832,6 +902,7 @@ const styles = StyleSheet.create({
   writeHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: space.lg, paddingBottom: space.md },
   post: { backgroundColor: colors.yellow, borderRadius: radius.pill, paddingHorizontal: 18, height: 36, minWidth: 74, alignItems: 'center', justifyContent: 'center' },
   postText: { color: colors.onYellow, fontSize: 14, fontWeight: '900', letterSpacing: ls(1), textTransform: 'uppercase' },
+  editingNote: { color: colors.dim, fontSize: 13, paddingHorizontal: space.lg, paddingBottom: space.sm },
   writeInput: { flex: 1, color: colors.text, fontSize: 18, lineHeight: 25, paddingHorizontal: space.lg, paddingTop: space.sm, textAlignVertical: 'top' },
   writeTools: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: space.lg, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.line },
   attachRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 8, paddingHorizontal: space.lg },

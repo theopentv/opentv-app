@@ -22,6 +22,22 @@ import { tapSelection } from '@/haptics';
 import { t } from '@/i18n';
 import { commentErrorKey, REPORT_REASONS, reportReasonKey, type ReportReason } from '@/pure';
 
+/**
+ * EDIT on your own comment, or the line that says why not.
+ *
+ * Never on one shared to CommsUni: the partner agreement allows no edit there,
+ * and no delete-and-repost to fake one. Not on an imported TV Time comment
+ * either: its server id is a hash of the original words, which the phone's
+ * archive and its delete both depend on. Nor on a row still sending.
+ */
+export function editActions(c: Comment, onEdit: ((c: Comment) => void) | undefined): SheetAction[] {
+  if (!onEdit || c.imported_at != null || /^(tmp_|temp:)/.test(c.id)) return [];
+  if (c.shared) {
+    return [{ text: t('community.comments.sharedNoEdit'), icon: 'lock-closed-outline', disabled: true, onPress: () => {} }];
+  }
+  return [{ text: t('community.comments.edit'), icon: 'create-outline', onPress: () => onEdit(c) }];
+}
+
 function errorMessage(e: unknown): string {
   return t(commentErrorKey(e instanceof ApiError ? e.code : 'unknown'));
 }
@@ -30,12 +46,15 @@ export function useCommentModeration({
   myId,
   onDeleted,
   onBlocked,
+  onEdit,
 }: {
   myId: string | null;
   /** The comment is gone from the server. Remove it from whatever holds it. */
   onDeleted: (c: Comment) => void;
   /** Every comment by this author is gone. Both directions of any follow too. */
   onBlocked: (c: Comment) => void;
+  /** Your own comment's Edit. Left out, the menu offers none. */
+  onEdit?: (c: Comment) => void;
 }) {
   const [menuFor, setMenuFor] = useState<Comment | null>(null);
   const [reportFor, setReportFor] = useState<Comment | null>(null);
@@ -102,6 +121,7 @@ export function useCommentModeration({
   const menuActions = (c: Comment): SheetAction[] => {
     if (myId !== null && c.author.id === myId) {
       return [
+        ...editActions(c, onEdit),
         {
           text: t('community.comments.delete'),
           icon: 'trash-outline',
