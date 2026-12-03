@@ -1559,7 +1559,7 @@
       "hideReplies": "Piilota vastaukset",
       "imported": "TV Timesta",
       "edited": "muokattu",
-      "errTooLong": "Se on yli 2 000 merkkiä pitkä.",
+      "errTooLong": "Se on yli 10 000 merkkiä pitkä.",
       "errGone": "Tuota kommenttia ei enää ole.",
       "failedTitle": "Julkaisu epäonnistui",
       "deleteTitle": "Poista kommentti",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Tuonti Letterboxdista tuo nyt myös listasi, jokainen elokuva paikallaan"
+    },
+    "v252": {
+      "wrapped": "Vuoden 2026 Wrapped on uudistunut: vuotesi toistuu tarinana, kortti kerrallaan"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Sinun {{year}} on valmis",
-    "bannerBody": "Vuotesi muutamassa kortissa, ilmainen tehdä ja jakaa",
+    "bannerBody": "Vuotesi toistuu nyt tarinana, ilmainen katsoa ja jakaa",
     "notifyTitle": "Sinun {{year}} on valmis",
     "notifyBody": "Vuotesi sarjat ja elokuvat muutamassa kortissa. Avaa napauttamalla."
   },

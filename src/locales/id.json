@@ -1510,7 +1510,7 @@
       "hideReplies": "Sembunyikan balasan",
       "imported": "Dari TV Time",
       "edited": "diedit",
-      "errTooLong": "Itu lebih dari 2.000 karakter.",
+      "errTooLong": "Itu lebih dari 10.000 karakter.",
       "errGone": "Komentar itu sudah tidak ada.",
       "failedTitle": "Tidak bisa memposting itu",
       "deleteTitle": "Hapus komentar",
@@ -2962,6 +2962,9 @@
     },
     "v250": {
       "lists": "Impor dari Letterboxd kini juga membawa daftarmu, setiap film di tempatnya"
+    },
+    "v252": {
+      "wrapped": "Wrapped 2026 kamu punya tampilan baru: tahunmu diputar seperti story, kartu demi kartu"
     }
   },
   "pickShows": {
@@ -3901,7 +3904,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "{{year}}-mu sudah siap",
-    "bannerBody": "Tahunmu dalam beberapa kartu, gratis dibuat dan dibagikan",
+    "bannerBody": "Tahunmu sekarang diputar seperti story, gratis untuk ditonton dan dibagikan",
     "notifyTitle": "{{year}}-mu sudah siap",
     "notifyBody": "Tahunmu dalam serial dan film, dalam beberapa kartu. Ketuk untuk membukanya."
   },

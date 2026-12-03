@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     minHeight: 38,
-    maxHeight: 120,
+    maxHeight: 240,
     color: colors.text,
     fontSize: 15,
     backgroundColor: colors.panel,

@@ -1510,7 +1510,7 @@
       "hideReplies": "Ẩn câu trả lời",
       "imported": "Từ TV Time",
       "edited": "đã sửa",
-      "errTooLong": "Dài hơn 2.000 ký tự.",
+      "errTooLong": "Dài hơn 10.000 ký tự.",
       "errGone": "Bình luận đó không còn nữa.",
       "failedTitle": "Không thể đăng",
       "deleteTitle": "Xóa bình luận",
@@ -2962,6 +2962,9 @@
     },
     "v250": {
       "lists": "Nhập từ Letterboxd giờ mang theo cả danh sách của bạn, mỗi phim đúng chỗ"
+    },
+    "v252": {
+      "wrapped": "Wrapped 2026 của bạn có diện mạo mới: năm của bạn phát như một story, từng thẻ một"
     }
   },
   "pickShows": {
@@ -3901,7 +3904,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "{{year}} của bạn đã sẵn sàng",
-    "bannerBody": "Năm của bạn trong vài tấm thẻ, tạo và chia sẻ miễn phí",
+    "bannerBody": "Giờ năm của bạn phát như một story, xem và chia sẻ miễn phí",
     "notifyTitle": "{{year}} của bạn đã sẵn sàng",
     "notifyBody": "Năm xem phim bộ và phim của bạn, trong vài tấm thẻ. Chạm để mở."
   },

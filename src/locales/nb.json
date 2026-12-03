@@ -1559,7 +1559,7 @@
       "hideReplies": "Skjul svar",
       "imported": "Fra TV Time",
       "edited": "redigert",
-      "errTooLong": "Det er lengre enn 2000 tegn.",
+      "errTooLong": "Det er lengre enn 10000 tegn.",
       "errGone": "Den kommentaren finnes ikke lenger.",
       "failedTitle": "Kunne ikke publisere det",
       "deleteTitle": "Slett kommentar",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Import fra Letterboxd tar nå med listene dine også, hver film på sin plass"
+    },
+    "v252": {
+      "wrapped": "Wrapped 2026 har fått nytt utseende: året ditt spilles av som en historie, kort for kort"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Din {{year}} er klar",
-    "bannerBody": "Året ditt i noen få kort, gratis å lage og dele",
+    "bannerBody": "Året ditt spilles nå av som en historie, gratis å se og dele",
     "notifyTitle": "Din {{year}} er klar",
     "notifyBody": "Året ditt med serier og filmer, i noen få kort. Trykk for å åpne det."
   },

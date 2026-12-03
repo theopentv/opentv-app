@@ -9,6 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
+| 2.5.2 | (next) | 135 | **built 3 Dec 2026** — the year Wrapped as a story (English), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters |
 | 2.2.3 | (next) | — | **3 Nov 2026** — Android only: a library with many pictures no longer freezes the app; backup pictures travel beside the ZIP |
 | 2.2.2 | 140 | 111 | **2 Nov 2026** — the puzzle streak survives a wiped or new phone (server + backups); iOS 111 replaces 2.2.0 (110) in review |
 | 2.2.1 | 135 | — | **2 Nov 2026** — Android only: the "imperative router is unavailable" crash (expo-router patch). iOS stays on 2.2.0 (110) |
@@ -47,6 +48,32 @@ Play Console record rather than per-change.
 
 ---
 
+
+## 2.5.2 — built 3 Dec 2026 (iOS 135)
+
+- **The year Wrapped plays as a story.** Fourteen new full-screen cards from the
+  Claude Design prototype (`components/wrapped/year-deck.tsx`), drawn on the
+  design's own 430×932 frame and scaled to the phone: reels for the hours, a heap
+  of every poster with the last thing watched on top, top fives, film of the year
+  behind a drumroll, a heatmap of the year with the longest run lit, the watching
+  type, and a poster to share. It advances by itself with music; a tap steps.
+  Months get the same story bar and auto-advance around their existing cards.
+- **English only for now.** The new cards set their sentences word by word around
+  the numbers, which is a layout per language. The other 29 languages keep the
+  translated year cards inside the new story. Translating the deck is the next job.
+- **Save All works in the background.** A second, finished copy of each card is
+  drawn off-screen and photographed there, so the story keeps playing and the
+  button counts "3 / 14" instead of a sheet covering the screen.
+- **Telling people.** A What's New row that opens the Wrapped, and the Profile
+  banner comes back once for everybody (new key `wrappedSeenYear2`), in 30 languages.
+- **A film deleted in the app comes back when its file is imported by hand**
+  (Salman: 92 watched films in his Letterboxd file, 90 in the library, and a line
+  blaming shared titles that was wrong). The deleted list still stops a silent
+  repair; it no longer refuses the owner's own import.
+- **Comments up to 10,000 characters** (2,000 before), and the writing box grows
+  to twice the height. The server limit moved with it and must be deployed first.
+- Tried and removed: guessing the hours and the #1 show (the chips took no
+  touches on a phone, cause not found), and exporting the deck as a video.
 
 ## 2.4.9 — unreleased (code 29 Nov 2026, not built)
 

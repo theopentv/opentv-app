@@ -589,7 +589,11 @@ export function computeWrapped(start: string, end: string) {
 
   // Poster from the library row; backdrop from the cached metadata (the same
   // record the show page reads) — both already on the phone, no fetch.
-  const topShows = p.topShows.map((s) => ({ ...s, poster: posterOf.get(s.id) ?? null, backdrop: showMeta(s.id)?.backdrop ?? null, genres: showMeta(s.id)?.genres ?? [] }));
+  // when each show was last watched in the period: the year's poster heap is
+  // laid in the order things were seen, the latest on top
+  const lastAt = new Map<number, string>();
+  for (const w of p.watches) if (w.watchedAt > (lastAt.get(w.showId) ?? '')) lastAt.set(w.showId, w.watchedAt);
+  const topShows = p.topShows.map((s) => ({ ...s, poster: posterOf.get(s.id) ?? null, backdrop: showMeta(s.id)?.backdrop ?? null, genres: showMeta(s.id)?.genres ?? [], lastAt: lastAt.get(s.id) ?? '' }));
 
   /** Every calendar day of the period with how many things were watched on
    *  it — zeros included, so the activity grid draws the month, not a list. */

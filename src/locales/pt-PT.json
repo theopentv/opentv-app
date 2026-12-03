@@ -1559,7 +1559,7 @@
       "hideReplies": "Ocultar respostas",
       "imported": "Do TV Time",
       "edited": "editado",
-      "errTooLong": "Isto passa dos 2000 caracteres.",
+      "errTooLong": "Isto passa dos 10000 caracteres.",
       "errGone": "Esse comentário já não está aqui.",
       "failedTitle": "Não foi possível publicar",
       "deleteTitle": "Eliminar comentário",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "A importação do Letterboxd agora traz também as tuas listas, cada filme no seu lugar"
+    },
+    "v252": {
+      "wrapped": "O teu Wrapped de 2026 tem um novo visual: o teu ano passa como uma história, cartão a cartão"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "O teu {{year}} está pronto",
-    "bannerBody": "O teu ano em poucos cartões, grátis para criar e partilhar",
+    "bannerBody": "Agora o teu ano passa como uma história, grátis para ver e partilhar",
     "notifyTitle": "O teu {{year}} está pronto",
     "notifyBody": "O teu ano de séries e filmes, em poucos cartões. Toca para abrir."
   },

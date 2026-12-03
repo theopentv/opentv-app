@@ -1510,7 +1510,7 @@
       "hideReplies": "답글 숨기기",
       "imported": "TV Time에서",
       "edited": "수정됨",
-      "errTooLong": "2,000자를 넘었어요.",
+      "errTooLong": "10,000자를 넘었어요.",
       "errGone": "그 댓글은 더 이상 없어요.",
       "failedTitle": "게시하지 못했어요",
       "deleteTitle": "댓글 삭제",
@@ -2962,6 +2962,9 @@
     },
     "v250": {
       "lists": "Letterboxd에서 가져오기로 이제 리스트도 그대로 가져옵니다"
+    },
+    "v252": {
+      "wrapped": "2026 Wrapped가 새로워졌어요: 한 해가 스토리처럼 카드 한 장씩 재생돼요"
     }
   },
   "pickShows": {
@@ -3901,7 +3904,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "나의 {{year}}이(가) 준비됐어요",
-    "bannerBody": "한 해를 몇 장의 카드로, 만들고 공유하는 건 무료예요",
+    "bannerBody": "이제 한 해가 스토리처럼 재생돼요. 보기와 공유 모두 무료예요",
     "notifyTitle": "나의 {{year}}이(가) 준비됐어요",
     "notifyBody": "한 해 동안 본 시리즈와 영화를 몇 장의 카드로 만들었어요. 눌러서 열어 보세요."
   },

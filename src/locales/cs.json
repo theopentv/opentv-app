@@ -1657,7 +1657,7 @@
       "hideReplies": "Skrýt odpovědi",
       "imported": "Z TV Time",
       "edited": "upraveno",
-      "errTooLong": "Je to delší než 2 000 znaků.",
+      "errTooLong": "Je to delší než 10 000 znaků.",
       "errGone": "Tento komentář už tu není.",
       "failedTitle": "Komentář se nepodařilo odeslat",
       "deleteTitle": "Smazat komentář",
@@ -3298,6 +3298,9 @@
     },
     "v250": {
       "lists": "Import z Letterboxd teď přenese i vaše seznamy, každý film na svém místě"
+    },
+    "v252": {
+      "wrapped": "Tvůj Wrapped 2026 má nový vzhled: tvůj rok se přehrává jako příběh, karta po kartě"
     }
   },
   "pickShows": {
@@ -4363,7 +4366,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Tvůj {{year}} je připravený",
-    "bannerBody": "Tvůj rok v pár kartách, zdarma k vytvoření a sdílení",
+    "bannerBody": "Tvůj rok se teď přehrává jako příběh, zdarma ke zhlédnutí i sdílení",
     "notifyTitle": "Tvůj {{year}} je připravený",
     "notifyBody": "Tvůj rok seriálů a filmů v pár kartách. Klepnutím ho otevři."
   },

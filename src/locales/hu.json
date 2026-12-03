@@ -1559,7 +1559,7 @@
       "hideReplies": "Válaszok elrejtése",
       "imported": "A TV Time-ról",
       "edited": "szerkesztve",
-      "errTooLong": "Ez hosszabb 2000 karakternél.",
+      "errTooLong": "Ez hosszabb 10000 karakternél.",
       "errGone": "Ez a komment már nincs ott.",
       "failedTitle": "Nem sikerült közzétenni",
       "deleteTitle": "Komment törlése",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "A Letterboxdból való importálás most a listáidat is áthozza, minden film a helyén"
+    },
+    "v252": {
+      "wrapped": "A 2026-os Wrapped megújult: az éved történetként játszódik le, kártyáról kártyára"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Kész a te {{year}} évad",
-    "bannerBody": "Az éved néhány kártyában, ingyen elkészítheted és megoszthatod",
+    "bannerBody": "Az éved mostantól történetként játszódik le, ingyen megnézheted és megoszthatod",
     "notifyTitle": "Kész a te {{year}} évad",
     "notifyBody": "A sorozatokkal és filmekkel teli éved néhány kártyában. Koppints a megnyitáshoz."
   },

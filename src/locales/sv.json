@@ -1559,7 +1559,7 @@
       "hideReplies": "Dölj svar",
       "imported": "Från TV Time",
       "edited": "redigerad",
-      "errTooLong": "Den är längre än 2 000 tecken.",
+      "errTooLong": "Den är längre än 10 000 tecken.",
       "errGone": "Den kommentaren finns inte kvar.",
       "failedTitle": "Det gick inte att publicera",
       "deleteTitle": "Ta bort kommentar",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Import från Letterboxd tar nu med dina listor också, varje film på sin plats"
+    },
+    "v252": {
+      "wrapped": "Din Wrapped 2026 har fått ett nytt utseende: ditt år spelas upp som en story, kort för kort"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Din {{year}} är klar",
-    "bannerBody": "Ditt år i några kort, gratis att göra och dela",
+    "bannerBody": "Ditt år spelas nu upp som en story, gratis att se och dela",
     "notifyTitle": "Din {{year}} är klar",
     "notifyBody": "Ditt år med serier och filmer, i några kort. Tryck för att öppna."
   },

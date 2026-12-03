@@ -2452,10 +2452,10 @@ export function characterPercents(items: unknown, total?: unknown): Record<strin
 /**
  * Counted in CODE POINTS, matching `COMMENT_BODY_MAX` and `validateCommentBody`
  * in `backend/src/pure.ts` exactly. A UTF-16 length would let a body of 1,400
- * emoji through the app and straight into a 400, and would make "2,000
+ * emoji through the app and straight into a 400, and would make "10,000
  * characters" mean something different in Arabic than in English.
  */
-export const COMMENT_BODY_MAX = 2000;
+export const COMMENT_BODY_MAX = 10000;
 
 export type CommentBodyFailure = 'empty' | 'too_long';
 
@@ -6339,7 +6339,10 @@ export function wrappedToOffer(today: string, seen: string | null): string | nul
 }
 
 /** The last year whose "your year is ready" prompt was answered, 'YYYY'. */
-export const WRAPPED_SEEN_YEAR_KEY = 'wrappedSeenYear';
+// '2': the year Wrapped was redrawn as a story in 2.5.2, so the banner is owed
+// once more to people who answered it for the old cards. A new key IS the
+// reset; opening the new deck stamps it like before.
+export const WRAPPED_SEEN_YEAR_KEY = 'wrappedSeenYear2';
 
 /**
  * The YEAR to offer on the profile, or null. The month prompt's rules, with

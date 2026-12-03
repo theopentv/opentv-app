@@ -1559,7 +1559,7 @@
       "hideReplies": "Amaga les respostes",
       "imported": "De TV Time",
       "edited": "editat",
-      "errTooLong": "Això supera els 2.000 caràcters.",
+      "errTooLong": "Això supera els 10.000 caràcters.",
       "errGone": "Aquest comentari ja no hi és.",
       "failedTitle": "No s'ha pogut publicar",
       "deleteTitle": "Elimina el comentari",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "La importació des de Letterboxd ara també porta les teves llistes, cada pel·lícula al seu lloc"
+    },
+    "v252": {
+      "wrapped": "El teu Wrapped del 2026 té un aspecte nou: el teu any es reprodueix com una història, targeta a targeta"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "El teu {{year}} és a punt",
-    "bannerBody": "El teu any en unes quantes targetes, gratis de fer i compartir",
+    "bannerBody": "Ara el teu any es reprodueix com una història, gratis per veure i compartir",
     "notifyTitle": "El teu {{year}} és a punt",
     "notifyBody": "El teu any de sèries i pel·lícules, en unes quantes targetes. Toca per obrir-lo."
   },

@@ -532,7 +532,7 @@ export async function pickAndImport(
       setMeta('importPending', '1');
     }
 
-    const r = await importZipBytes(bytes, onProgress, picked.assets[0].name);
+    const r = await importZipBytes(bytes, onProgress, picked.assets[0].name, true);
 
     // committed — promote the staged export to the preserved original (the
     // rebuilt backup ZIP loses TV Time's server-side files, and a future
@@ -837,7 +837,9 @@ async function letterboxdFilmTmdbId(uri: string): Promise<number | null> {
 /** The whole import pipeline from raw ZIP bytes — shared by the file picker
  * and the iCloud restore path. Merges when a real library already exists:
  * local rows always win, export rows only fill gaps, nothing is deleted. */
-export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progress) => void, singleFileName?: string): Promise<ImportResult> {
+// `byHand`: the user picked this file just now. Only then may a film they once
+// deleted come back (see `deadMovies`); a repair or a restore never revives.
+export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progress) => void, singleFileName?: string, byHand = false): Promise<ImportResult> {
   // re-importing must never wipe what the user did since the first import;
   // only the bundled demo library gets replaced outright
   const merge = hasLibrary() && libraryOwner() !== 'seed';
@@ -1306,6 +1308,17 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   // REPLACE, which would otherwise resurrect them); replace mode wipes meta,
   // so a clean start re-imports everything
   const deadMovies = deletedMovieNames();
+  // ...unless they hand us the file themselves and it says they WATCHED it.
+  // A critic deleted two wrongly matched films, re-imported to get the right
+  // ones, and was told for three releases that 90 of his 92 films "share a
+  // title". The deleted list is there to stop a silent repair, not its owner.
+  if (byHand) {
+    const back = parsedMovies.filter((m) => m.watchedAt && deadMovies.has(m.name));
+    if (back.length) {
+      for (const m of back) deadMovies.delete(m.name);
+      setMeta('deletedMovies', JSON.stringify([...deadMovies]));
+    }
+  }
   const movies = parsedMovies.filter((m) => !deadMovies.has(m.name));
 
   // ---- episode + movie votes ---------------------------------------------------

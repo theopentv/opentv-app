@@ -1559,7 +1559,7 @@
       "hideReplies": "Verberg antwoorden",
       "imported": "Van TV Time",
       "edited": "bewerkt",
-      "errTooLong": "Dat is langer dan 2.000 tekens.",
+      "errTooLong": "Dat is langer dan 10.000 tekens.",
       "errGone": "Die reactie is er niet meer.",
       "failedTitle": "Plaatsen mislukt",
       "deleteTitle": "Reactie verwijderen",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Importeren uit Letterboxd neemt nu ook je lijsten mee, elke film op zijn plek"
+    },
+    "v252": {
+      "wrapped": "Je Wrapped van 2026 heeft een nieuwe look: je jaar speelt af als een verhaal, kaart voor kaart"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Je {{year}} staat klaar",
-    "bannerBody": "Je jaar in een paar kaarten, gratis te maken en te delen",
+    "bannerBody": "Je jaar speelt nu af als een verhaal, gratis om te bekijken en te delen",
     "notifyTitle": "Je {{year}} staat klaar",
     "notifyBody": "Je jaar aan series en films, in een paar kaarten. Tik om het te openen."
   },

@@ -71,7 +71,7 @@ jest.mock('@/tmdb', () => ({
 jest.mock('@/tvdb', () => ({ tvdbFindMovie: async () => null, tvdbEpisodes: async () => [] }));
 
 // eslint-disable-next-line import/first
-import db, { getMovie, setMeta, setMovieMatch } from '@/db';
+import db, { deleteMovie, getMovie, setMeta, setMovieMatch } from '@/db';
 // eslint-disable-next-line import/first
 import { letterboxdRows, letterboxdTwinUris } from '@/foreign-import';
 // eslint-disable-next-line import/first
@@ -106,7 +106,7 @@ const zip = (watched: string[], diary: string[] = []) =>
     'diary.csv': strToU8(['Date,Name,Year,Letterboxd URI,Rating,Rewatch,Tags,Watched Date', ...diary].join('\n')),
     'ratings.csv': strToU8('Date,Name,Year,Letterboxd URI,Rating\n'),
   });
-const importFile = (bytes: Uint8Array) => importZipBytes(bytes, () => {});
+const importFile = (bytes: Uint8Array, byHand = false) => importZipBytes(bytes, () => {}, undefined, byHand);
 const row = (name: string, tmdbId: number, year: string) =>
   db.runSync("INSERT INTO movies (name, originalName, poster, year, tmdbId, stars, watchedAt) VALUES (?, ?, 'old.jpg', ?, ?, 8, '2024-01-05T12:00:00')", [name, name, year, tmdbId]);
 const ids = () => db.getAllSync<{ name: string; tmdbId: number | null; year: string | null }>('SELECT name, tmdbId, year FROM movies ORDER BY name');
@@ -114,7 +114,7 @@ const ids = () => db.getAllSync<{ name: string; tmdbId: number | null; year: str
 beforeEach(() => {
   offline = false;
   asked.length = 0;
-  db.execSync("DELETE FROM movies; DELETE FROM meta WHERE key LIKE 'letterboxdTmdb:%' OR key LIKE 'movieFixed:%';");
+  db.execSync("DELETE FROM movies; DELETE FROM meta WHERE key LIKE 'letterboxdTmdb:%' OR key LIKE 'movieFixed:%' OR key = 'deletedMovies';");
   setMeta('libraryOwner', 'user');
 });
 
@@ -217,5 +217,32 @@ describe('a series page is not a film', () => {
   it('a themoviedb.org/tv link answers null, whatever data-tmdb-id says', () => {
     expect(letterboxdTmdbId('<body data-tmdb-type="movie" data-tmdb-id="331214"><a href="https://www.themoviedb.org/tv/4613/">')).toBeNull();
     expect(letterboxdTmdbId('<a href="https://www.themoviedb.org/movie/1007523/">')).toBe(1007523);
+  });
+});
+
+/*
+ * 3 Dec 2026, the same critic on 2.5.0: 92 watched films in the file, 90 in the
+ * library, every re-import. He had deleted the two wrong films ("The Sniper",
+ * "Banana") back when they were the wrong ones, and the deleted list, which
+ * exists to stop a SILENT repair bringing films back, was refusing the file he
+ * picked himself.
+ */
+describe('a film deleted in the app and then imported again by hand', () => {
+  const file = () => zip(['2024-01-05,The Sniper,2009,https://boxd.it/KWsn', '2024-02-06,Banana,2009,https://boxd.it/B09']);
+  it('comes back, and stays back', async () => {
+    await importFile(file(), true);
+    deleteMovie('The Sniper');
+    const r = await importFile(file(), true);
+    expect(getMovie('The Sniper')).toMatchObject({ tmdbId: 1007523 });
+    expect(r.movieAudit).toMatchObject({ rowsInExport: 2, imported: 2 });
+    // the next silent repair must not lose it again
+    await importFile(file());
+    expect(getMovie('The Sniper')).toMatchObject({ tmdbId: 1007523 });
+  });
+  it('a silent repair still leaves it deleted', async () => {
+    await importFile(file(), true);
+    deleteMovie('The Sniper');
+    await importFile(file());
+    expect(getMovie('The Sniper')).toBeNull();
   });
 });

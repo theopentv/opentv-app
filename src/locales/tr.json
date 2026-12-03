@@ -1559,7 +1559,7 @@
       "hideReplies": "Yanıtları gizle",
       "imported": "TV Time'dan",
       "edited": "düzenlendi",
-      "errTooLong": "Bu 2.000 karakterden uzun.",
+      "errTooLong": "Bu 10.000 karakterden uzun.",
       "errGone": "Bu yorum artık yok.",
       "failedTitle": "Gönderilemedi",
       "deleteTitle": "Yorumu sil",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Letterboxd’dan içe aktarma artık listelerini de getiriyor, her film yerli yerinde"
+    },
+    "v252": {
+      "wrapped": "2026 Wrapped'ın yeni görünümüne kavuştu: yılın bir hikâye gibi, kart kart oynuyor"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "{{year}} özetin hazır",
-    "bannerBody": "Yılın birkaç kartta, oluşturması ve paylaşması ücretsiz",
+    "bannerBody": "Yılın artık bir hikâye gibi oynuyor, izlemesi ve paylaşması ücretsiz",
     "notifyTitle": "{{year}} özetin hazır",
     "notifyBody": "Dizilerle ve filmlerle geçen yılın, birkaç kartta. Açmak için dokun."
   },

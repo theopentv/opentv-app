@@ -1510,7 +1510,7 @@
       "hideReplies": "返信を隠す",
       "imported": "TV Timeより",
       "edited": "編集済み",
-      "errTooLong": "2,000文字を超えています。",
+      "errTooLong": "10,000文字を超えています。",
       "errGone": "そのコメントはもうありません。",
       "failedTitle": "投稿できませんでした",
       "deleteTitle": "コメントを削除",
@@ -2962,6 +2962,9 @@
     },
     "v250": {
       "lists": "Letterboxd からの読み込みで、リストもそのまま取り込めるようになりました"
+    },
+    "v252": {
+      "wrapped": "2026年のWrappedが新しくなりました。1年がストーリーのように、カードごとに再生されます"
     }
   },
   "pickShows": {
@@ -3901,7 +3904,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "{{year}}年の準備ができました",
-    "bannerBody": "1年を数枚のカードで。作成も共有も無料です",
+    "bannerBody": "1年がストーリーとして再生されます。視聴も共有も無料です",
     "notifyTitle": "{{year}}年の準備ができました",
     "notifyBody": "番組と映画で振り返る1年を、数枚のカードで。タップして開きます。"
   },

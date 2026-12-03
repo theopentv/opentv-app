@@ -1608,7 +1608,7 @@
       "hideReplies": "Ascunde răspunsurile",
       "imported": "De pe TV Time",
       "edited": "editat",
-      "errTooLong": "Este mai lung de 2.000 de caractere.",
+      "errTooLong": "Este mai lung de 10.000 de caractere.",
       "errGone": "Acel comentariu nu mai există.",
       "failedTitle": "Nu s-a putut posta",
       "deleteTitle": "Șterge comentariul",
@@ -3186,6 +3186,9 @@
     },
     "v250": {
       "lists": "Importul din Letterboxd îți aduce acum și listele, fiecare film la locul lui"
+    },
+    "v252": {
+      "wrapped": "Wrapped-ul tău din 2026 are un aspect nou: anul tău rulează ca o poveste, card cu card"
     }
   },
   "pickShows": {
@@ -4209,7 +4212,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "{{year}} tău este gata",
-    "bannerBody": "Anul tău în câteva carduri, gratuit de făcut și de distribuit",
+    "bannerBody": "Anul tău rulează acum ca o poveste, gratuit de văzut și de distribuit",
     "notifyTitle": "{{year}} tău este gata",
     "notifyBody": "Anul tău de seriale și filme, în câteva carduri. Atinge pentru a-l deschide."
   },

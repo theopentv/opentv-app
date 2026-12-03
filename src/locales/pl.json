@@ -1657,7 +1657,7 @@
       "hideReplies": "Ukryj odpowiedzi",
       "imported": "Z TV Time",
       "edited": "edytowano",
-      "errTooLong": "To więcej niż 2000 znaków.",
+      "errTooLong": "To więcej niż 10000 znaków.",
       "errGone": "Tego komentarza już nie ma.",
       "failedTitle": "Nie udało się opublikować",
       "deleteTitle": "Usuń komentarz",
@@ -3298,6 +3298,9 @@
     },
     "v250": {
       "lists": "Import z Letterboxd przenosi teraz także Twoje listy, każdy film na swoim miejscu"
+    },
+    "v252": {
+      "wrapped": "Twój Wrapped 2026 ma nowy wygląd: twój rok odtwarza się jak relacja, karta po karcie"
     }
   },
   "pickShows": {
@@ -4363,7 +4366,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Twoje podsumowanie {{year}} jest gotowe",
-    "bannerBody": "Twój rok w kilku kartach, za darmo do zrobienia i udostępnienia",
+    "bannerBody": "Twój rok odtwarza się teraz jak relacja, za darmo do obejrzenia i udostępnienia",
     "notifyTitle": "Twoje podsumowanie {{year}} jest gotowe",
     "notifyBody": "Twój rok z serialami i filmami, w kilku kartach. Dotknij, aby otworzyć."
   },

@@ -32,7 +32,7 @@
  */
 import { File } from 'expo-file-system';
 import { Image } from 'expo-image';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -43,10 +43,17 @@ import { captureRef } from 'react-native-view-shot';
 import Animated, {
   FadeInDown,
   runOnJS,
+  cancelAnimation,
+  Easing,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
+  withTiming,
 } from 'react-native-reanimated';
+
+/** How long a year card plays before the story moves on by itself. */
+const YEAR_CARD_MS = 6500;
+
 
 import { PeriodSheet, periodLabel } from '@/components/period-picker';
 import {
@@ -62,13 +69,14 @@ import {
 } from '@/components/wrapped/cards';
 import { MonthBookends, MonthClock, MonthSummary, MonthClosing, MonthContactSheet, MonthGenres, MonthGuide, MonthMarquee, MonthRewatch, MonthTicket, MonthTop, MonthType, MonthVerdict, MonthWeekday } from '@/components/wrapped/month-cards';
 import { SoFarTag, SquareCorners } from '@/components/wrapped/primitives';
+import { StoryChrome, YearCard, YearDeckContext, yearSlides, type YearDeck, type YearSlideId } from '@/components/wrapped/year-deck';
 import { todayISO } from '@/components/heatmap';
 import { NavHeader, Screen, useScreenWidth, useTopInset } from '@/components/ui';
 import { getHandle } from '@/community-session';
 import { getMeta, setMeta } from '@/db';
 import { tapLight } from '@/haptics';
 import { usePlus } from '@/plus';
-import { t } from '@/i18n';
+import { currentLocale, t } from '@/i18n';
 
 import {
   periodBounds,
@@ -136,7 +144,7 @@ export default function WrappedScreen() {
    * short phone as well as a tall one — width first, then clamped by height,
    * because a card taller than the screen is worse than a narrower one.
    */
-  const params = useLocalSearchParams<{ demo?: string; month?: string; year?: string; slide?: string }>();
+  const params = useLocalSearchParams<{ demo?: string; month?: string; year?: string; slide?: string; saveAll?: string }>();
   const width = useScreenWidth();
   const { height: screenH } = useWindowDimensions();
   /**
@@ -215,23 +223,50 @@ export default function WrappedScreen() {
   const soFar = period != null && wrappedSoFar(period.key, today);
   const title = period ? periodLabel(period.key, today) : '';
   const isYear = period?.key.length === 4;
-  const slides: (WrappedSlideId | WrappedMonthSlideId)[] =
-    data && !wrappedTooQuiet(data) ? (isYear ? wrappedSlides(data) : wrappedMonthSlides(data)) : [];
-  // While recording, the frame decides the slide; otherwise the reader's taps do.
+  /*
+   * THE NEW YEAR DECK SPEAKS ENGLISH ONLY, so far. Its sentences are set word
+   * by word around the numbers ("You watched / 172 / hours of TV."), which is
+   * a layout per language, not a string per language. Until that is done the
+   * other twenty-nine keep the translated year cards, inside the same story:
+   * a recap in the wrong language is worse than an older one in the right one.
+   */
+  const newDeck = isYear && currentLocale() === 'en';
+  const slides: (WrappedSlideId | WrappedMonthSlideId | YearSlideId)[] =
+    data && !wrappedTooQuiet(data) ? (newDeck ? yearSlides(data) : isYear ? wrappedSlides(data) : wrappedMonthSlides(data)) : [];
   const shownIndex = index;
   const slide = slides[Math.min(shownIndex, slides.length - 1)];
 
+  /*
+   * THE DARKROOM. Save All used to walk the visible deck under a full-screen
+   * "saving" sheet, which is fourteen cards of looking at nothing. Now a second
+   * card is drawn off the left edge, finished and still, and THAT is what gets
+   * photographed, one slide at a time, while the story on screen keeps playing.
+   */
+  const [bg, setBg] = useState<number | null>(null);
+  const bgSlide = bg != null ? slides[bg] : undefined;
+  const darkRef = useRef<ViewInstance>(null);
   // After the commit, so `saveAll` photographs the slide it asked for.
   const shownRef = useRef<{ slide: string; resolve: () => void } | null>(null);
   useEffect(() => {
     const pending = shownRef.current;
-    if (!pending || pending.slide !== slide) return;
+    if (!pending || pending.slide !== bgSlide) return;
     shownRef.current = null;
     requestAnimationFrame(() => requestAnimationFrame(pending.resolve));
-  }, [slide]);
+  }, [bgSlide]);
 
-  const go = (delta: number) => {
-    tapLight();
+  /*
+   * A YEAR CARD MAY HAVE PHASES (guess → reveal, drumroll → film): the
+   * right-hand tap, and the clock running out, move the phase first. A new
+   * phase restarts the card's clock.
+   */
+  const stepRef = useRef<(() => boolean) | null>(null);
+  const [stepTick, setStepTick] = useState(0);
+  const go = (delta: number, auto = false) => {
+    if (!auto) tapLight();
+    if (delta > 0 && stepRef.current?.()) {
+      setStepTick((t) => t + 1);
+      return;
+    }
     const next = index + delta;
     if (next < 0) return;
     if (next >= slides.length) {
@@ -241,6 +276,58 @@ export default function WrappedScreen() {
     setIndex(next);
   };
 
+
+  /*
+   * THE YEAR PLAYS LIKE A STORY: each card fills its segment and moves on by
+   * itself, so the deck runs like a video. A tap still steps either way and
+   * restarts the clock. The last card waits — it is the one to share.
+   */
+  const progress = useSharedValue(0);
+  const autoPlay = !picking && !capturing;
+  const last = index >= slides.length - 1;
+  useEffect(() => {
+    cancelAnimation(progress);
+    progress.value = 0;
+    if (!autoPlay || last || slides.length === 0) return;
+    progress.value = withTiming(1, { duration: YEAR_CARD_MS, easing: Easing.linear }, (done) => {
+      if (done) runOnJS(go)(1, true);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, autoPlay, last, slides.length, stepTick]);
+  const fill = useAnimatedStyle(() => ({ width: `${progress.value * 100}%` }));
+
+  /*
+   * THE YEAR HAS A SOUNDTRACK: Mixkit "Hip Hop 02" (Mixkit Free License, the
+   * same terms as the August tracks — see 36d23692). Plays through the silent switch like a video would; the
+   * speaker button mutes it. Required lazily: a build without expo-audio
+   * simply plays nothing.
+   */
+  const [muted, setMuted] = useState(false);
+  const playerRef = useRef<{ play: () => void; pause: () => void; remove: () => void; seekTo: (s: number) => Promise<void>; muted: boolean } | null>(null);
+  const hasYear = isYear && data != null && !wrappedTooQuiet(data);
+  useEffect(() => {
+    if (!hasYear) return;
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const audio = require('expo-audio') as typeof import('expo-audio');
+      void audio.setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers' });
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      const player = audio.createAudioPlayer(require('@/assets/audio/mixkit-hip-hop-02-738.mp3'));
+      player.volume = 0.8;
+      player.play();
+      playerRef.current = player;
+      return () => {
+        player.pause();
+        player.remove();
+        playerRef.current = null;
+      };
+    } catch {
+      return undefined;
+    }
+  }, [hasYear]);
+  useEffect(() => {
+    if (playerRef.current) playerRef.current.muted = muted;
+  }, [muted]);
 
   const pick = (next: string) => {
     setPicking(false);
@@ -263,38 +350,31 @@ export default function WrappedScreen() {
   const saveAll = () =>
     void oneAtATime('share', async () => {
       tapLight();
-      const start = index;
       const urls: string[] = [];
-      setCapturing(true);
       setSaving({ done: 0, total: slides.length });
       try {
         // Capped: offline, this would otherwise wait for ever and lock the button.
         await Promise.race([Image.prefetch(imageUrlsIn(data), 'disk'), wait(PREFETCH_MS)]);
         let last = -1;
-        let at = Math.min(index, slides.length - 1);
         for (let i = 0; i < slides.length; i++) {
           setSaving({ done: i + 1, total: slides.length });
-          // The slide already on screen will not commit again, so no waiting.
-          if (i !== at) {
-            const shown = new Promise<void>((resolve) => {
-              shownRef.current = { slide: slides[i]!, resolve };
-            });
-            setIndex(i);
-            await Promise.race([shown, wait(PREFETCH_MS)]);
-          }
-          at = i;
+          const shown = new Promise<void>((resolve) => {
+            shownRef.current = { slide: slides[i]!, resolve };
+          });
+          setBg(i);
+          await Promise.race([shown, wait(PREFETCH_MS)]);
           let uri = '';
           let size = last;
           for (let tries = 0; tries < CARD_RETRIES && size === last; tries++) {
             await wait(CARD_SETTLE_MS);
-            uri = await captureRef(cardRef, { format: 'jpg', quality: 0.92 });
+            uri = await captureRef(darkRef, { format: 'jpg', quality: 0.92 });
             size = new File(uri).size;
           }
           last = size;
           urls.push(uri);
         }
         setSaving(null);
-        setIndex(start);
+        setBg(null);
         // Required here, not at the top: a dev client built before this module
         // was added has no RNShare, and a top-level import kills the whole screen.
         // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -303,10 +383,19 @@ export default function WrappedScreen() {
       } catch (err) {
         Alert.alert(t('shareCard.shareFailedTitle'), err instanceof Error ? err.message : String(err));
       }
-      setCapturing(false);
       setSaving(null);
-      setIndex(start);
+      setBg(null);
     });
+
+  // DEV ONLY: `&saveAll=1` presses Save All, so a simulator can check the
+  // darkroom's pictures without a finger.
+  const autoSave = __DEV__ && params.saveAll === '1' && slides.length > 0;
+  useEffect(() => {
+    if (!autoSave) return;
+    const id = setTimeout(saveAll, 3000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoSave]);
 
   // the beat before the focus effect has read the database — blank, never the
   // quiet state, which would flash "this month was quiet" at somebody whose
@@ -337,122 +426,110 @@ export default function WrappedScreen() {
     );
   }
 
-  return (
-    <GestureDetector gesture={pan}>
-      <Animated.View style={[{ flex: 1 }, sheetStyle]}>
-        <Screen>
-          {/* the segment bar: one segment per slide this period could fill */}
-          <View style={s.segments}>
-            {slides.map((id, i) => (
-              <View key={id} style={[s.segment, i <= shownIndex && { backgroundColor: accent }]} />
-            ))}
-          </View>
-          {/* ANY MONTH, ANY YEAR, FROM HERE (12 Oct). The picker was only
-              reachable from the "too quiet" state, so a full month opened
-              and could never be changed. */}
-          <NavHeader
-            title={title}
-            close
-            // A native item so iOS can move it into the iPhone Duo's strip.
-            items={[
-              {
-                type: 'button',
-                label: t('plus.wrapped.pickTitle'),
-                icon: { type: 'sfSymbol', name: 'calendar' },
-                onPress: () => {
-                  tapLight();
-                  setPicking(true);
-                },
-              },
-            ]}
-          />
-
-          {/* The stage stops ABOVE the buttons rather than running under them.
-              It is centred in what is left, so a short slide still sits in the
-              middle of the space it actually has — while a tall one (a year's
-              nine-poster collage) ends where the Share button begins instead
-              of behind it. */}
-          {/* The card is sized (`cardWidth`) to leave room for the Share button
-              already. Padding the stage as well on the last slide pushed a
-              fixed-height card off the bottom of the screen. */}
-          <View style={s.stage}>
-            {/* keyed on the slide, so every change replays the entering
-                animation — entering only, which costs one animation per tap */}
-            {/* NO ENTERING ANIMATION WHILE RECORDING, and this is what made the
-                video look like a stack of cards. Frames advance in
-                milliseconds, so Reanimated had not finished removing one slide
-                before the next three mounted on top of it — every frame caught
-                a pile mid-transition. A recorded frame must be one settled
-                slide, so the animation belongs to reading, not to rendering. */}
-            <Animated.View
-              key={slide}
-              entering={saving ? undefined : FadeInDown.duration(420)}
-              style={s.stageInner}>
-              {/* THE CARD IS THE WHOLE SHARE. `cardRef` wraps exactly the 9:16
-                  canvas and nothing else — no segment bar, no buttons — so the
-                  PNG is the card alone. */}
-              <View ref={cardRef} collapsable={false}>
+  /*
+   * THE YEAR IS FULL SCREEN, like a story: no header, no page around the card.
+   * The card takes the whole width; its segment bar sits on the card itself;
+   * the few controls live in a slim row under it.
+   */
+  // the card takes everything between the status bar and the control row;
+    // the design's 430×932 frame is scaled into it (see YearCard)
+    const fullW = width;
+    const fullH = screenH - insets.top - Math.max(insets.bottom, 8) - 44;
+    const shareOne = () =>
+      void oneAtATime('share', async () => {
+        setCapturing(true);
+        // long enough for a card caught mid-flight to land: the photograph is
+        // the finished card, in its last phase, never the moment of the tap
+        await wait(CARD_SETTLE_MS);
+        await shareCard(cardRef);
+        setCapturing(false);
+      });
+    // a month's 9:16 card, under the same story bar
+    const monthW = Math.min(width - 24, (fullH - 72) * (9 / 16));
+    const deck: YearDeck = {
+      count: slides.length,
+      index: shownIndex,
+      progress,
+      step: stepRef,
+      restart: () => setStepTick((t) => t + 1),
+      share: shareOne,
+      again: () => setIndex(0),
+    };
+    const control = (label: string, onPress: () => void, a11y: string) => (
+      <Pressable accessibilityRole="button" accessibilityLabel={a11y} hitSlop={10} onPress={onPress} style={s.fsBtn}>
+        <Text style={s.fsBtnText}>{label}</Text>
+      </Pressable>
+    );
+    return (
+      <GestureDetector gesture={pan}>
+        <Animated.View style={[{ flex: 1, backgroundColor: '#000', paddingTop: insets.top }, sheetStyle]}>
+          {/* a month opened first leaves NavHeader's native header behind */}
+          <Stack.Screen options={{ headerShown: false }} />
+          <View style={{ width: fullW, height: fullH }}>
+            {/* the taps lie UNDER the card, so its own chips and posters take theirs */}
+            <View style={[s.fsTaps, { width: fullW, height: fullH }]}>
+              <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.previousSlide')} style={{ width: '34%' }} onPress={() => go(-1)} />
+              <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.nextSlide')} style={{ flex: 1 }} onPress={() => go(1)} />
+            </View>
+            {newDeck ? (
+              <View ref={cardRef} collapsable={false} pointerEvents="box-none">
                 <SquareCorners.Provider value={capturing}>
-                  <SoFarTag.Provider value={soFar ? t('wrappedFinal.soFarTag') : null}>
-                    <WrappedCard slide={slide} d={data} label={label} unit={period.key.length === 4 ? 'year' : 'month'} width={cardWidth} handle={handle} name={displayName} />
-                  </SoFarTag.Provider>
+                  <YearDeckContext.Provider value={deck}>
+                    <YearCard key={slide} slide={slide as YearSlideId} d={data} label={label} unit="year" width={fullW} height={fullH} handle={handle} name={displayName} />
+                  </YearDeckContext.Provider>
                 </SquareCorners.Provider>
               </View>
-            </Animated.View>
+            ) : (
+              <View pointerEvents="none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingTop: 60 }}>
+                <Animated.View key={slide} entering={FadeInDown.duration(420)}>
+                  <View ref={cardRef} collapsable={false}>
+                    <SquareCorners.Provider value={capturing}>
+                      <SoFarTag.Provider value={soFar ? t('wrappedFinal.soFarTag') : null}>
+                        <WrappedCard slide={slide as WrappedSlideId | WrappedMonthSlideId} d={data} label={label} unit={isYear ? 'year' : 'month'} width={monthW} handle={handle} name={displayName} />
+                      </SoFarTag.Provider>
+                    </SquareCorners.Provider>
+                  </View>
+                </Animated.View>
+                <YearDeckContext.Provider value={deck}>
+                  <StoryChrome handle={handle} />
+                </YearDeckContext.Provider>
+              </View>
+            )}
           </View>
-
-          {/* Tap zones over the body, so the whole story area advances.
-              RTL NEEDS NO CONDITIONAL HERE, and adding one breaks it: a `row`
-              is reversed by React Native under `I18nManager.isRTL`, so the
-              first child is already the START side (left in English, right in
-              Arabic) and the second is already the END side. Back on start,
-              forward on end, which is the reading direction in both. */}
-          <View style={[s.taps, { top: topInset + 66 }]} pointerEvents="box-none">
-            <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.previousSlide')} style={s.tapHalf} onPress={() => go(-1)} />
-            <Pressable accessibilityRole="button" accessibilityLabel={t('a11y.nextSlide')} style={s.tapHalf} onPress={() => go(1)} />
-          </View>
-
-          {/* AFTER the tap zones, so Share beats the story rather than being
-              swallowed by "next slide" — it is the one control on this screen
-              that a tap must not walk past. */}
-          {/* SHARE ON EVERY SLIDE. Each one is a card in its own right, and the
-              slide somebody wants to post is rarely the last one — "mostly
-              comedy" starts more conversations than a poster wall. The video
-              is the closing act, so it appears only there. */}
-
-          {(
-            <View style={[s.shareRow, { bottom: insets.bottom + 18 }]}>
-              <Pressable accessibilityRole="button" style={[s.cta, { backgroundColor: accent }]} onPress={() =>
-                  void oneAtATime('share', async () => {
-                    setCapturing(true);
-                    // two frames: one to render square, one to be on screen
-                    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-                    await shareCard(cardRef);
-                    setCapturing(false);
-                  })
-                }>
-                <Text style={[s.ctaText, { color: onAccent(accent) }]}>{t('plus.wrapped.share')}</Text>
+          <View style={[s.fsRow, { width: fullW }]}>
+            {control('✕', () => router.back(), t('a11y.close'))}
+            {isYear ? control(muted ? '🔇' : '🔊', () => setMuted((m) => !m), 'Sound') : null}
+            <View style={{ flex: 1 }} />
+            {control('📅', () => setPicking(true), t('plus.wrapped.pickTitle'))}
+            {slides.length > 1 && (
+              <Pressable accessibilityRole="button" accessibilityLabel={saving ? t('plus.wrapped.saving', saving) : undefined} disabled={saving != null} onPress={saveAll} style={s.fsPill}>
+                <Text style={[s.fsPillText, { color: '#FFFFFF' }]}>{saving ? `${saving.done} / ${saving.total}` : t('plus.wrapped.saveAll')}</Text>
               </Pressable>
-              {slides.length > 1 && (
-                <Pressable accessibilityRole="button" style={[s.cta, s.videoBtn]} onPress={saveAll}>
-                  <Text style={[s.ctaText, { color: colors.text }]}>{t('plus.wrapped.saveAll')}</Text>
-                </Pressable>
-              )}
-            </View>
-          )}
-
-          {/* While it renders, the screen IS the canvas — so it says what it is
-              doing rather than looking frozen on a slide that keeps changing. */}
-          {saving && (
-            <View style={s.rendering}>
-              <Text style={s.renderingTitle}>{t('plus.wrapped.saving', saving)}</Text>
+            )}
+            <Pressable accessibilityRole="button" style={[s.fsPill, { backgroundColor: '#FFD400' }]} onPress={shareOne}>
+              <Text style={[s.fsPillText, { color: '#000' }]}>{t('plus.wrapped.share')}</Text>
+            </Pressable>
+          </View>
+          {bgSlide != null && (
+            // off the edge, not transparent: an invisible view photographs as nothing
+            <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: -(fullW + 40) }}>
+              <View ref={darkRef} collapsable={false}>
+                <SquareCorners.Provider value>
+                  {newDeck ? (
+                    <YearCard key={bgSlide} slide={bgSlide as YearSlideId} d={data} label={label} unit="year" width={fullW} height={fullH} handle={handle} name={displayName} />
+                  ) : (
+                    <SoFarTag.Provider value={soFar ? t('wrappedFinal.soFarTag') : null}>
+                      <WrappedCard key={bgSlide} slide={bgSlide as WrappedSlideId | WrappedMonthSlideId} d={data} label={label} unit={isYear ? 'year' : 'month'} width={monthW} handle={handle} name={displayName} />
+                    </SoFarTag.Provider>
+                  )}
+                </SquareCorners.Provider>
+              </View>
             </View>
           )}
           <PeriodSheet visible={picking} onClose={() => setPicking(false)} onPick={pick} />
-        </Screen>
-      </Animated.View>
-    </GestureDetector>
-  );
+        </Animated.View>
+      </GestureDetector>
+    );
 }
 
 /** The eight cards, one per slide id. Each owns its composition — see cards.tsx. */
@@ -578,6 +655,14 @@ async function shareCard(cardRef: RefObject<ViewInstance | null>): Promise<void>
 
 const s = StyleSheet.create({
   segments: { flexDirection: 'row', gap: 4, paddingHorizontal: space.lg, paddingTop: 6 },
+  fsSegments: { position: 'absolute', top: 8, flexDirection: 'row', gap: 3, paddingHorizontal: 10, zIndex: 2 },
+  fsSegment: { flex: 1, height: 3, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.35)', overflow: 'hidden' },
+  fsTaps: { position: 'absolute', top: 0, left: 0, flexDirection: 'row' },
+  fsRow: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingTop: 10 },
+  fsBtn: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#1C1C1E', alignItems: 'center', justifyContent: 'center' },
+  fsBtnText: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  fsPill: { height: 38, borderRadius: 19, paddingHorizontal: 16, backgroundColor: '#1C1C1E', alignItems: 'center', justifyContent: 'center' },
+  fsPillText: { fontSize: 13, fontWeight: '900', letterSpacing: ls(0.6) },
   segment: { flex: 1, height: 3, borderRadius: 2, backgroundColor: colors.line },
   /**
    * TOP-ALIGNED, NOT CENTRED. Centring in the space under the header looks

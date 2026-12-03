@@ -2,7 +2,7 @@
   "expo": {
     "name": "OpenTV",
     "slug": "our-tv-time",
-    "version": "2.5.1",
+    "version": "2.5.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": [
@@ -29,7 +29,38 @@
       },
       "infoPlist": {
         "NSPhotoLibraryAddUsageDescription": "Lets you save your Wrapped cards to Photos.",
-        "CFBundleLocalizations": ["en", "ar", "fr", "it", "es", "pt-BR", "pt-PT", "de", "pl", "tr", "nl", "ja", "ko", "zh-Hant", "ru", "uk", "sv", "da", "nb", "fi", "cs", "hu", "ro", "el", "he", "id", "vi", "th", "hi", "ca"],
+        "CFBundleLocalizations": [
+          "en",
+          "ar",
+          "fr",
+          "it",
+          "es",
+          "pt-BR",
+          "pt-PT",
+          "de",
+          "pl",
+          "tr",
+          "nl",
+          "ja",
+          "ko",
+          "zh-Hant",
+          "ru",
+          "uk",
+          "sv",
+          "da",
+          "nb",
+          "fi",
+          "cs",
+          "hu",
+          "ro",
+          "el",
+          "he",
+          "id",
+          "vi",
+          "th",
+          "hi",
+          "ca"
+        ],
         "NSUbiquitousContainers": {
           "iCloud.com.insightfy.opentv": {
             "NSUbiquitousContainerIsDocumentScopePublic": true,
@@ -231,7 +262,8 @@
           }
         ]
       ],
-      "expo-asset"
+      "expo-asset",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false }]
     ],
     "experiments": {
       "typedRoutes": true,

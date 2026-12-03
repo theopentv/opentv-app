@@ -1356,7 +1356,7 @@ const styles = StyleSheet.create({
     flex: 1,
     color: colors.text,
     fontSize: 15,
-    maxHeight: 120,
+    maxHeight: 240,
     minHeight: 40,
     paddingHorizontal: 12,
     paddingTop: 10,

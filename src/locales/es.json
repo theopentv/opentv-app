@@ -1559,7 +1559,7 @@
       "hideReplies": "Ocultar respuestas",
       "imported": "De TV Time",
       "edited": "editado",
-      "errTooLong": "Eso supera los 2.000 caracteres.",
+      "errTooLong": "Eso supera los 10.000 caracteres.",
       "errGone": "Ese comentario ya no está.",
       "failedTitle": "No se pudo publicar",
       "deleteTitle": "Eliminar comentario",
@@ -3074,6 +3074,9 @@
     },
     "v250": {
       "lists": "Al importar desde Letterboxd ahora también llegan tus listas, cada película en su sitio"
+    },
+    "v252": {
+      "wrapped": "Tu Wrapped de 2026 tiene un nuevo aspecto: tu año se reproduce como una historia, tarjeta a tarjeta"
     }
   },
   "pickShows": {
@@ -4055,7 +4058,7 @@
   },
   "wrappedYear": {
     "bannerTitle": "Tu {{year}} está listo",
-    "bannerBody": "Tu año en unas pocas tarjetas, gratis para crear y compartir",
+    "bannerBody": "Ahora tu año se reproduce como una historia, gratis para ver y compartir",
     "notifyTitle": "Tu {{year}} está listo",
     "notifyBody": "Tu año de series y películas, en unas pocas tarjetas. Toca para abrirlo."
   },

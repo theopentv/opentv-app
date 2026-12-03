@@ -36,6 +36,9 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // itself on the Profile when it is open (Mahmood, 28 Oct).
   // 2.4.3 leads with Black Friday and repeats 2.4.2's rows for anybody skipping it.
   // 2.4.4 repeats Black Friday: 2.4.3 sat in review, so many come straight here.
+  // 2.5.2: the year Wrapped became a story. The row opens it, because a redesign
+  // nobody is walked to is a redesign nobody sees.
+  '2.5.2': [{ icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v252.wrapped', to: '/wrapped?year=2026' }],
   '2.5.0': [{ icon: '📋', tint: ACCENTS.yellow, key: 'whatsNew.v250.lists' }],
   // 2.4.9 carries 2.4.8 too (one store release): the headline is crew pages.
   '2.4.9': [{ icon: '🎬', tint: '#3E8BFF', key: 'whatsNew.v249.crew' }],
