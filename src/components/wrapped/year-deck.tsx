@@ -537,8 +537,9 @@ export function StoryChrome({ light = false, handle, name }: { light?: boolean; 
         <Image source={APP_ICON} style={{ width: 26, height: 26, borderRadius: 7 }} />
         <T s={13} w="800" ls={0} lh={1} c={c}>OpenTV Wrapped</T>
         {handle || name ? (
-          <T s={13} w="700" ls={0} lh={1} c={c} lines={1} style={{ marginStart: 'auto', opacity: 0.85, maxWidth: 200 }}>
-            {handle ? `@${handle}` : name}
+          // the profile's address, not just the handle: a card seen alone should lead back to the person
+          <T s={13} w="700" ls={0} lh={1} c={c} lines={1} fit style={{ marginStart: 'auto', opacity: 0.85, maxWidth: 230 }}>
+            {handle ? `${SITE_HOST}/@${handle}` : name}
           </T>
         ) : null}
       </View>
