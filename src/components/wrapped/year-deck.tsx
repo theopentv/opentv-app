@@ -795,8 +795,8 @@ function Hours({ d }: CardProps) {
 /* ── 3 everything ───────────────────────────────────────────────────────── */
 
 /** Every title in the order it was watched: the heap is laid oldest first, so the latest lands on top. */
-function artsByDate(d: Wrapped): Art[] {
-  const all = [...(d.heapShows ?? d.topShows).map((s) => ({ uri: s.poster, title: s.name, at: s.lastAt })), ...d.filmList.map((f) => ({ uri: f.poster, title: f.title, at: f.at }))];
+function artsByDate(d: Wrapped): (Art & { film?: boolean })[] {
+  const all = [...(d.heapShows ?? d.topShows).map((s) => ({ uri: s.poster, title: s.name, at: s.lastAt, film: false })), ...d.filmList.map((f) => ({ uri: f.poster, title: f.title, at: f.at, film: true }))];
   const seen = new Set<string>();
   const out = all.sort((x, y) => x.at.localeCompare(y.at)).filter((x) => !seen.has(x.title) && !!seen.add(x.title));
   return out.length > 0 ? out : [{ uri: null, title: 'OpenTV' }];
@@ -844,8 +844,14 @@ function Everything({ d }: CardProps) {
     // NEVER THE SAME POSTER TWICE: the heap stops when the titles run out
     pile.length = Math.min(pile.length, a.length);
   }
-  // MORE THAN THE HEAP HOLDS: the rest is a number on the pile, not left unsaid
-  const rest = quiet ? 0 : a.length - pile.length;
+  // MORE THAN THE HEAP HOLDS: the rest is a number on the pile, not left unsaid —
+  // shows and films apart, in the headline's own colours (yellow shows, cream films)
+  const inPile = new Set(pile.map((q) => q.art.title));
+  const restOf = (film: boolean) => (quiet ? 0 : a.filter((x) => !!x.film === film && !inPile.has(x.title)).length);
+  const rests = [
+    { v: restOf(false), icon: 'tv' as const, bg: Y },
+    { v: restOf(true), icon: 'film' as const, bg: CREAM },
+  ].filter((x) => x.v > 0);
   const heapTop = Math.round(836 - (rowsN - 1) * w * 1.03);
   return (
     <Frame bg="#1F3DFF">
@@ -857,11 +863,14 @@ function Everything({ d }: CardProps) {
           </View>
         </Mo>
       ))}
-      {rest > 0 ? (
-        <Mo k="stamp" delay={2000} dur={300} style={[abs({ end: 14, top: heapTop - 34, paddingHorizontal: 16, paddingVertical: 8, borderRadius: 30, backgroundColor: Y }), rot(6), hard('rgba(0,0,0,0.4)', 5, 4)]}>
-          <T s={30} c="#000" lh={1} ls={-0.03}>{`+${n(rest)}`}</T>
-        </Mo>
-      ) : null}
+      <View style={abs({ end: 12, top: heapTop - 40, flexDirection: 'row', gap: 8 })}>
+        {rests.map((x, i) => (
+          <Mo key={x.icon} k="stamp" delay={2000 + i * 180} dur={300} style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 30, backgroundColor: x.bg }, rot(i ? 5 : -4), hard('rgba(0,0,0,0.4)', 5, 4)]}>
+            <Ionicons name={x.icon} size={20} color="#000" />
+            <T s={24} c="#000" lh={1} ls={-0.03}>{`+${n(x.v)}`}</T>
+          </Mo>
+        ))}
+      </View>
       <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
         <Mo k="up" delay={300}>
           <T s={24} w="800" ls={-0.01} c={CREAM}>{tk('everything')}</T>
