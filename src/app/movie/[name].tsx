@@ -3,7 +3,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import { Alert, I18nManager, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, I18nManager, Linking, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { NoteRow } from '@/components/note-row';
 import { Text } from '@/components/text';
 import type { GestureType } from 'react-native-gesture-handler';
@@ -556,6 +556,13 @@ export default function MovieScreen() {
   const BARH = insets.top + 54;
   const COLLAPSE = 160;
   const scrollY = useSharedValue(0);
+  // The banner shook at the bottom of a page with less than COLLAPSE of scroll
+  // room: collapsing grows the scroll view, iOS pulls the offset back, the
+  // banner reopens a little, round again (Wolfwalkers, 4 Dec). The scroll view
+  // is never taller than the window, so window + COLLAPSE always leaves at
+  // least COLLAPSE to scroll and the collapse can always finish — as on More,
+  // which is always long enough.
+  const minContent = useWindowDimensions().height + COLLAPSE;
   const bannerStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, COLLAPSE], [FULLH, BARH], Extrapolation.CLAMP),
   }));
@@ -1164,7 +1171,7 @@ export default function MovieScreen() {
 
         <View style={{ flex: 1 }}>
           <ScrollView keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingBottom: (tab === 'More' ? 96 : 30) + (inDb ? 0 : 80), paddingTop: 12 }}
+            contentContainerStyle={{ paddingBottom: (tab === 'More' ? 96 : 30) + (inDb ? 0 : 80), paddingTop: 12, minHeight: minContent }}
             simultaneousHandlers={panRef}
             onScroll={onContentScroll}
             onScrollBeginDrag={onScrollBeginDrag}
