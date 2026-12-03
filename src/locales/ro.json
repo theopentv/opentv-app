@@ -4293,12 +4293,7 @@
         "few": "Plus {{count}} pe care le-ai continuat.",
         "other": "Plus {{count}} pe care le-ai continuat."
       },
-      "rewatchBefore": "Ai revenit",
-      "rewatchAfter": {
-        "one": "dată.",
-        "few": "ori.",
-        "other": "de ori."
-      },
+      "rewatchHead": "Nu te-ai putut\nabține.",
       "genre": "Genul tău:",
       "genreShare": "{{n}} din tot ce ai vizionat.",
       "when": "{{day}} la *{{hour}}* a fost momentul tău.",

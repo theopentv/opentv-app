@@ -4128,11 +4128,7 @@
         "one": "Plus {{count}} you kept going with.",
         "other": "Plus {{count}} you kept going with."
       },
-      "rewatchBefore": "You went back",
-      "rewatchAfter": {
-        "one": "time.",
-        "other": "times."
-      },
+      "rewatchHead": "You couldn’t\nstay away.",
       "genre": "Your genre:",
       "genreShare": "{{n}} of everything you watched.",
       "when": "{{day}}s at *{{hour}}* were yours.",

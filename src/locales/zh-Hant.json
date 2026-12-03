@@ -3963,10 +3963,7 @@
       "kept": {
         "other": "另外還有 {{count}} 部繼續追。"
       },
-      "rewatchBefore": "你重看了",
-      "rewatchAfter": {
-        "other": "次。"
-      },
+      "rewatchHead": "你就是\n忍不住。",
       "genre": "你的類型：",
       "genreShare": "占你看過的 {{n}}。",
       "when": "{{day}} *{{hour}}* 是你的時段。",

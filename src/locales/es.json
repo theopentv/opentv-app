@@ -4128,11 +4128,7 @@
         "one": "Y {{count}} con la que seguiste.",
         "other": "Y {{count}} con las que seguiste."
       },
-      "rewatchBefore": "Volviste",
-      "rewatchAfter": {
-        "one": "vez.",
-        "other": "veces."
-      },
+      "rewatchHead": "No pudiste\nresistirte.",
       "genre": "Tu género:",
       "genreShare": "{{n}} de todo lo que viste.",
       "when": "Tu momento: {{day}}, *{{hour}}*.",

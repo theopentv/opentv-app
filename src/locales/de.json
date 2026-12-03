@@ -4128,11 +4128,7 @@
         "one": "Plus {{count}}, die du weitergeschaut hast.",
         "other": "Plus {{count}}, die du weitergeschaut hast."
       },
-      "rewatchBefore": "Du hast",
-      "rewatchAfter": {
-        "one": "Mal nochmal geschaut.",
-        "other": "Mal nochmal geschaut."
-      },
+      "rewatchHead": "Du konntest\nnicht anders.",
       "genre": "Dein Genre:",
       "genreShare": "{{n}} von allem, was du gesehen hast.",
       "when": "{{day}} um *{{hour}}* war deine Zeit.",

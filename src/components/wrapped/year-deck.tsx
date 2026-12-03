@@ -214,6 +214,8 @@ const KFS = {
   dot: { dur: 300, ease: EIO, loop: 2, f: (p: number) => { 'worklet'; return { transform: [{ translateY: -14 * p }] }; } },
   flash: { dur: 600, ease: EOUT, f: (p: number) => { 'worklet'; return { opacity: 1 - c1(p) }; } },
   dropIn: { dur: 800, ease: B(0.3, 1.3, 0.5, 1), f: (p: number) => { 'worklet'; return { transform: [{ translateY: -700 * (1 - p) }, { rotate: `${14 * (1 - p)}deg` }] }; } },
+  sealIn: { dur: 700, ease: B(0.2, 1.4, 0.4, 1), f: (p: number) => { 'worklet'; return { opacity: c1(p), transform: [{ scale: Math.max(0.001, p) }, { rotate: `${-368 + 360 * p}deg` }] }; } },
+  growX: { dur: 600, ease: B(0.2, 0.9, 0.3, 1), f: (p: number) => { 'worklet'; return { transform: [{ scaleX: Math.max(0.001, p) }] }; } },
   stamp: { dur: 350, ease: B(0.6, 0, 1, 0.7), f: (p: number) => { 'worklet'; return { opacity: c1(p), transform: [{ scale: 3.4 - 2.4 * p }, { rotate: `${-40 * (1 - p)}deg` }] }; } },
   conf: { dur: 3000, ease: LIN, loop: 1, f: (p: number) => { 'worklet'; return { transform: [{ translateX: 30 * p }, { translateY: 1020 * p }, { rotate: `${560 * p}deg` }] }; } },
   dealIn: { dur: 550, ease: B(0.2, 1.3, 0.4, 1), f: (p: number) => { 'worklet'; return { opacity: c1(p), transform: [{ translateY: 480 * (1 - p) }, { scale: 0.5 + 0.5 * p }] }; } },
@@ -1177,70 +1179,106 @@ function NewShows({ d }: CardProps) {
 /** What was rewatched, the titles that can be drawn. */
 const rewatchArts = (d: Wrapped) => d.rewatched.filter((x) => x.title || x.poster).slice(0, 4);
 
+/**
+ * OPENTV'S REWATCH MARK, the design's 128-unit SVG drawn in views: a ring with
+ * a gap (dasharray 250 46, turned -70°) and the arrowhead at the gap. The gap
+ * is painted over in the seal's own yellow; the head is a border triangle.
+ */
+function RewatchMark({ size }: { size: number }) {
+  const u = size / 128;
+  // the gap runs from 234.8° to 290°: its middle, on the ring
+  const g = (262.4 * Math.PI) / 180;
+  return (
+    <View style={abs({ left: 0, top: 0, width: size, height: size })}>
+      <View style={abs({ left: 17 * u, top: 17 * u, width: 94 * u, height: 94 * u, borderRadius: 47 * u, borderWidth: 6 * u, borderColor: '#000' })} />
+      <View style={abs({ left: (64 + 44.5 * Math.cos(g) - 22) * u, top: (64 + 44.5 * Math.sin(g) - 6.5) * u, width: 44 * u, height: 13 * u, backgroundColor: Y, transform: [{ rotate: `${262.4 + 90}deg` }] })} />
+      {/* M48.3 17.5 L31.7 18.2 L42.1 33: a base of 16.6 at the top, its point 15.2 below */}
+      <View style={abs({ left: (40.3 - 8.3) * u, top: (25.45 - 7.6) * u, width: 0, height: 0, borderLeftWidth: 8.3 * u, borderRightWidth: 8.3 * u, borderTopWidth: 15.2 * u, borderLeftColor: 'transparent', borderRightColor: 'transparent', borderTopColor: '#000', transform: [{ rotate: '-2.4deg' }] })} />
+    </View>
+  );
+}
+
+/** `×N` grows a digit, the type shrinks a size: ×300 fills the same seal as ×2. */
+const sealClass = (s: string) => (s.length <= 2 ? 0 : s.length === 3 ? 1 : 2);
+
+/** The fan for one to four posters: start, top, rotation, per the design's n1–n4. */
+const RW_FAN = {
+  1: { top: 470, w: 174, em: 17, at: [[128, 16, -4]] },
+  2: { top: 470, w: 150, em: 14, at: [[46, 26, -6], [234, 26, 5]] },
+  3: { top: 500, w: 122, em: 14, at: [[20, 26, -7], [154, 10, 0], [288, 26, 7]] },
+  4: { top: 526, w: 94, em: 12.5, at: [[14, 26, -7], [118, 10, -2], [222, 10, 2], [326, 26, 7]] },
+} as const;
+
 function Rewatch({ d }: CardProps) {
   const top = rewatchArts(d);
-  const big = d.rewatches >= 100 ? 190 : 250;
+  const fan = RW_FAN[Math.max(1, Math.min(4, top.length)) as 1 | 2 | 3 | 4];
   const tall = TALL.has(currentLocale());
-  // a fan of up to four, centred, the #1 on the leading edge (`start` mirrors with the frame)
-  // fewer titles, bigger posters; a tall script's lines push them down, so they shrink to keep off the bar
-  const W = (top.length <= 2 ? 124 : top.length === 3 ? 112 : 96) - (tall ? 16 : 0);
-  const GAP = 10;
-  const x0 = (FW - (top.length * W + (top.length - 1) * GAP)) / 2;
-  const fan = [-8, -3, 3, 8];
-  const total = Math.max(1, d.firstTimes + d.rewatches);
-  // a sliver of the bar still reads as "some": never thinner than a chip
-  const againW = Math.max(0.1, d.rewatches / total);
+  const rtl = RTL.has(currentLocale());
+  const head = tk('rewatchHead');
+  // a translation longer than the design's "You couldn't" steps the size down instead of wrapping into the seal
+  const base = tall ? 50 : 56;
+  const hs = Math.min(base, Math.round((base * 13) / Math.max(...head.split('\n').map((l) => l.length))));
+  const big = `×${n(d.rewatches)}`;
+  const mini = top.length === 4 ? { s: 50, off: [-12, -16], f: [16, 16, 13] } : { s: 58, off: [-14, -18], f: [19, 19, 15] };
+  // the bar grows from the reading edge
+  const origin = rtl ? 'right' : 'left';
   return (
-    <Frame bg="#19D3FF" light>
-      <View style={abs({ left: -150, top: -150, width: 300, height: 300, borderRadius: 150, backgroundColor: Y })} />
-      <Mo k="spin" style={abs({ end: 24, top: tall ? 480 : 452, width: 110, height: 110, alignItems: 'center', justifyContent: 'center' })}>
-        <Ionicons name="refresh" size={tall ? 92 : 110} color={INK} />
+    <Frame bg="#1F3DFF">
+      <View style={abs({ end: -130, top: -100, width: 300, height: 280, backgroundColor: PINK, borderTopStartRadius: 143, borderTopEndRadius: 126, borderBottomEndRadius: 132, borderBottomStartRadius: 178 })} />
+      <Mo k="pop" delay={900} dur={450} style={abs({ left: -485, top: -365 })}>
+        <Mo k="spin" delay={1400} dur={40000}>
+          <Burst size={1400} deg={9} colour="rgba(255,255,255,0.11)" />
+        </Mo>
       </Mo>
-      <View style={abs({ left: 22, right: 22, top: 92, alignItems: 'flex-start' })}>
-        <Mo k="land" delay={300}>
-          <T s={50} c={INK} lines={1} fit>{tk('rewatchBefore')}</T>
+      <Words s={hs} c={CREAM} style={abs({ left: 22, right: 22, top: tall ? 78 : 84 })} items={wordsOf(head, 300, 100)} />
+      <Mo k="sealIn" delay={1000} style={[abs({ start: 104, top: 218, width: 240, height: 240, borderRadius: 120, backgroundColor: Y }), hard('rgba(0,0,0,0.35)', 12, 10)]}>
+        <Mo k="spin" delay={1700} dur={20000} style={abs({ left: 0, top: 0, width: 240, height: 240 })}>
+          <RewatchMark size={240} />
         </Mo>
-        <Mo k="pop" delay={500}>
-          <T s={big} lh={0.82} ls={-0.07} c={INK} style={{ textShadowColor: '#FFFFFF', textShadowOffset: { width: 9, height: 9 }, textShadowRadius: 0.01, paddingRight: 40, marginRight: -40, paddingBottom: 14, marginBottom: -14 - 0.09 * big, marginTop: big * 0.06 }}>
-            <CountUp to={d.rewatches} delay={500} ms={900} />
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+          <T s={[104, 84, 56][sealClass(big)]!} c="#000" lh={1} ls={-0.04}>
+            ×<CountUp to={d.rewatches} delay={1200} ms={600} />
           </T>
-        </Mo>
-        <Mo k="land" delay={1000} style={{ marginTop: 10 }}>
-          <T s={60} c={INK} lines={1} fit>{tk('rewatchAfter', { count: d.rewatches })}</T>
-        </Mo>
-      </View>
-      <View style={abs({ left: 0, right: 0, top: tall ? 588 : 572, height: 200 })}>
-        {top.map((x, j) => (
-          <Mo key={j} k="dealIn" delay={1300 + j * 150} style={abs({ start: x0 + j * (W + GAP), top: Math.abs(fan[j]!) * 1.5 })}>
-            <View style={rot(fan[j]!)}>
-              <P a={{ uri: x.poster, title: x.title }} w={W} i={j} />
-              {x.count > 1 ? (
-                <View style={[abs({ end: 6, bottom: -12, paddingHorizontal: 10, height: 34, borderRadius: 17, backgroundColor: INK, alignItems: 'center', gap: 3 }), DIGITS()]}>
-                  <Ionicons name="refresh" size={16} color={Y} />
-                  <T s={20} c={Y} lh={1} ls={0}>{n(x.count)}</T>
-                </View>
-              ) : null}
-            </View>
-          </Mo>
-        ))}
-      </View>
-      <Mo k="up" delay={2300} style={abs({ left: 22, right: 22, bottom: 56 })}>
-        <View style={{ height: 20, borderRadius: 10, overflow: 'hidden', flexDirection: 'row', backgroundColor: CREAM }}>
-          <View style={{ flex: 1 }} />
-          <View style={{ width: `${againW * 100}%`, backgroundColor: INK }} />
         </View>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 12 }}>
+      </Mo>
+      <View style={abs({ left: 0, right: 0, top: fan.top, height: 340 })}>
+        {top.map((x, j) => {
+          const [start, y, r] = fan.at[j]!;
+          const label = `×${n(x.count)}`;
+          return (
+            <Mo key={j} k="dealIn" delay={1500 + j * 150} style={abs({ start, top: y, width: fan.w, gap: 10 })}>
+              <View style={rot(r)}>
+                <P a={{ uri: x.poster, title: x.title }} w={fan.w} i={j} />
+              </View>
+              <T s={fan.em} w="800" ls={0} lh={1.2} c={CREAM} lines={2} style={{ textAlign: 'center' }}>{x.title}</T>
+              {/* one title: the big seal already says it */}
+              {top.length > 1 ? (
+                <Mo k="stamp" delay={1950 + j * 150} dur={300} style={[abs({ end: mini.off[0], top: mini.off[1], width: mini.s, height: mini.s, borderRadius: mini.s / 2, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 4, 3)]}>
+                  <RewatchMark size={mini.s} />
+                  {x.count > 1 ? <T s={mini.f[sealClass(label)]!} c="#000" lh={1} ls={-0.03}>{label}</T> : null}
+                </Mo>
+              ) : null}
+            </Mo>
+          );
+        })}
+      </View>
+      <View style={abs({ left: 22, right: 22, bottom: 42 })}>
+        <View style={{ flexDirection: 'row', gap: 4, height: 12 }}>
+          <Mo k="growX" delay={2600} style={{ flex: d.firstTimes, borderRadius: 6, backgroundColor: CREAM, transformOrigin: origin }} />
+          <Mo k="growX" delay={2900} style={{ flex: d.rewatches, minWidth: 12, borderRadius: 6, backgroundColor: Y, transformOrigin: origin }} />
+        </View>
+        <Mo k="up" delay={2900} style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
           {[
-            { v: d.firstTimes, k: 'rewatchFirst' },
-            { v: d.rewatches, k: 'rewatchAgain' },
+            { v: d.firstTimes, k: 'rewatchFirst', c: CREAM },
+            { v: d.rewatches, k: 'rewatchAgain', c: Y },
           ].map((x, i) => (
-            <View key={x.k} style={{ alignItems: i ? 'flex-end' : 'flex-start', maxWidth: '50%' }}>
-              <T s={34} c={INK} lh={1}>{n(x.v)}</T>
-              <T s={17} w="800" ls={0} c={INK} lines={1} fit>{tt(`plus.wrapped.cards.m.${x.k}`)}</T>
+            <View key={x.k} style={{ gap: 3, alignItems: i ? 'flex-end' : 'flex-start', maxWidth: '50%' }}>
+              <T s={24} c={x.c} lh={1} ls={-0.03}>{n(x.v)}</T>
+              <T s={14} w="700" ls={0} lh={1.2} c={CREAM} lines={1} fit>{tt(`plus.wrapped.cards.m.${x.k}`)}</T>
             </View>
           ))}
-        </View>
-      </Mo>
+        </Mo>
+      </View>
     </Frame>
   );
 }

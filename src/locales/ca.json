@@ -4128,11 +4128,7 @@
         "one": "I {{count}} més que has continuat.",
         "other": "I {{count}} més que has continuat."
       },
-      "rewatchBefore": "Has repetit",
-      "rewatchAfter": {
-        "one": "vegada.",
-        "other": "vegades."
-      },
+      "rewatchHead": "No vas poder\nresistir-te.",
       "genre": "El teu gènere:",
       "genreShare": "Un {{n}} de tot el que has vist.",
       "when": "{{day}} a les *{{hour}}*: el teu moment.",

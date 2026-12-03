@@ -4128,11 +4128,7 @@
         "one": "E mais {{count}} que você continuou.",
         "other": "E mais {{count}} que você continuou."
       },
-      "rewatchBefore": "Você voltou",
-      "rewatchAfter": {
-        "one": "vez.",
-        "other": "vezes."
-      },
+      "rewatchHead": "Você não\nresistiu.",
       "genre": "Seu gênero:",
       "genreShare": "{{n}} de tudo o que você assistiu.",
       "when": "Seu horário: {{day}}, *{{hour}}*.",

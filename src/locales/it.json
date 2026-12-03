@@ -4128,11 +4128,7 @@
         "one": "Più {{count}} che hai continuato.",
         "other": "Più {{count}} che hai continuato."
       },
-      "rewatchBefore": "Hai rivisto qualcosa",
-      "rewatchAfter": {
-        "one": "volta.",
-        "other": "volte."
-      },
+      "rewatchHead": "Non hai saputo\nresistere.",
       "genre": "Il tuo genere:",
       "genreShare": "{{n}} di tutto ciò che hai guardato.",
       "when": "Il tuo momento: {{day}}, *{{hour}}*.",

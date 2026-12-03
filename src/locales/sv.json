@@ -4128,11 +4128,7 @@
         "one": "Plus {{count}} du fortsatte med.",
         "other": "Plus {{count}} du fortsatte med."
       },
-      "rewatchBefore": "Du gick tillbaka",
-      "rewatchAfter": {
-        "one": "gång.",
-        "other": "gånger."
-      },
+      "rewatchHead": "Du kunde inte\nlåta bli.",
       "genre": "Din genre:",
       "genreShare": "{{n}} av allt du såg.",
       "when": "{{day}} kl. *{{hour}}* var din tid.",
