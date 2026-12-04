@@ -618,6 +618,19 @@ function starText(stars10: number | null) {
   return '★'.repeat(Math.floor(s)) + (s % 1 >= 0.5 ? '½' : '');
 }
 
+/** A REWATCH WEARS ITS MARK WHEREVER ITS POSTER IS (5 Dec): a rewatched film counts
+ *  in the year, so on every card it must not pass for a first viewing. The yellow ↻
+ *  seal of the rewatch card, sized to the poster, on its top corner. */
+const againOf = (d: Wrapped) => new Set(d.rewatched.map((x) => x.title));
+function RewatchMark({ w }: { w: number }) {
+  const s = Math.max(20, w * 0.42);
+  return (
+    <View style={[abs({ end: -s * 0.28, top: -s * 0.28, width: s, height: s, borderRadius: s / 2, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 2, 2)]}>
+      <RewatchGlyph size={Math.round(s * 0.62)} color="#000" />
+    </View>
+  );
+}
+
 /* ── 1 intro ────────────────────────────────────────────────────────────── */
 
 function Intro({ d }: CardProps) {
@@ -856,7 +869,7 @@ function Everything({ d }: CardProps) {
   const heapTop = Math.round(836 - (rowsN - 1) * w * 1.03);
   // A REWATCH WEARS ITS MARK HERE TOO (5 Dec): a rewatched film counts in the year, and
   // without the ↻ the heap passed it off as a first viewing
-  const again = new Set(d.rewatched.map((x) => x.title));
+  const again = againOf(d);
   return (
     <Frame bg="#1F3DFF">
       <Mo k="spin" style={abs({ right: -160, top: 300, width: 340, height: 340, borderRadius: 170, borderWidth: 40, borderColor: '#FF4FA3', borderStyle: 'dashed' })} />
@@ -864,11 +877,7 @@ function Everything({ d }: CardProps) {
         <Mo key={i} k="fall" delay={q.dl} style={abs({ left: q.x, top: q.y })}>
           <View style={rot(q.r)}>
             <P a={q.art} w={q.w} i={q.i} />
-            {again.has(q.art.title) ? (
-              <View style={[abs({ end: -q.w * 0.12, top: -q.w * 0.12, width: q.w * 0.42, height: q.w * 0.42, borderRadius: q.w * 0.21, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 2, 2)]}>
-                <RewatchGlyph size={Math.round(q.w * 0.26)} color="#000" />
-              </View>
-            ) : null}
+            {again.has(q.art.title) ? <RewatchMark w={q.w} /> : null}
           </View>
         </Mo>
       ))}
@@ -1054,6 +1063,7 @@ function Top5Shows({ d }: CardProps) {
 
 function Top5Films({ d }: CardProps) {
   const list = topFilms(d);
+  const again = againOf(d);
   return (
     <Frame bg="#7CF5C4" light>
       {/* the zigzag along the bottom: downward teeth, 40 apart */}
@@ -1071,7 +1081,10 @@ function Top5Films({ d }: CardProps) {
           <Mo key={j} k="tkIn" delay={300 + j * 120}>
             <View style={[{ flexDirection: 'row', height: 118 }, hard('rgba(0,0,0,0.18)', 8), rot(j % 2 === 0 ? -1 : 1)]}>
               <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 14, paddingRight: 13, backgroundColor: CREAM, borderTopLeftRadius: 16, borderBottomLeftRadius: 16, minWidth: 0 }}>
-                <P a={{ uri: f.poster, title: f.title }} w={56} i={j + 3} shadow="none" />
+                <View>
+                  <P a={{ uri: f.poster, title: f.title }} w={56} i={j + 3} shadow="none" />
+                  {again.has(f.title) ? <RewatchMark w={56} /> : null}
+                </View>
                 <View style={{ flex: 1, gap: 8, minWidth: 0 }}>
                   <T s={22} lh={1} c={INK} lines={2}>{f.title}</T>
                   {f.stars != null ? (
@@ -1151,6 +1164,7 @@ function FilmOfYear({ d }: CardProps) {
           <View style={abs({ left: 90, top: 126, ...rot(-4) })}>
             <Mo k="dropIn" delay={150}>
               <P a={{ uri: film.poster, title: film.title }} w={250} i={6} />
+              {againOf(d).has(film.title) ? <RewatchMark w={150} /> : null}
             </Mo>
           </View>
           <Mo k="land" delay={700} style={abs({ left: 10, right: 10, top: 540 })}>
@@ -1697,7 +1711,10 @@ function Post({ d, handle, name }: CardProps) {
               <View style={{ gap: 8, paddingStart: shows.length > 0 ? 14 : 0, borderStartWidth: shows.length > 0 ? 3 : 0, borderStartColor: INK }}>
                 <T s={14} w="800" ls={0} lh={1} c={INK} lines={1} fit style={{ maxWidth: 74 }}>{tk('topFilmLabel')}</T>
                 <Mo k="flyR" delay={1300}>
-                  <P a={{ uri: film.poster, title: film.title }} w={74} i={4} shadow={shot} />
+                  <View>
+                    <P a={{ uri: film.poster, title: film.title }} w={74} i={4} shadow={shot} />
+                    {againOf(d).has(film.title) ? <RewatchMark w={74} /> : null}
+                  </View>
                 </Mo>
               </View>
             ) : null}

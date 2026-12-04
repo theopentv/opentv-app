@@ -55,7 +55,9 @@ Play Console record rather than per-change.
   poster heap now puts the yellow ↻ seal on every title rewatched that year, so a
   rewatched film (it counts in the year since 2.5.2) no longer reads as a first
   viewing. Same glyph as the rewatch card, tilted with its poster; in the saved
-  image too. Mahmood spotted it on his own Wrapped (5 Dec).
+  image too. Mahmood spotted it on his own Wrapped (5 Dec). Then everywhere a
+  film's poster appears: Top 5 films, Film of the year and the final card to post
+  (one `RewatchMark`, from the titles rewatched that year).
 - What's New repeats 2.5.2's story row, since most people come from 2.5.0.
 
 ## 2.5.2 — built 3 Dec 2026 (iOS 135)
