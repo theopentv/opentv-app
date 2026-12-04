@@ -49,6 +49,15 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.5.3 — built 5 Dec 2026
+
+- **A rewatch wears its mark on "Everything you watched".** The year Wrapped's
+  poster heap now puts the yellow ↻ seal on every title rewatched that year, so a
+  rewatched film (it counts in the year since 2.5.2) no longer reads as a first
+  viewing. Same glyph as the rewatch card, tilted with its poster; in the saved
+  image too. Mahmood spotted it on his own Wrapped (5 Dec).
+- What's New repeats 2.5.2's story row, since most people come from 2.5.0.
+
 ## 2.5.2 — built 3 Dec 2026 (iOS 135)
 
 - **Rewatches count, the Letterboxd way.** A film rewatched in a period is one of

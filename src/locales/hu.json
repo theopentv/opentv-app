@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "A Letterboxdból való importálás most a listáidat is áthozza, minden film a helyén"
     },
+    "v253": {
+      "rewatch": "Wrapped: az újranézett filmeken mostantól ↻ jel van, így az újranézés nem tűnik első alkalomnak",
+      "wrapped": "A 2026-os Wrapped megújult: az éved történetként játszódik le, kártyáról kártyára"
+    },
     "v252": {
       "wrapped": "A 2026-os Wrapped megújult: az éved történetként játszódik le, kártyáról kártyára"
     }

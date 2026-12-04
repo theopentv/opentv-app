@@ -2980,6 +2980,10 @@
     "v250": {
       "lists": "Nhập từ Letterboxd giờ mang theo cả danh sách của bạn, mỗi phim đúng chỗ"
     },
+    "v253": {
+      "rewatch": "Wrapped: phim bạn xem lại giờ có dấu ↻, để lần xem lại không trông như lần đầu",
+      "wrapped": "Wrapped 2026 của bạn có diện mạo mới: năm của bạn phát như một story, từng thẻ một"
+    },
     "v252": {
       "wrapped": "Wrapped 2026 của bạn có diện mạo mới: năm của bạn phát như một story, từng thẻ một"
     }

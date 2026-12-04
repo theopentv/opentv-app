@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "Import från Letterboxd tar nu med dina listor också, varje film på sin plats"
     },
+    "v253": {
+      "rewatch": "Wrapped: filmer du sett om har nu ↻-märket, så en omtitt ser inte ut som första gången",
+      "wrapped": "Din Wrapped 2026 har fått ett nytt utseende: ditt år spelas upp som en story, kort för kort"
+    },
     "v252": {
       "wrapped": "Din Wrapped 2026 har fått ett nytt utseende: ditt år spelas upp som en story, kort för kort"
     }

@@ -3319,6 +3319,10 @@
     "v250": {
       "lists": "Import z Letterboxd teď přenese i vaše seznamy, každý film na svém místě"
     },
+    "v253": {
+      "rewatch": "Wrapped: filmy, které jsi viděl znovu, teď nesou značku ↻, aby opakované zhlédnutí nevypadalo jako první",
+      "wrapped": "Tvůj Wrapped 2026 má nový vzhled: tvůj rok se přehrává jako příběh, karta po kartě"
+    },
     "v252": {
       "wrapped": "Tvůj Wrapped 2026 má nový vzhled: tvůj rok se přehrává jako příběh, karta po kartě"
     }

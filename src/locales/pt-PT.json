@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "A importação do Letterboxd agora traz também as tuas listas, cada filme no seu lugar"
     },
+    "v253": {
+      "rewatch": "Wrapped: os filmes que voltaste a ver têm agora a marca ↻, para que uma revisão não pareça a primeira vez",
+      "wrapped": "O teu Wrapped de 2026 tem um novo visual: o teu ano passa como uma história, cartão a cartão"
+    },
     "v252": {
       "wrapped": "O teu Wrapped de 2026 tem um novo visual: o teu ano passa como uma história, cartão a cartão"
     }

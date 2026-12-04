@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "Letterboxd’dan içe aktarma artık listelerini de getiriyor, her film yerli yerinde"
     },
+    "v253": {
+      "rewatch": "Wrapped: yeniden izlediğin filmler artık ↻ işaretini taşıyor, böylece tekrar izleme ilk izleme gibi görünmüyor",
+      "wrapped": "2026 Wrapped'ın yeni görünümüne kavuştu: yılın bir hikâye gibi, kart kart oynuyor"
+    },
     "v252": {
       "wrapped": "2026 Wrapped'ın yeni görünümüne kavuştu: yılın bir hikâye gibi, kart kart oynuyor"
     }

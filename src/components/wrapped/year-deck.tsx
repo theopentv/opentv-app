@@ -854,6 +854,9 @@ function Everything({ d }: CardProps) {
     { v: restOf(true), icon: 'film' as const, bg: CREAM },
   ].filter((x) => x.v > 0);
   const heapTop = Math.round(836 - (rowsN - 1) * w * 1.03);
+  // A REWATCH WEARS ITS MARK HERE TOO (5 Dec): a rewatched film counts in the year, and
+  // without the ↻ the heap passed it off as a first viewing
+  const again = new Set(d.rewatched.map((x) => x.title));
   return (
     <Frame bg="#1F3DFF">
       <Mo k="spin" style={abs({ right: -160, top: 300, width: 340, height: 340, borderRadius: 170, borderWidth: 40, borderColor: '#FF4FA3', borderStyle: 'dashed' })} />
@@ -861,6 +864,11 @@ function Everything({ d }: CardProps) {
         <Mo key={i} k="fall" delay={q.dl} style={abs({ left: q.x, top: q.y })}>
           <View style={rot(q.r)}>
             <P a={q.art} w={q.w} i={q.i} />
+            {again.has(q.art.title) ? (
+              <View style={[abs({ end: -q.w * 0.12, top: -q.w * 0.12, width: q.w * 0.42, height: q.w * 0.42, borderRadius: q.w * 0.21, backgroundColor: Y, alignItems: 'center', justifyContent: 'center' }), hard('rgba(0,0,0,0.4)', 2, 2)]}>
+                <RewatchGlyph size={Math.round(q.w * 0.26)} color="#000" />
+              </View>
+            ) : null}
           </View>
         </Mo>
       ))}

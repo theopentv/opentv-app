@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "Tuonti Letterboxdista tuo nyt myös listasi, jokainen elokuva paikallaan"
     },
+    "v253": {
+      "rewatch": "Wrapped: uudelleen katsomasi elokuvat saavat nyt ↻-merkin, joten uusintakatselu ei näytä ensimmäiseltä kerralta",
+      "wrapped": "Vuoden 2026 Wrapped on uudistunut: vuotesi toistuu tarinana, kortti kerrallaan"
+    },
     "v252": {
       "wrapped": "Vuoden 2026 Wrapped on uudistunut: vuotesi toistuu tarinana, kortti kerrallaan"
     }

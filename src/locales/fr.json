@@ -3093,6 +3093,10 @@
     "v250": {
       "lists": "L’import depuis Letterboxd récupère maintenant vos listes aussi, chaque film à sa place"
     },
+    "v253": {
+      "rewatch": "Wrapped : les films revus portent maintenant le symbole ↻, pour qu'un revisionnage ne passe plus pour une première fois",
+      "wrapped": "Ton Wrapped 2026 fait peau neuve : ton année défile comme une story, carte après carte"
+    },
     "v252": {
       "wrapped": "Ton Wrapped 2026 fait peau neuve : ton année défile comme une story, carte après carte"
     }
