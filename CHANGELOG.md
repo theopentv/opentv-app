@@ -56,7 +56,8 @@ Play Console record rather than per-change.
   whole shelf. The shelf rank is `recencyRank` (when, not position), so one
   watched episode changes one row; it was ~535K of ~640K rows written a day.
   `PUBLISH_REVISION` 10: every phone republishes once in the new shape.
-- What's New (app and stores) says only this: the profile updates faster.
+- No in-app What's New (nothing visible changed); the store notes say only
+  that the profile updates faster.
 
 ## 2.5.3 — built 5 Dec 2026
 
