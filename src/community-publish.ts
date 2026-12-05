@@ -46,6 +46,7 @@ import {
   PROFILE_FAVOURITE_LIMIT,
   PROFILE_LIST_LIMIT,
   publishableStats,
+  recencyRank,
   slug,
   sortLists,
   titlesForPublish,
@@ -99,7 +100,8 @@ function publishedKeys(): PublishedKeys {
  * titles in a different order from the owner's own screen. Two queries for one
  * shelf is how that happens, and the fix is to have one.
  *
- * `rank` is the position on the main rail. `favRank` is the position among the
+ * `rank` orders the main rail — derived from when the title was watched, not
+ * its position, since 2.5.4 (`recencyRank`). `favRank` is the position among the
  * favourites, which is the owner's drag order and NOT the same sequence — so a
  * hearted show that has never been watched carries a favRank and no rank, and
  * appears on the favourites shelf only, exactly as it does on the tab.
@@ -145,11 +147,13 @@ function shelfShows(): LocalTitle[] {
   const favourites = cappedFavouriteShows();
   const favRank = new Map(favourites.map((f, i) => [f.tvdbId, i]));
 
-  const out: LocalTitle[] = recent.map((sp, i) => ({
+  const out: LocalTitle[] = recent.map((sp) => ({
     name: sp.name,
     poster: sp.posterUrl,
     favourite: favRank.has(sp.tvdbId),
-    rank: i,
+    // WHEN, not WHERE: the same order as `recent`, but one watch changes one
+    // rank — see `recencyRank`.
+    rank: recencyRank(sp.lastWatchedAt, Math.max(sp.watched, sp.episodesSeen)),
     favRank: favRank.get(sp.tvdbId) ?? null,
     tvdbId: sp.tvdbId,
   }));
@@ -172,11 +176,11 @@ function shelfMovies(): LocalTitle[] {
   const favourites = cappedFavouriteMovies();
   const favRank = new Map(favourites.map((f, i) => [f.name, i]));
 
-  const out: LocalTitle[] = watched.map((m, i) => ({
+  const out: LocalTitle[] = watched.map((m) => ({
     name: m.name,
     poster: m.poster,
     favourite: favRank.has(m.name),
-    rank: i,
+    rank: recencyRank(m.watchedAt),
     favRank: favRank.get(m.name) ?? null,
     year: m.year,
   }));
@@ -497,6 +501,14 @@ export async function publishProfile(): Promise<PublishResult> {
             ...(source ? { import_source: source } : {}),
             ...(claim ? { claim: true } : {}),
             ...(i > 0 ? { append: true } : {}),
+            /*
+             * DIFF (2.5.4): the server writes only the rows that changed, and
+             * the first chunk says what the whole shelf holds so a title
+             * removed here is removed there. An older server ignores both and
+             * replaces, exactly as before.
+             */
+            diff: true,
+            ...(i === 0 ? { keys: titles.map((t) => t.target_key) } : {}),
           },
         });
       }
@@ -686,7 +698,13 @@ export function importSource(): string | null {
  * published as in progress. The library's shape did not change, so without a
  * bump no phone would send the corrected widgets.
  */
-const PUBLISH_REVISION = 9;
+/**
+ * Revision 10 (2.5.4): ranks are `recencyRank`, not positions, and publishes
+ * are diffs. Every shelf on the server still holds positional ranks, so each
+ * phone sends its shelf once in the new shape; from then on a watch is one
+ * row written instead of the whole shelf.
+ */
+const PUBLISH_REVISION = 10;
 
 /**
  * Publish only when there is something new to say.

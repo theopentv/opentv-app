@@ -8582,6 +8582,38 @@ export const PUBLISH_CHUNK = 250;
  * The sequence is preserved exactly -- chunk two continues where chunk one
  * stopped -- so the published order is still most-recently-watched first.
  */
+/**
+ * A SHELF RANK THAT DOES NOT MOVE (2.5.4).
+ *
+ * The rank used to be the position: 0, 1, 2… Watching one episode moved that
+ * show to 0 and shifted every show above it, so every publish rewrote most of
+ * the shelf on the server — ~535K of ~640K rows written on 5 Dec 2026. This is
+ * the same order derived from WHEN instead of WHERE: newer is smaller, and a
+ * tie on the same second goes to the larger `tiebreak` (episodes watched, the
+ * tab's own second key). Watching one title changes that title's rank only.
+ *
+ * POSITIVE, and below 2^53: the server's `numberOrNull` refuses negatives, and
+ * a server that has not been updated yet still orders these correctly with
+ * the `ORDER BY rank` it already has. No date (a show added, never watched)
+ * sorts after every dated one, as on the tab.
+ */
+const RANK_END_SECONDS = 4102444800; // 2100-01-01
+/** The app stores 'YYYY-MM-DD HH:MM:SS' (UTC, no zone). Hermes does not
+ *  promise to parse that, and a NaN here would give every title the same rank
+ *  and sort the shelf by name — so it is made ISO first. */
+function asUtcIso(v: string): string {
+  const t = v.trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  const s = t.replace(' ', 'T');
+  return /([zZ]|[+-]\d{2}:?\d{2})$/.test(s) ? s : `${s}Z`;
+}
+export function recencyRank(iso: string | null | undefined, tiebreak = 0): number {
+  const ms = iso ? Date.parse(asUtcIso(iso)) : NaN;
+  const secs = Number.isFinite(ms) ? Math.min(Math.max(Math.floor(ms / 1000), 0), RANK_END_SECONDS) : 0;
+  const tie = Math.min(Math.max(Math.floor(tiebreak), 0), 9999);
+  return (RANK_END_SECONDS - secs) * 10000 + (9999 - tie);
+}
+
 export function publishChunks<T>(titles: readonly T[]): T[][] {
   const groups: T[][] = [];
   for (let i = 0; i < Math.max(1, titles.length); i += PUBLISH_CHUNK) {
