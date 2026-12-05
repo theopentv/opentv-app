@@ -38,12 +38,8 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // 2.4.4 repeats Black Friday: 2.4.3 sat in review, so many come straight here.
   // 2.5.2: the year Wrapped became a story. The row opens it, because a redesign
   // nobody is walked to is a redesign nobody sees.
-  // 2.5.4 is invisible (lighter profile publishing), so the app repeats
-  // 2.5.3's rows for whoever skipped it; the store notes add the third line.
-  '2.5.4': [
-    { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v254.wrapped', to: '/wrapped?year=2026' },
-    { icon: '🔁', tint: '#3E8BFF', key: 'whatsNew.v254.rewatch', to: '/wrapped?year=2026' },
-  ],
+  // Only this release's own change (Mahmood, 6 Dec): no repeated Wrapped rows.
+  '2.5.4': [{ icon: '⚡', tint: '#78BE3D', key: 'whatsNew.v254.profile' }],
   // 2.5.3 repeats 2.5.2's story row: most people come straight from 2.5.0.
   '2.5.3': [
     { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v253.wrapped', to: '/wrapped?year=2026' },

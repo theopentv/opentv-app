@@ -3134,8 +3134,6 @@ export type LocaleKey =
   | "whatsNew.v253.rewatch"
   | "whatsNew.v253.wrapped"
   | "whatsNew.v254.profile"
-  | "whatsNew.v254.rewatch"
-  | "whatsNew.v254.wrapped"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"
