@@ -3099,6 +3099,11 @@
     },
     "v252": {
       "wrapped": "2026 Wrapped'ın yeni görünümüne kavuştu: yılın bir hikâye gibi, kart kart oynuyor"
+    },
+    "v254": {
+      "wrapped": "2026 Wrapped'ın yeni görünümüne kavuştu: yılın bir hikâye gibi, kart kart oynuyor",
+      "rewatch": "Wrapped: yeniden izlediğin filmler artık ↻ işaretini taşıyor, böylece tekrar izleme ilk izleme gibi görünmüyor",
+      "profile": "Profilin arka planda daha hızlı güncellenir: yalnızca değişenler gönderilir"
     }
   },
   "pickShows": {

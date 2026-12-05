@@ -2986,6 +2986,11 @@
     },
     "v252": {
       "wrapped": "Wrapped 2026 kamu punya tampilan baru: tahunmu diputar seperti story, kartu demi kartu"
+    },
+    "v254": {
+      "wrapped": "Wrapped 2026 kamu punya tampilan baru: tahunmu diputar seperti story, kartu demi kartu",
+      "rewatch": "Wrapped: film yang kamu tonton ulang kini punya tanda ↻, jadi tontonan ulang tidak terlihat seperti yang pertama",
+      "profile": "Profilmu diperbarui lebih cepat di latar belakang: hanya yang berubah yang dikirim"
     }
   },
   "pickShows": {

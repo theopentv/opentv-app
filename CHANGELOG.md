@@ -49,6 +49,15 @@ Play Console record rather than per-change.
 ---
 
 
+## 2.5.4 — built 6 Dec 2026
+
+- Profile shelves publish as diffs: the server (backend 1025583, deployed 6 Dec)
+  writes only the rows that changed instead of deleting and re-inserting the
+  whole shelf. The shelf rank is `recencyRank` (when, not position), so one
+  watched episode changes one row; it was ~535K of ~640K rows written a day.
+  `PUBLISH_REVISION` 10: every phone republishes once in the new shape.
+- No visible change; What's New repeats 2.5.3's Wrapped rows.
+
 ## 2.5.3 — built 5 Dec 2026
 
 - **A rewatch wears its mark on "Everything you watched".** The year Wrapped's

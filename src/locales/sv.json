@@ -3099,6 +3099,11 @@
     },
     "v252": {
       "wrapped": "Din Wrapped 2026 har fått ett nytt utseende: ditt år spelas upp som en story, kort för kort"
+    },
+    "v254": {
+      "wrapped": "Din Wrapped 2026 har fått ett nytt utseende: ditt år spelas upp som en story, kort för kort",
+      "rewatch": "Wrapped: filmer du sett om har nu ↻-märket, så en omtitt ser inte ut som första gången",
+      "profile": "Din profil uppdateras snabbare i bakgrunden: bara det som ändrats skickas"
     }
   },
   "pickShows": {

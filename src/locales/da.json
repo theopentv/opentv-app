@@ -3099,6 +3099,11 @@
     },
     "v252": {
       "wrapped": "Din Wrapped 2026 har fået nyt udseende: dit år afspilles som en historie, kort for kort"
+    },
+    "v254": {
+      "wrapped": "Din Wrapped 2026 har fået nyt udseende: dit år afspilles som en historie, kort for kort",
+      "rewatch": "Wrapped: film, du har genset, har nu ↻-mærket, så et gensyn ikke ligner første gang",
+      "profile": "Din profil opdateres hurtigere i baggrunden: kun det, der er ændret, sendes"
     }
   },
   "pickShows": {

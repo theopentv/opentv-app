@@ -3099,6 +3099,11 @@
     },
     "v252": {
       "wrapped": "Vuoden 2026 Wrapped on uudistunut: vuotesi toistuu tarinana, kortti kerrallaan"
+    },
+    "v254": {
+      "wrapped": "Vuoden 2026 Wrapped on uudistunut: vuotesi toistuu tarinana, kortti kerrallaan",
+      "rewatch": "Wrapped: uudelleen katsomasi elokuvat saavat nyt ↻-merkin, joten uusintakatselu ei näytä ensimmäiseltä kerralta",
+      "profile": "Profiilisi päivittyy taustalla nopeammin: vain muutokset lähetetään"
     }
   },
   "pickShows": {

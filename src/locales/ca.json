@@ -3099,6 +3099,11 @@
     },
     "v252": {
       "wrapped": "El teu Wrapped del 2026 té un aspecte nou: el teu any es reprodueix com una història, targeta a targeta"
+    },
+    "v254": {
+      "wrapped": "El teu Wrapped del 2026 té un aspecte nou: el teu any es reprodueix com una història, targeta a targeta",
+      "rewatch": "Wrapped: les pel·lícules que has tornat a veure ara porten la marca ↻, perquè un revisionat no sembli la primera vegada",
+      "profile": "El teu perfil s'actualitza més de pressa en segon pla: només s'envia el que ha canviat"
     }
   },
   "pickShows": {
