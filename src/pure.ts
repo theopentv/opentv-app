@@ -4705,12 +4705,21 @@ export function publishCapHit(plus: boolean, publishable: number, cap: number): 
  */
 export function titlesForPublish(rows: readonly LocalTitle[], kind: 'show' | 'movie'): PublishedTitle[] {
   const out: PublishedTitle[] = [];
+  const seen = new Set<string>();
+  // ONE ROW PER KEY, the first (newest) wins: a film kept twice (a rewatch as
+  // a second row) once went up twice, and on a shelf past one chunk the two
+  // copies made a diff publish rewrite that row on every run.
+  const push = (t: PublishedTitle) => {
+    if (seen.has(t.target_key)) return;
+    seen.add(t.target_key);
+    out.push(t);
+  };
   for (const r of rows) {
     const name = (r.name ?? '').trim();
     if (!name) continue;
     if (kind === 'show') {
       if (!r.tvdbId || r.tvdbId <= 0) continue;
-      out.push({
+      push({
         target_source: 'tvdb',
         target_key: String(r.tvdbId),
         name,
@@ -4724,7 +4733,7 @@ export function titlesForPublish(rows: readonly LocalTitle[], kind: 'show' | 'mo
       // `slug('')` is empty, and an empty key would put every unnameable film
       // in one bucket shared with every other profile's.
       if (!key || key.startsWith('|')) continue;
-      out.push({
+      push({
         target_source: 'title',
         target_key: key,
         name,

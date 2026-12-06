@@ -2697,6 +2697,24 @@ describe('titlesForPublish (a shelf tile and a thread must point at the same thi
     expect(out[0]).toMatchObject({ target_source: 'title', target_key: 'toy-story-5|2026' });
   });
 
+  it('sends a title once, at its newest watch, even when the library holds it twice', () => {
+    // Two rows for one film (a rewatch kept as a second row) used to go up
+    // twice; in a shelf past one chunk the copies could land in different
+    // requests, and a diff publish rewrote the row twice on every run.
+    const out = titlesForPublish(
+      [
+        { name: 'Wolfwalkers', poster: null, favourite: false, rank: 1, year: '2020' },
+        { name: 'Soul', poster: null, favourite: false, rank: 2, year: '2020' },
+        { name: 'Wolfwalkers', poster: null, favourite: false, rank: 3, year: '2020' },
+      ],
+      'movie',
+    );
+    expect(out.map((t) => [t.target_key, t.rank])).toEqual([
+      ['wolfwalkers|2020', 1],
+      ['soul|2020', 2],
+    ]);
+  });
+
   it('drops a show with no id and a film with no name', () => {
     expect(titlesForPublish([{ name: 'No Id', poster: null, favourite: false, rank: null }], 'show')).toEqual([]);
     expect(titlesForPublish([{ name: '   ', poster: null, favourite: false, rank: null, year: '2020' }], 'movie')).toEqual([]);
