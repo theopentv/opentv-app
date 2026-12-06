@@ -58,6 +58,10 @@ Play Console record rather than per-change.
   `PUBLISH_REVISION` 10: every phone republishes once in the new shape.
 - No in-app What's New (nothing visible changed); the store notes say only
   that the profile updates faster.
+- A title held twice in the library (a rewatch kept as a second row) is
+  published once, at its newest watch. Found by a local end-to-end run: on a
+  Plus shelf past one 250-title chunk the two copies rewrote that row on every
+  publish. Builds iOS 146 / Android 183 replace 145 / 182 (pulled from review).
 
 ## 2.5.3 — built 5 Dec 2026
 
