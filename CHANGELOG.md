@@ -9,6 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
+| 2.5.5 | — | 147 | **11 Dec 2026** — iOS only, no app changes: carries new App Store subtitles and keywords (pt-BR, fr-FR, tr, id, plus the 17 locales staged 1 Dec), which Apple only accepts with a new version |
 | 2.5.2 | (next) | 141 | **built 4 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters, edit your own comments with the history visible, rewatches counted like Letterboxd with a dated log and their own Wrapped card, new share Post/Story, a chart that no longer flips, specials no longer keep a show watching, the film page banner collapses on scroll like a show's (137–140 uploaded; 139 submitted, to be replaced; 141 stops the banner shaking on films with a short About) |
 | 2.2.3 | (next) | — | **3 Nov 2026** — Android only: a library with many pictures no longer freezes the app; backup pictures travel beside the ZIP |
 | 2.2.2 | 140 | 111 | **2 Nov 2026** — the puzzle streak survives a wiped or new phone (server + backups); iOS 111 replaces 2.2.0 (110) in review |
