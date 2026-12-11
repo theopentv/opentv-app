@@ -124,16 +124,28 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
   // MARK: - Links, while the app is already running
 
+  //
+  // TWO LISTENERS, AND EACH NEEDS ITS OWN CALL. Forwarding to the app delegate
+  // reaches Expo's subscribers (the linking registry, Google Sign-In). It does
+  // NOT reach React Native: `RCTLinkingManager.application(_:open:)` returns NO
+  // and posts nothing once `RCTIsSceneDelegateApp()` is true, and expects
+  // `scene(_:openURLContexts:)` instead. expo-router hears warm links ONLY
+  // through React Native's `url` event, so without the RCTLinkingManager calls
+  // below every `opentv://` tapped while the app was running -- a widget, a
+  // club page's button, the App Store event -- opened the app and went nowhere.
+  // Cold launches were fine, which is why it hid: they use the registry.
   func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
     guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
     for context in URLContexts {
       _ = appDelegate.application(UIApplication.shared, open: context.url, options: [:])
     }
+    RCTLinkingManager.scene(scene, openURLContexts: URLContexts)
   }
 
   func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
     guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
     _ = appDelegate.application(UIApplication.shared, continue: userActivity) { _ in }
+    RCTLinkingManager.scene(scene, continue: userActivity)
   }
 
   // MARK: - Lifecycle
