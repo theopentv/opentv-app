@@ -9,6 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
+| 2.5.7 | 184+ | 149 | **built 13 Dec 2026** — movie stats: the 7-day card counts hours for every film (it summed the raw runtime, so films marked in the app read 0h), and a film's real runtime is fetched the moment it is marked watched, including films added from TheTVDB that the TMDB backfill never reached (they read ~1h40). From a Play review |
 | 2.5.6 | — | 148 | **built 11 Dec 2026** — iOS only: `opentv://` links tapped while the app is running (widgets, shared links) open their screen again. Under the scene lifecycle React Native ignores the app-delegate URL path; SceneDelegate now hands links to RCTLinkingManager too |
 | 2.5.5 | — | 147 | **11 Dec 2026** — iOS only, no app changes: carries new App Store subtitles and keywords (pt-BR, fr-FR, tr, id, plus the 17 locales staged 1 Dec), which Apple only accepts with a new version |
 | 2.5.2 | (next) | 141 | **built 4 Dec 2026** — the year Wrapped as a story (30 languages), Save All in the background, a deleted film returns on a hand import, comments up to 10,000 characters, edit your own comments with the history visible, rewatches counted like Letterboxd with a dated log and their own Wrapped card, new share Post/Story, a chart that no longer flips, specials no longer keep a show watching, the film page banner collapses on scroll like a show's (137–140 uploaded; 139 submitted, to be replaced; 141 stops the banner shaking on films with a short About) |
