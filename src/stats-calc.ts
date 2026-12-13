@@ -304,7 +304,7 @@ export function computeMovieStats() {
     return {
       label: String(Math.ceil(((start - jan1) / 864e5 + 1) / 7)),
       count: inWeek.length,
-      hours: Math.round(inWeek.reduce((n, m) => n + (m.runtime ?? 0), 0) / 3600),
+      hours: Math.round(inWeek.reduce((n, m) => n + filmMinutes(m), 0) / 60),
     };
   }).reverse();
   const last7d = buckets[buckets.length - 1];

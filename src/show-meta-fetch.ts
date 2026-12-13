@@ -5,7 +5,7 @@
  * from bundled shows everywhere: episodes tab, continue tracking, stats.
  */
 import { metaFillRunning, setMetaFill } from '@/meta-fill';
-import db, { getAllShowIds, getMeta, getMoviesMissingPoster, getWatchedMovieIdsMissingRuntime, setMovieRuntime, markMovieGuessed, getPlannedMoviesMissingRelease, getShowsMissingName, getShowsMissingPoster, fillShowPosterIfMissing, markShowNameTried, setMeta, setShowName, setMoviePoster, setMovieRelease, setShowBackdrop, setShowPoster } from '@/db';
+import db, { getAllShowIds, getMeta, getMoviesMissingPoster, getWatchedMovieIdsMissingRuntime, getWatchedTvdbMovieIdsMissingRuntime, setMovieRuntime, setMovieRuntimeByTvdb, markMovieGuessed, getPlannedMoviesMissingRelease, getShowsMissingName, getShowsMissingPoster, fillShowPosterIfMissing, markShowNameTried, setMeta, setShowName, setMoviePoster, setMovieRelease, setShowBackdrop, setShowPoster } from '@/db';
 import { registerShowMeta, showMeta, type CastMeta, type CharacterMeta, type EpisodeMeta, type SeasonMeta, type ShowMeta } from '@/metadata';
 import * as Localization from 'expo-localization';
 import { plotTmdbCode, plotTvdbCodes } from '@/i18n';
@@ -160,8 +160,20 @@ export async function fillMovieRuntimes(): Promise<void> {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { movieMeta } = require('@/movie-metadata') as typeof import('@/movie-metadata');
   const ids = getWatchedMovieIdsMissingRuntime().filter((id) => !movieMeta(id)?.runtime);
-  if (!ids.length) return;
+  const tvdbIds = getWatchedTvdbMovieIdsMissingRuntime();
+  if (!ids.length && !tvdbIds.length) return;
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { tvdbMovieRelease } = require('@/tvdb') as typeof import('@/tvdb');
+    await pool(
+      tvdbIds,
+      async (id) => {
+        const r = await tvdbMovieRelease(id);
+        if (r) setMovieRuntimeByTvdb(id, r.runtime && r.runtime > 0 ? r.runtime * 60 : 0);
+        return null;
+      },
+      3,
+    );
     await pool(
       ids,
       async (id) => {

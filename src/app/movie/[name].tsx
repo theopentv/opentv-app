@@ -57,7 +57,7 @@ import {
   useTargetAggregate,
   useVoteSettling,
 } from '@/community-ratings';
-import { watchRegion } from '@/show-meta-fetch';
+import { fillMovieRuntimes, watchRegion } from '@/show-meta-fetch';
 import { tmdb } from '@/tmdb';
 import type { TvdbMovieMeta } from '@/tvdb';
 import { colors, radius, space, ls } from '@/theme';
@@ -797,6 +797,9 @@ export default function MovieScreen() {
     try {
       setMovieWatched(resolvedName, true);
     } catch {}
+    // Its runtime, now: the backfill otherwise waits for the next launch, and
+    // until then Stats counts this film as ~100 minutes (Play review, 13 Dec).
+    void fillMovieRuntimes();
   };
   const toggleWatched = () => {
     if (!watched) {

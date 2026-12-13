@@ -3678,6 +3678,21 @@ export function getWatchedMovieIdsMissingRuntime(): number[] {
     .map((r) => r.tmdbId);
 }
 
+/** TheTVDB ids of watched films with no TMDB id and no runtime yet: films
+ *  added from TheTVDB search, which the TMDB backfill above can never reach. */
+export function getWatchedTvdbMovieIdsMissingRuntime(): number[] {
+  return db
+    .getAllSync<{ tvdbId: number }>(
+      'SELECT DISTINCT tvdbId FROM movies WHERE watchedAt IS NOT NULL AND tmdbId IS NULL AND tvdbId IS NOT NULL AND runtime IS NULL',
+    )
+    .map((r) => r.tvdbId);
+}
+
+/** Same as `setMovieRuntime`, keyed by TheTVDB id. */
+export function setMovieRuntimeByTvdb(tvdbId: number, seconds: number): void {
+  db.runSync('UPDATE movies SET runtime = ? WHERE tvdbId = ? AND tmdbId IS NULL AND runtime IS NULL', [seconds, tvdbId]);
+}
+
 /** A film's runtime in SECONDS, filling only rows that have none. */
 export function setMovieRuntime(tmdbId: number, seconds: number): void {
   db.runSync('UPDATE movies SET runtime = ? WHERE tmdbId = ? AND runtime IS NULL', [seconds, tmdbId]);
