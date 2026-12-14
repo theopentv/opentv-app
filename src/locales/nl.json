@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Je profiel wordt sneller op de achtergrond bijgewerkt: alleen wat veranderd is wordt verstuurd"
+    },
+    "v260": {
+      "images": "Opgeslagen afbeeldingen: zie hoeveel ruimte ze innemen, kies hoe lang ze bewaard blijven en wis die van één serie of allemaal"
     }
   },
   "pickShows": {

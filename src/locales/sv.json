@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Din profil uppdateras snabbare i bakgrunden: bara det som ändrats skickas"
+    },
+    "v260": {
+      "images": "Sparade bilder: se hur mycket plats bilderna tar, välj hur länge de sparas och rensa en serie eller alla"
     }
   },
   "pickShows": {

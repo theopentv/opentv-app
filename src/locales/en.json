@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Your profile updates faster in the background: only what changed is sent"
+    },
+    "v260": {
+      "images": "Saved images: see how much space pictures take, choose how long to keep them, and clear one show or all of them"
     }
   },
   "pickShows": {

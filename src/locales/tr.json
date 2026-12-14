@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Profilin arka planda daha hızlı güncellenir: yalnızca değişenler gönderilir"
+    },
+    "v260": {
+      "images": "Kayıtlı görseller: görsellerin ne kadar yer kapladığını gör, ne kadar saklanacağını seç, bir dizininkileri ya da hepsini sil"
     }
   },
   "pickShows": {

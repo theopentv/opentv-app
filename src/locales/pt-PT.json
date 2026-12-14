@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "O teu perfil atualiza-se mais depressa em segundo plano: só é enviado o que mudou"
+    },
+    "v260": {
+      "images": "Imagens guardadas: veja quanto espaço as imagens ocupam, escolha durante quanto tempo as guardar e apague as de uma série ou todas"
     }
   },
   "pickShows": {

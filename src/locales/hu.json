@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "A profilod gyorsabban frissül a háttérben: csak a változások kerülnek elküldésre"
+    },
+    "v260": {
+      "images": "Mentett képek: nézd meg, mennyi helyet foglalnak, válaszd ki, meddig maradjanak, és töröld egy sorozatét vagy az összeset"
     }
   },
   "pickShows": {

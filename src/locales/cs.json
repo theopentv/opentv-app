@@ -3333,6 +3333,9 @@
     },
     "v254": {
       "profile": "Tvůj profil se na pozadí aktualizuje rychleji: odesílá se jen to, co se změnilo"
+    },
+    "v260": {
+      "images": "Uložené obrázky: podívejte se, kolik místa zabírají, zvolte, jak dlouho je uchovávat, a smažte obrázky jednoho seriálu nebo všechny"
     }
   },
   "pickShows": {

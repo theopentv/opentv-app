@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Din profil opdateres hurtigere i baggrunden: kun det, der er ændret, sendes"
+    },
+    "v260": {
+      "images": "Gemte billeder: se hvor meget plads billederne fylder, vælg hvor længe de gemmes, og ryd én serie eller dem alle"
     }
   },
   "pickShows": {

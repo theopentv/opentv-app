@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "El teu perfil s'actualitza més de pressa en segon pla: només s'envia el que ha canviat"
+    },
+    "v260": {
+      "images": "Imatges desades: mira quant espai ocupen les imatges, tria quant de temps es guarden i esborra les d'una sèrie o totes"
     }
   },
   "pickShows": {

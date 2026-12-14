@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Dein Profil aktualisiert sich schneller im Hintergrund: Nur Änderungen werden gesendet"
+    },
+    "v260": {
+      "images": "Gespeicherte Bilder: Sieh, wie viel Platz Bilder belegen, wähle, wie lange sie bleiben, und lösche sie für eine Serie oder alle"
     }
   },
   "pickShows": {

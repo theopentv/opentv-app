@@ -3107,6 +3107,9 @@
     },
     "v254": {
       "profile": "Votre profil se met à jour plus vite en arrière-plan : seul ce qui a changé est envoyé"
+    },
+    "v260": {
+      "images": "Images enregistrées : voyez la place qu'elles prennent, choisissez combien de temps les garder et effacez celles d'une série ou toutes"
     }
   },
   "pickShows": {
