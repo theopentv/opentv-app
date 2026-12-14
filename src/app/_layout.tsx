@@ -285,6 +285,19 @@ export default function RootLayout() {
     router.replace('/welcome');
   }, [onboarded, preOnboardingRoute]);
 
+  /*
+   * THE SAME FALLBACK TRAPPED EVERYONE WHO WAS STILL OWED THE NOTIFICATION ASK
+   * (Ans, 14 Dec). While the ask is pending `(tabs)` is unregistered, which in
+   * 1.2.x left exactly one screen to land on. Since expo-router 58 the router
+   * lands on the first route by file name instead, `about`, which has no back:
+   * the app opened on About with no way out. Everyone forced up from below 2.0.0
+   * who had never answered the ask hit it. Same cure as Welcome above.
+   */
+  useEffect(() => {
+    if (!askNotify || firstSegment === 'notify-optin') return;
+    router.replace('/notify-optin');
+  }, [askNotify, firstSegment]);
+
   /**
    * An account whose email is still unconfirmed cannot use the community — the
    * server refuses every route with `email_unverified` — but nothing told the
@@ -1157,7 +1170,7 @@ export default function RootLayout() {
         </ThemeProvider>
         {/* The router falls back to `about` for a frame or two before the effect
             above has replaced it with Welcome; nobody should see that frame. */}
-        {!onboarded && !preOnboardingRoute && (
+        {((!onboarded && !preOnboardingRoute) || (askNotify && firstSegment !== 'notify-optin')) && (
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]} />
         )}
         <MetaFillBar />
