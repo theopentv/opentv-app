@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} jour",
       "other": "{{count}} jours"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} mois",
+      "other": "{{count}} mois"
+    },
+    "keepOther": "Autre…",
+    "keepOtherHint": "Nombre de jours"
   }
 }

@@ -4199,6 +4199,11 @@
     "showTitle": "{{name}}의 이미지를 지울까요?",
     "keepDays": {
       "other": "{{count}}일"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}}개월"
+    },
+    "keepOther": "기타…",
+    "keepOtherHint": "일수"
   }
 }

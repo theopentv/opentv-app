@@ -4739,6 +4739,14 @@
       "few": "{{count}} дні",
       "many": "{{count}} днів",
       "other": "{{count}} дня"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} місяць",
+      "few": "{{count}} місяці",
+      "many": "{{count}} місяців",
+      "other": "{{count}} місяця"
+    },
+    "keepOther": "Інше…",
+    "keepOtherHint": "Кількість днів"
   }
 }

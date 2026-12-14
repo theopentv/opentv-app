@@ -4199,6 +4199,11 @@
     "showTitle": "要清除「{{name}}」的圖片嗎？",
     "keepDays": {
       "other": "{{count}} 天"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}} 個月"
+    },
+    "keepOther": "其他…",
+    "keepOtherHint": "天數"
   }
 }

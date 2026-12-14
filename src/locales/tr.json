@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} gün",
       "other": "{{count}} gün"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} ay",
+      "other": "{{count}} ay"
+    },
+    "keepOther": "Diğer…",
+    "keepOtherHint": "Gün sayısı"
   }
 }

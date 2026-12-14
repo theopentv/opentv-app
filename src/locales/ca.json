@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} dia",
       "other": "{{count}} dies"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} mes",
+      "other": "{{count}} mesos"
+    },
+    "keepOther": "Un altre…",
+    "keepOtherHint": "Nombre de dies"
   }
 }

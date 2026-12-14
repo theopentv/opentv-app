@@ -4739,6 +4739,14 @@
       "few": "{{count}} дня",
       "many": "{{count}} дней",
       "other": "{{count}} дня"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} месяц",
+      "few": "{{count}} месяца",
+      "many": "{{count}} месяцев",
+      "other": "{{count}} месяца"
+    },
+    "keepOther": "Другое…",
+    "keepOtherHint": "Количество дней"
   }
 }

@@ -4559,6 +4559,13 @@
       "one": "{{count}} zi",
       "few": "{{count}} zile",
       "other": "{{count}} de zile"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} lună",
+      "few": "{{count}} luni",
+      "other": "{{count}} de luni"
+    },
+    "keepOther": "Altă valoare…",
+    "keepOtherHint": "Număr de zile"
   }
 }

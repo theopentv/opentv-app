@@ -1,0 +1,25 @@
+diff --git a/node_modules/expo-image/ios/ImageCacheConfig.swift b/node_modules/expo-image/ios/ImageCacheConfig.swift
+index 75beadb..da26995 100644
+--- a/node_modules/expo-image/ios/ImageCacheConfig.swift
++++ b/node_modules/expo-image/ios/ImageCacheConfig.swift
+@@ -9,4 +9,7 @@ struct ImageCacheConfig: Record {
+ 
+     @Field
+     var maxMemoryCount: UInt?
++
++    @Field
++    var maxDiskAge: Double?
+ }
+diff --git a/node_modules/expo-image/ios/ImageModule.swift b/node_modules/expo-image/ios/ImageModule.swift
+index c480af3..7b3d717 100644
+--- a/node_modules/expo-image/ios/ImageModule.swift
++++ b/node_modules/expo-image/ios/ImageModule.swift
+@@ -392,5 +392,8 @@ public final class ImageModule: Module {
+     if let maxMemoryCost = config.maxMemoryCost {
+       SDImageCache.shared.config.maxMemoryCost = maxMemoryCost
+     }
++    if let maxDiskAge = config.maxDiskAge {
++      SDImageCache.shared.config.maxDiskAge = maxDiskAge
++    }
+   }
+ }

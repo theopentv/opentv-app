@@ -4199,6 +4199,11 @@
     "showTitle": "Hapus gambar {{name}}?",
     "keepDays": {
       "other": "{{count}} hari"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}} bulan"
+    },
+    "keepOther": "Lainnya…",
+    "keepOtherHint": "Jumlah hari"
   }
 }

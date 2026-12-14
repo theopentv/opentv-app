@@ -4559,6 +4559,13 @@
       "one": "יום אחד",
       "two": "יומיים",
       "other": "{{count}} ימים"
-    }
+    },
+    "keepMonths": {
+      "one": "חודש אחד",
+      "two": "חודשיים",
+      "other": "{{count}} חודשים"
+    },
+    "keepOther": "אחר…",
+    "keepOtherHint": "מספר ימים"
   }
 }

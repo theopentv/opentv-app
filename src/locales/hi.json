@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} दिन",
       "other": "{{count}} दिन"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} महीना",
+      "other": "{{count}} महीने"
+    },
+    "keepOther": "अन्य…",
+    "keepOtherHint": "दिनों की संख्या"
   }
 }

@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} ημέρα",
       "other": "{{count}} ημέρες"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} μήνας",
+      "other": "{{count}} μήνες"
+    },
+    "keepOther": "Άλλο…",
+    "keepOtherHint": "Αριθμός ημερών"
   }
 }

@@ -8,7 +8,9 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Text, View } from 'react-native';
 
 import { MenuRow, NavHeader, Screen } from '@/components/ui';
+import { ActionSheet } from '@/components/action-sheet';
 import { Poster } from '@/components/poster';
+import { PromptModal } from '@/components/prompt-modal';
 import {
   KEEP_CHOICES,
   clearImageCache,
@@ -17,8 +19,8 @@ import {
   imageCacheBytes,
   imagesByShow,
   keepDays,
+  parseKeepDays,
   setKeepDays,
-  type KeepDays,
   type ShowImages,
 } from '@/image-cache';
 import { currentLocale, t } from '@/i18n';
@@ -28,7 +30,9 @@ import { colors } from '@/theme';
 export default function SavedImagesScreen() {
   const tag = intlTag(currentLocale());
   const [total, setTotal] = useState<number | null>(null);
-  const [keep, setKeep] = useState<KeepDays>(keepDays);
+  const [keep, setKeep] = useState(keepDays);
+  const [typing, setTyping] = useState(false);
+  const [picking, setPicking] = useState(false);
   const [shows, setShows] = useState<ShowImages[] | null>(null);
 
   const reload = useCallback(() => {
@@ -40,20 +44,26 @@ export default function SavedImagesScreen() {
   }, []);
   useFocusEffect(reload);
 
-  const keepLabel = (d: KeepDays) => t('savedImages.keepDays', { count: d });
+  // 30, 60, 180… read as months; anything else as days
+  const keepLabel = (d: number) =>
+    d >= 30 && d % 30 === 0 ? t('savedImages.keepMonths', { count: d / 30 }) : t('savedImages.keepDays', { count: d });
 
-  const chooseKeep = () =>
-    Alert.alert(t('savedImages.keepTitle'), t('savedImages.keepBody'), [
-      ...KEEP_CHOICES.map((d) => ({
-        text: keepLabel(d),
-        onPress: () => {
-          setKeepDays(d);
-          setKeep(d);
-          reload();
-        },
-      })),
-      { text: t('common.cancel'), style: 'cancel' as const },
-    ]);
+  const applyKeep = (d: number) => {
+    setKeepDays(d);
+    setKeep(d);
+    reload();
+  };
+
+  // A sheet, not an Alert: Android's Alert shows at most three buttons.
+  const keepActions = [
+    ...KEEP_CHOICES.map((d) => ({ text: keepLabel(d), icon: 'time-outline' as const, selected: d === keep, onPress: () => applyKeep(d) })),
+    {
+      text: (KEEP_CHOICES as readonly number[]).includes(keep) ? t('savedImages.keepOther') : `${t('savedImages.keepOther')} (${keepLabel(keep)})`,
+      icon: 'create-outline' as const,
+      selected: !(KEEP_CHOICES as readonly number[]).includes(keep),
+      onPress: () => setTyping(true),
+    },
+  ];
 
   const clearAll = () =>
     Alert.alert(t('settings.data.savedImagesTitle'), t('settings.data.savedImagesBody'), [
@@ -90,7 +100,7 @@ export default function SavedImagesScreen() {
               sub={t('settings.data.savedImagesSub')}
               value={total != null ? formatMB(total, tag) : undefined}
             />
-            <MenuRow trackId="savedImages.keep" title={t('savedImages.keepTitle')} value={keepLabel(keep)} onPress={chooseKeep} />
+            <MenuRow trackId="savedImages.keep" title={t('savedImages.keepTitle')} value={keepLabel(keep)} sub={t('savedImages.keepBody')} onPress={() => setPicking(true)} />
             <MenuRow trackId="savedImages.clearAll" title={t('savedImages.clearAll')} danger onPress={clearAll} />
             <Text style={{ color: colors.dim, fontSize: 13, fontWeight: '700', marginTop: 24, marginBottom: 6, marginHorizontal: 20 }}>
               {t('savedImages.byShow')}
@@ -114,6 +124,23 @@ export default function SavedImagesScreen() {
             onPress={() => clearOne(item)}
           />
         )}
+      />
+      <ActionSheet visible={picking} title={t('savedImages.keepTitle')} actions={keepActions} onClose={() => setPicking(false)} />
+      <PromptModal
+        visible={typing}
+        title={t('savedImages.keepTitle')}
+        hint={t('savedImages.keepOtherHint')}
+        initial={String(keep)}
+        keyboardType="number-pad"
+        maxLength={4}
+        onCancel={() => setTyping(false)}
+        onSubmit={(v) => {
+          const d = parseKeepDays(v);
+          if (d == null) return false;
+          setTyping(false);
+          applyKeep(d);
+          return true;
+        }}
       />
     </Screen>
   );

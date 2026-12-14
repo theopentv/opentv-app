@@ -4199,6 +4199,11 @@
     "showTitle": "ล้างรูปภาพของ {{name}} ไหม",
     "keepDays": {
       "other": "{{count}} วัน"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}} เดือน"
+    },
+    "keepOther": "อื่นๆ…",
+    "keepOtherHint": "จำนวนวัน"
   }
 }

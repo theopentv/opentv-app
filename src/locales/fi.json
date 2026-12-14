@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} päivä",
       "other": "{{count}} päivää"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} kuukausi",
+      "other": "{{count}} kuukautta"
+    },
+    "keepOther": "Muu…",
+    "keepOtherHint": "Päivien määrä"
   }
 }

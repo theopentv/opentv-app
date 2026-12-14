@@ -4739,6 +4739,14 @@
       "few": "{{count}} dni",
       "many": "{{count}} dni",
       "other": "{{count}} dnia"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} miesiąc",
+      "few": "{{count}} miesiące",
+      "many": "{{count}} miesięcy",
+      "other": "{{count}} miesiąca"
+    },
+    "keepOther": "Inne…",
+    "keepOtherHint": "Liczba dni"
   }
 }

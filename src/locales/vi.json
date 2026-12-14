@@ -4199,6 +4199,11 @@
     "showTitle": "Xóa hình ảnh của {{name}}?",
     "keepDays": {
       "other": "{{count}} ngày"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}} tháng"
+    },
+    "keepOther": "Khác…",
+    "keepOtherHint": "Số ngày"
   }
 }

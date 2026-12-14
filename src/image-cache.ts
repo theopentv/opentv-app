@@ -14,7 +14,7 @@ import { showMeta } from '@/metadata';
  *
  * Three answers, smallest first:
  *   1. a 200 MB cap on iOS (Android's Glide already caps itself at 250 MB);
- *   2. "keep pictures for" 1 day / 3 days / 1 week, swept at launch;
+ *   2. "keep pictures for" N days (presets or typed), swept at launch;
  *   3. clearing everything, or one show's pictures, Telegram-style.
  *
  * The folders are the libraries' own defaults. If either ever moves, sizes
@@ -23,10 +23,18 @@ import { showMeta } from '@/metadata';
  */
 const CAP_BYTES = 200 * 1024 * 1024;
 const KEEP_KEY = 'imageKeepDays';
-/** iOS cannot keep longer than 7: SDWebImage's own expiry is a week and
- *  expo-image does not expose it. Longer choices would be a promise we break. */
-export const KEEP_CHOICES = [1, 3, 7] as const;
-export type KeepDays = (typeof KEEP_CHOICES)[number];
+/** Presets; any whole number of days from 1 to MAX_KEEP can also be typed.
+ *  Longer than a week works on iOS only because patches/expo-image turns off
+ *  SDWebImage's own one-week expiry (see initImageCache). */
+export const KEEP_CHOICES = [1, 3, 7, 30, 180] as const;
+export const MAX_KEEP = 3650;
+const DEFAULT_KEEP = 7;
+
+/** A typed value, or null when it is not a whole number in range. */
+export function parseKeepDays(v: string): number | null {
+  const n = Number(v.trim());
+  return Number.isInteger(n) && n >= 1 && n <= MAX_KEEP ? n : null;
+}
 
 const folder = () =>
   new Directory(Paths.cache, Platform.OS === 'ios' ? 'com.hackemist.SDImageCache' : 'image_manager_disk_cache');
@@ -46,12 +54,11 @@ export async function clearImageCache(): Promise<void> {
   await Promise.all([Image.clearDiskCache(), Image.clearMemoryCache()]);
 }
 
-export function keepDays(): KeepDays {
-  const n = Number(getMeta(KEEP_KEY));
-  return (KEEP_CHOICES as readonly number[]).includes(n) ? (n as KeepDays) : 7;
+export function keepDays(): number {
+  return parseKeepDays(getMeta(KEEP_KEY) ?? '') ?? DEFAULT_KEEP;
 }
 
-export function setKeepDays(days: KeepDays): void {
+export function setKeepDays(days: number): void {
   setMeta(KEEP_KEY, String(days));
   sweepOldImages();
 }
@@ -89,7 +96,9 @@ export function sweepOldImages(): number {
 /** Called once at launch, before any picture loads. The sweep is separate and
  *  deferred: it walks thousands of files. */
 export function initImageCache(): void {
-  if (Platform.OS === 'ios') Image.configureCache({ maxDiskSize: CAP_BYTES });
+  // maxDiskAge -1 = never expire by age: our sweep decides instead. The field
+  // exists only through patches/expo-image+58.0.17.patch, hence the cast.
+  if (Platform.OS === 'ios') Image.configureCache({ maxDiskSize: CAP_BYTES, maxDiskAge: -1 } as Parameters<typeof Image.configureCache>[0]);
 }
 
 /** Every picture URL a show can draw: its poster plus anything in its metadata

@@ -5099,6 +5099,16 @@
       "few": "{{count}} أيام",
       "many": "{{count}} يوماً",
       "other": "{{count}} يوم"
-    }
+    },
+    "keepMonths": {
+      "zero": "{{count}} شهر",
+      "one": "شهر واحد",
+      "two": "شهران",
+      "few": "{{count}} أشهر",
+      "many": "{{count}} شهراً",
+      "other": "{{count}} شهر"
+    },
+    "keepOther": "عدد آخر…",
+    "keepOtherHint": "عدد الأيام"
   }
 }

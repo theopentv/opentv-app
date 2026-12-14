@@ -4379,6 +4379,12 @@
     "keepDays": {
       "one": "{{count}} nap",
       "other": "{{count}} nap"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} hónap",
+      "other": "{{count}} hónap"
+    },
+    "keepOther": "Egyéb…",
+    "keepOtherHint": "Napok száma"
   }
 }

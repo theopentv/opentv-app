@@ -4739,6 +4739,14 @@
       "few": "{{count}} dny",
       "many": "{{count}} dne",
       "other": "{{count}} dní"
-    }
+    },
+    "keepMonths": {
+      "one": "{{count}} měsíc",
+      "few": "{{count}} měsíce",
+      "many": "{{count}} měsíce",
+      "other": "{{count}} měsíců"
+    },
+    "keepOther": "Jiné…",
+    "keepOtherHint": "Počet dní"
   }
 }

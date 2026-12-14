@@ -4199,6 +4199,11 @@
     "showTitle": "{{name}}の画像を消去しますか？",
     "keepDays": {
       "other": "{{count}}日"
-    }
+    },
+    "keepMonths": {
+      "other": "{{count}}か月"
+    },
+    "keepOther": "その他…",
+    "keepOtherHint": "日数"
   }
 }
