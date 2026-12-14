@@ -4367,5 +4367,18 @@
     "writer": "Guionista",
     "producer": "Productor",
     "films": "Películas ({{count}})"
+  },
+  "savedImages": {
+    "total": "Espacio usado",
+    "keepTitle": "Guardar imágenes durante",
+    "keepBody": "Las imágenes más antiguas se borran al abrir la app. Se descargan de nuevo si las necesitas.",
+    "clearAll": "Borrar todas las imágenes",
+    "byShow": "Por serie",
+    "none": "Ninguna serie tiene imágenes guardadas ahora mismo.",
+    "showTitle": "¿Borrar las imágenes de {{name}}?",
+    "keepDays": {
+      "one": "{{count}} día",
+      "other": "{{count}} días"
+    }
   }
 }

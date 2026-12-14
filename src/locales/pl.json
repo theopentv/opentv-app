@@ -4725,5 +4725,20 @@
     "writer": "Scenarzysta",
     "producer": "Producent",
     "films": "Filmy ({{count}})"
+  },
+  "savedImages": {
+    "total": "Zajęte miejsce",
+    "keepTitle": "Przechowuj obrazy przez",
+    "keepBody": "Starsze obrazy są usuwane po otwarciu aplikacji. W razie potrzeby pobiorą się ponownie.",
+    "clearAll": "Wyczyść wszystkie obrazy",
+    "byShow": "Według serialu",
+    "none": "Żaden serial nie ma teraz zapisanych obrazów.",
+    "showTitle": "Wyczyścić obrazy serialu {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dzień",
+      "few": "{{count}} dni",
+      "many": "{{count}} dni",
+      "other": "{{count}} dnia"
+    }
   }
 }

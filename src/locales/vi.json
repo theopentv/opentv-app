@@ -4188,5 +4188,17 @@
     "writer": "Biên kịch",
     "producer": "Nhà sản xuất",
     "films": "Phim ({{count}})"
+  },
+  "savedImages": {
+    "total": "Dung lượng đã dùng",
+    "keepTitle": "Giữ hình ảnh trong",
+    "keepBody": "Hình ảnh cũ hơn sẽ bị xóa khi mở ứng dụng và sẽ tải lại nếu bạn cần.",
+    "clearAll": "Xóa tất cả hình ảnh đã lưu",
+    "byShow": "Theo phim",
+    "none": "Hiện chưa có phim nào có hình ảnh đã lưu.",
+    "showTitle": "Xóa hình ảnh của {{name}}?",
+    "keepDays": {
+      "other": "{{count}} ngày"
+    }
   }
 }

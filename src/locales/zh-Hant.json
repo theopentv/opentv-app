@@ -4188,5 +4188,17 @@
     "writer": "編劇",
     "producer": "製片",
     "films": "電影 ({{count}})"
+  },
+  "savedImages": {
+    "total": "已使用空間",
+    "keepTitle": "圖片保留時間",
+    "keepBody": "較舊的圖片會在開啟 App 時刪除，需要時會重新下載。",
+    "clearAll": "清除所有已儲存的圖片",
+    "byShow": "依劇集",
+    "none": "目前沒有劇集儲存了圖片。",
+    "showTitle": "要清除「{{name}}」的圖片嗎？",
+    "keepDays": {
+      "other": "{{count}} 天"
+    }
   }
 }

@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 
 import { runAfterInteractions } from '@/after-interactions';
+import { initImageCache, sweepOldImages } from '@/image-cache';
 import { markIconsDecorative } from '@/a11y';
 import { trackScreen } from '@/analytics';
 import { initAutoBackup } from '@/backup';
@@ -370,6 +371,7 @@ export default function RootLayout() {
      */
     initCrashReports();
     initAutoBackup();
+    initImageCache();
     // DEFER the heavy startup work until after the first frame is painted and
     // the app is interactive — a large repair re-import blocks the JS thread,
     // and running it before first paint froze the splash (users thought it hung
@@ -384,6 +386,8 @@ export default function RootLayout() {
         // the comments screen opens, because the PROFILE counts the same rows
         // and would otherwise read one higher than the list underneath it.
         dedupeOwnComments();
+        // pictures older than Settings > Saved images > Keep pictures for
+        sweepOldImages();
         // finish (or retroactively fill) comment images that weren't downloaded
         // in-import — runs after any interrupted import resumes
         void downloadPendingCommentImages();
@@ -941,6 +945,7 @@ export default function RootLayout() {
         <Stack.Screen name="simkl" />
         <Stack.Screen name="nuvio" />
         <Stack.Screen name="calendar-sync" />
+        <Stack.Screen name="saved-images" />
         <Stack.Screen name="smart-reminders" />
         <Stack.Screen name="my-services" />
         {/* A sheet of its own: opened from Edit Profile (itself a sheet), a plain

@@ -1,18 +1,33 @@
-import { Directory, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 import { Image } from 'expo-image';
 import { Platform } from 'react-native';
 
+import { getLibraryShows, getMeta, setMeta } from '@/db';
+import { showMeta } from '@/metadata';
+
 /*
- * THE PICTURES expo-image KEPT ON DISK, and the one button that gives the space
- * back (Ans, 14 Dec). Every poster and episode still is saved to disk on first
- * sight, and nothing ever deletes them: a long show browsed season by season
- * grows the app by hundreds of MB, and iOS has no "clear cache" of its own, so
- * the only way out was offloading the whole app.
+ * THE PICTURES expo-image KEPT ON DISK, and how a person gets the space back
+ * (Ans, 14 Dec). Every poster and episode still is saved on first sight. On
+ * iOS nothing capped that: SDWebImage deletes files a week old and has no size
+ * limit by default, so a long show browsed season by season grew the app by
+ * hundreds of MB inside the week, and iOS has no "clear cache" of its own.
  *
- * The folders are the libraries' own defaults — SDWebImage on iOS, Glide on
- * Android. If either ever moves, the size reads 0 and Clear still works,
- * because clearing goes through expo-image, not through this path.
+ * Three answers, smallest first:
+ *   1. a 200 MB cap on iOS (Android's Glide already caps itself at 250 MB);
+ *   2. "keep pictures for" 1 day / 3 days / 1 week, swept at launch;
+ *   3. clearing everything, or one show's pictures, Telegram-style.
+ *
+ * The folders are the libraries' own defaults. If either ever moves, sizes
+ * read 0 and the sweep finds nothing, but Clear still works, because it goes
+ * through expo-image rather than through this path.
  */
+const CAP_BYTES = 200 * 1024 * 1024;
+const KEEP_KEY = 'imageKeepDays';
+/** iOS cannot keep longer than 7: SDWebImage's own expiry is a week and
+ *  expo-image does not expose it. Longer choices would be a promise we break. */
+export const KEEP_CHOICES = [1, 3, 7] as const;
+export type KeepDays = (typeof KEEP_CHOICES)[number];
+
 const folder = () =>
   new Directory(Paths.cache, Platform.OS === 'ios' ? 'com.hackemist.SDImageCache' : 'image_manager_disk_cache');
 
@@ -29,4 +44,105 @@ export function imageCacheBytes(): number | null {
 /** Library, watches and ratings are untouched; pictures re-download when seen. */
 export async function clearImageCache(): Promise<void> {
   await Promise.all([Image.clearDiskCache(), Image.clearMemoryCache()]);
+}
+
+export function keepDays(): KeepDays {
+  const n = Number(getMeta(KEEP_KEY));
+  return (KEEP_CHOICES as readonly number[]).includes(n) ? (n as KeepDays) : 7;
+}
+
+export function setKeepDays(days: KeepDays): void {
+  setMeta(KEEP_KEY, String(days));
+  sweepOldImages();
+}
+
+/** Every file of the cache, however deep (SDWebImage nests one folder). */
+function files(d: Directory): File[] {
+  return d.list().flatMap((e) => (e instanceof Directory ? files(e) : [e]));
+}
+
+/**
+ * Deletes pictures older than the chosen age. Safe behind the libraries' backs:
+ * both treat a missing file as a miss and download it again. Glide's journal is
+ * skipped by name, since deleting it would empty its whole index.
+ */
+export function sweepOldImages(): number {
+  const cutoff = Date.now() - keepDays() * 864e5;
+  let freed = 0;
+  try {
+    const d = folder();
+    if (!d.exists) return 0;
+    for (const f of files(d)) {
+      if (f.name.startsWith('journal')) continue;
+      const at = f.modificationTime;
+      if (at != null && at < cutoff) {
+        freed += f.size;
+        f.delete();
+      }
+    }
+  } catch {
+    // a file vanished mid-walk, or the folder is unreadable: next launch tries again
+  }
+  return freed;
+}
+
+/** Called once at launch, before any picture loads. The sweep is separate and
+ *  deferred: it walks thousands of files. */
+export function initImageCache(): void {
+  if (Platform.OS === 'ios') Image.configureCache({ maxDiskSize: CAP_BYTES });
+}
+
+/** Every picture URL a show can draw: its poster plus anything in its metadata
+ *  (backdrop, episode stills, cast photos). */
+function showUrls(tvdbId: number, poster: string | null): string[] {
+  const out = new Set<string>();
+  if (poster?.startsWith('http')) out.add(poster);
+  const walk = (v: unknown): void => {
+    if (typeof v === 'string') {
+      if (v.startsWith('http')) out.add(v);
+    } else if (Array.isArray(v)) v.forEach(walk);
+    else if (v && typeof v === 'object') Object.values(v).forEach(walk);
+  };
+  walk(showMeta(tvdbId));
+  return [...out];
+}
+
+async function cachedFiles(urls: string[]): Promise<File[]> {
+  const paths = await Promise.all(urls.map((u) => Image.getCachePathAsync(u).catch(() => null)));
+  return paths.flatMap((p) => {
+    if (!p) return [];
+    const f = new File(p.startsWith('file://') ? p : `file://${p}`);
+    return f.exists ? [f] : [];
+  });
+}
+
+export type ShowImages = { tvdbId: number; name: string; posterUrl: string | null; bytes: number };
+
+/** The library's shows that have pictures on disk, biggest first. */
+export async function imagesByShow(): Promise<ShowImages[]> {
+  const out: ShowImages[] = [];
+  for (const s of getLibraryShows()) {
+    const fs = await cachedFiles(showUrls(s.tvdbId, s.posterUrl));
+    const bytes = fs.reduce((n, f) => n + f.size, 0);
+    if (bytes > 0) out.push({ ...s, bytes });
+  }
+  return out.sort((a, b) => b.bytes - a.bytes);
+}
+
+/** Deletes one show's pictures; they come back the next time it is opened. */
+export async function clearShowImages(tvdbId: number, poster: string | null): Promise<void> {
+  for (const f of await cachedFiles(showUrls(tvdbId, poster))) {
+    try {
+      f.delete();
+    } catch {
+      // already gone
+    }
+  }
+  await Image.clearMemoryCache();
+}
+
+/** "312 MB", "0.4 MB" — one decimal under 10, in the reader's own digits. */
+export function formatMB(bytes: number, tag: string): string {
+  const mb = bytes / 1048576;
+  return `${mb.toLocaleString(tag, { maximumFractionDigits: mb < 10 ? 1 : 0 })} MB`;
 }

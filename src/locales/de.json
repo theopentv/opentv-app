@@ -4367,5 +4367,18 @@
     "writer": "Drehbuch",
     "producer": "Produzent",
     "films": "Filme ({{count}})"
+  },
+  "savedImages": {
+    "total": "Belegter Speicher",
+    "keepTitle": "Bilder behalten für",
+    "keepBody": "Ältere Bilder werden beim Öffnen der App gelöscht. Bei Bedarf werden sie neu geladen.",
+    "clearAll": "Alle gespeicherten Bilder löschen",
+    "byShow": "Nach Serie",
+    "none": "Gerade hat keine Serie gespeicherte Bilder.",
+    "showTitle": "Bilder von {{name}} löschen?",
+    "keepDays": {
+      "one": "{{count}} Tag",
+      "other": "{{count}} Tage"
+    }
   }
 }

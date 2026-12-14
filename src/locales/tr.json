@@ -4367,5 +4367,18 @@
     "writer": "Senarist",
     "producer": "Yapımcı",
     "films": "Filmler ({{count}})"
+  },
+  "savedImages": {
+    "total": "Kullanılan alan",
+    "keepTitle": "Görselleri sakla",
+    "keepBody": "Daha eski görseller uygulama açıldığında silinir. Gerekirse yeniden indirilir.",
+    "clearAll": "Tüm kayıtlı görselleri sil",
+    "byShow": "Diziye göre",
+    "none": "Şu anda hiçbir dizinin kayıtlı görseli yok.",
+    "showTitle": "{{name}} görselleri silinsin mi?",
+    "keepDays": {
+      "one": "{{count}} gün",
+      "other": "{{count}} gün"
+    }
   }
 }

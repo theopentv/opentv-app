@@ -4367,5 +4367,18 @@
     "writer": "Manusforfatter",
     "producer": "Produsent",
     "films": "Filmer ({{count}})"
+  },
+  "savedImages": {
+    "total": "Brukt plass",
+    "keepTitle": "Behold bilder i",
+    "keepBody": "Eldre bilder slettes når appen åpnes. De lastes ned igjen ved behov.",
+    "clearAll": "Slett alle lagrede bilder",
+    "byShow": "Etter serie",
+    "none": "Ingen serier har lagrede bilder akkurat nå.",
+    "showTitle": "Slette bildene fra {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dag",
+      "other": "{{count}} dager"
+    }
   }
 }

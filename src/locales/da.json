@@ -4367,5 +4367,18 @@
     "writer": "Manuskript",
     "producer": "Producer",
     "films": "Film ({{count}})"
+  },
+  "savedImages": {
+    "total": "Brugt plads",
+    "keepTitle": "Behold billeder i",
+    "keepBody": "Ældre billeder slettes, når appen åbner. De hentes igen, hvis du får brug for dem.",
+    "clearAll": "Ryd alle gemte billeder",
+    "byShow": "Efter serie",
+    "none": "Ingen serier har gemte billeder lige nu.",
+    "showTitle": "Ryd billeder fra {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dag",
+      "other": "{{count}} dage"
+    }
   }
 }

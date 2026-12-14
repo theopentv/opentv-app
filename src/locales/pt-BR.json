@@ -4367,5 +4367,18 @@
     "writer": "Roteirista",
     "producer": "Produtor",
     "films": "Filmes ({{count}})"
+  },
+  "savedImages": {
+    "total": "Espaço usado",
+    "keepTitle": "Manter imagens por",
+    "keepBody": "Imagens mais antigas são apagadas quando o app abre. Elas são baixadas de novo se você precisar.",
+    "clearAll": "Apagar todas as imagens",
+    "byShow": "Por série",
+    "none": "Nenhuma série tem imagens salvas agora.",
+    "showTitle": "Apagar as imagens de {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dia",
+      "other": "{{count}} dias"
+    }
   }
 }

@@ -17,7 +17,7 @@ import { calendarSupported, calendarSyncOn } from '@/calendar-sync';
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
 import { isCustomServer } from '@/server-url';
 import { hapticsOn, setHapticsOn, tapLight } from '@/haptics';
-import { clearImageCache, imageCacheBytes } from '@/image-cache';
+import { formatMB, imageCacheBytes } from '@/image-cache';
 import { MenuRow, NavHeader, PillButton, PlusChip, Screen, TopTabs, useIsDuo } from '@/components/ui';
 import { setDuoFullWidth, useDuoFullWidth } from '@/duo-layout';
 import seed from '@/seed';
@@ -29,7 +29,7 @@ import { currentLocale, monthYear, plotLanguage, t } from '@/i18n';
 import { isSeedLibrary } from '@/library';
 import { requirePlus, usePlus, usePlusUi } from '@/plus';
 import { manageSubscriptionUrl, plusStatus } from '@/purchases';
-import { formatCount } from '@/locale-resolve';
+import { formatCount, intlTag } from '@/locale-resolve';
 import { NAMES } from '@/app/language';
 import { setOnboarded } from '@/session-store';
 import { getGuessedMovies } from '@/db';
@@ -895,21 +895,8 @@ export default function SettingsScreen() {
               trackId="settings.data.savedImages"
               title={t('settings.data.savedImages')}
               sub={t('settings.data.savedImagesSub')}
-              value={imgBytes != null ? `${formatCount(Math.round(imgBytes / 1048576), currentLocale())} MB` : undefined}
-              onPress={() =>
-                Alert.alert(t('settings.data.savedImagesTitle'), t('settings.data.savedImagesBody'), [
-                  { text: t('common.cancel'), style: 'cancel' },
-                  {
-                    text: t('settings.data.savedImagesClear'),
-                    style: 'destructive',
-                    onPress: () => {
-                      clearImageCache()
-                        .catch(() => {})
-                        .finally(() => setImgBytes(imageCacheBytes()));
-                    },
-                  },
-                ])
-              }
+              value={imgBytes != null ? formatMB(imgBytes, intlTag(currentLocale())) : undefined}
+              onPress={() => router.push('/saved-images')}
             />
             {/* DEVELOPMENT BUILDS ONLY. `__DEV__` is a constant the bundler
                 folds away, so in a release build this branch is dead code and

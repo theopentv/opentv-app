@@ -4188,5 +4188,17 @@
     "writer": "脚本",
     "producer": "プロデューサー",
     "films": "映画 ({{count}})"
+  },
+  "savedImages": {
+    "total": "使用容量",
+    "keepTitle": "画像の保存期間",
+    "keepBody": "古い画像はアプリを開いたときに削除されます。必要になれば再ダウンロードされます。",
+    "clearAll": "保存された画像をすべて消去",
+    "byShow": "番組ごと",
+    "none": "現在、画像が保存されている番組はありません。",
+    "showTitle": "{{name}}の画像を消去しますか？",
+    "keepDays": {
+      "other": "{{count}}日"
+    }
   }
 }

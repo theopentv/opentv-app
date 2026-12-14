@@ -4367,5 +4367,18 @@
     "writer": "Writer",
     "producer": "Producer",
     "films": "Films ({{count}})"
+  },
+  "savedImages": {
+    "total": "Space used",
+    "keepTitle": "Keep pictures for",
+    "keepBody": "Older pictures are deleted when the app opens. They download again if you need them.",
+    "clearAll": "Clear all saved images",
+    "byShow": "By show",
+    "none": "No show has saved pictures right now.",
+    "showTitle": "Clear pictures of {{name}}?",
+    "keepDays": {
+      "one": "{{count}} day",
+      "other": "{{count}} days"
+    }
   }
 }

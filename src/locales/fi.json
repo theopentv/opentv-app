@@ -4367,5 +4367,18 @@
     "writer": "Käsikirjoittaja",
     "producer": "Tuottaja",
     "films": "Elokuvat ({{count}})"
+  },
+  "savedImages": {
+    "total": "Käytetty tila",
+    "keepTitle": "Säilytä kuvia",
+    "keepBody": "Vanhemmat kuvat poistetaan, kun sovellus avataan. Ne ladataan uudelleen tarvittaessa.",
+    "clearAll": "Tyhjennä kaikki kuvat",
+    "byShow": "Sarjoittain",
+    "none": "Millään sarjalla ei ole nyt tallennettuja kuvia.",
+    "showTitle": "Tyhjennetäänkö sarjan {{name}} kuvat?",
+    "keepDays": {
+      "one": "{{count}} päivä",
+      "other": "{{count}} päivää"
+    }
   }
 }

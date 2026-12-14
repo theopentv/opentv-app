@@ -4367,5 +4367,18 @@
     "writer": "Guionista",
     "producer": "Productor",
     "films": "Pel·lícules ({{count}})"
+  },
+  "savedImages": {
+    "total": "Espai utilitzat",
+    "keepTitle": "Conserva les imatges",
+    "keepBody": "Les imatges més antigues s'esborren en obrir l'app. Es tornen a baixar si cal.",
+    "clearAll": "Esborra totes les imatges",
+    "byShow": "Per sèrie",
+    "none": "Cap sèrie té imatges desades ara mateix.",
+    "showTitle": "Vols esborrar les imatges de {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dia",
+      "other": "{{count}} dies"
+    }
   }
 }

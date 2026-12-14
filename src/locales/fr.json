@@ -4367,5 +4367,18 @@
     "writer": "Scénariste",
     "producer": "Producteur",
     "films": "Films ({{count}})"
+  },
+  "savedImages": {
+    "total": "Espace utilisé",
+    "keepTitle": "Garder les images",
+    "keepBody": "Les images plus anciennes sont supprimées à l'ouverture de l'app. Elles se téléchargent à nouveau si besoin.",
+    "clearAll": "Effacer toutes les images",
+    "byShow": "Par série",
+    "none": "Aucune série n'a d'images enregistrées pour l'instant.",
+    "showTitle": "Effacer les images de {{name}} ?",
+    "keepDays": {
+      "one": "{{count}} jour",
+      "other": "{{count}} jours"
+    }
   }
 }

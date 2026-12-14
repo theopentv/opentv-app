@@ -4367,5 +4367,18 @@
     "writer": "Argumentista",
     "producer": "Produtor",
     "films": "Filmes ({{count}})"
+  },
+  "savedImages": {
+    "total": "Espaço utilizado",
+    "keepTitle": "Manter imagens durante",
+    "keepBody": "As imagens mais antigas são apagadas quando a app abre. Voltam a ser transferidas se precisares.",
+    "clearAll": "Apagar todas as imagens",
+    "byShow": "Por série",
+    "none": "Nenhuma série tem imagens guardadas neste momento.",
+    "showTitle": "Apagar as imagens de {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dia",
+      "other": "{{count}} dias"
+    }
   }
 }

@@ -4188,5 +4188,17 @@
     "writer": "각본",
     "producer": "프로듀서",
     "films": "영화 ({{count}})"
+  },
+  "savedImages": {
+    "total": "사용 중인 공간",
+    "keepTitle": "이미지 보관 기간",
+    "keepBody": "오래된 이미지는 앱을 열 때 삭제돼요. 필요하면 다시 다운로드돼요.",
+    "clearAll": "저장된 이미지 모두 지우기",
+    "byShow": "작품별",
+    "none": "지금은 이미지가 저장된 작품이 없어요.",
+    "showTitle": "{{name}}의 이미지를 지울까요?",
+    "keepDays": {
+      "other": "{{count}}일"
+    }
   }
 }

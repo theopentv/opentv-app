@@ -4546,5 +4546,19 @@
     "writer": "Scenarist",
     "producer": "Producător",
     "films": "Filme ({{count}})"
+  },
+  "savedImages": {
+    "total": "Spațiu folosit",
+    "keepTitle": "Păstrează imaginile",
+    "keepBody": "Imaginile mai vechi se șterg când se deschide aplicația. Se descarcă din nou dacă ai nevoie de ele.",
+    "clearAll": "Șterge toate imaginile",
+    "byShow": "După serial",
+    "none": "Niciun serial nu are imagini salvate acum.",
+    "showTitle": "Ștergi imaginile pentru {{name}}?",
+    "keepDays": {
+      "one": "{{count}} zi",
+      "few": "{{count}} zile",
+      "other": "{{count}} de zile"
+    }
   }
 }

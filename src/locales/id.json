@@ -4188,5 +4188,17 @@
     "writer": "Penulis",
     "producer": "Produser",
     "films": "Film ({{count}})"
+  },
+  "savedImages": {
+    "total": "Ruang terpakai",
+    "keepTitle": "Simpan gambar selama",
+    "keepBody": "Gambar yang lebih lama dihapus saat aplikasi dibuka. Gambar diunduh lagi jika kamu membutuhkannya.",
+    "clearAll": "Hapus semua gambar tersimpan",
+    "byShow": "Per serial",
+    "none": "Belum ada serial yang punya gambar tersimpan.",
+    "showTitle": "Hapus gambar {{name}}?",
+    "keepDays": {
+      "other": "{{count}} hari"
+    }
   }
 }

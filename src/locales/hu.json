@@ -4367,5 +4367,18 @@
     "writer": "Forgatókönyvíró",
     "producer": "Producer",
     "films": "Filmek ({{count}})"
+  },
+  "savedImages": {
+    "total": "Felhasznált hely",
+    "keepTitle": "Képek megtartása",
+    "keepBody": "A régebbi képek az alkalmazás megnyitásakor törlődnek. Szükség esetén újra letöltődnek.",
+    "clearAll": "Az összes mentett kép törlése",
+    "byShow": "Sorozatonként",
+    "none": "Jelenleg egyik sorozatnak sincsenek mentett képei.",
+    "showTitle": "Törlöd a(z) {{name}} képeit?",
+    "keepDays": {
+      "one": "{{count}} nap",
+      "other": "{{count}} nap"
+    }
   }
 }

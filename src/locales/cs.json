@@ -4725,5 +4725,20 @@
     "writer": "Scenárista",
     "producer": "Producent",
     "films": "Filmy ({{count}})"
+  },
+  "savedImages": {
+    "total": "Využité místo",
+    "keepTitle": "Uchovávat obrázky",
+    "keepBody": "Starší obrázky se smažou při otevření aplikace. V případě potřeby se znovu stáhnou.",
+    "clearAll": "Smazat všechny obrázky",
+    "byShow": "Podle seriálu",
+    "none": "Žádný seriál teď nemá uložené obrázky.",
+    "showTitle": "Smazat obrázky seriálu {{name}}?",
+    "keepDays": {
+      "one": "{{count}} den",
+      "few": "{{count}} dny",
+      "many": "{{count}} dne",
+      "other": "{{count}} dní"
+    }
   }
 }

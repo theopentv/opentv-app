@@ -4367,5 +4367,18 @@
     "writer": "Schrijver",
     "producer": "Producent",
     "films": "Films ({{count}})"
+  },
+  "savedImages": {
+    "total": "Gebruikte ruimte",
+    "keepTitle": "Afbeeldingen bewaren",
+    "keepBody": "Oudere afbeeldingen worden gewist als de app opent. Ze worden opnieuw gedownload als je ze nodig hebt.",
+    "clearAll": "Alle afbeeldingen wissen",
+    "byShow": "Per serie",
+    "none": "Geen enkele serie heeft nu opgeslagen afbeeldingen.",
+    "showTitle": "Afbeeldingen van {{name}} wissen?",
+    "keepDays": {
+      "one": "{{count}} dag",
+      "other": "{{count}} dagen"
+    }
   }
 }

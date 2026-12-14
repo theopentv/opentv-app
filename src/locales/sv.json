@@ -4367,5 +4367,18 @@
     "writer": "Manusförfattare",
     "producer": "Producent",
     "films": "Filmer ({{count}})"
+  },
+  "savedImages": {
+    "total": "Använt utrymme",
+    "keepTitle": "Behåll bilder i",
+    "keepBody": "Äldre bilder raderas när appen öppnas. De laddas ner igen om du behöver dem.",
+    "clearAll": "Rensa alla sparade bilder",
+    "byShow": "Per serie",
+    "none": "Ingen serie har sparade bilder just nu.",
+    "showTitle": "Rensa bilderna för {{name}}?",
+    "keepDays": {
+      "one": "{{count}} dag",
+      "other": "{{count}} dagar"
+    }
   }
 }
