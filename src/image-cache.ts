@@ -21,12 +21,15 @@ import { showMeta } from '@/metadata';
  * read 0 and the sweep finds nothing, but Clear still works, because it goes
  * through expo-image rather than through this path.
  */
-const CAP_BYTES = 200 * 1024 * 1024;
+/** The size cap for every choice but Forever. Glide's own 250 MB cap is lifted
+ *  by patches/expo-image (it is fixed at startup and could not honour Forever),
+ *  so on Android the sweep enforces it instead. */
+const CAP_BYTES = Platform.OS === 'ios' ? 200 * 1024 * 1024 : 250 * 1024 * 1024;
 const KEEP_KEY = 'imageKeepDays';
 /** Presets; any whole number of days from 1 to MAX_KEEP can also be typed.
  *  Longer than a week works on iOS only because patches/expo-image turns off
  *  SDWebImage's own one-week expiry (see initImageCache). */
-/** 0 = forever: the sweep never runs. The size cap below still applies. */
+/** 0 = forever: nothing is deleted by age or by size (Mahmood, 14 Dec). */
 export const FOREVER = 0;
 export const KEEP_CHOICES = [1, 3, 7, 30, 180, FOREVER] as const;
 export const MAX_KEEP = 3650;
@@ -63,6 +66,7 @@ export function keepDays(): number {
 
 export function setKeepDays(days: number): void {
   setMeta(KEEP_KEY, String(days));
+  initImageCache();
   sweepOldImages();
 }
 
@@ -84,10 +88,22 @@ export function sweepOldImages(): number {
   try {
     const d = folder();
     if (!d.exists) return 0;
+    const kept: File[] = [];
     for (const f of files(d)) {
       if (f.name.startsWith('journal')) continue;
       const at = f.modificationTime;
       if (at != null && at < cutoff) {
+        freed += f.size;
+        f.delete();
+      } else kept.push(f);
+    }
+    // Android only (iOS caps itself): oldest first until under the cap.
+    if (Platform.OS === 'android') {
+      let total = kept.reduce((n, f) => n + f.size, 0);
+      kept.sort((a, b) => (a.modificationTime ?? 0) - (b.modificationTime ?? 0));
+      for (const f of kept) {
+        if (total <= CAP_BYTES) break;
+        total -= f.size;
         freed += f.size;
         f.delete();
       }
@@ -98,12 +114,17 @@ export function sweepOldImages(): number {
   return freed;
 }
 
-/** Called once at launch, before any picture loads. The sweep is separate and
- *  deferred: it walks thousands of files. */
+/** Called at launch, before any picture loads, and again when the choice
+ *  changes. The sweep is separate and deferred: it walks thousands of files. */
 export function initImageCache(): void {
-  // maxDiskAge -1 = never expire by age: our sweep decides instead. The field
-  // exists only through patches/expo-image+58.0.17.patch, hence the cast.
-  if (Platform.OS === 'ios') Image.configureCache({ maxDiskSize: CAP_BYTES, maxDiskAge: -1 } as Parameters<typeof Image.configureCache>[0]);
+  // maxDiskAge -1 = never expire by age: our sweep decides instead (the field
+  // exists only through patches/expo-image, hence the cast). maxDiskSize 0 is
+  // SDWebImage's "no limit", for Forever.
+  if (Platform.OS === 'ios')
+    Image.configureCache({
+      maxDiskSize: keepDays() === FOREVER ? 0 : CAP_BYTES,
+      maxDiskAge: -1,
+    } as Parameters<typeof Image.configureCache>[0]);
 }
 
 /** Every picture URL a show can draw: its poster plus anything in its metadata

@@ -1,3 +1,16 @@
+diff --git a/node_modules/expo-image/android/src/main/java/expo/modules/image/ExpoImageAppGlideModule.kt b/node_modules/expo-image/android/src/main/java/expo/modules/image/ExpoImageAppGlideModule.kt
+index 39de154..6ac2d20 100644
+--- a/node_modules/expo-image/android/src/main/java/expo/modules/image/ExpoImageAppGlideModule.kt
++++ b/node_modules/expo-image/android/src/main/java/expo/modules/image/ExpoImageAppGlideModule.kt
+@@ -24,7 +24,7 @@ class ExpoImageAppGlideModule : AppGlideModule() {
+     super.applyOptions(context, builder)
+ 
+     builder.setDiskCache(
+-      ExpoImageDiskCache.Factory(InternalCacheDiskCacheFactory(context))
++      ExpoImageDiskCache.Factory(InternalCacheDiskCacheFactory(context, 1L shl 40))
+     )
+ 
+     builder.setLogLevel(
 diff --git a/node_modules/expo-image/ios/ImageCacheConfig.swift b/node_modules/expo-image/ios/ImageCacheConfig.swift
 index 75beadb..da26995 100644
 --- a/node_modules/expo-image/ios/ImageCacheConfig.swift
