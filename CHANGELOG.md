@@ -9,6 +9,7 @@ Play Console record rather than per-change.
 
 | Version | Android versionCode | iOS build | Status |
 |---|---|---|---|
+| 2.5.8 | 185+ | 150 | **built 14 Dec 2026** — hotfix: a user still owed the notification ask (anyone forced up from below 2.0.0 who never answered it) opened on About with no way out; the root layout now sends them to the ask. The forced minimum went back to 1.1.9 the same day. From an email |
 | 2.5.7 | 184+ | 149 | **built 13 Dec 2026** — movie stats: the 7-day card counts hours for every film (it summed the raw runtime, so films marked in the app read 0h), and a film's real runtime is fetched the moment it is marked watched, including films added from TheTVDB that the TMDB backfill never reached (they read ~1h40). From a Play review |
 | 2.5.6 | — | 148 | **built 11 Dec 2026** — iOS only: `opentv://` links tapped while the app is running (widgets, shared links) open their screen again. Under the scene lifecycle React Native ignores the app-delegate URL path; SceneDelegate now hands links to RCTLinkingManager too |
 | 2.5.5 | — | 147 | **11 Dec 2026** — iOS only, no app changes: carries new App Store subtitles and keywords (pt-BR, fr-FR, tr, id, plus the 17 locales staged 1 Dec), which Apple only accepts with a new version |

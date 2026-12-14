@@ -2,7 +2,7 @@
   "expo": {
     "name": "OpenTV",
     "slug": "our-tv-time",
-    "version": "2.5.7",
+    "version": "2.5.8",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": [
