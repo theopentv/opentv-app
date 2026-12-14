@@ -12,6 +12,7 @@ import { ActionSheet } from '@/components/action-sheet';
 import { Poster } from '@/components/poster';
 import { PromptModal } from '@/components/prompt-modal';
 import {
+  FOREVER,
   KEEP_CHOICES,
   clearImageCache,
   clearShowImages,
@@ -46,7 +47,9 @@ export default function SavedImagesScreen() {
 
   // 30, 60, 180… read as months; anything else as days
   const keepLabel = (d: number) =>
-    d >= 30 && d % 30 === 0 ? t('savedImages.keepMonths', { count: d / 30 }) : t('savedImages.keepDays', { count: d });
+    d === FOREVER
+      ? t('savedImages.keepForever')
+      : d >= 30 && d % 30 === 0 ? t('savedImages.keepMonths', { count: d / 30 }) : t('savedImages.keepDays', { count: d });
 
   const applyKeep = (d: number) => {
     setKeepDays(d);
@@ -56,7 +59,7 @@ export default function SavedImagesScreen() {
 
   // A sheet, not an Alert: Android's Alert shows at most three buttons.
   const keepActions = [
-    ...KEEP_CHOICES.map((d) => ({ text: keepLabel(d), icon: 'time-outline' as const, selected: d === keep, onPress: () => applyKeep(d) })),
+    ...KEEP_CHOICES.map((d) => ({ text: keepLabel(d), icon: d === FOREVER ? ('infinite-outline' as const) : ('time-outline' as const), selected: d === keep, onPress: () => applyKeep(d) })),
     {
       text: (KEEP_CHOICES as readonly number[]).includes(keep) ? t('savedImages.keepOther') : `${t('savedImages.keepOther')} (${keepLabel(keep)})`,
       icon: 'create-outline' as const,

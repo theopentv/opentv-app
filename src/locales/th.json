@@ -4206,6 +4206,7 @@
     "keepMonths": {
       "other": "{{count}} เดือน"
     },
+    "keepForever": "ตลอดไป",
     "keepOther": "อื่นๆ…",
     "keepOtherHint": "จำนวนวัน"
   }

@@ -4387,6 +4387,7 @@
       "one": "{{count}} hónap",
       "other": "{{count}} hónap"
     },
+    "keepForever": "Örökre",
     "keepOther": "Egyéb…",
     "keepOtherHint": "Napok száma"
   }

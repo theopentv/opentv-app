@@ -4568,6 +4568,7 @@
       "two": "חודשיים",
       "other": "{{count}} חודשים"
     },
+    "keepForever": "לתמיד",
     "keepOther": "אחר…",
     "keepOtherHint": "מספר ימים"
   }

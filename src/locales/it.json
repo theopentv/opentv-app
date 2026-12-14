@@ -4387,6 +4387,7 @@
       "one": "{{count}} mese",
       "other": "{{count}} mesi"
     },
+    "keepForever": "Per sempre",
     "keepOther": "Altro…",
     "keepOtherHint": "Numero di giorni"
   }

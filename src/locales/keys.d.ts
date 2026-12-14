@@ -2127,6 +2127,7 @@ export type LocaleKey =
   | "savedImages.clearAll"
   | "savedImages.keepBody"
   | "savedImages.keepDays"
+  | "savedImages.keepForever"
   | "savedImages.keepMonths"
   | "savedImages.keepOther"
   | "savedImages.keepOtherHint"

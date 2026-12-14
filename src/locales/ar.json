@@ -5111,6 +5111,7 @@
       "many": "{{count}} شهراً",
       "other": "{{count}} شهر"
     },
+    "keepForever": "للأبد",
     "keepOther": "عدد آخر…",
     "keepOtherHint": "عدد الأيام"
   }

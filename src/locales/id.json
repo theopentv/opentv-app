@@ -4206,6 +4206,7 @@
     "keepMonths": {
       "other": "{{count}} bulan"
     },
+    "keepForever": "Selamanya",
     "keepOther": "Lainnya…",
     "keepOtherHint": "Jumlah hari"
   }

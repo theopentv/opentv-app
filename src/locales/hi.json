@@ -4387,6 +4387,7 @@
       "one": "{{count}} महीना",
       "other": "{{count}} महीने"
     },
+    "keepForever": "हमेशा के लिए",
     "keepOther": "अन्य…",
     "keepOtherHint": "दिनों की संख्या"
   }

@@ -4206,6 +4206,7 @@
     "keepMonths": {
       "other": "{{count}} tháng"
     },
+    "keepForever": "Mãi mãi",
     "keepOther": "Khác…",
     "keepOtherHint": "Số ngày"
   }

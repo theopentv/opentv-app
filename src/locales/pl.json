@@ -4749,6 +4749,7 @@
       "many": "{{count}} miesięcy",
       "other": "{{count}} miesiąca"
     },
+    "keepForever": "Na zawsze",
     "keepOther": "Inne…",
     "keepOtherHint": "Liczba dni"
   }

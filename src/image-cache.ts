@@ -26,7 +26,9 @@ const KEEP_KEY = 'imageKeepDays';
 /** Presets; any whole number of days from 1 to MAX_KEEP can also be typed.
  *  Longer than a week works on iOS only because patches/expo-image turns off
  *  SDWebImage's own one-week expiry (see initImageCache). */
-export const KEEP_CHOICES = [1, 3, 7, 30, 180] as const;
+/** 0 = forever: the sweep never runs. The size cap below still applies. */
+export const FOREVER = 0;
+export const KEEP_CHOICES = [1, 3, 7, 30, 180, FOREVER] as const;
 export const MAX_KEEP = 3650;
 const DEFAULT_KEEP = 7;
 
@@ -55,7 +57,8 @@ export async function clearImageCache(): Promise<void> {
 }
 
 export function keepDays(): number {
-  return parseKeepDays(getMeta(KEEP_KEY) ?? '') ?? DEFAULT_KEEP;
+  const v = getMeta(KEEP_KEY) ?? '';
+  return v === String(FOREVER) ? FOREVER : (parseKeepDays(v) ?? DEFAULT_KEEP);
 }
 
 export function setKeepDays(days: number): void {
@@ -74,7 +77,9 @@ function files(d: Directory): File[] {
  * skipped by name, since deleting it would empty its whole index.
  */
 export function sweepOldImages(): number {
-  const cutoff = Date.now() - keepDays() * 864e5;
+  const days = keepDays();
+  if (days === FOREVER) return 0;
+  const cutoff = Date.now() - days * 864e5;
   let freed = 0;
   try {
     const d = folder();

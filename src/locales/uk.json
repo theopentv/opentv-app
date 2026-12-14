@@ -4749,6 +4749,7 @@
       "many": "{{count}} місяців",
       "other": "{{count}} місяця"
     },
+    "keepForever": "Завжди",
     "keepOther": "Інше…",
     "keepOtherHint": "Кількість днів"
   }

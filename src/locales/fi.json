@@ -4387,6 +4387,7 @@
       "one": "{{count}} kuukausi",
       "other": "{{count}} kuukautta"
     },
+    "keepForever": "Ikuisesti",
     "keepOther": "Muu…",
     "keepOtherHint": "Päivien määrä"
   }

@@ -4387,6 +4387,7 @@
       "one": "{{count}} μήνας",
       "other": "{{count}} μήνες"
     },
+    "keepForever": "Για πάντα",
     "keepOther": "Άλλο…",
     "keepOtherHint": "Αριθμός ημερών"
   }

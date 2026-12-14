@@ -4568,6 +4568,7 @@
       "few": "{{count}} luni",
       "other": "{{count}} de luni"
     },
+    "keepForever": "Pentru totdeauna",
     "keepOther": "Altă valoare…",
     "keepOtherHint": "Număr de zile"
   }

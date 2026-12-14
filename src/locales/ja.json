@@ -4206,6 +4206,7 @@
     "keepMonths": {
       "other": "{{count}}か月"
     },
+    "keepForever": "無期限",
     "keepOther": "その他…",
     "keepOtherHint": "日数"
   }

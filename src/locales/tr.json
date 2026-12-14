@@ -4387,6 +4387,7 @@
       "one": "{{count}} ay",
       "other": "{{count}} ay"
     },
+    "keepForever": "Sonsuza dek",
     "keepOther": "Diğer…",
     "keepOtherHint": "Gün sayısı"
   }

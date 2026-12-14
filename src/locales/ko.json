@@ -4206,6 +4206,7 @@
     "keepMonths": {
       "other": "{{count}}개월"
     },
+    "keepForever": "영구 보관",
     "keepOther": "기타…",
     "keepOtherHint": "일수"
   }

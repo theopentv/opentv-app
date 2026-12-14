@@ -4387,6 +4387,7 @@
       "one": "{{count}} månad",
       "other": "{{count}} månader"
     },
+    "keepForever": "För alltid",
     "keepOther": "Annat…",
     "keepOtherHint": "Antal dagar"
   }
