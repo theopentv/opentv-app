@@ -17,6 +17,7 @@ import { calendarSupported, calendarSyncOn } from '@/calendar-sync';
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
 import { isCustomServer } from '@/server-url';
 import { hapticsOn, setHapticsOn, tapLight } from '@/haptics';
+import { clearImageCache, imageCacheBytes } from '@/image-cache';
 import { MenuRow, NavHeader, PillButton, PlusChip, Screen, TopTabs, useIsDuo } from '@/components/ui';
 import { setDuoFullWidth, useDuoFullWidth } from '@/duo-layout';
 import seed from '@/seed';
@@ -100,10 +101,13 @@ export default function SettingsScreen() {
   // Chosen on the language screen, so re-read on the way back. In state, not
   // a render-time read: React Compiler would memoise a no-argument call.
   const [plotLang, setPlotLang] = useState(plotLanguage);
+  // State, for the same reason: the size changes on disk, not in React.
+  const [imgBytes, setImgBytes] = useState<number | null>(null);
   useFocusEffect(
     useCallback(() => {
       refresh();
       setPlotLang(plotLanguage());
+      setImgBytes(imageCacheBytes());
     }, []),
   );
   /** `?tab=Data` opens straight onto a tab. The backup nudge sends people here
@@ -887,6 +891,26 @@ export default function SettingsScreen() {
                 onPress={() => router.push('/calendar-sync')}
               />
             )}
+            <MenuRow
+              trackId="settings.data.savedImages"
+              title={t('settings.data.savedImages')}
+              sub={t('settings.data.savedImagesSub')}
+              value={imgBytes != null ? `${formatCount(Math.round(imgBytes / 1048576), currentLocale())} MB` : undefined}
+              onPress={() =>
+                Alert.alert(t('settings.data.savedImagesTitle'), t('settings.data.savedImagesBody'), [
+                  { text: t('common.cancel'), style: 'cancel' },
+                  {
+                    text: t('settings.data.savedImagesClear'),
+                    style: 'destructive',
+                    onPress: () => {
+                      clearImageCache()
+                        .catch(() => {})
+                        .finally(() => setImgBytes(imageCacheBytes()));
+                    },
+                  },
+                ])
+              }
+            />
             {/* DEVELOPMENT BUILDS ONLY. `__DEV__` is a constant the bundler
                 folds away, so in a release build this branch is dead code and
                 the generator module is dropped with it — there is no path to
