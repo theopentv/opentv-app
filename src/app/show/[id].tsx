@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Animated as RNAnimated, Easing as RNEasing, FlatList, I18nManager, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Animated as RNAnimated, Easing as RNEasing, FlatList, I18nManager, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import type { GestureType } from 'react-native-gesture-handler';
 import { Gesture, GestureDetector, LegacyScrollView as ScrollView } from 'react-native-gesture-handler';
 import Animated, {
@@ -409,11 +409,15 @@ export default function ShowScreen() {
   // completed → open directly on the "Finished" card
   const firstUnwatchedIdx = carousel.findIndex((i) => i.kind === 'ep' && !i.watched);
   const carouselStart = firstUnwatchedIdx === -1 ? Math.max(carousel.length - 1, 0) : firstUnwatchedIdx;
-  // Set by a mark of the next card; consumed once the rail's start has moved.
-  const followNext = useRef(false);
+  // The rail follows its start whenever the start moves. It used to follow
+  // only a mark made on the rail's own next card, so episodes marked from the
+  // season list or an episode page left it parked on a card already watched
+  // (Silicon Valley sat on S03E04 with E05 and E06 marked, 17 Dec). A tick on
+  // a card ahead never moves the start, so peeking is still not yanked back.
+  const lastStart = useRef(carouselStart);
   useEffect(() => {
-    if (!followNext.current) return;
-    followNext.current = false;
+    if (lastStart.current === carouselStart) return;
+    lastStart.current = carouselStart;
     if (carousel.length) carouselRef.current?.scrollToIndex({ index: Math.min(carouselStart, carousel.length - 1), animated: true, viewPosition: 0 });
   }, [carouselStart, carousel.length]);
 
@@ -689,6 +693,12 @@ export default function ShowScreen() {
   const BARH = insets.top + 54;
   const COLLAPSE = 140;
   const scrollY = useSharedValue(0);
+  // The film page's fix (4 Dec), which the show page never got: with less
+  // than COLLAPSE of scroll room (seasons closed, or an open season whose rows
+  // are still mounting) collapsing the banner grows the scroll view, iOS pulls
+  // the offset back, the banner reopens, round again — the page jumps back to
+  // the top (Silicon Valley, 17 Dec). Window + COLLAPSE always leaves room.
+  const minContent = useWindowDimensions().height + COLLAPSE;
   const bannerStyle = useAnimatedStyle(() => ({
     height: interpolate(scrollY.value, [0, COLLAPSE], [FULLH, BARH], Extrapolation.CLAMP),
   }));
@@ -1062,7 +1072,7 @@ export default function ShowScreen() {
 
       {tab === 'About' ? (
         <ScrollView disableScrollViewPanResponder keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80), paddingTop: 12 }}
+          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80), paddingTop: 12, minHeight: minContent }}
           simultaneousHandlers={panRef}
           onScroll={onContentScroll}
           onScrollBeginDrag={() => { pageDrag.onScrollBeginDrag(); onScrollBeginDrag(); }}
@@ -1781,7 +1791,7 @@ export default function ShowScreen() {
       ) : (
         <ScrollView keyboardShouldPersistTaps="handled"
           style={{ backgroundColor: colors.panel }}
-          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80) }}
+          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80), minHeight: minContent }}
           simultaneousHandlers={panRef}
           onScroll={onContentScroll}
           onScrollBeginDrag={onScrollBeginDrag}
@@ -1918,13 +1928,10 @@ export default function ShowScreen() {
                         if (item.watched) {
                           router.push(`/mark-as?show=${show.tvdbId}&s=${item.season}&e=${item.episode}`);
                         } else {
-                          // Slide on to the next card, but only when this WAS the next
-                          // one: a tick on a card ahead (peeking) must not yank the rail
-                          // back. Un-marking goes through /mark-as and never gets here.
-                          const next = carousel[firstUnwatchedIdx];
-                          const wasNext = next?.kind === 'ep' && next.season === item.season && next.episode === item.episode;
+                          // The rail slides on by itself when this moves its start
+                          // (the effect on carouselStart). Un-marking goes through
+                          // /mark-as and never gets here.
                           markWatchedWithPrompt(show.tvdbId, item.season, item.episode, () => {
-                            if (wasNext) followNext.current = true;
                             setTick((t) => t + 1);
                           });
                         }
