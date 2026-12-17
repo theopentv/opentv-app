@@ -10,7 +10,9 @@ import Animated, {
   FadeOut,
   interpolate,
   runOnJS,
+  useAnimatedRef,
   useAnimatedStyle,
+  useScrollOffset,
   useSharedValue,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -51,6 +53,9 @@ import { useRemoteChange } from '@/device-sync';
 import { SharedListsBand } from '@/components/poster-band';
 import { TogetherStrip } from '@/components/together-strip';
 import { intlTag } from '@/locale-resolve';
+
+/** The page's scroll views, animated so the banner reads their offset on the UI thread. */
+const PageScroll = Animated.createAnimatedComponent(ScrollView);
 
 const TABS = ['About', 'Episodes'] as const;
 
@@ -691,8 +696,22 @@ export default function ShowScreen() {
   // freeing the screen for the seasons — like the profile cover
   const FULLH = insets.top + 180;
   const BARH = insets.top + 54;
-  const COLLAPSE = 140;
+  // The banner shrinks by exactly what the finger scrolls, and the content is
+  // held against its bottom edge while it does (`glue`), so banner, tabs and
+  // episodes move as ONE piece at the finger's speed. Before, the banner shrank
+  // 126pt over 140pt of scroll while the content scrolled too: the list ran at
+  // about twice the finger and the header at its own pace (Mahmood, 17 Dec).
+  // The offset is read on the UI thread (useScrollOffset), not set from the JS
+  // onScroll, so the banner no longer trails the list by a frame.
+  const COLLAPSE = FULLH - BARH;
   const scrollY = useSharedValue(0);
+  const aboutRef = useAnimatedRef();
+  const episodesRef = useAnimatedRef();
+  useScrollOffset(aboutRef, scrollY);
+  useScrollOffset(episodesRef, scrollY);
+  const glue = useAnimatedStyle(() => ({
+    transform: [{ translateY: Math.min(Math.max(scrollY.value, 0), COLLAPSE) }],
+  }));
   // The film page's fix (4 Dec), which the show page never got: with less
   // than COLLAPSE of scroll room (seasons closed, or an open season whose rows
   // are still mounting) collapsing the banner grows the scroll view, iOS pulls
@@ -715,7 +734,6 @@ export default function ShowScreen() {
   };
 
   const onContentScroll = (e: Parameters<typeof onScroll>[0]) => {
-    scrollY.value = e.nativeEvent.contentOffset.y;
     onScroll(e);
   };
 
@@ -1071,8 +1089,8 @@ export default function ShowScreen() {
       />
 
       {tab === 'About' ? (
-        <ScrollView disableScrollViewPanResponder keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80), paddingTop: 12, minHeight: minContent }}
+        <PageScroll ref={aboutRef} disableScrollViewPanResponder keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{ paddingBottom: 24 + COLLAPSE + (dbShow ? 0 : 80), paddingTop: 12, minHeight: minContent }}
           simultaneousHandlers={panRef}
           onScroll={onContentScroll}
           onScrollBeginDrag={() => { pageDrag.onScrollBeginDrag(); onScrollBeginDrag(); }}
@@ -1080,6 +1098,7 @@ export default function ShowScreen() {
           onMomentumScrollEnd={(e) => { pageDrag.onMomentumScrollEnd(); onContentScrollSettled(e); }}
           scrollEventThrottle={16}
           bounces>
+          <Animated.View style={glue}>
           {/* IN YOUR SHARED LISTS (2.4.3): first on the About tab, before where to watch. */}
           <SharedListsBand title={{ kind: 'show', tvdbId: show.tvdbId }} divider={<View style={styles.divider} />} />
           <View style={styles.rowBetween}>
@@ -1787,11 +1806,12 @@ export default function ShowScreen() {
             <Text style={{ color: colors.dim, fontSize: 15 }} {...a11yHidden()}>›</Text>
           </Pressable>
           </>)}
-        </ScrollView>
+          </Animated.View>
+        </PageScroll>
       ) : (
-        <ScrollView keyboardShouldPersistTaps="handled"
+        <PageScroll ref={episodesRef} keyboardShouldPersistTaps="handled"
           style={{ backgroundColor: colors.panel }}
-          contentContainerStyle={{ paddingBottom: 24 + (dbShow ? 0 : 80), minHeight: minContent }}
+          contentContainerStyle={{ paddingBottom: 24 + COLLAPSE + (dbShow ? 0 : 80), minHeight: minContent }}
           simultaneousHandlers={panRef}
           onScroll={onContentScroll}
           onScrollBeginDrag={onScrollBeginDrag}
@@ -1799,6 +1819,7 @@ export default function ShowScreen() {
           onMomentumScrollEnd={onContentScrollSettled}
           scrollEventThrottle={16}
           bounces>
+          <Animated.View style={glue}>
           {/* Episodes tab is grey with black cards, like the real app */}
           <View style={styles.trackPanel}>
           <View style={styles.rowBetween}>
@@ -2206,7 +2227,8 @@ export default function ShowScreen() {
               {t('show.noEpisodeData')}
             </Text>
           )}
-        </ScrollView>
+          </Animated.View>
+        </PageScroll>
       )}
       {/* untracked preview: same yellow add bar as the movie page */}
       {!dbShow && (

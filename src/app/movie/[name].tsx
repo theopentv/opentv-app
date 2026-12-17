@@ -8,7 +8,10 @@ import { NoteRow } from '@/components/note-row';
 import { Text } from '@/components/text';
 import type { GestureType } from 'react-native-gesture-handler';
 import { GestureDetector, LegacyScrollView as ScrollView } from 'react-native-gesture-handler';
-import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import Animated, { Extrapolation, interpolate, useAnimatedRef, useAnimatedStyle, useScrollOffset, useSharedValue } from 'react-native-reanimated';
+
+/** The page's scroll view, animated so the banner reads its offset on the UI thread. */
+const PageScroll = Animated.createAnimatedComponent(ScrollView);
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet, type SheetAction } from '@/components/action-sheet';
@@ -554,8 +557,17 @@ export default function MovieScreen() {
   // backdrop to a bar under the close/⋯ and fades the title out with it.
   const FULLH = insets.top + 230;
   const BARH = insets.top + 54;
-  const COLLAPSE = 160;
+  // As on the show page (17 Dec): the banner shrinks by exactly what the finger
+  // scrolls and `glue` holds the content against its bottom edge meanwhile, so
+  // banner, tabs and content move as one piece; the offset is read on the UI
+  // thread so the banner never trails the content.
+  const COLLAPSE = FULLH - BARH;
   const scrollY = useSharedValue(0);
+  const pageRef = useAnimatedRef();
+  useScrollOffset(pageRef, scrollY);
+  const glue = useAnimatedStyle(() => ({
+    transform: [{ translateY: Math.min(Math.max(scrollY.value, 0), COLLAPSE) }],
+  }));
   // The banner shook at the bottom of a page with less than COLLAPSE of scroll
   // room: collapsing grows the scroll view, iOS pulls the offset back, the
   // banner reopens a little, round again (Wolfwalkers, 4 Dec). The scroll view
@@ -570,11 +582,9 @@ export default function MovieScreen() {
     opacity: interpolate(scrollY.value, [0, COLLAPSE * 0.55], [1, 0], Extrapolation.CLAMP),
   }));
   const onContentScroll = (e: Parameters<typeof onScroll>[0]) => {
-    scrollY.value = e.nativeEvent.contentOffset.y;
     onScroll(e);
   };
   const onContentScrollSettled = (e: Parameters<typeof onScroll>[0]) => {
-    scrollY.value = e.nativeEvent.contentOffset.y;
     onScrollSettled(e);
   };
   // on a wide screen this screen sits beside the list instead of covering it
@@ -1173,8 +1183,8 @@ export default function MovieScreen() {
         />
 
         <View style={{ flex: 1 }}>
-          <ScrollView keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingBottom: (tab === 'More' ? 96 : 30) + (inDb ? 0 : 80), paddingTop: 12, minHeight: minContent }}
+          <PageScroll ref={pageRef} keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ paddingBottom: (tab === 'More' ? 96 : 30) + COLLAPSE + (inDb ? 0 : 80), paddingTop: 12, minHeight: minContent }}
             simultaneousHandlers={panRef}
             onScroll={onContentScroll}
             onScrollBeginDrag={onScrollBeginDrag}
@@ -1182,6 +1192,7 @@ export default function MovieScreen() {
             onMomentumScrollEnd={onContentScrollSettled}
             scrollEventThrottle={32}
             bounces>
+            <Animated.View style={glue}>
             {tab === 'About' ? (
               <>
                 {franRows.length >= 2 && (
@@ -1558,7 +1569,8 @@ export default function MovieScreen() {
                 )}
               </>
             )}
-          </ScrollView>
+            </Animated.View>
+          </PageScroll>
 
           {/* comments float over More, spoiler-guarded while unwatched */}
           {tab === 'More' && inDb && !split && (
