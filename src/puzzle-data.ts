@@ -683,6 +683,35 @@ export async function pictureFor(a: Answer, day: string): Promise<string | null>
   return pic;
 }
 
+/**
+ * TODAY'S PICTURE, READY BEFORE IT IS ASKED FOR (2.6.2). Opening the puzzle
+ * used to start the whole chain then: pick the frame (maybe a TMDB call), then
+ * download it, then blur it, so the frame sat on a spinner. The card that leads
+ * to the puzzle calls this, so the choice is pinned and the file is on disk by
+ * the time anybody taps. Once a day per launch; any failure just leaves the
+ * screen to do it as before.
+ */
+let warmedDay: string | null = null;
+export async function warmTodaysPicture(day = today()): Promise<boolean> {
+  if (warmedDay === day) return false;
+  warmedDay = day;
+  try {
+    const pool = answerPool();
+    const g = gameFor(day, pool);
+    const a = g ? pool.find((x) => x.id === g.id) : undefined;
+    if (!a) return false;
+    const uri = await pictureFor(a, day);
+    if (!uri) return false;
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { Image } = require('expo-image') as typeof import('expo-image');
+    await Image.prefetch(uri, 'disk');
+    return true;
+  } catch {
+    warmedDay = null;
+    return false;
+  }
+}
+
 // ── finishing, the stats, the block ─────────────────────────────────────────
 
 /**

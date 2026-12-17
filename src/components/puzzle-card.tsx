@@ -30,7 +30,7 @@ import { StatsRow } from '@/components/puzzle-block';
 import { Squares } from '@/components/puzzle-share-card';
 import { t } from '@/i18n';
 import { MAX_TRIES, isOver, puzzleNumber, type Game, type PuzzleArt, type Stats } from '@/puzzle';
-import { currentStats, firstPlayedDay, loadGame, puzzleEntryRoute, puzzleOn, today, todaysArt } from '@/puzzle-data';
+import { currentStats, firstPlayedDay, loadGame, puzzleEntryRoute, puzzleOn, today, todaysArt, warmTodaysPicture } from '@/puzzle-data';
 import { colors, radius, space } from '@/theme';
 
 type Seen = { on: boolean; number: number; game: Game | null; stats: Stats | null; art: PuzzleArt | null };
@@ -57,6 +57,8 @@ export function PuzzleCard() {
   useFocusEffect(
     useCallback(() => {
       setSeen(readSeen());
+      // Today's frame chosen and downloaded now, so the puzzle opens on it.
+      if (puzzleOn()) void warmTodaysPicture().then((fresh) => fresh && setSeen(readSeen()));
     }, []),
   );
 

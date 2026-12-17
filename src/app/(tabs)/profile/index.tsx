@@ -68,7 +68,7 @@ import { documentFileUri, isSeedLibrary, profileImageUri } from '@/library';
 import { clockOf, computeMovieStats, watchDayCounts } from '@/stats-calc';
 import { enableEpisodeNotifications, notificationsEnabled } from '@/notifications';
 import { ACTIVITY_BANNER_CLOSED, ACTIVITY_INTRO_ANSWERED, activityBannerShown } from '@/activity-intro';
-import { closePuzzleBanner, puzzleBannerNow, puzzleBlockValue, puzzleEntryRoute, puzzleStreakOnProfile, streakInfo, todaysArt } from '@/puzzle-data';
+import { closePuzzleBanner, puzzleBannerNow, puzzleBlockValue, puzzleEntryRoute, puzzleStreakOnProfile, streakInfo, todaysArt, warmTodaysPicture } from '@/puzzle-data';
 import { FreeMonthCard } from '@/components/free-month-card';
 import { isPlus, markPlusAnnounced, subscribePlus, PLUS_AVAILABLE, plusAnnouncementSeen, requirePlus, usePlus, usePlusUi } from '@/plus';
 import { currentDecoration, currentLook } from '@/season';
@@ -443,7 +443,10 @@ function ProfileScreen() {
       setFriendState({ matches: lastFriendMatches(), seen: getMeta(RECONNECT_SEEN_KEY) });
       setTvdbFailed(tvdbKeyFailed() && !userTvdbKey() && getMeta('tvdbNudgeDismissed') !== '1');
       setNotifOff(!notificationsEnabled() && getMeta('notifyNudgeDismissed') !== '1');
-      setPuzzleBanner(puzzleBannerNow());
+      const banner = puzzleBannerNow();
+      setPuzzleBanner(banner);
+      // The banner leads to the puzzle: have today's frame on disk before the tap.
+      if (banner) void warmTodaysPicture();
       setActivityNews({ closed: getMeta(ACTIVITY_BANNER_CLOSED) === '1', answered: getMeta(ACTIVITY_INTRO_ANSWERED) === '1' });
       setGoalOnPage(goalShownOnProfile());
       setPuzzleOnPage(puzzleStreakOnProfile());
