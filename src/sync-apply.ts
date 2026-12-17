@@ -91,6 +91,12 @@ export function applyRemoteOps<T extends RemoteOp>(
     setApplyingRemote(false);
   }
   if (ops.length > 0) notifyRemoteChange();
+  // A list add from an assistant carries a name and no poster (2.6.2).
+  if (ops.some((op) => op.kind === 'listAdd')) {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { fillMissingListPosters } = require('@/show-meta-fetch') as typeof import('@/show-meta-fetch');
+    void fillMissingListPosters().then(notifyRemoteChange, () => {});
+  }
   if (ticked.size > 0) {
     const nameless = getShowsMissingName().map((r) => r.tvdbId).filter((id) => ticked.has(id));
     if (nameless.length) void nameShows(nameless);

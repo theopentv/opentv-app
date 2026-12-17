@@ -34,7 +34,14 @@ export default function ListDetailScreen() {
       setTick((n) => n + 1);
       const pending = takePendingListMode();
       if (pending) setMode(pending);
-    }, []),
+      // A film that arrived by sync (an assistant's add) has a name and no
+      // poster: find it now, where it is being looked at.
+      if (!seedLib && getCustomLists().some((l) => l.items.some((it) => it.kind === 'movie' && !it.poster && it.name.trim()))) {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const { fillMissingListPosters } = require('@/show-meta-fetch') as typeof import('@/show-meta-fetch');
+        void fillMissingListPosters().then(() => setTick((n) => n + 1), () => {});
+      }
+    }, [seedLib]),
   );
 
   const lists = (seedLib ? seed.lists : getCustomLists()) as unknown as CustomList[];
