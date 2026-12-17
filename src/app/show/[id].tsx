@@ -1861,7 +1861,17 @@ export default function ShowScreen() {
             snapToAlignment="start"
             disableIntervalMomentum
             decelerationRate="fast"
-            initialScrollIndex={Math.min(carouselStart, Math.max(carousel.length - 1, 0))}
+            /*
+             * OPEN WITH THE CARD BEFORE ALREADY DRAWN. The list draws from
+             * `initialScrollIndex` onwards and then freezes its window until a
+             * scroll event arrives, which on open it never does, so the watched
+             * card peeking on the left stayed blank until the first drag
+             * (Silicon Valley, 17 Dec). Start the drawing one card earlier and
+             * put the rail on the next episode with `contentOffset` instead.
+             * RTL keeps the old path: its re-anchor below scrolls for real.
+             */
+            initialScrollIndex={Math.max(Math.min(carouselStart, carousel.length - 1) - (I18nManager.isRTL ? 0 : 1), 0)}
+            contentOffset={I18nManager.isRTL ? undefined : { x: (CARD_W + 10) * Math.min(carouselStart, Math.max(carousel.length - 1, 0)), y: 0 }}
             getItemLayout={(_, i) => ({ length: CARD_W + 10, offset: (CARD_W + 10) * i, index: i })}
             // Every episode of the show is in this rail — 293 on Boruto — and
             // the default window keeps ten screens either side mounted, ~60

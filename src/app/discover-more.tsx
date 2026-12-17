@@ -339,7 +339,9 @@ function FilterBar({ kind, filters, onChange }: { kind: 'tv' | 'movie'; filters:
 }
 
 const styles = StyleSheet.create({
-  filterWrap: { paddingTop: 10, gap: 8 },
+  // the same black under the chips as above them, so the cards scroll away
+  // from the row instead of being sliced at its bottom edge (17 Dec)
+  filterWrap: { paddingTop: 10, paddingBottom: 10, gap: 8, backgroundColor: colors.bg },
   chips: { paddingHorizontal: space.lg, gap: 8 },
   chip: {
     flexDirection: 'row',
