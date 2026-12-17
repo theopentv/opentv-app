@@ -3153,6 +3153,7 @@ export type LocaleKey =
   | "whatsNew.v254.profile"
   | "whatsNew.v260.images"
   | "whatsNew.v261.scroll"
+  | "whatsNew.v262.lists"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"

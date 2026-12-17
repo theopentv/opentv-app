@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Mere glidende serie- og filmsider: toppen og listen ruller nu sammen, og Fortsæt med at følge går videre, når du markerer afsnit fra listen"
+    },
+    "v262": {
+      "lists": "Sikkerhedskopier gemmer nu film, der kun ligger på en af dine lister, og en assistent forbundet til OpenTV kan oprette dine lister, tilføje til dem og ændre rækkefølgen"
     }
   },
   "pickShows": {

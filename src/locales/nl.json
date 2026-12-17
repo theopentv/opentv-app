@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Soepelere serie- en filmpagina's: de kop en de lijst scrollen nu samen, en 'Ga verder met bijhouden' gaat mee als je afleveringen in de lijst afvinkt"
+    },
+    "v262": {
+      "lists": "Back-ups bewaren nu ook films die alleen in een van je lijsten staan, en een assistent die met OpenTV is verbonden kan je lijsten maken, aanvullen en herschikken"
     }
   },
   "pickShows": {

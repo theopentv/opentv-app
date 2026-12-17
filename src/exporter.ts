@@ -13,7 +13,7 @@ import { badges, social } from '@/bundled-data';
 import seed from '@/seed';
 import db, { getComments, getCustomLists, getMeta } from '@/db';
 import { isSeedLibrary } from '@/library';
-import { listObjectsColumn } from '@/pure';
+import { assignListFilmUuids, listObjectsColumn } from '@/pure';
 import { wholeStars } from '@/star-rating';
 import { TVTIME_HEADERS } from '@/tvtime-headers';
 
@@ -106,6 +106,16 @@ export function buildTvTimeZip({ notes = true, images = true }: { notes?: boolea
   // movies get stable uuids so the favorite-movies + custom lists can reference
   // them — the same file linkage TV Time's own export uses
   const movieUuid = new Map(movies.map((m, i) => [m.name, `00000000-0000-4000-8000-${String(i + 1).padStart(12, '0')}`]));
+  /*
+   * FILMS THAT ARE ONLY IN A LIST. Not watched, not on the watchlist, so no
+   * tracking row and no uuid above: `listObjectsColumn` dropped them, and a
+   * restore brought an "avenger" list of 22 back as 9 (17 Dec). They get a uuid
+   * of their own (a different series, so it can never meet a tracking row) and
+   * their name rides in the sidecar as `listFilms`, which the importer reads
+   * back. A TV Time import ignores the sidecar and simply sees unresolved uuids,
+   * exactly what a real TV Time export gives it.
+   */
+  const listFilms = isSeedLibrary() ? [] : assignListFilmUuids(getCustomLists(), movieUuid);
 
   // stored numbering IS TV Time's numbering from 1.2.0 on — both come from
   // TheTVDB — so a round-trip export is a straight pass-through. The export's
@@ -518,6 +528,7 @@ export function buildTvTimeZip({ notes = true, images = true }: { notes?: boolea
         return dates.length ? { ...m, rewatchDates: dates } : m;
       }),
       shows: showLinks,
+      listFilms,
       epStars: epRatings,
       epWatchedOn,
       epCharVotes: charVotes,

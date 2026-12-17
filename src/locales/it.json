@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Pagine di serie e film più fluide: l'intestazione e l'elenco scorrono insieme, e Continua a seguire avanza quando segni episodi dall'elenco"
+    },
+    "v262": {
+      "lists": "I backup ora conservano i film che sono solo in una delle tue liste, e un assistente collegato a OpenTV può creare le tue liste, aggiungervi titoli e riordinarle"
     }
   },
   "pickShows": {

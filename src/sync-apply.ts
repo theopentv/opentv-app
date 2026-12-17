@@ -10,6 +10,11 @@
  */
 import {
   addMovieRewatch,
+  addToList,
+  createList,
+  getCustomLists,
+  moveListItem,
+  removeFromList,
   addShow,
   addMovieToWatchlist,
   clearEpisodeRating,
@@ -188,6 +193,25 @@ function apply(a: Action, ts = 0): void {
     case 'design':
       applyDesign(a.keys, ts);
       break;
+    case 'listCreate':
+      createList(a.list);
+      break;
+    case 'listAdd': {
+      // An add to a list that is not there yet makes it, as the assistant was told.
+      if (!getCustomLists().some((l) => l.name === a.list)) createList(a.list);
+      const item = { kind: a.kind, name: a.name, poster: a.poster, ...(a.tvdbId != null ? { tvdbId: a.tvdbId } : {}), ...(a.tmdbId != null ? { tmdbId: a.tmdbId } : {}) };
+      addToList(a.list, item);
+      break;
+    }
+    case 'listRemove':
+      removeFromList(a.list, a.name);
+      break;
+    case 'listMove': {
+      const list = getCustomLists().find((l) => l.name === a.list);
+      const from = list ? list.items.findIndex((it) => it.name === a.name) : -1;
+      if (list && from !== -1) moveListItem(a.list, from, Math.min(a.to, list.items.length - 1));
+      break;
+    }
   }
 }
 

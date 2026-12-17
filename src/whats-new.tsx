@@ -44,6 +44,11 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // 2.6.0: Saved images (Ans asked, 14 Dec). The row opens the screen.
   // 2.6.0 went live two days earlier, so most people arrive from 2.5.x and
   // never saw its row: repeated here, as 2.5.3 repeated 2.5.2's.
+  // 2.6.2: list-only films survive a backup; assistants can edit lists. 2.6.1's row repeated.
+  '2.6.2': [
+    { icon: '📋', tint: ACCENTS.yellow, key: 'whatsNew.v262.lists' },
+    { icon: '🫧', tint: '#3E8BFF', key: 'whatsNew.v261.scroll' },
+  ],
   '2.6.1': [
     { icon: '🫧', tint: '#3E8BFF', key: 'whatsNew.v261.scroll' },
     { icon: '🗂️', tint: ACCENTS.yellow, key: 'whatsNew.v260.images', to: '/saved-images' },

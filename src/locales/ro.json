@@ -3226,6 +3226,9 @@
     },
     "v261": {
       "scroll": "Pagini de seriale și filme mai fluide: antetul și lista se derulează împreună, iar Continuă urmărirea avansează când bifezi episoade din listă"
+    },
+    "v262": {
+      "lists": "Copiile de rezervă păstrează acum și filmele care sunt doar într-una dintre listele tale, iar un asistent conectat la OpenTV îți poate crea listele, adăuga în ele și le poate reordona"
     }
   },
   "pickShows": {

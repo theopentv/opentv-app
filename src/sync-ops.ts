@@ -72,7 +72,19 @@ export type Action =
    * otherwise each replay half a design. The newest snapshot wins, and a device
    * whose own design is newer than an arriving one keeps its own.
    */
-  | { t: 'design'; keys: Record<string, string> };
+  | { t: 'design'; keys: Record<string, string> }
+  /*
+   * CUSTOM LISTS, FROM AN ASSISTANT (2.6.2). Lists are named by their name,
+   * which is how the app and the published copy both key them. Each op says a
+   * result, so replaying it twice changes nothing: a create of a list that
+   * exists, an add of an item already there and a remove of one already gone
+   * are all no-ops. A phone before 2.6.2 drops these as unknown kinds.
+   */
+  | { t: 'listCreate'; list: string }
+  | { t: 'listAdd'; list: string; kind: 'show' | 'movie'; name: string; tvdbId: number | null; tmdbId: number | null; poster: string | null }
+  | { t: 'listRemove'; list: string; name: string }
+  /** `to` is the item's new 0-based place, clamped to the list. */
+  | { t: 'listMove'; list: string; name: string; to: number };
 
 export type Op = { id: string; ts: number; kind: string; payload: string };
 
@@ -260,6 +272,28 @@ export function parseOp(kind: string, payload: string): Action | null {
         if (isDesignKey(k) && typeof v === 'string') keys[k] = v;
       }
       return Object.keys(keys).length ? { t: 'design', keys } : null;
+    }
+    case 'listCreate': {
+      const list = str(o.list)?.trim();
+      return list ? { t: 'listCreate', list } : null;
+    }
+    case 'listAdd': {
+      const list = str(o.list)?.trim();
+      const kind = o.kind === 'show' || o.kind === 'movie' ? o.kind : null;
+      const tvdbId = int(o.tvdbId);
+      if (!list || !kind || !name) return null;
+      // A show is keyed by its TheTVDB id everywhere else in the app.
+      if (kind === 'show' && (tvdbId == null || tvdbId <= 0)) return null;
+      return { t: 'listAdd', list, kind, name, tvdbId: tvdbId ?? null, tmdbId: int(o.tmdbId) ?? null, poster: str(o.poster) ?? null };
+    }
+    case 'listRemove': {
+      const list = str(o.list)?.trim();
+      return list && name ? { t: 'listRemove', list, name } : null;
+    }
+    case 'listMove': {
+      const list = str(o.list)?.trim();
+      const to = int(o.to);
+      return list && name && to != null && to >= 0 ? { t: 'listMove', list, name, to } : null;
     }
     default:
       return null;

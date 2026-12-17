@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Pàgines de sèries i pel·lícules més fluides: la capçalera i la llista es desplacen juntes, i Continua el seguiment avança quan marques episodis des de la llista"
+    },
+    "v262": {
+      "lists": "Les còpies de seguretat ara conserven les pel·lícules que només són en una de les teves llistes, i un assistent connectat a OpenTV pot crear les teves llistes, afegir-hi títols i reordenar-les"
     }
   },
   "pickShows": {

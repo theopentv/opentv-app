@@ -282,3 +282,19 @@ describe('ops the assistant writes', () => {
     expect(parseOp(kind, payload)).toEqual(action);
   });
 });
+
+describe('list ops (2.6.2)', () => {
+  const p = (kind: string, o: object) => parseOp(kind, JSON.stringify(o));
+  it('reads a create, an add, a remove and a move', () => {
+    expect(p('listCreate', { list: ' MCU ' })).toEqual({ t: 'listCreate', list: 'MCU' });
+    expect(p('listAdd', { list: 'MCU', kind: 'movie', name: 'Thor', tmdbId: 10195 })).toEqual({ t: 'listAdd', list: 'MCU', kind: 'movie', name: 'Thor', tvdbId: null, tmdbId: 10195, poster: null });
+    expect(p('listRemove', { list: 'MCU', name: 'Thor' })).toEqual({ t: 'listRemove', list: 'MCU', name: 'Thor' });
+    expect(p('listMove', { list: 'MCU', name: 'Thor', to: 0 })).toEqual({ t: 'listMove', list: 'MCU', name: 'Thor', to: 0 });
+  });
+  it('refuses a show without its TheTVDB id, a bad kind, and a negative place', () => {
+    expect(p('listAdd', { list: 'MCU', kind: 'show', name: 'Loki' })).toBeNull();
+    expect(p('listAdd', { list: 'MCU', kind: 'book', name: 'Dune' })).toBeNull();
+    expect(p('listMove', { list: 'MCU', name: 'Thor', to: -1 })).toBeNull();
+    expect(p('listCreate', { list: '  ' })).toBeNull();
+  });
+});

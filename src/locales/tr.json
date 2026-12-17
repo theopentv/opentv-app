@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Daha akıcı dizi ve film sayfaları: başlık ve liste artık birlikte kayıyor, listeden bölüm işaretlediğinde Takibe devam et de ilerliyor"
+    },
+    "v262": {
+      "lists": "Yedekler artık yalnızca listelerinden birinde olan filmleri de saklıyor, OpenTV'ye bağlı bir asistan da listelerini oluşturabiliyor, onlara ekleme yapabiliyor ve sıralarını değiştirebiliyor"
     }
   },
   "pickShows": {

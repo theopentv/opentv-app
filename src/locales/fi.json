@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Sujuvammat sarja- ja elokuvasivut: yläosa ja lista vierivät nyt yhdessä, ja Jatka seurantaa siirtyy eteenpäin, kun merkitset jaksoja listasta"
+    },
+    "v262": {
+      "lists": "Varmuuskopiot säilyttävät nyt elokuvat, jotka ovat vain jollakin listallasi, ja OpenTV:hen yhdistetty avustaja voi luoda listojasi, lisätä niihin ja järjestää niitä"
     }
   },
   "pickShows": {

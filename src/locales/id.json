@@ -3000,6 +3000,9 @@
     },
     "v261": {
       "scroll": "Halaman serial dan film lebih mulus: header dan daftar kini bergulir bersama, dan Lanjutkan melacak ikut maju saat kamu menandai episode dari daftar"
+    },
+    "v262": {
+      "lists": "Cadangan kini menyimpan film yang hanya ada di salah satu daftarmu, dan asisten yang terhubung ke OpenTV bisa membuat daftarmu, menambahkan isinya, dan mengubah urutannya"
     }
   },
   "pickShows": {

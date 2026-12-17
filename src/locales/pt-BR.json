@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Páginas de séries e filmes mais suaves: o cabeçalho e a lista rolam juntos, e Continuar acompanhando avança quando você marca episódios pela lista"
+    },
+    "v262": {
+      "lists": "Os backups agora guardam os filmes que estão só em uma das suas listas, e um assistente conectado ao OpenTV pode criar suas listas, adicionar títulos e reordená-las"
     }
   },
   "pickShows": {

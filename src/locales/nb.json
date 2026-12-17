@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Jevnere serie- og filmsider: toppen og listen ruller nå sammen, og Fortsett å følge går videre når du markerer episoder fra listen"
+    },
+    "v262": {
+      "lists": "Sikkerhetskopier tar nå vare på filmer som bare ligger i en av listene dine, og en assistent koblet til OpenTV kan lage listene dine, legge til i dem og endre rekkefølgen"
     }
   },
   "pickShows": {

@@ -5024,6 +5024,47 @@ export function applyResolvedTitles<T extends RepairableList>(
  * what TV Time itself writes, so our own importer reads them with no special
  * case and the repair can still name them afterwards.
  */
+/** A film that is only in a list, as the backup sidecar names it (2.6.2). */
+export type ListFilm = { uuid: string; name: string; poster: string | null; tmdbId: number | null };
+
+/**
+ * FILMS THAT ARE ONLY IN A LIST. Not watched, not on the watchlist, so they have
+ * no tracking row and no uuid in `movieUuid`, and `listObjectsColumn` dropped
+ * them: a restore brought an "avenger" list of 22 back as 9 (17 Dec). Each gets
+ * a uuid from its own series (`-9000-`, so it can never meet a tracking row's
+ * `-8000-`), ADDED TO `movieUuid`, and is returned for the sidecar.
+ */
+export function assignListFilmUuids(
+  lists: readonly { items?: readonly { kind: 'show' | 'movie'; name: string; poster?: string | null; tmdbId?: number }[] }[],
+  movieUuid: Map<string, string>,
+): ListFilm[] {
+  const out: ListFilm[] = [];
+  for (const l of lists) {
+    for (const it of l.items ?? []) {
+      if (it.kind !== 'movie' || !it.name || movieUuid.has(it.name)) continue;
+      const uuid = `00000000-0000-4000-9000-${String(out.length + 1).padStart(12, '0')}`;
+      movieUuid.set(it.name, uuid);
+      out.push({ uuid, name: it.name, poster: it.poster ?? null, tmdbId: it.tmdbId ?? null });
+    }
+  }
+  return out;
+}
+
+/** The sidecar's `listFilms`, read defensively: uuid → what the list showed. */
+export function listFilmsByUuid(raw: unknown): Map<string, { name: string; poster: string | null; tmdbId: number | null }> {
+  const out = new Map<string, { name: string; poster: string | null; tmdbId: number | null }>();
+  if (!Array.isArray(raw)) return out;
+  for (const f of raw as Record<string, unknown>[]) {
+    if (!f || typeof f.uuid !== 'string' || typeof f.name !== 'string' || !f.name) continue;
+    out.set(f.uuid, {
+      name: f.name,
+      poster: typeof f.poster === 'string' ? f.poster : null,
+      tmdbId: typeof f.tmdbId === 'number' ? f.tmdbId : null,
+    });
+  }
+  return out;
+}
+
 export function listObjectsColumn(
   items: readonly { kind: 'show' | 'movie'; name: string; tvdbId?: number }[],
   unresolved: readonly string[],

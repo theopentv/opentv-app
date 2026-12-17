@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Smidigare serie- och filmsidor: toppen och listan rullar nu tillsammans, och Fortsätt spåra går vidare när du markerar avsnitt i listan"
+    },
+    "v262": {
+      "lists": "Säkerhetskopior sparar nu filmer som bara finns i någon av dina listor, och en assistent kopplad till OpenTV kan skapa dina listor, lägga till i dem och ändra ordningen"
     }
   },
   "pickShows": {

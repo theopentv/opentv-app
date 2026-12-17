@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Smoother show and film pages: the header and the list now scroll together, and Continue tracking moves on when you mark episodes from the list"
+    },
+    "v262": {
+      "lists": "Backups now keep films that are only in one of your lists, and an assistant connected to OpenTV can create your lists, add to them and reorder them"
     }
   },
   "pickShows": {

@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Páginas de series y películas más fluidas: la cabecera y la lista se desplazan juntas, y Seguir viendo avanza cuando marcas episodios desde la lista"
+    },
+    "v262": {
+      "lists": "Las copias de seguridad ahora guardan las películas que solo están en una de tus listas, y un asistente conectado a OpenTV puede crear tus listas, añadirles títulos y reordenarlas"
     }
   },
   "pickShows": {

@@ -3339,6 +3339,9 @@
     },
     "v261": {
       "scroll": "Plynulejší stránky seriálů a filmů: záhlaví a seznam se posouvají spolu a Pokračovat ve sledování se posune, když označíte díly ze seznamu"
+    },
+    "v262": {
+      "lists": "Zálohy teď uchovají i filmy, které jsou jen v některém z vašich seznamů, a asistent připojený k OpenTV umí vaše seznamy vytvářet, doplňovat a přeřazovat"
     }
   },
   "pickShows": {

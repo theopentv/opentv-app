@@ -3339,6 +3339,9 @@
     },
     "v261": {
       "scroll": "Płynniejsze strony seriali i filmów: nagłówek i lista przewijają się razem, a Kontynuuj śledzenie przesuwa się, gdy zaznaczasz odcinki z listy"
+    },
+    "v262": {
+      "lists": "Kopie zapasowe zachowują teraz filmy, które są tylko na którejś z twoich list, a asystent połączony z OpenTV może tworzyć twoje listy, dodawać do nich tytuły i zmieniać ich kolejność"
     }
   },
   "pickShows": {

@@ -33,7 +33,7 @@ import {
   unzipExport,
 } from '../packages/tvtime-export/src';
 import { bingersRows, bingersTable, bingersTableKind, bingersTmdbOnlyShows, classifyForeignJson, cp1252, detectForeignSource, imdbRows, imdbRemoteHit, imdbTvRows, isImdbCsv, isLetterboxdImportCsv, letterboxdImportRows, letterboxdImportTwinUris, letterboxdLists, letterboxdListRows, letterboxdRows, letterboxdTwinUris, serializdRows, simklRows, sofaTimeItems, sofaTimeRows, traktRows, type BingersTables, type ForeignRows, type ImdbTvHit, type ImdbTvRef, type SerializdLink } from '@/foreign-import';
-import { dominantTmdbMovie, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
+import { dominantTmdbMovie, listFilmsByUuid, findEpisodeByTitle, importVerdict, isTitleOfFilm, letterboxdFilmUrl, letterboxdTmdbId, pickTmdbMovieResult, pickTmdbMovieResultLoose, tmdbMovieCandidates, pickTmdbSeriesResult, sameTitleLoose, searchableTitle, splitEpisodeTitle, type ImportDiagnosis } from '@/pure';
 
 import db, { relinkMovie, ensureShowTracked, markWatched, dedupeDuplicateMovies, dedupeDuplicateShows, deletedMovieNames, deletedShowIds, getMeta, hasLibrary, libraryOwner, mergeImportedCustomLists, recountShow, setMeta, unmarkedEpisodeKeys, wipeAllData } from '@/db';
 import { withImportLock } from '@/import-lock';
@@ -908,6 +908,8 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
     epWatchedOn?: { showId: number; season: number; episode: number; source: string }[];
     epCharVotes?: { showId: number; season: number; episode: number; name: string | null; charId: number | null }[];
     shows?: { tvdbId: number; tmdbId: number | null; posterUrl: string | null; addedAt: string | null; finished?: number; posterOverride?: string | null; backdropOverride?: string | null }[];
+    /** Films that are only in a list, named by the uuid the list row carries (2.6.2). */
+    listFilms?: { uuid: string; name: string; poster: string | null; tmdbId: number | null }[];
     profile?: { avatarFile?: string | null; coverFile?: string | null };
     commentImages?: { url: string; file: string }[];
     socialImages?: { url: string; file: string }[];
@@ -2152,7 +2154,8 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
   // each list row's `objects` holds {type:series id:…} and {type:movie uuid:…};
   // resolve them to names + posters so the Lists tab shows them like TV Time did
   const showById = new Map(shows.map((s) => [s.tvdbId, s.name]));
-  type ListItem = { kind: 'show' | 'movie'; name: string; poster: string | null; tvdbId?: number };
+  type ListItem = { kind: 'show' | 'movie'; name: string; poster: string | null; tvdbId?: number; tmdbId?: number };
+  const listFilmByUuid = listFilmsByUuid(extras.listFilms);
   // TV Time only exports a name for *public* lists; private lists arrive nameless
   // (the name lived server-side and is gone). Don't drop them — their items are
   // intact — just give them an identifiable placeholder from the created date.
@@ -2195,7 +2198,10 @@ export async function importZipBytes(zipBytes: Uint8Array, onProgress: (p: Progr
           total++;
           const uuid = entry.uuid;
           const nm = uuid ? uuidToMovie.get(uuid) : null;
+          // Our own backup names a list-only film in the sidecar (see the exporter).
+          const lf = !nm && uuid ? listFilmByUuid.get(uuid) : undefined;
           if (nm) items.push({ kind: 'movie', name: nm, poster: movieInfo.get(nm)?.poster ?? null });
+          else if (lf) items.push({ kind: 'movie', name: lf.name, poster: lf.poster, ...(lf.tmdbId ? { tmdbId: lf.tmdbId } : {}) });
           else if (uuid) unresolved.push(uuid);
         }
       }

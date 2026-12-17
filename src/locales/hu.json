@@ -3113,6 +3113,9 @@
     },
     "v261": {
       "scroll": "Gördülékenyebb sorozat- és filmoldalak: a fejléc és a lista együtt görget, és a Követés folytatása továbblép, ha a listából jelölsz meg részeket"
+    },
+    "v262": {
+      "lists": "A biztonsági mentések mostantól azokat a filmeket is megőrzik, amelyek csak valamelyik listádon szerepelnek, és egy OpenTV-hez kapcsolt asszisztens létrehozhatja, bővítheti és átrendezheti a listáidat"
     }
   },
   "pickShows": {
