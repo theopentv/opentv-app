@@ -3336,6 +3336,9 @@
     },
     "v260": {
       "images": "Uložené obrázky: podívejte se, kolik místa zabírají, zvolte, jak dlouho je uchovávat, a smažte obrázky jednoho seriálu nebo všechny"
+    },
+    "v261": {
+      "scroll": "Plynulejší stránky seriálů a filmů: záhlaví a seznam se posouvají spolu a Pokračovat ve sledování se posune, když označíte díly ze seznamu"
     }
   },
   "pickShows": {

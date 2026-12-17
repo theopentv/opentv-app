@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Tallennetut kuvat: näe kuinka paljon tilaa kuvat vievät, valitse kauanko ne säilyvät ja tyhjennä yhden sarjan tai kaikki"
+    },
+    "v261": {
+      "scroll": "Sujuvammat sarja- ja elokuvasivut: yläosa ja lista vierivät nyt yhdessä, ja Jatka seurantaa siirtyy eteenpäin, kun merkitset jaksoja listasta"
     }
   },
   "pickShows": {

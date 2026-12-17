@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Mentett képek: nézd meg, mennyi helyet foglalnak, válaszd ki, meddig maradjanak, és töröld egy sorozatét vagy az összeset"
+    },
+    "v261": {
+      "scroll": "Gördülékenyebb sorozat- és filmoldalak: a fejléc és a lista együtt görget, és a Követés folytatása továbblép, ha a listából jelölsz meg részeket"
     }
   },
   "pickShows": {

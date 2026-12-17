@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Lagrede bilder: se hvor mye plass bildene tar, velg hvor lenge de beholdes, og tøm én serie eller alle"
+    },
+    "v261": {
+      "scroll": "Jevnere serie- og filmsider: toppen og listen ruller nå sammen, og Fortsett å følge går videre når du markerer episoder fra listen"
     }
   },
   "pickShows": {

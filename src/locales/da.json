@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Gemte billeder: se hvor meget plads billederne fylder, vælg hvor længe de gemmes, og ryd én serie eller dem alle"
+    },
+    "v261": {
+      "scroll": "Mere glidende serie- og filmsider: toppen og listen ruller nu sammen, og Fortsæt med at følge går videre, når du markerer afsnit fra listen"
     }
   },
   "pickShows": {

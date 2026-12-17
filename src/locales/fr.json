@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Images enregistrées : voyez la place qu'elles prennent, choisissez combien de temps les garder et effacez celles d'une série ou toutes"
+    },
+    "v261": {
+      "scroll": "Pages de séries et de films plus fluides : l'en-tête et la liste défilent ensemble, et Continuer à suivre avance quand vous cochez des épisodes dans la liste"
     }
   },
   "pickShows": {

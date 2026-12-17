@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Saved images: see how much space pictures take, choose how long to keep them, and clear one show or all of them"
+    },
+    "v261": {
+      "scroll": "Smoother show and film pages: the header and the list now scroll together, and Continue tracking moves on when you mark episodes from the list"
     }
   },
   "pickShows": {

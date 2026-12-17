@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Gespeicherte Bilder: Sieh, wie viel Platz Bilder belegen, wähle, wie lange sie bleiben, und lösche sie für eine Serie oder alle"
+    },
+    "v261": {
+      "scroll": "Flüssigere Serien- und Filmseiten: Kopfbereich und Liste scrollen jetzt gemeinsam, und Weiter verfolgen springt mit, wenn du Folgen in der Liste markierst"
     }
   },
   "pickShows": {

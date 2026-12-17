@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Kayıtlı görseller: görsellerin ne kadar yer kapladığını gör, ne kadar saklanacağını seç, bir dizininkileri ya da hepsini sil"
+    },
+    "v261": {
+      "scroll": "Daha akıcı dizi ve film sayfaları: başlık ve liste artık birlikte kayıyor, listeden bölüm işaretlediğinde Takibe devam et de ilerliyor"
     }
   },
   "pickShows": {

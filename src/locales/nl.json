@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Opgeslagen afbeeldingen: zie hoeveel ruimte ze innemen, kies hoe lang ze bewaard blijven en wis die van één serie of allemaal"
+    },
+    "v261": {
+      "scroll": "Soepelere serie- en filmpagina's: de kop en de lijst scrollen nu samen, en 'Ga verder met bijhouden' gaat mee als je afleveringen in de lijst afvinkt"
     }
   },
   "pickShows": {

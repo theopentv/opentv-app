@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Immagini salvate: guarda quanto spazio occupano, scegli per quanto tenerle e cancella quelle di una serie o tutte"
+    },
+    "v261": {
+      "scroll": "Pagine di serie e film più fluide: l'intestazione e l'elenco scorrono insieme, e Continua a seguire avanza quando segni episodi dall'elenco"
     }
   },
   "pickShows": {

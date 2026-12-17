@@ -3223,6 +3223,9 @@
     },
     "v260": {
       "images": "Imagini salvate: vezi cât spațiu ocupă, alege cât timp sunt păstrate și șterge-le pe ale unui serial sau pe toate"
+    },
+    "v261": {
+      "scroll": "Pagini de seriale și filme mai fluide: antetul și lista se derulează împreună, iar Continuă urmărirea avansează când bifezi episoade din listă"
     }
   },
   "pickShows": {

@@ -2997,6 +2997,9 @@
     },
     "v260": {
       "images": "Gambar tersimpan: lihat berapa banyak ruang yang dipakai gambar, pilih berapa lama disimpan, dan hapus untuk satu acara atau semuanya"
+    },
+    "v261": {
+      "scroll": "Halaman serial dan film lebih mulus: header dan daftar kini bergulir bersama, dan Lanjutkan melacak ikut maju saat kamu menandai episode dari daftar"
     }
   },
   "pickShows": {

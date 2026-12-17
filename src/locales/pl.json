@@ -3336,6 +3336,9 @@
     },
     "v260": {
       "images": "Zapisane obrazy: zobacz, ile miejsca zajmują, wybierz, jak długo je trzymać, i wyczyść jeden serial albo wszystkie"
+    },
+    "v261": {
+      "scroll": "Płynniejsze strony seriali i filmów: nagłówek i lista przewijają się razem, a Kontynuuj śledzenie przesuwa się, gdy zaznaczasz odcinki z listy"
     }
   },
   "pickShows": {

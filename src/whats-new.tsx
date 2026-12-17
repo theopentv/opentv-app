@@ -42,6 +42,12 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // so the screen does not open. The store notes still say it (v254.profile).
   // 2.5.3 repeats 2.5.2's story row: most people come straight from 2.5.0.
   // 2.6.0: Saved images (Ans asked, 14 Dec). The row opens the screen.
+  // 2.6.0 went live two days earlier, so most people arrive from 2.5.x and
+  // never saw its row: repeated here, as 2.5.3 repeated 2.5.2's.
+  '2.6.1': [
+    { icon: '🫧', tint: '#3E8BFF', key: 'whatsNew.v261.scroll' },
+    { icon: '🗂️', tint: ACCENTS.yellow, key: 'whatsNew.v260.images', to: '/saved-images' },
+  ],
   '2.6.0': [{ icon: '🗂️', tint: '#3E8BFF', key: 'whatsNew.v260.images', to: '/saved-images' }],
   '2.5.3': [
     { icon: '🎁', tint: ACCENTS.yellow, key: 'whatsNew.v253.wrapped', to: '/wrapped?year=2026' },

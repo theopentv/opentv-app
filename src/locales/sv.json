@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Sparade bilder: se hur mycket plats bilderna tar, välj hur länge de sparas och rensa en serie eller alla"
+    },
+    "v261": {
+      "scroll": "Smidigare serie- och filmsidor: toppen och listan rullar nu tillsammans, och Fortsätt spåra går vidare när du markerar avsnitt i listan"
     }
   },
   "pickShows": {

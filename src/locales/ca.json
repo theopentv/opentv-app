@@ -3110,6 +3110,9 @@
     },
     "v260": {
       "images": "Imatges desades: mira quant espai ocupen les imatges, tria quant de temps es guarden i esborra les d'una sèrie o totes"
+    },
+    "v261": {
+      "scroll": "Pàgines de sèries i pel·lícules més fluides: la capçalera i la llista es desplacen juntes, i Continua el seguiment avança quan marques episodis des de la llista"
     }
   },
   "pickShows": {
