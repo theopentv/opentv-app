@@ -297,4 +297,9 @@ describe('list ops (2.6.2)', () => {
     expect(p('listMove', { list: 'MCU', name: 'Thor', to: -1 })).toBeNull();
     expect(p('listCreate', { list: '  ' })).toBeNull();
   });
+  it('reads a rename and a delete; a blank new name is refused', () => {
+    expect(p('listRename', { list: 'MCU', newName: ' Marvel ' })).toEqual({ t: 'listRename', list: 'MCU', newName: 'Marvel' });
+    expect(p('listRename', { list: 'MCU', newName: ' ' })).toBeNull();
+    expect(p('listDelete', { list: 'MCU' })).toEqual({ t: 'listDelete', list: 'MCU' });
+  });
 });

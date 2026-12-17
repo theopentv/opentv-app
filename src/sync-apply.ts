@@ -12,6 +12,8 @@ import {
   addMovieRewatch,
   addToList,
   createList,
+  deleteList,
+  renameList,
   getCustomLists,
   moveListItem,
   removeFromList,
@@ -212,6 +214,13 @@ function apply(a: Action, ts = 0): void {
       if (list && from !== -1) moveListItem(a.list, from, Math.min(a.to, list.items.length - 1));
       break;
     }
+    case 'listRename':
+      // Replayed after it landed, the old name is gone and this is a no-op.
+      renameList(a.list, a.newName);
+      break;
+    case 'listDelete':
+      deleteList(a.list);
+      break;
   }
 }
 

@@ -84,7 +84,9 @@ export type Action =
   | { t: 'listAdd'; list: string; kind: 'show' | 'movie'; name: string; tvdbId: number | null; tmdbId: number | null; poster: string | null }
   | { t: 'listRemove'; list: string; name: string }
   /** `to` is the item's new 0-based place, clamped to the list. */
-  | { t: 'listMove'; list: string; name: string; to: number };
+  | { t: 'listMove'; list: string; name: string; to: number }
+  | { t: 'listRename'; list: string; newName: string }
+  | { t: 'listDelete'; list: string };
 
 export type Op = { id: string; ts: number; kind: string; payload: string };
 
@@ -294,6 +296,15 @@ export function parseOp(kind: string, payload: string): Action | null {
       const list = str(o.list)?.trim();
       const to = int(o.to);
       return list && name && to != null && to >= 0 ? { t: 'listMove', list, name, to } : null;
+    }
+    case 'listRename': {
+      const list = str(o.list)?.trim();
+      const newName = str(o.newName)?.trim();
+      return list && newName ? { t: 'listRename', list, newName } : null;
+    }
+    case 'listDelete': {
+      const list = str(o.list)?.trim();
+      return list ? { t: 'listDelete', list } : null;
     }
     default:
       return null;
