@@ -16,10 +16,14 @@ export type MovieMeta = {
   providers: MovieProvider[];
 };
 
-// require + cast keeps tsc from inferring a giant literal type for the JSON
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const metadata = require('@/data/movie-metadata.json') as Record<string, MovieMeta>;
+// require + cast keeps tsc from inferring a giant literal type for the JSON.
+// Required on first lookup, not at import (18 Dec): half a megabyte that every
+// launch built because stats and filters import this module.
+let metadata: Record<string, MovieMeta> | null = null;
 
 export function movieMeta(tmdbId: number | null | undefined): MovieMeta | undefined {
-  return tmdbId != null ? metadata[String(tmdbId)] : undefined;
+  if (tmdbId == null) return undefined;
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  metadata ??= require('@/data/movie-metadata.json') as Record<string, MovieMeta>;
+  return metadata[String(tmdbId)];
 }

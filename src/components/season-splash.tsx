@@ -5,7 +5,7 @@
  * cannot know there is an event on. This takes over on the first frame, laid
  * exactly over it — the same plain logo, the same place — and turns it into
  * the season's: the pumpkin or the snowman becomes the O, a few bats or
- * snowflakes cross, and the whole thing fades. About a second, once per launch,
+ * snowflakes cross, and the whole thing fades. Under a second, once per launch,
  * only while the dashboard has an event on, and it never takes a tap.
  */
 import { Image } from 'expo-image';
@@ -62,14 +62,16 @@ export function SeasonSplash() {
   useEffect(() => {
     if (!season) return;
     if (!ready) {
-      const give = setTimeout(() => setDone(true), 1000);
+      // 300 ms, not a second (18 Dec): the content under this was ready while
+      // the launch waited on a picture — Christmas launches measured ~2 s
+      // slower than plain ones.
+      const give = setTimeout(() => setDone(true), 300);
       return () => clearTimeout(give);
     }
     Animated.sequence([
-      Animated.delay(120),
-      Animated.timing(swap, { toValue: 1, duration: 380, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),
-      Animated.delay(700),
-      Animated.timing(fade, { toValue: 0, duration: 320, useNativeDriver: true }),
+      Animated.timing(swap, { toValue: 1, duration: 300, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),
+      Animated.delay(350),
+      Animated.timing(fade, { toValue: 0, duration: 250, useNativeDriver: true }),
     ]).start(() => setDone(true));
   }, [season, ready, swap, fade]);
 

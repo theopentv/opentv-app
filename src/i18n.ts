@@ -16,43 +16,52 @@ import { isRtlLocale, localiseNumbers, NEW_PLURAL_LOCALES, pluralRuleFor, resolv
 import type { LocaleKey } from '@/locales/keys';
 import { needsDirectionChange, plotTmdbLang, plotTvdbLangs, showEnumKey, type PlotLanguage } from '@/pure';
 
-import ar from '@/locales/ar.json';
-import de from '@/locales/de.json';
 import en from '@/locales/en.json';
-import es from '@/locales/es.json';
-import fr from '@/locales/fr.json';
-import it from '@/locales/it.json';
-import pl from '@/locales/pl.json';
-import ptBR from '@/locales/pt-BR.json';
-import ptPT from '@/locales/pt-PT.json';
-import tr from '@/locales/tr.json';
-import nl from '@/locales/nl.json';
-import ja from '@/locales/ja.json';
-import ko from '@/locales/ko.json';
-import zhHant from '@/locales/zh-Hant.json';
-import ru from '@/locales/ru.json';
-import uk from '@/locales/uk.json';
-import sv from '@/locales/sv.json';
-import da from '@/locales/da.json';
-import nb from '@/locales/nb.json';
-import fi from '@/locales/fi.json';
-import cs from '@/locales/cs.json';
-import hu from '@/locales/hu.json';
-import ro from '@/locales/ro.json';
-import el from '@/locales/el.json';
-import he from '@/locales/he.json';
-import id from '@/locales/id.json';
-import vi from '@/locales/vi.json';
-import th from '@/locales/th.json';
-import hi from '@/locales/hi.json';
-import ca from '@/locales/ca.json';
 
 const META_KEY = 'locale';
 
-const i18n = new I18n({
-  en, ar, it, es, 'pt-BR': ptBR, 'pt-PT': ptPT, fr, de, tr, pl,
-  nl, ja, ko, 'zh-Hant': zhHant, ru, uk, sv, da, nb, fi, cs, hu, ro, el, he, id, vi, th, hi, ca,
-});
+// ONE LANGUAGE IN MEMORY, NOT THIRTY (18 Dec). Importing every locale file
+// built all thirty (7 MB of JSON) on every launch to use one. English stays
+// eager — it is the fallback and `enumText` reads it — and the rest are
+// required only when chosen: Metro runs a module on its first require.
+const i18n = new I18n({ en });
+const LOADERS: Record<Exclude<Locale, 'en'>, () => object> = {
+  ar: () => require('@/locales/ar.json'),
+  it: () => require('@/locales/it.json'),
+  es: () => require('@/locales/es.json'),
+  'pt-BR': () => require('@/locales/pt-BR.json'),
+  'pt-PT': () => require('@/locales/pt-PT.json'),
+  fr: () => require('@/locales/fr.json'),
+  de: () => require('@/locales/de.json'),
+  tr: () => require('@/locales/tr.json'),
+  pl: () => require('@/locales/pl.json'),
+  nl: () => require('@/locales/nl.json'),
+  ja: () => require('@/locales/ja.json'),
+  ko: () => require('@/locales/ko.json'),
+  'zh-Hant': () => require('@/locales/zh-Hant.json'),
+  ru: () => require('@/locales/ru.json'),
+  uk: () => require('@/locales/uk.json'),
+  sv: () => require('@/locales/sv.json'),
+  da: () => require('@/locales/da.json'),
+  nb: () => require('@/locales/nb.json'),
+  fi: () => require('@/locales/fi.json'),
+  cs: () => require('@/locales/cs.json'),
+  hu: () => require('@/locales/hu.json'),
+  ro: () => require('@/locales/ro.json'),
+  el: () => require('@/locales/el.json'),
+  he: () => require('@/locales/he.json'),
+  id: () => require('@/locales/id.json'),
+  vi: () => require('@/locales/vi.json'),
+  th: () => require('@/locales/th.json'),
+  hi: () => require('@/locales/hi.json'),
+  ca: () => require('@/locales/ca.json'),
+};
+const loaded = new Set<Locale>(['en']);
+function loadLanguage(locale: Locale): void {
+  if (loaded.has(locale)) return;
+  i18n.store({ [locale]: LOADERS[locale as Exclude<Locale, 'en'>]() });
+  loaded.add(locale);
+}
 i18n.enableFallback = true;
 i18n.defaultLocale = 'en';
 
@@ -138,6 +147,7 @@ function deviceTags(): string[] {
  */
 export function initI18n(): boolean {
   active = resolveLocale(storedOverride(), deviceTags());
+  loadLanguage(active);
   i18n.locale = active;
 
   const mismatched = needsDirectionChange(isRtlLocale(active), I18nManager.isRTL);
@@ -185,6 +195,7 @@ export function setLocale(locale: Locale | null): { needsRestart: boolean } {
     setMeta(META_KEY, locale);
   }
 
+  loadLanguage(next);
   active = next;
   i18n.locale = next;
   // The widgets print our words too, and nothing else rewrites them until the
