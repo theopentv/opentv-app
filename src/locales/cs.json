@@ -3342,6 +3342,9 @@
     },
     "v262": {
       "lists": "Zálohy teď uchovají i filmy, které jsou jen v některém z vašich seznamů, a asistent připojený k OpenTV umí vaše seznamy vytvářet, doplňovat a přeřazovat"
+    },
+    "v263": {
+      "speed": "OpenTV se otevírá rychleji a obrázky epizod jsou ostřejší všude, kde je k dispozici větší"
     }
   },
   "pickShows": {

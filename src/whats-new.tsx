@@ -45,6 +45,12 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // 2.6.0 went live two days earlier, so most people arrive from 2.5.x and
   // never saw its row: repeated here, as 2.5.3 repeated 2.5.2's.
   // 2.6.2: list-only films survive a backup; assistants can edit lists. 2.6.1's row repeated.
+  // 2.6.3: faster opening + sharper episode stills. 2.6.2's row repeated: iOS
+  // never shipped 2.6.2, and Android had it for a day.
+  '2.6.3': [
+    { icon: '⚡', tint: ACCENTS.yellow, key: 'whatsNew.v263.speed' },
+    { icon: '📋', tint: '#3E8BFF', key: 'whatsNew.v262.lists' },
+  ],
   '2.6.2': [
     { icon: '📋', tint: ACCENTS.yellow, key: 'whatsNew.v262.lists' },
     { icon: '🫧', tint: '#3E8BFF', key: 'whatsNew.v261.scroll' },

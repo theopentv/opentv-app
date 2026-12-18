@@ -3342,6 +3342,9 @@
     },
     "v262": {
       "lists": "Kopie zapasowe zachowują teraz filmy, które są tylko na którejś z twoich list, a asystent połączony z OpenTV może tworzyć twoje listy, dodawać do nich tytuły i zmieniać ich kolejność"
+    },
+    "v263": {
+      "speed": "OpenTV otwiera się szybciej, a obrazy odcinków są ostrzejsze wszędzie tam, gdzie jest większa wersja"
     }
   },
   "pickShows": {

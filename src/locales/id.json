@@ -3003,6 +3003,9 @@
     },
     "v262": {
       "lists": "Cadangan kini menyimpan film yang hanya ada di salah satu daftarmu, dan asisten yang terhubung ke OpenTV bisa membuat daftarmu, menambahkan isinya, dan mengubah urutannya"
+    },
+    "v263": {
+      "speed": "OpenTV terbuka lebih cepat, dan gambar episode lebih tajam jika tersedia versi yang lebih besar"
     }
   },
   "pickShows": {

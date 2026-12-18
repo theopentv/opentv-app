@@ -3116,6 +3116,9 @@
     },
     "v262": {
       "lists": "Les còpies de seguretat ara conserven les pel·lícules que només són en una de les teves llistes, i un assistent connectat a OpenTV pot crear les teves llistes, afegir-hi títols i reordenar-les"
+    },
+    "v263": {
+      "speed": "OpenTV s'obre més ràpid i les imatges dels episodis són més nítides quan n'hi ha una de més gran"
     }
   },
   "pickShows": {

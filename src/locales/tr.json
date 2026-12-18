@@ -3116,6 +3116,9 @@
     },
     "v262": {
       "lists": "Yedekler artık yalnızca listelerinden birinde olan filmleri de saklıyor, OpenTV'ye bağlı bir asistan da listelerini oluşturabiliyor, onlara ekleme yapabiliyor ve sıralarını değiştirebiliyor"
+    },
+    "v263": {
+      "speed": "OpenTV daha hızlı açılıyor ve daha büyüğü olan yerlerde bölüm görselleri daha net"
     }
   },
   "pickShows": {

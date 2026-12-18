@@ -3116,6 +3116,9 @@
     },
     "v262": {
       "lists": "Os backups agora guardam os filmes que estão só em uma das suas listas, e um assistente conectado ao OpenTV pode criar suas listas, adicionar títulos e reordená-las"
+    },
+    "v263": {
+      "speed": "O OpenTV abre mais rápido, e as imagens dos episódios ficam mais nítidas quando existe uma maior"
     }
   },
   "pickShows": {

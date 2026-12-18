@@ -3003,6 +3003,9 @@
     },
     "v262": {
       "lists": "Bản sao lưu giờ giữ cả những phim chỉ có trong danh sách của bạn, và trợ lý được kết nối với OpenTV có thể tạo danh sách, thêm vào và sắp xếp lại chúng"
+    },
+    "v263": {
+      "speed": "OpenTV mở nhanh hơn, và ảnh tập phim sắc nét hơn ở những nơi có ảnh lớn hơn"
     }
   },
   "pickShows": {

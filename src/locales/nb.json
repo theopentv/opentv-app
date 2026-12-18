@@ -3116,6 +3116,9 @@
     },
     "v262": {
       "lists": "Sikkerhetskopier tar nå vare på filmer som bare ligger i en av listene dine, og en assistent koblet til OpenTV kan lage listene dine, legge til i dem og endre rekkefølgen"
+    },
+    "v263": {
+      "speed": "OpenTV åpner raskere, og episodebilder er skarpere der det finnes et større"
     }
   },
   "pickShows": {

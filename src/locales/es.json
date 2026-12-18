@@ -3116,6 +3116,9 @@
     },
     "v262": {
       "lists": "Las copias de seguridad ahora guardan las películas que solo están en una de tus listas, y un asistente conectado a OpenTV puede crear tus listas, añadirles títulos y reordenarlas"
+    },
+    "v263": {
+      "speed": "OpenTV se abre más rápido y las imágenes de los episodios son más nítidas cuando hay una más grande"
     }
   },
   "pickShows": {

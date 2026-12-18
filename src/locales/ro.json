@@ -3229,6 +3229,9 @@
     },
     "v262": {
       "lists": "Copiile de rezervă păstrează acum și filmele care sunt doar într-una dintre listele tale, iar un asistent conectat la OpenTV îți poate crea listele, adăuga în ele și le poate reordona"
+    },
+    "v263": {
+      "speed": "OpenTV se deschide mai repede, iar imaginile episoadelor sunt mai clare oriunde există una mai mare"
     }
   },
   "pickShows": {
