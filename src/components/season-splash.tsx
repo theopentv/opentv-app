@@ -5,14 +5,17 @@
  * cannot know there is an event on. This takes over on the first frame, laid
  * exactly over it — the same plain logo, the same place — and turns it into
  * the season's: the pumpkin or the snowman becomes the O, a few bats or
- * snowflakes cross, and the whole thing fades. Under a second, once per launch,
- * only while the dashboard has an event on, and it never takes a tap.
+ * snowflakes cross, and the whole thing fades. Under a second, on the FIRST
+ * launch of the day only (19 Dec: every launch paid ~0.6s for it, and the tenth
+ * time in a day is a wait, not a treat), only while the dashboard has an event
+ * on, and it never takes a tap.
  */
 import { Image } from 'expo-image';
 import { useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, StyleSheet, useColorScheme, useWindowDimensions, View } from 'react-native';
 
 import { SeasonEffect } from '@/components/season-effect';
+import { getMeta, setMeta } from '@/db';
 import { activeEvent, seasonalOn, type SeasonId } from '@/season';
 
 // The native splash: a 76pt image whose logo sits dead centre (app.json).
@@ -34,13 +37,23 @@ const LOGOS: Partial<Record<SeasonId, number>> = {
   christmas: require('@/assets/images/splash-christmas.png'),
 };
 
+// The local day the seasonal splash last ran — it runs once a day.
+const SHOWN_ON = 'seasonSplashDay';
+
 // Decided once, at launch: a season switched on mid-session waits for the next one.
 let decided: { effect: string; logo?: number } | null | undefined;
 function decide() {
   if (decided !== undefined) return decided;
   try {
     const e = seasonalOn() ? activeEvent() : null;
-    decided = e ? { effect: e.presets[0]!.effect, logo: LOGOS[e.id] } : null;
+    const now = new Date();
+    const today = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    if (e && getMeta(SHOWN_ON) === today) {
+      decided = null;
+    } else {
+      if (e) setMeta(SHOWN_ON, today);
+      decided = e ? { effect: e.presets[0]!.effect, logo: LOGOS[e.id] } : null;
+    }
   } catch {
     decided = null;
   }
