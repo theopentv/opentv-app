@@ -35,7 +35,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type ScrollViewInstance, type ViewInstance, ActivityIndicator, Alert, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
+import { type ScrollViewInstance, type ViewInstance, ActivityIndicator, Alert, FlatList, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text } from '@/components/text';
 
@@ -194,7 +194,7 @@ export default function PuzzleScreen() {
   const suggestions = useMemo(
     () =>
       query.trim()
-        ? pool.filter((a) => !guessed.has(a.id) && a.names.some((n) => titleMatches(n, query))).slice(0, SUGGESTIONS)
+        ? pool.filter((a) => !guessed.has(a.id) && a.names.some((n) => titleMatches(n, query)))
         : [],
     [pool, query, guessed],
   );
@@ -527,8 +527,20 @@ export default function PuzzleScreen() {
         <View style={[s.dock, { paddingBottom: keyboardUp ? 8 : Math.max(insets.bottom, 8) }]}>
           {query.trim().length > 0 && suggestions.length === 0 && <Text style={s.noMatch}>{t('puzzle.noMatch')}</Text>}
           {suggestions.length > 0 && (
-            <ScrollView horizontal keyboardShouldPersistTaps="handled" showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
-              {suggestions.map((a) => (
+            // Every match, not the first 8 (18 Dec): 8 drawn at once, the rest
+            // as the row is swiped. Keyed on the query so a new search starts at the left.
+            <FlatList
+              key={query}
+              horizontal
+              data={suggestions}
+              keyExtractor={(a) => String(a.id)}
+              initialNumToRender={SUGGESTIONS}
+              maxToRenderPerBatch={SUGGESTIONS}
+              windowSize={5}
+              keyboardShouldPersistTaps="handled"
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={s.chips}
+              renderItem={({ item: a }) => (
                 <Pressable
                   key={a.id}
                   style={s.chip}
@@ -562,8 +574,8 @@ export default function PuzzleScreen() {
                   </Text>
                   {a.year ? <Text style={s.chipYear}>{a.year}</Text> : null}
                 </Pressable>
-              ))}
-            </ScrollView>
+              )}
+            />
           )}
           {/* THE ANSWER BOX: shows and films from the library in any of their
               names, and the classics. A guess is matched by id, so the French
