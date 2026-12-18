@@ -563,28 +563,30 @@ function EpisodePage({
   // A sharper still from TMDB, when it has one for this same episode — see
   // `tmdbStillFor`. The page never waits for it: the cached still shows first.
   const stillTmdbId = tvdbId ? showMeta(tvdbId)?.tmdbId : undefined;
-  const [bigStill, setBigStill] = useState<string | null>(null);
+  // Keyed by episode, so a swipe to the next page never shows the last one's.
+  const stillKey = `${stillTmdbId}:${season}:${ep}`;
+  const [bigStill, setBigStill] = useState<{ key: string; url: string | null } | null>(null);
   useEffect(() => {
-    setBigStill(null);
     if (!stillTmdbId || !em?.air) return;
-    const key = `${stillTmdbId}:${season}:${ep}`;
-    if (BIG_STILLS.has(key)) {
-      setBigStill(BIG_STILLS.get(key)!);
-      return;
-    }
     let alive = true;
-    tmdb<{ air_date?: string | null; still_path?: string | null }>(`/tv/${stillTmdbId}/season/${season}/episode/${ep}`)
-      .then((d) => {
-        const url = tmdbStillFor(d, em.air);
-        BIG_STILLS.set(key, url);
-        if (alive) setBigStill(url);
+    const known = BIG_STILLS.get(stillKey);
+    (known !== undefined
+      ? Promise.resolve(known)
+      : tmdb<{ air_date?: string | null; still_path?: string | null }>(`/tv/${stillTmdbId}/season/${season}/episode/${ep}`).then((d) => {
+          const url = tmdbStillFor(d, em.air);
+          BIG_STILLS.set(stillKey, url);
+          return url;
+        })
+    )
+      .then((url) => {
+        if (alive) setBigStill({ key: stillKey, url });
       })
       .catch(() => {});
     return () => {
       alive = false;
     };
-  }, [stillTmdbId, season, ep, em?.air]);
-  const still = bigStill ?? sharperStill(em?.still);
+  }, [stillTmdbId, stillKey, season, ep, em?.air]);
+  const still = (bigStill?.key === stillKey ? bigStill.url : null) ?? sharperStill(em?.still);
   // the overall episode number only helps where fans actually count that way —
   // anime with continuous numbering. On other shows it repeats the episode
   // number (S01E05 "(E05)") and reads as clutter, so it stays hidden there.
