@@ -38,7 +38,8 @@ import { markWatchedWithPrompt } from '@/mark';
 import { revealEpisode } from '@/spoiler-gate';
 import { absoluteEpisode, episodeMeta, seasonTotal, showMeta } from '@/metadata';
 import { fetchShowMeta, showMetaIsStale } from '@/show-meta-fetch';
-import { characterFace, characterPercents, emotionNames, emotionPercents, nextPage, orderPollCast, pollKeys, pollLabel, starPercents, swipeDirection, providerLines } from '@/pure';
+import { characterFace, characterPercents, emotionNames, emotionPercents, nextPage, orderPollCast, pollKeys, pollLabel, starPercents, swipeDirection, providerLines, sharperStill, tmdbStillFor } from '@/pure';
+import { tmdb } from '@/tmdb';
 import { appliedLight, colors, radius, space, ls } from '@/theme';
 import { currentLocale, t } from '@/i18n';
 import { useRemoteChange } from '@/device-sync';
@@ -135,6 +136,10 @@ function shortDate(iso: string): string {
   if (Number.isNaN(d.getTime())) return iso;
   return d.toLocaleDateString(intlTag(currentLocale()), { month: 'short', day: 'numeric', year: 'numeric' });
 }
+
+// TMDB's answer per show:season:episode for this session (null = none, or a
+// different episode under that number). ponytail: memory only, re-asked next launch.
+const BIG_STILLS = new Map<string, string | null>();
 
 function EpisodePage({
   show,
@@ -555,6 +560,31 @@ function EpisodePage({
   // still asking whether the show was in the library.
   const em = tvdbId ? episodeMeta(tvdbId, season, ep) : undefined;
   const sm = show ? showMeta(show.tvdbId) : undefined;
+  // A sharper still from TMDB, when it has one for this same episode — see
+  // `tmdbStillFor`. The page never waits for it: the cached still shows first.
+  const stillTmdbId = tvdbId ? showMeta(tvdbId)?.tmdbId : undefined;
+  const [bigStill, setBigStill] = useState<string | null>(null);
+  useEffect(() => {
+    setBigStill(null);
+    if (!stillTmdbId || !em?.air) return;
+    const key = `${stillTmdbId}:${season}:${ep}`;
+    if (BIG_STILLS.has(key)) {
+      setBigStill(BIG_STILLS.get(key)!);
+      return;
+    }
+    let alive = true;
+    tmdb<{ air_date?: string | null; still_path?: string | null }>(`/tv/${stillTmdbId}/season/${season}/episode/${ep}`)
+      .then((d) => {
+        const url = tmdbStillFor(d, em.air);
+        BIG_STILLS.set(key, url);
+        if (alive) setBigStill(url);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [stillTmdbId, season, ep, em?.air]);
+  const still = bigStill ?? sharperStill(em?.still);
   // the overall episode number only helps where fans actually count that way —
   // anime with continuous numbering. On other shows it repeats the episode
   // number (S01E05 "(E05)") and reads as clutter, so it stays hidden there.
@@ -689,8 +719,8 @@ function EpisodePage({
                 An episode the catalogue never listed has no picture and never
                 will, and a flat black rectangle where every other episode has
                 artwork reads as a broken page rather than a missing record. */}
-            {em?.still ? (
-              <Image source={{ uri: em.still }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" />
+            {still ? (
+              <Image source={{ uri: still }} placeholder={em?.still ? { uri: em.still } : undefined} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="disk" transition={150} />
             ) : sm?.backdrop ? (
               <>
                 <Image

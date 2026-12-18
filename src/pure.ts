@@ -9640,3 +9640,28 @@ export function libraryEpisodeCount(
   }
   return { have, total };
 }
+
+/**
+ * EPISODE STILLS WERE BEING STRETCHED THREE TIMES OVER.
+ *
+ * TheTVDB's older stills are 400×225 and TMDB's were fetched at w300, and the
+ * episode card draws them across the full width of the phone — about 1,200
+ * pixels. The card asks for a bigger copy:
+ *
+ * - `sharperStill` upgrades a TMDB w300 URL to w780 (old caches included);
+ * - `tmdbStillFor` accepts TMDB's still for the same S/E only when the air
+ *   dates agree, because TheTVDB and TMDB number some shows differently (long
+ *   anime, classic Doctor Who) and a sharp picture of the WRONG episode is
+ *   worse than a soft picture of the right one.
+ */
+export function sharperStill(url: string | null | undefined): string | null {
+  return url ? url.replace('/t/p/w300/', '/t/p/w780/') : null;
+}
+
+export function tmdbStillFor(
+  d: { air_date?: string | null; still_path?: string | null } | null | undefined,
+  air: string | null | undefined,
+): string | null {
+  if (!d?.still_path || !air || !d.air_date || d.air_date.slice(0, 10) !== air.slice(0, 10)) return null;
+  return `https://image.tmdb.org/t/p/w780${d.still_path}`;
+}
