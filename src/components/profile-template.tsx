@@ -1398,7 +1398,10 @@ export function ProfileTemplate({
           type Laid = (typeof rendered)[number] & Frame;
           type Frame = { x: number; y: number; w: number; h: number; fixed: boolean };
           const laid: Laid[] = [];
-          let cursor = 0;
+          // While arranging, the first row's remove badge hangs ABOVE its block
+          // (-6 on a widget, -22 on furniture), outside the canvas, where the
+          // banner covered half of it (20 Dec). Start the row low enough to hold it.
+          let cursor = editing ? 22 : 0;
           let pendingHalf: { height: number } | null = null;
           const closeHalf = () => {
             if (pendingHalf == null) return;
