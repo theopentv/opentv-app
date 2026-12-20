@@ -806,7 +806,7 @@
     "neverAtThisPace": "In diesem Tempo nie 😅",
     "votedRatings": "Abgegebene Bewertungen",
     "earnedLikes": "Erhaltene Likes",
-    "characterVotes": "Figuren-Stimmen",
+    "characterVotes": "Für Figuren abgestimmt",
     "timeToWatch": "Zeit zum Schauen",
     "hoursLabel": "Stunden",
     "futureWatchTime": "Künftige Schauzeit",
@@ -824,7 +824,7 @@
         "other": "bei {{count}} Serien"
       },
       "mostVotedRating": "Meistgewählte Bewertung pro Serie",
-      "mostVotedCharacters": "Meistgewählte Figuren pro Serie",
+      "mostVotedCharacters": "Deine meistgewählten Figuren je Serie",
       "comments": "Serienkommentare",
       "likesPerComment": {
         "one": "{{count}} Like pro Serienkommentar",
@@ -2838,8 +2838,8 @@
       "one": "{{count}} Folge in {{days}} Tagen – das kann kein Plan ehrlich versprechen.",
       "other": "{{count}} Folgen in {{days}} Tagen – das kann kein Plan ehrlich versprechen."
     },
-    "entry": "Heute Abend",
-    "entrySub": "Sag uns, wie viel Zeit du hast",
+    "entry": "Worauf hast du heute Lust?",
+    "entrySub": "Empfehlungen für heute Abend – sag uns, wie viel Zeit du hast",
     "moodLabel": "STIMMUNG"
   },
   "franchise": {
