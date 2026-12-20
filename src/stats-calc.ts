@@ -141,12 +141,12 @@ export function computeShowStats() {
 
   // library shape
   const trackedIds = db.getAllSync<{ tvdbId: number }>('SELECT tvdbId FROM shows').map((r) => r.tvdbId);
-  const inProduction = trackedIds.filter((id) => metadata[String(id)]?.inProduction).length;
+  const inProduction = trackedIds.filter((id) => showMeta(id)?.inProduction).length;
 
   const genreCount = new Map<string, number>();
   const networkCount = new Map<string, number>();
   for (const id of trackedIds) {
-    const m = metadata[String(id)];
+    const m = showMeta(id);
     if (!m) continue;
     for (const g of m.genres) genreCount.set(g, (genreCount.get(g) ?? 0) + 1);
     if (m.network) networkCount.set(m.network, (networkCount.get(m.network) ?? 0) + 1);
@@ -205,7 +205,7 @@ export function computeShowStats() {
     let eps = 0;
     let minutes = 0;
     for (const id of trackedIds) {
-      const meta2 = metadata[String(id)];
+      const meta2 = showMeta(id);
       if (!meta2) continue;
       for (const em of Object.values(meta2.episodes)) {
         if (em.air?.startsWith(key) && ts(`${em.air} 12:00:00`) > now) {
@@ -225,7 +225,7 @@ export function computeShowStats() {
   let started = 0;
   let remainingMinutes = 0;
   for (const r of watchedByShow) {
-    const m = metadata[String(r.showId)];
+    const m = showMeta(r.showId);
     if (!m?.totalEpisodes) continue;
     const left = Math.max(m.totalEpisodes - r.n, 0);
     if (left > 0) started++;
