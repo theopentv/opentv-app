@@ -2588,6 +2588,7 @@
     "plusNeededBody": "Menyimpan salinan di server kami memakan penyimpanan, jadi ini hadir bersama Plus. Mencadangkan ke servermu sendiri gratis dan tidak perlu langganan.",
     "failedTitle": "Itu tidak berhasil",
     "failedBody": "Server tidak bisa dijangkau. Periksa alamat dan coba lagi.",
+    "failedOurs": "Cadangan tidak selesai kali ini. Tidak ada yang hilang di ponsel ini, dan akan dicoba lagi otomatis.",
     "unauthorised": "Nama pengguna atau kata sandi itu ditolak oleh server.",
     "notFound": "Folder itu tidak ada di server. Buat dulu, atau periksa alamatnya.",
     "needAddress": "Masukkan alamat folder lengkap, dimulai dengan https://",

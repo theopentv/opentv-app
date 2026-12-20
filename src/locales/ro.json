@@ -2798,6 +2798,7 @@
     "plusNeededBody": "Stocarea unei copii pe serverul nostru ne costă spațiu, așa că vine cu Plus. Backup-ul pe propriul server este gratuit și nu necesită abonament.",
     "failedTitle": "Nu a mers",
     "failedBody": "Serverul nu a putut fi contactat. Verifică adresa și încearcă din nou.",
+    "failedOurs": "Copia de rezervă nu s-a terminat de data aceasta. Nu s-a pierdut nimic de pe acest telefon și va încerca din nou singură.",
     "unauthorised": "Acel nume de utilizator sau acea parolă a fost refuzată de server.",
     "notFound": "Acel folder nu există pe server. Creează-l mai întâi sau verifică adresa.",
     "needAddress": "Introdu adresa completă a folderului, începând cu https://",

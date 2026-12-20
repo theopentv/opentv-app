@@ -2588,6 +2588,7 @@
     "plusNeededBody": "Lưu một bản sao trên máy chủ của chúng tôi tốn dung lượng lưu trữ, nên nó đi kèm Plus. Sao lưu lên máy chủ của riêng bạn thì miễn phí và không cần đăng ký.",
     "failedTitle": "Không thành công",
     "failedBody": "Không thể kết nối máy chủ. Hãy kiểm tra địa chỉ và thử lại.",
+    "failedOurs": "Lần này bản sao lưu chưa hoàn tất. Không có gì trên điện thoại này bị mất, và nó sẽ tự thử lại.",
     "unauthorised": "Máy chủ đã từ chối tên đăng nhập hoặc mật khẩu đó.",
     "notFound": "Thư mục đó không tồn tại trên máy chủ. Hãy tạo nó trước, hoặc kiểm tra địa chỉ.",
     "needAddress": "Hãy nhập địa chỉ thư mục đầy đủ, bắt đầu bằng https://",

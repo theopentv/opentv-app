@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Sunucumuzda kopya saklamak bize depolama maliyeti çıkarır, bu yüzden Plus ile gelir. Kendi sunucuna yedeklemek ücretsiz ve abonelik gerektirmez.",
     "failedTitle": "Olmadı",
     "failedBody": "Sunucuya ulaşılamadı. Adresi kontrol edip tekrar dene.",
+    "failedOurs": "Yedekleme bu sefer tamamlanmadı. Bu telefondaki hiçbir şey kaybolmadı ve kendiliğinden yeniden deneyecek.",
     "unauthorised": "Sunucu bu kullanıcı adını ya da şifreyi reddetti.",
     "notFound": "Bu klasör sunucuda yok. Önce oluştur ya da adresi kontrol et.",
     "needAddress": "https:// ile başlayan tam klasör adresini gir",

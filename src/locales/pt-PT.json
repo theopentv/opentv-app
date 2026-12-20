@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Guardar uma cópia no nosso servidor custa-nos armazenamento, por isso vem com o Plus. Fazer a cópia no teu próprio servidor é grátis e não precisa de subscrição.",
     "failedTitle": "Não resultou",
     "failedBody": "Não foi possível chegar ao servidor. Confirma o endereço e tenta novamente.",
+    "failedOurs": "A cópia de segurança não terminou desta vez. Nada se perdeu neste telemóvel e volta a tentar sozinha.",
     "unauthorised": "O servidor recusou esse utilizador ou essa palavra-passe.",
     "notFound": "Essa pasta não existe no servidor. Cria-a primeiro, ou confirma o endereço.",
     "needAddress": "Escreve o endereço completo da pasta, a começar por https://",

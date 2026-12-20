@@ -2903,6 +2903,7 @@
     "plusNeededBody": "Uložení kopie na našem serveru nás stojí úložiště, proto je součástí Plus. Záloha na tvůj vlastní server je zdarma a nevyžaduje předplatné.",
     "failedTitle": "To se nepovedlo",
     "failedBody": "Server se nepodařilo zastihnout. Zkontroluj adresu a zkus to znovu.",
+    "failedOurs": "Záloha se tentokrát nedokončila. V tomto telefonu se nic neztratilo a zkusí to znovu sama.",
     "unauthorised": "Server toto uživatelské jméno nebo heslo odmítl.",
     "notFound": "Tato složka na serveru neexistuje. Nejdřív ji vytvoř, nebo zkontroluj adresu.",
     "needAddress": "Zadej úplnou adresu složky začínající https://",

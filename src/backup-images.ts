@@ -72,7 +72,8 @@ export function imageNamesIn(zip: Uint8Array): string[] {
 const tick = () => new Promise<void>((r) => setTimeout(r, 0));
 
 /**
- * Send what this destination does not have yet. Throws on the first failure,
+ * Send what this destination does not have yet. Throws on the first failure
+ * it could retry (network, auth, Plus); skips what it refuses outright,
  * having recorded everything that landed before it, so the next backup carries
  * on where this one stopped.
  */
@@ -84,8 +85,18 @@ export async function sendImages(dest: ImageDest, names: string[], store: ImageS
     const bytes = documentBytes(name);
     // Gone from the phone (deleted, never downloaded): nothing to send, and
     // nothing to remember either, so a file that turns up later still goes.
-    if (!bytes) continue;
-    await store.put(name, bytes);
+    if (!bytes?.length) continue;
+    try {
+      await store.put(name, bytes);
+    } catch (e) {
+      // REFUSED, not failed (20 Dec): a picture the destination will never
+      // take -- over its size limit (413) or a name it rejects (400) -- used to
+      // throw here on every run, so every backup after it reported "failed"
+      // for ever while the ZIP itself went up fine. Remember it as done; the
+      // library is the backup, one GIF is not worth a red banner.
+      const status = (e as { status?: number })?.status;
+      if (status !== 400 && status !== 413) throw e;
+    }
     sent.add(name);
     setMeta(sentKey(dest), JSON.stringify([...sent]));
     n++;

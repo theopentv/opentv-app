@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Een kopie op onze server bewaren kost ons opslagruimte, dus het zit bij Plus. Een back-up naar je eigen server is gratis en vereist geen abonnement.",
     "failedTitle": "Dat werkte niet",
     "failedBody": "De server is niet bereikbaar. Controleer het adres en probeer het opnieuw.",
+    "failedOurs": "De back-up is deze keer niet afgerond. Er is niets verloren op deze telefoon, en hij probeert het vanzelf opnieuw.",
     "unauthorised": "Die gebruikersnaam of dat wachtwoord is door de server geweigerd.",
     "notFound": "Die map bestaat niet op de server. Maak hem eerst aan, of controleer het adres.",
     "needAddress": "Voer het volledige mapadres in, beginnend met https://",

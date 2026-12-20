@@ -371,7 +371,7 @@ async function serverImages(dest: BackupDestination): Promise<ImageStore | null>
           body: bytes.slice().buffer as ArrayBuffer,
         });
         if (res.status === 402) throw Object.assign(new Error('plus_required'), { code: 'plus_required' });
-        if (!res.ok) throw new Error(`Picture upload failed (${res.status})`);
+        if (!res.ok) throw Object.assign(new Error(`Picture upload failed (${res.status})`), { status: res.status });
       },
       async get(name) {
         const res = await fetch(url(name), { headers: { Authorization: `Bearer ${token}` } });
@@ -395,7 +395,7 @@ async function serverImages(dest: BackupDestination): Promise<ImageStore | null>
         made = true;
       }
       const res = await fetch(`${folder}/${encodeURIComponent(name)}`, { method: 'PUT', headers: auth, body: bytes.slice().buffer as ArrayBuffer });
-      if (!res.ok) throw new Error(`Picture upload failed (${res.status})`);
+      if (!res.ok) throw Object.assign(new Error(`Picture upload failed (${res.status})`), { status: res.status });
     },
     async get(name) {
       const res = await fetch(`${folder}/${encodeURIComponent(name)}`, { headers: auth });

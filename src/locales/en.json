@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Storing a copy on our server costs us storage, so it comes with Plus. Backing up to your own server is free and needs no subscription.",
     "failedTitle": "That didn’t work",
     "failedBody": "The server could not be reached. Check the address and try again.",
+    "failedOurs": "The backup didn't finish this time. Nothing on this phone was lost, and it tries again on its own.",
     "unauthorised": "That username or password was refused by the server.",
     "notFound": "That folder does not exist on the server. Create it first, or check the address.",
     "needAddress": "Enter the full folder address, starting with https://",

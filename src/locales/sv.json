@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Att lagra en kopia på vår server kostar oss lagringsutrymme, så det ingår i Plus. Att säkerhetskopiera till din egen server är gratis och kräver ingen prenumeration.",
     "failedTitle": "Det fungerade inte",
     "failedBody": "Det gick inte att nå servern. Kontrollera adressen och försök igen.",
+    "failedOurs": "Säkerhetskopian blev inte klar den här gången. Inget på den här telefonen gick förlorat, och den försöker igen av sig själv.",
     "unauthorised": "Servern nekade det användarnamnet eller lösenordet.",
     "notFound": "Den mappen finns inte på servern. Skapa den först, eller kontrollera adressen.",
     "needAddress": "Ange hela mappadressen, med början på https://",

@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Eine Kopie auf unserem Server kostet uns Speicherplatz, deshalb gehört sie zu Plus. Ein Backup auf deinen eigenen Server ist kostenlos und braucht kein Abo.",
     "failedTitle": "Das hat nicht geklappt",
     "failedBody": "Der Server war nicht erreichbar. Prüf die Adresse und versuch es noch mal.",
+    "failedOurs": "Die Sicherung ist diesmal nicht fertig geworden. Auf diesem Handy ist nichts verloren gegangen, und sie versucht es von selbst noch einmal.",
     "unauthorised": "Benutzername oder Passwort wurden vom Server abgelehnt.",
     "notFound": "Diesen Ordner gibt es auf dem Server nicht. Leg ihn zuerst an oder prüf die Adresse.",
     "needAddress": "Gib die vollständige Ordneradresse ein, beginnend mit https://",

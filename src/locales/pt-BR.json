@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Guardar uma cópia no nosso servidor nos custa armazenamento, então vem com o Plus. Fazer backup no seu próprio servidor é grátis e não precisa de assinatura.",
     "failedTitle": "Não deu certo",
     "failedBody": "Não foi possível alcançar o servidor. Confira o endereço e tente de novo.",
+    "failedOurs": "O backup não terminou desta vez. Nada foi perdido neste celular, e ele tenta de novo sozinho.",
     "unauthorised": "O servidor recusou esse usuário ou essa senha.",
     "notFound": "Essa pasta não existe no servidor. Crie-a primeiro, ou confira o endereço.",
     "needAddress": "Digite o endereço completo da pasta, começando com https://",

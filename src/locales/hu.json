@@ -2693,6 +2693,7 @@
     "plusNeededBody": "A másolat tárolása a szerverünkön tárhelyet emészt, ezért a Plusszal jár. A saját szerverre mentés ingyenes, és nem kell hozzá előfizetés.",
     "failedTitle": "Ez nem sikerült",
     "failedBody": "A szerver nem érhető el. Ellenőrizd a címet, és próbáld újra.",
+    "failedOurs": "A mentés ezúttal nem fejeződött be. Ezen a telefonon semmi sem veszett el, és magától újra próbálkozik.",
     "unauthorised": "A szerver elutasította ezt a felhasználónevet vagy jelszót.",
     "notFound": "Ez a mappa nem létezik a szerveren. Hozd létre előbb, vagy ellenőrizd a címet.",
     "needAddress": "Add meg a teljes mappacímet, https://-sel kezdve",

@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Stocker une copie sur notre serveur nous coûte du stockage : elle vient donc avec Plus. Sauvegarder vers votre propre serveur est gratuit et ne demande aucun abonnement.",
     "failedTitle": "Ça n’a pas marché",
     "failedBody": "Le serveur est injoignable. Vérifiez l’adresse et réessayez.",
+    "failedOurs": "La sauvegarde ne s'est pas terminée cette fois. Rien n'a été perdu sur ce téléphone, et elle réessaiera toute seule.",
     "unauthorised": "Le serveur a refusé ce nom d’utilisateur ou ce mot de passe.",
     "notFound": "Ce dossier n’existe pas sur le serveur. Créez-le d’abord, ou vérifiez l’adresse.",
     "needAddress": "Saisissez l’adresse complète du dossier, commençant par https://",

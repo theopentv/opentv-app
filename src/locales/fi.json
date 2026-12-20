@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Kopion säilyttäminen palvelimellamme maksaa meille tallennustilaa, joten se kuuluu Plus-tilaukseen. Varmuuskopiointi omalle palvelimellesi on ilmaista eikä vaadi tilausta.",
     "failedTitle": "Se ei onnistunut",
     "failedBody": "Palvelimeen ei saatu yhteyttä. Tarkista osoite ja yritä uudelleen.",
+    "failedOurs": "Varmuuskopio ei valmistunut tällä kertaa. Tästä puhelimesta ei kadonnut mitään, ja se yrittää uudelleen itsestään.",
     "unauthorised": "Palvelin hylkäsi tuon käyttäjänimen tai salasanan.",
     "notFound": "Tuota kansiota ei ole palvelimella. Luo se ensin tai tarkista osoite.",
     "needAddress": "Syötä kansion koko osoite, alkaen https://",

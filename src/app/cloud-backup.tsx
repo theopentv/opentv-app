@@ -266,7 +266,8 @@ export default function CloudBackupScreen() {
         return false;
       }
       if (r === 'failed' || r === 'unavailable') {
-        Alert.alert(t('cloudBackup.failedTitle'), t('cloudBackup.failedBody'));
+        // "Check the address" only where there IS an address the reader typed.
+        Alert.alert(t('cloudBackup.failedTitle'), t(dest === 'webdav' || custom ? 'cloudBackup.failedBody' : 'cloudBackup.failedOurs'));
         return false;
       }
       reread();

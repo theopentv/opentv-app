@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Guardar una còpia al nostre servidor ens costa emmagatzematge, així que ve amb Plus. Fer la còpia al teu propi servidor és gratuït i no necessita subscripció.",
     "failedTitle": "No ha funcionat",
     "failedBody": "No s'ha pogut contactar amb el servidor. Comprova l'adreça i torna-ho a provar.",
+    "failedOurs": "La còpia no s'ha acabat aquesta vegada. No s'ha perdut res en aquest telèfon i ho tornarà a provar sola.",
     "unauthorised": "El servidor ha rebutjat aquest nom d'usuari o contrasenya.",
     "notFound": "Aquesta carpeta no existeix al servidor. Crea-la primer, o comprova l'adreça.",
     "needAddress": "Escriu l'adreça completa de la carpeta, començant per https://",

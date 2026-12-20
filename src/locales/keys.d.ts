@@ -251,6 +251,7 @@ export type LocaleKey =
   | "cloudBackup.doneTitle"
   | "cloudBackup.entrySub"
   | "cloudBackup.failedBody"
+  | "cloudBackup.failedOurs"
   | "cloudBackup.failedTitle"
   | "cloudBackup.intro"
   | "cloudBackup.lapsedSub"

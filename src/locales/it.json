@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Tenere una copia sul nostro server ci costa spazio, quindi arriva con Plus. Il backup sul tuo server è gratuito e non richiede abbonamento.",
     "failedTitle": "Non ha funzionato",
     "failedBody": "Non è stato possibile raggiungere il server. Controlla l’indirizzo e riprova.",
+    "failedOurs": "Il backup non si è concluso questa volta. Non è andato perso nulla su questo telefono e riproverà da solo.",
     "unauthorised": "Il server ha rifiutato quel nome utente o quella password.",
     "notFound": "Quella cartella non esiste sul server. Creala prima, o controlla l’indirizzo.",
     "needAddress": "Inserisci l’indirizzo completo della cartella, che inizia con https://",

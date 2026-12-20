@@ -2693,6 +2693,7 @@
     "plusNeededBody": "At gemme en kopi på vores server koster os lagerplads, så det følger med Plus. Backup til din egen server er gratis og kræver intet abonnement.",
     "failedTitle": "Det virkede ikke",
     "failedBody": "Serveren kunne ikke nås. Tjek adressen, og prøv igen.",
+    "failedOurs": "Sikkerhedskopien blev ikke færdig denne gang. Intet på denne telefon er gået tabt, og den prøver igen af sig selv.",
     "unauthorised": "Serveren afviste det brugernavn eller den adgangskode.",
     "notFound": "Den mappe findes ikke på serveren. Opret den først, eller tjek adressen.",
     "needAddress": "Indtast den fulde mappeadresse, der starter med https://",

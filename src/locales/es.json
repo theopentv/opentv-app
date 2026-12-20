@@ -2693,6 +2693,7 @@
     "plusNeededBody": "Guardar una copia en nuestro servidor nos cuesta almacenamiento, así que viene con Plus. Copiar a tu propio servidor es gratis y no necesita suscripción.",
     "failedTitle": "No ha funcionado",
     "failedBody": "No se pudo llegar al servidor. Revisa la dirección e inténtalo de nuevo.",
+    "failedOurs": "La copia no se completó esta vez. No se ha perdido nada en este teléfono y lo volverá a intentar sola.",
     "unauthorised": "El servidor rechazó ese usuario o esa contraseña.",
     "notFound": "Esa carpeta no existe en el servidor. Créala primero o revisa la dirección.",
     "needAddress": "Escribe la dirección completa de la carpeta, empezando por https://",

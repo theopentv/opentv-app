@@ -2903,6 +2903,7 @@
     "plusNeededBody": "Przechowywanie kopii na naszym serwerze kosztuje nas miejsce, więc jest częścią Plus. Kopia na własnym serwerze jest darmowa i nie wymaga subskrypcji.",
     "failedTitle": "Nie udało się",
     "failedBody": "Nie można połączyć się z serwerem. Sprawdź adres i spróbuj ponownie.",
+    "failedOurs": "Tym razem kopia zapasowa się nie zakończyła. Nic nie zginęło z tego telefonu, a kopia spróbuje ponownie sama.",
     "unauthorised": "Serwer odrzucił tę nazwę użytkownika lub hasło.",
     "notFound": "Ten folder nie istnieje na serwerze. Najpierw go utwórz albo sprawdź adres.",
     "needAddress": "Wpisz pełny adres folderu, zaczynający się od https://",

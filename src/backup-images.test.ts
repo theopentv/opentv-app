@@ -76,3 +76,21 @@ test('a restore puts the pictures back before the import, and skips ones it cann
   expect(await sendImages('icloud', ['a.gif', 'b.gif'], store)).toBe(1);
   expect(store.put).toHaveBeenCalledWith('b.gif', new Uint8Array([2]));
 });
+
+test('a picture the server refuses (too big, bad name) is skipped for good, not a failure every run', async () => {
+  disk.set('big.gif', new Uint8Array([1]));
+  disk.set('b.gif', new Uint8Array([2]));
+  disk.set('empty.gif', new Uint8Array([]));
+  const store = memoryStore();
+  store.put.mockImplementation(async (n, b) => {
+    if (n === 'big.gif') throw Object.assign(new Error('Picture upload failed (413)'), { status: 413 });
+    store.held.set(n, b);
+  });
+  await sendImages('opentv', ['big.gif', 'empty.gif', 'b.gif'], store);
+  expect(store.held.has('b.gif')).toBe(true);
+  // never sent an empty file, never retries the refused one
+  expect(store.put).not.toHaveBeenCalledWith('empty.gif', expect.anything());
+  store.put.mockClear();
+  await sendImages('opentv', ['big.gif', 'b.gif'], store);
+  expect(store.put).not.toHaveBeenCalled();
+});
