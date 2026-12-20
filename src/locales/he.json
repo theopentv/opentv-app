@@ -3077,7 +3077,9 @@
       "no": "לא",
       "underTitle": "התגובות שלכם נשארות ב-OpenTV",
       "underBody": "אפשר עדיין לקרוא תגובות CommsUni ולדווח עליהן. מה שאתם כותבים נשאר ב-OpenTV."
-    }
+    },
+    "loadFailed": "לא ניתן לטעון את התגובות כרגע.",
+    "retry": "נסה שוב"
   },
   "stremio": {
     "title": "Stremio",

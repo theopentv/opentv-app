@@ -2851,7 +2851,9 @@
       "no": "否",
       "underTitle": "你的留言會留在 OpenTV",
       "underBody": "你仍可閱讀和檢舉 CommsUni 的留言。你寫的內容會留在 OpenTV。"
-    }
+    },
+    "loadFailed": "目前無法載入留言。",
+    "retry": "再試一次"
   },
   "stremio": {
     "title": "Stremio",

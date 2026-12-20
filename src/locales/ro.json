@@ -3077,7 +3077,9 @@
       "no": "Nu",
       "underTitle": "Comentariile tale rămân pe OpenTV",
       "underBody": "Poți în continuare să citești și să raportezi comentarii CommsUni. Ce scrii rămâne pe OpenTV."
-    }
+    },
+    "loadFailed": "Comentariile nu au putut fi încărcate acum.",
+    "retry": "Încearcă din nou"
   },
   "stremio": {
     "title": "Stremio",

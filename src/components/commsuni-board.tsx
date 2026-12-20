@@ -67,6 +67,11 @@ export function useBoard(target: BoardTarget | null) {
   // Whether the first page has answered at all, so a thread can wait for it
   // instead of saying "nothing here" a second before the board arrives.
   const [settled, setSettled] = useState(false);
+  // The first page could not be fetched (CommsUni's rate limit, our cooldown,
+  // a dead network). NOT the same as an empty thread: it used to be drawn as
+  // one, and a reader saw "no comments" on a thread holding 1,700 (20 Dec).
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [filter, setFilter] = useState<BoardFilter>({ source: null, language: null });
   const [languageCounts, setLanguageCounts] = useState<LanguageCount[]>([]);
   // Per app, like the languages (facc, 6 Oct). Null until the server says, so
@@ -93,6 +98,7 @@ export function useBoard(target: BoardTarget | null) {
     // blank the list while it loads.
     void boardPage(target, sort, null, filter).then((page) => {
       if (!live) return;
+      setFailed(page === null);
       setComments(page?.comments ?? []);
       setCursor(page?.nextCursor ?? null);
       prefetchPictures(page?.comments);
@@ -123,7 +129,7 @@ export function useBoard(target: BoardTarget | null) {
     };
     // `key` stands in for the target's contents.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, sort, joined, filterKey]);
+  }, [key, sort, joined, filterKey, attempt]);
 
   const more = async () => {
     if (!target || !cursor || loading) return;
@@ -140,6 +146,11 @@ export function useBoard(target: BoardTarget | null) {
     enabled: !!target && joined,
     pending: !!target && joined && !settled,
     active: !!target && joined && shown,
+    failed: !!target && joined && settled && failed,
+    retry: () => {
+      setSettled(false);
+      setAttempt((a) => a + 1);
+    },
     comments: comments.filter((c) => !hidden.has(c.id) && !blocked.some((b) => b.id === c.author.id)),
     sort,
     setSort,

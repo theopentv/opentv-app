@@ -1033,9 +1033,9 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
    * knows which tab to open; they go only if the board answers with nothing.
    */
   const ownCount = rows.filter((r) => r.depth === 0).length;
-  const showTabs = shared.enabled && (shared.pending || shared.active);
+  const showTabs = shared.enabled && (shared.pending || shared.active || shared.failed);
   const auto: 'opentv' | 'commsuni' | null =
-    ownCount > 0 ? 'opentv' : loading || shared.pending ? null : shared.active ? 'commsuni' : 'opentv';
+    ownCount > 0 ? 'opentv' : loading || shared.pending ? null : shared.active || shared.failed ? 'commsuni' : 'opentv';
   const deciding = showTabs && pickedTab == null && auto == null;
   const tab: 'opentv' | 'commsuni' = !showTabs ? 'opentv' : pickedTab ?? auto ?? 'opentv';
   const listItems: Item[] = deciding
@@ -1190,6 +1190,11 @@ export function CommentThread({ target, board = null }: { target: ThreadTarget; 
         ListEmptyComponent={
           deciding || (tab === 'opentv' ? loading : shared.pending) ? (
             <ActivityIndicator style={styles.spinner} color={colors.dim} />
+          ) : tab === 'commsuni' && shared.failed ? (
+            <Pressable accessibilityRole="button" style={styles.empty} onPress={shared.retry}>
+              <Text style={styles.emptyText}>{t('commsuni.loadFailed')}</Text>
+              <Text style={[styles.emptyText, { color: colors.yellow }]}>{t('commsuni.retry')}</Text>
+            </Pressable>
           ) : (
             <View style={styles.empty}>
               <Text style={styles.emptyEmoji}>💬</Text>

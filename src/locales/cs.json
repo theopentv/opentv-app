@@ -3190,7 +3190,9 @@
       "no": "Ne",
       "underTitle": "Tvé komentáře zůstávají na OpenTV",
       "underBody": "Komentáře z CommsUni můžeš stále číst a nahlašovat. To, co napíšeš, zůstává na OpenTV."
-    }
+    },
+    "loadFailed": "Komentáře se teď nepodařilo načíst.",
+    "retry": "Zkusit znovu"
   },
   "stremio": {
     "title": "Stremio",

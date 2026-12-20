@@ -2964,7 +2964,9 @@
       "no": "En",
       "underTitle": "Kommenttisi pysyvät OpenTV:ssä",
       "underBody": "Voit yhä lukea ja ilmiantaa CommsUni-kommentteja. Se, mitä kirjoitat, pysyy OpenTV:ssä."
-    }
+    },
+    "loadFailed": "Kommentteja ei voitu ladata juuri nyt.",
+    "retry": "Yritä uudelleen"
   },
   "stremio": {
     "title": "Stremio",

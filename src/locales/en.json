@@ -2964,7 +2964,9 @@
       "no": "No",
       "underTitle": "Your comments stay on OpenTV",
       "underBody": "You can still read and report CommsUni comments. What you write stays on OpenTV."
-    }
+    },
+    "loadFailed": "Couldn't load the comments right now.",
+    "retry": "Try again"
   },
   "stremio": {
     "title": "Stremio",

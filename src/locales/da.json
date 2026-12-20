@@ -2964,7 +2964,9 @@
       "no": "Nej",
       "underTitle": "Dine kommentarer bliver på OpenTV",
       "underBody": "Du kan stadig læse og anmelde CommsUni-kommentarer. Det, du skriver, bliver på OpenTV."
-    }
+    },
+    "loadFailed": "Kommentarerne kunne ikke indlæses lige nu.",
+    "retry": "Prøv igen"
   },
   "stremio": {
     "title": "Stremio",

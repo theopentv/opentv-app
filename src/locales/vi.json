@@ -2851,7 +2851,9 @@
       "no": "Không",
       "underTitle": "Bình luận của bạn ở lại trên OpenTV",
       "underBody": "Bạn vẫn có thể đọc và báo cáo bình luận trên CommsUni. Những gì bạn viết ở lại trên OpenTV."
-    }
+    },
+    "loadFailed": "Hiện không tải được bình luận.",
+    "retry": "Thử lại"
   },
   "stremio": {
     "title": "Stremio",

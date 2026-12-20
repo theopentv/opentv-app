@@ -2964,7 +2964,9 @@
       "no": "Nej",
       "underTitle": "Dina kommentarer stannar på OpenTV",
       "underBody": "Du kan fortfarande läsa och rapportera CommsUni-kommentarer. Det du skriver stannar på OpenTV."
-    }
+    },
+    "loadFailed": "Kommentarerna kunde inte laddas just nu.",
+    "retry": "Försök igen"
   },
   "stremio": {
     "title": "Stremio",

@@ -3416,7 +3416,9 @@
       "no": "لا",
       "underTitle": "تعليقاتك تبقى على OpenTV",
       "underBody": "ما زال بإمكانك قراءة تعليقات CommsUni والإبلاغ عنها. وما تكتبه يبقى على OpenTV."
-    }
+    },
+    "loadFailed": "ما گدرنا نحمّل التعليقات هسه.",
+    "retry": "حاول مرة ثانية"
   },
   "stremio": {
     "title": "Stremio",

@@ -2851,7 +2851,9 @@
       "no": "いいえ",
       "underTitle": "コメントはOpenTVに残ります",
       "underBody": "CommsUniのコメントの閲覧と報告はできます。書いたものはOpenTVに残ります。"
-    }
+    },
+    "loadFailed": "今はコメントを読み込めませんでした。",
+    "retry": "もう一度試す"
   },
   "stremio": {
     "title": "Stremio",

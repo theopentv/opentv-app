@@ -2964,7 +2964,9 @@
       "no": "Não",
       "underTitle": "Seus comentários ficam no OpenTV",
       "underBody": "Você ainda pode ler e denunciar comentários do CommsUni. O que você escreve fica no OpenTV."
-    }
+    },
+    "loadFailed": "Não foi possível carregar os comentários agora.",
+    "retry": "Tentar de novo"
   },
   "stremio": {
     "title": "Stremio",

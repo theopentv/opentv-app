@@ -2964,7 +2964,9 @@
       "no": "No",
       "underTitle": "Els teus comentaris es queden a OpenTV",
       "underBody": "Encara pots llegir i denunciar comentaris de CommsUni. El que escriguis es queda a OpenTV."
-    }
+    },
+    "loadFailed": "Ara mateix no s'han pogut carregar els comentaris.",
+    "retry": "Torna-ho a provar"
   },
   "stremio": {
     "title": "Stremio",

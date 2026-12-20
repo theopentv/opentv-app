@@ -2964,7 +2964,9 @@
       "no": "Nem",
       "underTitle": "A kommentjeid az OpenTV-n maradnak",
       "underBody": "A CommsUni-kommenteket továbbra is olvashatod és jelentheted. Amit írsz, az az OpenTV-n marad."
-    }
+    },
+    "loadFailed": "A hozzászólásokat most nem sikerült betölteni.",
+    "retry": "Újra"
   },
   "stremio": {
     "title": "Stremio",

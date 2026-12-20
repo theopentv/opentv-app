@@ -2964,7 +2964,9 @@
       "no": "Hayır",
       "underTitle": "Yorumların OpenTV'de kalır",
       "underBody": "CommsUni yorumlarını okumaya ve şikâyet etmeye devam edebilirsin. Yazdıkların OpenTV'de kalır."
-    }
+    },
+    "loadFailed": "Yorumlar şu anda yüklenemedi.",
+    "retry": "Tekrar dene"
   },
   "stremio": {
     "title": "Stremio",

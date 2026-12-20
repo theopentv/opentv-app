@@ -3190,7 +3190,9 @@
       "no": "Nie",
       "underTitle": "Twoje komentarze zostają w OpenTV",
       "underBody": "Nadal możesz czytać i zgłaszać komentarze z CommsUni. To, co piszesz, zostaje w OpenTV."
-    }
+    },
+    "loadFailed": "Nie udało się teraz wczytać komentarzy.",
+    "retry": "Spróbuj ponownie"
   },
   "stremio": {
     "title": "Stremio",

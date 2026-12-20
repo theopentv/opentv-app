@@ -2851,7 +2851,9 @@
       "no": "Tidak",
       "underTitle": "Komentarmu tetap di OpenTV",
       "underBody": "Kamu tetap bisa membaca dan melaporkan komentar CommsUni. Yang kamu tulis tetap di OpenTV."
-    }
+    },
+    "loadFailed": "Komentar tidak dapat dimuat saat ini.",
+    "retry": "Coba lagi"
   },
   "stremio": {
     "title": "Stremio",

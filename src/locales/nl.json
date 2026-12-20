@@ -2964,7 +2964,9 @@
       "no": "Nee",
       "underTitle": "Je reacties blijven op OpenTV",
       "underBody": "Je kunt CommsUni-reacties nog steeds lezen en melden. Wat je schrijft, blijft op OpenTV."
-    }
+    },
+    "loadFailed": "De reacties konden nu niet worden geladen.",
+    "retry": "Opnieuw proberen"
   },
   "stremio": {
     "title": "Stremio",
