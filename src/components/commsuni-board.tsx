@@ -101,7 +101,15 @@ export function useBoard(target: BoardTarget | null) {
         // Language chips keep the counts for every language, so picking one
         // does not make the others vanish.
         if (!filter.language) setLanguageCounts(byLanguage(page.languageCounts));
-        if (!filter.source && !filter.language) setTotal(page.languageCounts.reduce((n, l) => n + l.count, 0));
+      }
+      if (!filter.source && !filter.language) {
+        // Both facets are true totals of the visible top-level comments, but a
+        // comment with no language tag is in no language row: take the larger.
+        // (The website shows CommsUni's all-time count, deleted rows included,
+        // so it reads higher by design -- see the partner guide's `allTime`.)
+        const sum = (xs?: { count: number }[] | null) => (xs ?? []).reduce((n, x) => n + x.count, 0);
+        const n = Math.max(sum(page?.languageCounts), sum(page?.sourceCounts));
+        if (n > 0) setTotal(n);
       }
       // Kept while an app is picked, so the other apps' chips do not vanish.
       if (page?.sourceCounts && !filter.source) setSourceCounts(new Map(page.sourceCounts.map((x) => [x.source, x.count])));
