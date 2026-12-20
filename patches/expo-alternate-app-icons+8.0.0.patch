@@ -1,0 +1,829 @@
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/results.bin b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/results.bin
+new file mode 100644
+index 0000000..7ed749e
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/results.bin
+@@ -0,0 +1 @@
++o/bundleLibRuntimeToDirDebug
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.dex
+new file mode 100644
+index 0000000..59b2929
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.dex
+new file mode 100644
+index 0000000..61960dc
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.dex
+new file mode 100644
+index 0000000..060f15c
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.dex
+new file mode 100644
+index 0000000..1724b4c
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.dex
+new file mode 100644
+index 0000000..4d8fde8
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.dex b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.dex
+new file mode 100644
+index 0000000..1521c06
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/bundleLibRuntimeToDirDebug_dex/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.dex differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/desugar_graph.bin b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/desugar_graph.bin
+new file mode 100644
+index 0000000..601f245
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/.transforms/4364f1b77473238001003c4a811ee059/transformed/bundleLibRuntimeToDirDebug/desugar_graph.bin differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml b/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
+new file mode 100644
+index 0000000..6ff7212
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="expo.modules.alternateappicons" >
++
++    <uses-sdk android:minSdkVersion="24" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json b/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json
+new file mode 100644
+index 0000000..a91c479
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/output-metadata.json
+@@ -0,0 +1,18 @@
++{
++  "version": 3,
++  "artifactType": {
++    "type": "AAPT_FRIENDLY_MERGED_MANIFESTS",
++    "kind": "Directory"
++  },
++  "applicationId": "expo.modules.alternateappicons",
++  "variantName": "debug",
++  "elements": [
++    {
++      "type": "SINGLE",
++      "filters": [],
++      "attributes": [],
++      "outputFile": "AndroidManifest.xml"
++    }
++  ],
++  "elementType": "File"
++}
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties b/node_modules/expo-alternate-app-icons/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties
+new file mode 100644
+index 0000000..b4c821b
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/aar_metadata/debug/writeDebugAarMetadata/aar-metadata.properties
+@@ -0,0 +1,7 @@
++aarFormatVersion=1.0
++aarMetadataVersion=1.0
++minCompileSdk=37
++minCompileMinorSdk=0
++minCompileSdkExtension=0
++minAndroidGradlePluginVersion=1.0.0
++coreLibraryDesugaringEnabled=false
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/android_res_source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/android_res_source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt
+new file mode 100644
+index 0000000..45e3ceb
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/android_res_source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt
+@@ -0,0 +1,9 @@
++expo.modules.alternateappicons.expo-alternate-app-icons-pngs-0 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/generated/res/pngs/debug
++expo.modules.alternateappicons.expo-alternate-app-icons-updated_navigation_xml-1 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/generated/updated_navigation_xml/debug
++expo.modules.alternateappicons.expo-alternate-app-icons-mergeDebugResources-2 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/mergeDebugResources/merged.dir
++expo.modules.alternateappicons.expo-alternate-app-icons-mergeDebugResources-3 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir
++expo.modules.alternateappicons.expo-alternate-app-icons-debug-4 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/intermediates/merged_res/debug/mergeDebugResources
++expo.modules.alternateappicons.expo-alternate-app-icons-debug-5 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/build/intermediates/packaged_res/debug/packageDebugResources
++expo.modules.alternateappicons.expo-alternate-app-icons-debug-6 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/debug/res
++expo.modules.alternateappicons.expo-alternate-app-icons-main-7 /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/res
++gradleHome-0 /Users/mahmoodbashar08/.gradle
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json b/node_modules/expo-alternate-app-icons/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json
+new file mode 100644
+index 0000000..9e26dfe
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json
+@@ -0,0 +1 @@
++{}
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar b/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar
+new file mode 100644
+index 0000000..5da2b49
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar b/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar
+new file mode 100644
+index 0000000..e5b0332
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_symbol_list/debug/generateDebugRFile/R.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/compile_symbol_list/debug/generateDebugRFile/R.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+new file mode 100644
+index 0000000..4da4fb7
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
+@@ -0,0 +1 @@
++#Sat Oct 31 13:00:15 AST 2026
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+new file mode 100644
+index 0000000..98ffb03
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/debug/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/debug/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"/><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:!&lt;dir>navigation"/><mergedItems/></merger>
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugAssets/merger.xml b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugAssets/merger.xml
+new file mode 100644
+index 0000000..fa3e8a0
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugAssets/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/assets"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/debug/assets"/></dataSet></merger>
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
+new file mode 100644
+index 0000000..e43c081
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/jniLibs"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/debug/jniLibs"/></dataSet></merger>
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/java_res/debug/processDebugJavaRes/out/META-INF/expo-alternate-app-icons_debug.kotlin_module b/node_modules/expo-alternate-app-icons/android/build/intermediates/java_res/debug/processDebugJavaRes/out/META-INF/expo-alternate-app-icons_debug.kotlin_module
+new file mode 100644
+index 0000000..bbd30fe
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/java_res/debug/processDebugJavaRes/out/META-INF/expo-alternate-app-icons_debug.kotlin_module differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt
+new file mode 100644
+index 0000000..78ac5b8
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt
+@@ -0,0 +1,2 @@
++R_DEF: Internal format may change without notice
++local
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
+new file mode 100644
+index 0000000..ce9f099
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
+@@ -0,0 +1,9 @@
++1<?xml version="1.0" encoding="utf-8"?>
++2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++3    package="expo.modules.alternateappicons" >
++4
++5    <uses-sdk android:minSdkVersion="24" />
++5-->INJECTED
++5-->INJECTED
++6
++7</manifest>
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml b/node_modules/expo-alternate-app-icons/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
+new file mode 100644
+index 0000000..6ff7212
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="utf-8"?>
++<manifest xmlns:android="http://schemas.android.com/apk/res/android"
++    package="expo.modules.alternateappicons" >
++
++    <uses-sdk android:minSdkVersion="24" />
++
++</manifest>
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json b/node_modules/expo-alternate-app-icons/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json
+new file mode 100644
+index 0000000..0637a08
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json
+@@ -0,0 +1 @@
++[]
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt
+new file mode 100644
+index 0000000..08f4ebe
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt
+@@ -0,0 +1 @@
++0 Warning/Error
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/META-INF/expo-alternate-app-icons_debug.kotlin_module b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/META-INF/expo-alternate-app-icons_debug.kotlin_module
+new file mode 100644
+index 0000000..bbd30fe
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/META-INF/expo-alternate-app-icons_debug.kotlin_module differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class
+new file mode 100644
+index 0000000..fcaceb2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class
+new file mode 100644
+index 0000000..b2fa2b6
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class
+new file mode 100644
+index 0000000..182c16f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class
+new file mode 100644
+index 0000000..3a3ca12
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class
+new file mode 100644
+index 0000000..ef376c6
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class
+new file mode 100644
+index 0000000..f8be414
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/intermediates/runtime_library_classes_dir/debug/bundleLibRuntimeToDirDebug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt b/node_modules/expo-alternate-app-icons/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
+new file mode 100644
+index 0000000..372fe69
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
+@@ -0,0 +1 @@
++expo.modules.alternateappicons
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream
+new file mode 100644
+index 0000000..4dc7ec9
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len
+new file mode 100644
+index 0000000..5503e98
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at
+new file mode 100644
+index 0000000..a90b9af
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i
+new file mode 100644
+index 0000000..f7d60b2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream
+new file mode 100644
+index 0000000..5e11d3a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len
+new file mode 100644
+index 0000000..e5009a4
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at
+new file mode 100644
+index 0000000..53b2d29
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i
+new file mode 100644
+index 0000000..ff92631
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream
+new file mode 100644
+index 0000000..5e11d3a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len
+new file mode 100644
+index 0000000..e5009a4
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at
+new file mode 100644
+index 0000000..8fbccc2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i
+new file mode 100644
+index 0000000..ff92631
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream
+new file mode 100644
+index 0000000..4da9238
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream.len
+new file mode 100644
+index 0000000..9c559e0
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.values.at
+new file mode 100644
+index 0000000..0236d59
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i
+new file mode 100644
+index 0000000..2fde28f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/constants.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab
+new file mode 100644
+index 0000000..e2724a4
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream
+new file mode 100644
+index 0000000..97fdaee
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len
+new file mode 100644
+index 0000000..624494a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len
+new file mode 100644
+index 0000000..9e27f73
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at
+new file mode 100644
+index 0000000..0dea1ed
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i
+new file mode 100644
+index 0000000..082b69a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream
+new file mode 100644
+index 0000000..4da9238
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream.len
+new file mode 100644
+index 0000000..9c559e0
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at
+new file mode 100644
+index 0000000..46d6744
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i
+new file mode 100644
+index 0000000..2fde28f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/package-parts.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab
+new file mode 100644
+index 0000000..db9c043
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream
+new file mode 100644
+index 0000000..8da71c3
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len
+new file mode 100644
+index 0000000..2c37006
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len
+new file mode 100644
+index 0000000..a9f80ae
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at
+new file mode 100644
+index 0000000..2f3ae5e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i
+new file mode 100644
+index 0000000..e3a7557
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream
+new file mode 100644
+index 0000000..4dc7ec9
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len
+new file mode 100644
+index 0000000..5503e98
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at
+new file mode 100644
+index 0000000..00fcbff
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i
+new file mode 100644
+index 0000000..f7d60b2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream
+new file mode 100644
+index 0000000..093092c
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream.len
+new file mode 100644
+index 0000000..68d7fbd
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at
+new file mode 100644
+index 0000000..072fc52
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i
+new file mode 100644
+index 0000000..006451f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream
+new file mode 100644
+index 0000000..ac109b6
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream.len
+new file mode 100644
+index 0000000..130ab28
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at
+new file mode 100644
+index 0000000..875403e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i
+new file mode 100644
+index 0000000..ff92631
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab
+new file mode 100644
+index 0000000..166c057
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab
+@@ -0,0 +1,2 @@
++1
++0
+\ No newline at end of file
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab
+new file mode 100644
+index 0000000..bdf584a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream
+new file mode 100644
+index 0000000..4dc7ec9
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len
+new file mode 100644
+index 0000000..5503e98
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at
+new file mode 100644
+index 0000000..5875372
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i
+new file mode 100644
+index 0000000..f7d60b2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab
+new file mode 100644
+index 0000000..8aad32b
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream
+new file mode 100644
+index 0000000..08e7df1
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len
+new file mode 100644
+index 0000000..b7da01d
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len
+new file mode 100644
+index 0000000..2a17e6e
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at
+new file mode 100644
+index 0000000..4899d66
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len
+new file mode 100644
+index 0000000..1b1cb4d
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab
+new file mode 100644
+index 0000000..fdbe6c9
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream
+new file mode 100644
+index 0000000..261f151
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len
+new file mode 100644
+index 0000000..0b0ef44
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len
+new file mode 100644
+index 0000000..302676b
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at
+new file mode 100644
+index 0000000..b59565a
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i
+new file mode 100644
+index 0000000..debc98f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len
+new file mode 100644
+index 0000000..131e265
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin
+new file mode 100644
+index 0000000..beb5f59
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/cacheable/last-build.bin differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin
+new file mode 100644
+index 0000000..e704401
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/outputs/logs/manifest-merger-debug-report.txt b/node_modules/expo-alternate-app-icons/android/build/outputs/logs/manifest-merger-debug-report.txt
+new file mode 100644
+index 0000000..a92e8bd
+--- /dev/null
++++ b/node_modules/expo-alternate-app-icons/android/build/outputs/logs/manifest-merger-debug-report.txt
+@@ -0,0 +1,14 @@
++-- Merging decision tree log ---
++manifest
++ADDED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml:1:1-2:12
++INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml:1:1-2:12
++	package
++		INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml
++uses-sdk
++INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml reason: use-sdk injection requested
++INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml
++INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml
++	android:targetSdkVersion
++		INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml
++	android:minSdkVersion
++		INJECTED from /Users/mahmoodbashar08/Desktop/projects/our_tv_time/mobile/node_modules/expo-alternate-app-icons/android/src/main/AndroidManifest.xml
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/META-INF/expo-alternate-app-icons_debug.kotlin_module b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/META-INF/expo-alternate-app-icons_debug.kotlin_module
+new file mode 100644
+index 0000000..bbd30fe
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/META-INF/expo-alternate-app-icons_debug.kotlin_module differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class
+new file mode 100644
+index 0000000..fcaceb2
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$1.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class
+new file mode 100644
+index 0000000..b2fa2b6
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$Coroutine$2.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class
+new file mode 100644
+index 0000000..182c16f
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$definition$lambda$1$$inlined$FunctionWithoutArgs$1.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class
+new file mode 100644
+index 0000000..3a3ca12
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule$setAlternateAppIcon$2.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class
+new file mode 100644
+index 0000000..ef376c6
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class
+new file mode 100644
+index 0000000..f8be414
+Binary files /dev/null and b/node_modules/expo-alternate-app-icons/android/build/tmp/kotlin-classes/debug/expo/modules/alternateappicons/ExpoAlternateAppIconsModuleKt.class differ
+diff --git a/node_modules/expo-alternate-app-icons/android/src/main/java/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.kt b/node_modules/expo-alternate-app-icons/android/src/main/java/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.kt
+index 9c3ba02..9baf819 100644
+--- a/node_modules/expo-alternate-app-icons/android/src/main/java/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.kt
++++ b/node_modules/expo-alternate-app-icons/android/src/main/java/expo/modules/alternateappicons/ExpoAlternateAppIconsModule.kt
+@@ -2,15 +2,28 @@ package expo.modules.alternateappicons
+ 
+ import android.content.ComponentName
+ import android.content.pm.PackageManager
+-import expo.modules.kotlin.functions.Coroutine
++import android.os.Handler
++import android.os.Looper
+ import expo.modules.kotlin.modules.Module
+ import expo.modules.kotlin.modules.ModuleDefinition
+-import kotlinx.coroutines.Dispatchers
+-import kotlinx.coroutines.withContext
+ 
+ const val MAIN_ACTIVITY_NAME = "MainActivity"
+ 
++/*
++ * OPENTV PATCH (20 Dec 2026). The stock module disabled the RUNNING activity's
++ * component the moment JS asked, while it was on screen. Android then either
++ * closed the app (a reported "crash" switching Christmas -> Basic) or left it
++ * running inside a disabled component, where navigation misbehaved until the
++ * process died. Now the choice is only remembered, and applied once the app
++ * has been in the background for a few seconds (or is destroyed); the old task
++ * is then finished, so the next launch comes cleanly through the new icon.
++ */
+ class ExpoAlternateAppIconsModule : Module() {
++  private val handler = Handler(Looper.getMainLooper())
++  @Volatile private var hasPending = false
++  @Volatile private var pending: String? = null
++  private val applyLater = Runnable { applyPending(finishTask = true) }
++
+   override fun definition() = ModuleDefinition {
+     Name("ExpoAlternateAppIcons")
+ 
+@@ -19,54 +32,79 @@ class ExpoAlternateAppIconsModule : Module() {
+     )
+ 
+     Function("getAppIconName", this@ExpoAlternateAppIconsModule::getAppIconName)
+-    AsyncFunction("setAlternateAppIcon").Coroutine(this@ExpoAlternateAppIconsModule::setAlternateAppIcon)
++    AsyncFunction("setAlternateAppIcon") { icon: String? ->
++      handler.removeCallbacks(applyLater)
++      val component = currentComponent()
++      // Back to what is already installed: nothing left to apply.
++      pending = icon
++      hasPending = component == null || retrieveIconNameFromComponent(component) != icon
++      icon
++    }
++
++    OnActivityEntersBackground {
++      if (hasPending) {
++        handler.removeCallbacks(applyLater)
++        handler.postDelayed(applyLater, 3000)
++      }
++    }
++    OnActivityEntersForeground {
++      handler.removeCallbacks(applyLater)
++    }
++    OnActivityDestroys {
++      handler.removeCallbacks(applyLater)
++      applyPending(finishTask = false)
++    }
+   }
+ 
+-  private fun getAppIconName(): String? {
+-    val currentActivityComponent = appContext.activityProvider?.currentActivity?.componentName ?: return null
++  private fun currentComponent(): ComponentName? =
++    appContext.activityProvider?.currentActivity?.componentName
+ 
++  private fun getAppIconName(): String? {
++    if (hasPending) return pending
++    val component = currentComponent() ?: return null
+     return try {
+-      retrieveIconNameFromComponent(currentActivityComponent)
++      retrieveIconNameFromComponent(component)
+     } catch (error: PackageManager.NameNotFoundException) {
+       null
+     }
+   }
+ 
+-  private suspend fun setAlternateAppIcon(icon: String?): String? = withContext(Dispatchers.Main) {
+-    val currentActivityComponent = appContext.activityProvider!!.currentActivity!!.componentName
+-
+-    val currentIconName = retrieveIconNameFromComponent(currentActivityComponent)
+-
+-    if (currentIconName == icon) return@withContext icon
+-
+-    val newActivityComponent = replaceMainActivitySimpleName(currentActivityComponent, icon)
+-
+-    appContext.reactContext?.packageManager?.run {
+-      setComponentEnabledSetting(newActivityComponent, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
+-      setComponentEnabledSetting(currentActivityComponent, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
++  private fun applyPending(finishTask: Boolean) {
++    if (!hasPending) return
++    val activity = appContext.activityProvider?.currentActivity ?: return
++    val pm = activity.packageManager
++    val pkg = activity.packageName
++    val base = activity.componentName.className.substringBeforeLast('.')
++    val target = ComponentName(pkg, "$base.$MAIN_ACTIVITY_NAME${pending ?: ""}")
++    try {
++      // Enable the new one FIRST: a moment with no launcher entry at all
++      // reads as "app not installed" to some launchers.
++      pm.setComponentEnabledSetting(target, PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
++      val info = pm.getPackageInfo(pkg, PackageManager.GET_ACTIVITIES or PackageManager.MATCH_DISABLED_COMPONENTS)
++      info.activities?.forEach { a ->
++        val simple = a.name.substringAfterLast('.')
++        if (simple.startsWith(MAIN_ACTIVITY_NAME) && a.name != target.className) {
++          pm.setComponentEnabledSetting(ComponentName(pkg, a.name), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP)
++        }
++      }
++      hasPending = false
++      if (finishTask) activity.finishAndRemoveTask()
++    } catch (e: Exception) {
++      // Never leave the app without a launcher entry.
++      try {
++        pm.setComponentEnabledSetting(ComponentName(pkg, "$base.$MAIN_ACTIVITY_NAME"), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)
++      } catch (_: Exception) {}
+     }
+-
+-    return@withContext icon
+   }
+ 
+   private fun getSimpleName(component: ComponentName): String = component.className.split('.').last()
+ 
+   private fun retrieveIconNameFromComponent(component: ComponentName): String? =
+     with(getSimpleName(component)) {
+-      when  {
++      when {
+         equals(MAIN_ACTIVITY_NAME) -> null
+         startsWith(MAIN_ACTIVITY_NAME) -> substring(MAIN_ACTIVITY_NAME.length)
+         else -> null
+       }
+     }
+-
+-  private fun replaceMainActivitySimpleName(component: ComponentName, suffix: String?): ComponentName {
+-    val newActivitySimpleName = "$MAIN_ACTIVITY_NAME${suffix ?: ""}"
+-    val identifiers = component.className.split('.').toMutableList()
+-    identifiers[identifiers.size - 1] = newActivitySimpleName
+-    val packageName = component.packageName
+-    val newActivityName = identifiers.joinToString(".")
+-    return ComponentName(packageName, newActivityName)
+-  }
+-
+ }
+diff --git a/node_modules/expo-alternate-app-icons/src/AlternateAppIconsType.ts b/node_modules/expo-alternate-app-icons/src/AlternateAppIconsType.ts
+index f92e708..bcebc80 100644
+--- a/node_modules/expo-alternate-app-icons/src/AlternateAppIconsType.ts
++++ b/node_modules/expo-alternate-app-icons/src/AlternateAppIconsType.ts
+@@ -1 +1,4 @@
+-export type AlternateAppIcons = string;
++/**
++ * Auto-generated file. Do not edit manually.
++ */
++export type AlternateAppIcons = 'Orange' | 'Purple' | 'Teal' | 'Halloween' | 'Christmas';
+\ No newline at end of file
