@@ -3348,6 +3348,9 @@
     },
     "v263": {
       "speed": "OpenTV se otevírá rychleji a obrázky epizod jsou ostřejší všude, kde je k dispozici větší"
+    },
+    "v264": {
+      "fixes": "Statistiky opět správně počítají zbývající a nadcházející epizody a jeden obrázek, který nejde zálohovat, už neoznačí každou zálohu jako neúspěšnou"
     }
   },
   "pickShows": {

@@ -3235,6 +3235,9 @@
     },
     "v263": {
       "speed": "OpenTV se deschide mai repede, iar imaginile episoadelor sunt mai clare oriunde există una mai mare"
+    },
+    "v264": {
+      "fixes": "Statisticile numără din nou corect episoadele rămase și cele viitoare, iar o imagine care nu poate fi salvată nu mai marchează fiecare backup ca eșuat"
     }
   },
   "pickShows": {

@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV daha hızlı açılıyor ve daha büyüğü olan yerlerde bölüm görselleri daha net"
+    },
+    "v264": {
+      "fixes": "İstatistikler kalan ve yaklaşan bölümleri yeniden doğru sayıyor, yedeklenemeyen tek bir görsel artık her yedeği başarısız göstermiyor"
     }
   },
   "pickShows": {

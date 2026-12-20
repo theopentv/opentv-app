@@ -3009,6 +3009,9 @@
     },
     "v263": {
       "speed": "OpenTV terbuka lebih cepat, dan gambar episode lebih tajam jika tersedia versi yang lebih besar"
+    },
+    "v264": {
+      "fixes": "Statistik kembali menghitung episode tersisa dan mendatang dengan benar, dan satu gambar yang tidak bisa dicadangkan tidak lagi membuat setiap cadangan tampak gagal"
     }
   },
   "pickShows": {

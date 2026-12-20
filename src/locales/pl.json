@@ -3348,6 +3348,9 @@
     },
     "v263": {
       "speed": "OpenTV otwiera się szybciej, a obrazy odcinków są ostrzejsze wszędzie tam, gdzie jest większa wersja"
+    },
+    "v264": {
+      "fixes": "Statystyki znów poprawnie liczą pozostałe i nadchodzące odcinki, a jeden obraz, którego nie da się zapisać, nie oznacza już każdej kopii jako nieudanej"
     }
   },
   "pickShows": {

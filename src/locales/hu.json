@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "Az OpenTV gyorsabban nyílik meg, és az epizódképek élesebbek, ahol van nagyobb változat"
+    },
+    "v264": {
+      "fixes": "A statisztika ismét helyesen számolja a hátralévő és a közelgő epizódokat, és egyetlen menthetetlen kép már nem jelöli sikertelennek az összes mentést"
     }
   },
   "pickShows": {

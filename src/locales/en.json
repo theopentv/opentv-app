@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV opens faster, and episode pictures are sharper wherever a bigger one is available"
+    },
+    "v264": {
+      "fixes": "Statistics count your remaining and upcoming episodes correctly again, and one picture that can't be backed up no longer marks every backup as failed"
     }
   },
   "pickShows": {

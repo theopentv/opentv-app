@@ -3009,6 +3009,9 @@
     },
     "v263": {
       "speed": "OpenTV mở nhanh hơn, và ảnh tập phim sắc nét hơn ở những nơi có ảnh lớn hơn"
+    },
+    "v264": {
+      "fixes": "Thống kê lại đếm đúng các tập còn lại và sắp tới, và một ảnh không sao lưu được không còn khiến mọi bản sao lưu bị báo lỗi"
     }
   },
   "pickShows": {

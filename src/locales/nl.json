@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV opent sneller en afleveringsafbeeldingen zijn scherper waar een grotere beschikbaar is"
+    },
+    "v264": {
+      "fixes": "Statistieken tellen je resterende en komende afleveringen weer goed, en één afbeelding die niet kan worden geback-upt laat niet langer elke back-up als mislukt zien"
     }
   },
   "pickShows": {

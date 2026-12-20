@@ -47,6 +47,12 @@ const NOTES: Record<string, { icon: string; tint: string; key: LocaleKey; iosOnl
   // 2.6.2: list-only films survive a backup; assistants can edit lists. 2.6.1's row repeated.
   // 2.6.3: faster opening + sharper episode stills. 2.6.2's row repeated: iOS
   // never shipped 2.6.2, and Android had it for a day.
+  // 2.6.4: stats tiles read every library, a refused backup picture no longer
+  // fails every backup (Henrike, 20 Dec). 2.6.3's row repeated: it was live a day.
+  '2.6.4': [
+    { icon: '🛠️', tint: '#78BE3D', key: 'whatsNew.v264.fixes', to: '/stats' },
+    { icon: '⚡', tint: ACCENTS.yellow, key: 'whatsNew.v263.speed' },
+  ],
   '2.6.3': [
     { icon: '⚡', tint: ACCENTS.yellow, key: 'whatsNew.v263.speed' },
     { icon: '📋', tint: '#3E8BFF', key: 'whatsNew.v262.lists' },

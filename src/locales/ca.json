@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV s'obre més ràpid i les imatges dels episodis són més nítides quan n'hi ha una de més gran"
+    },
+    "v264": {
+      "fixes": "Les estadístiques tornen a comptar bé els episodis pendents i els propers, i una imatge que no es pot copiar ja no marca totes les còpies com a fallides"
     }
   },
   "pickShows": {

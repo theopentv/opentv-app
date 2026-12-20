@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV se abre más rápido y las imágenes de los episodios son más nítidas cuando hay una más grande"
+    },
+    "v264": {
+      "fixes": "Las estadísticas vuelven a contar bien tus episodios pendientes y próximos, y una imagen que no se puede respaldar ya no marca todas las copias como fallidas"
     }
   },
   "pickShows": {

@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "OpenTV avautuu nopeammin, ja jaksojen kuvat ovat terävämpiä aina kun suurempi on saatavilla"
+    },
+    "v264": {
+      "fixes": "Tilastot laskevat taas jäljellä olevat ja tulevat jaksot oikein, eikä yksi kuva, jota ei voi varmuuskopioida, enää merkitse jokaista varmuuskopiota epäonnistuneeksi"
     }
   },
   "pickShows": {

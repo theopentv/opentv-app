@@ -3158,6 +3158,7 @@ export type LocaleKey =
   | "whatsNew.v261.scroll"
   | "whatsNew.v262.lists"
   | "whatsNew.v263.speed"
+  | "whatsNew.v264.fixes"
   | "widgets.caughtUp"
   | "widgets.emptyHint"
   | "widgets.inDays"

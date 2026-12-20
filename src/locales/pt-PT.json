@@ -3122,6 +3122,9 @@
     },
     "v263": {
       "speed": "O OpenTV abre mais depressa e as imagens dos episódios estão mais nítidas quando existe uma maior"
+    },
+    "v264": {
+      "fixes": "As estatísticas voltam a contar bem os episódios em falta e os próximos, e uma imagem que não pode ir para a cópia já não marca todas as cópias como falhadas"
     }
   },
   "pickShows": {
