@@ -1,20 +1,21 @@
 # OpenTV — Roadmap
 
-What is being built, what is not, and why. Updated 28 Nov 2026.
+What is being built, what is not, and why. Updated 31 Dec 2026.
 
 Shipped work lives in [CHANGELOG.md](CHANGELOG.md). This file is only about
 what is ahead.
 
-**Now:** 2.4.6, live on both stores. Since 2.4.2: shared lists that track
-films and shows together, your top ratings in Stats, Discover filters and genres
-to hide, your Plex or Jellyfin library on show and film pages, Letterboxd
-imports that fix wrongly matched films, every actor in a cast opening their
-page, European Portuguese as the tenth language, and a What's New window that
-works with VoiceOver.
+**Now:** 2.8.1, live on both stores. Since 2.4.6: thirty languages, a year in
+Wrapped told as a story and fifteen cards for every month, a page for your watch
+streak and one for the puzzle's, awards to pick your winners in, following a
+film's director, writer or producer, and an invite to a shared list that
+survives installing the app.
 
-**From 1 December:** a free month of Plus for everyone, until 1 January. No
-card, nothing renews. Say yes in your Profile or on the Plus page. If you
-already pay for Plus, a month goes on top of your plan.
+**Without the app:** [OpenTV Wrapped](https://wrapped.theopentv.com) makes your
+2026 from an export of TV Time, Trakt, Letterboxd, Simkl, Serializd, IMDb,
+Bingers or Sofa Time. Free and no account. The file is never uploaded: only the
+titles are looked up, to find posters and lengths, and nothing is stored. You
+can also [host it yourself](https://github.com/theopentv/opentv-wrapped).
 
 ---
 
@@ -33,36 +34,51 @@ some obvious features are in [Not planned](#not-planned) rather than here.
 
 ---
 
-## 2.4.7 — next
+## Next — 2.8.2
 
-### About twenty more languages
-Dutch first, then languages such as Japanese, Korean, Russian, Ukrainian,
-Swedish, Danish, Norwegian, Finnish, Czech, Hungarian, Romanian, Greek, Hebrew,
-Indonesian, Vietnamese, Thai, Hindi and Catalan. Each one written as that
-language, not a word swap.
+On its way to both stores.
 
-### Better with VoiceOver
-- The reminder-time button says what it does and offers a list of choices.
-- Create and Save stay above the keyboard when you make a list.
-- In a list, the remove button names the show it removes and comes after it.
+- **Lists with a picture.** A wide picture from the list's own titles, how much
+  of each list you have watched, and a description. With Plus the picture can be
+  your own photo.
+- **Public or private lists**, shared ones too.
+- **Your year in Stats.** Episodes, shows, films, hours and rewatches, against
+  the same days of last year, with a picture to share. Free.
 
 ---
 
-## After that
+## The big ones
 
-### Director, writer and studio pages
-The people and studios behind a film or a show, on its About tab, each opening
-a page of their work, like the actor page does today.
+Planned for the first quarter of 2027. They are big, so they may slip to the
+second.
 
-### OpenTV on the web, for Plus
-Your library in the browser: the same app, signed in with Google, Apple or
-email, one more device in your sync. Changes on the website reach your phone
-and the other way round. The phone stays the master copy; the website never
-overwrites it.
+### 1. OpenTV on the web, for Plus
+Your library in the browser, signed in with Google, Apple or email, one more
+device in your sync. Changes on the website reach your phone and the other way
+round. The phone stays the master copy; the website never overwrites it.
 
 Public profile pages already exist for everyone, free:
 `theopentv.com/@yourname` shows your shelves, favourites and lists (a private
 profile shows only its name).
+
+### 2. OpenTV on your TV, for Plus
+An app for Apple TV and Android TV. It comes after the web version.
+
+---
+
+## The smaller ones
+
+- **The actors and directors you watched most**, in Stats.
+- **Studio pages**, and director and writer pages for shows. Films already have
+  the people.
+- **More ways to make your profile your own.**
+- **Holiday themes:** going back sometimes lands on the home screen. Known, not
+  fixed yet.
+
+## Ideas, not decided
+
+- New OpenTV badges, for the puzzle for example.
+- Yearly challenges in Wrapped.
 
 ---
 
@@ -130,5 +146,5 @@ reflects that more than any plan did.
 - **Reddit:** [r/opentv_app](https://reddit.com/r/opentv_app)
 - **Issues:** right here
 
-Dates are deliberately absent. This is one person, and a date would be a guess
-dressed as a promise.
+Apart from the two big ones above, dates are deliberately absent. This is one
+person, and a date is a guess, not a promise.
